@@ -1,122 +1,67 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import { Header } from "./components/Header/Header.tsx";
+import { Footer } from "./components/Footer/Footer.tsx";
+import { BookGrid } from "./components/BookGrid/BookGrid.tsx";
+import { BookDetails } from "./components/BookDetails/BookDetails.tsx";
+import { useBooks } from "./api/useBooks.ts";
+import { useDebounce } from "./components/BookGrid/useDebounce.ts";
+import type { Book, BookFilters, BookSearchParams } from "./api/types.ts";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [selectedBook, setSelectedBook] = useState<Book | null>(null);
+
+  const rawFilters = sessionStorage.getItem("filters");
+  const initFilters = JSON.parse(rawFilters ?? "{}") as BookFilters;
+
+  // Search state and the fetched books live here instead of in BookGrid, so
+  // they survive switching to BookDetails and back.
+  const [search, setSearch] = useState<BookSearchParams>({
+    query: "",
+    page: 1,
+    filters: initFilters,
+  });
+
+  const debouncedSearch = useDebounce(search, 500);
+  // We can perform a search if we have either a string query,
+  // or at least one filter.
+  // If we have neither, use the default "subject:fantasy".
+  const hasFilters = Object.keys(debouncedSearch.filters ?? {}).length > 0;
+  const query =
+    hasFilters || debouncedSearch.query.length > 0
+      ? debouncedSearch.query
+      : "subject:fantasy";
+
+  const booksQuery = useBooks({
+    query,
+    page: search.page,
+    filters: debouncedSearch.filters,
+  });
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <Header />
+      <main>
+        {selectedBook ? (
+          <BookDetails
+            book={selectedBook}
+            books={booksQuery.data?.books ?? []}
+            onBookSelect={setSelectedBook}
+            onGoBack={() => setSelectedBook(null)}
+          />
+        ) : (
+          <BookGrid
+            booksQuery={booksQuery}
+            search={search}
+            onSearchChange={setSearch}
+            page={search.page ?? 1}
+            onBookSelect={setSelectedBook}
+            onPageChange={(page) => setSearch({ ...search, page })}
+          />
+        )}
+      </main>
+      <Footer />
     </>
-  )
+  );
 }
 
-export default App
+export { App };
