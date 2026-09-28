@@ -6,7 +6,7 @@ import { Pagination } from "./Pagination";
 describe("Pagination", () => {
   it("disables Previous on the first page and Next on the last page", () => {
     const { rerender } = render(
-      <Pagination currentPage={1} totalPages={5} onPageChange={() => {}} />,
+      <Pagination currentPage={1} totalPages={5} onPageChange={vi.fn()} />,
     );
 
     expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
@@ -14,7 +14,7 @@ describe("Pagination", () => {
 
     // rerender updates the props of the component that is already rendered.
     rerender(
-      <Pagination currentPage={5} totalPages={5} onPageChange={() => {}} />,
+      <Pagination currentPage={5} totalPages={5} onPageChange={vi.fn()} />,
     );
 
     expect(screen.getByRole("button", { name: "Previous" })).toBeEnabled();
@@ -23,7 +23,7 @@ describe("Pagination", () => {
 
   it("calls onPageChange with the next or previous page and scrolls to the top", async () => {
     // jsdom cannot scroll; replace window.scrollTo so it does not warn.
-    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(vi.fn());
     const user = userEvent.setup();
     const onPageChange = vi.fn();
     render(

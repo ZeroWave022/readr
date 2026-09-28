@@ -6,7 +6,7 @@ import { bookWithCover as book } from "../../test/fixtures/books";
 
 describe("BookCard", () => {
   it("shows title, authors and year from the book prop", () => {
-    render(<BookCard book={book} onBookSelect={() => {}} />);
+    render(<BookCard book={book} onBookSelect={vi.fn()} />);
 
     expect(
       screen.getByRole("heading", { name: "The Blade Itself" }),
@@ -33,7 +33,7 @@ describe("BookCard", () => {
   // Run `pnpm test -u` to update the snapshot when a change is intended.
   it("matches the snapshot", () => {
     const { container } = render(
-      <BookCard book={book} onBookSelect={() => {}} />,
+      <BookCard book={book} onBookSelect={vi.fn()} />,
     );
 
     expect(container).toMatchSnapshot();

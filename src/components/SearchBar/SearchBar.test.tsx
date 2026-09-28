@@ -8,8 +8,8 @@ describe("SearchBar", () => {
     render(
       <SearchBar
         query="The Blade Itself"
-        onQueryChange={() => {}}
-        onFilterChange={() => {}}
+        onQueryChange={vi.fn()}
+        onFilterChange={vi.fn()}
       />,
     );
 
@@ -25,7 +25,7 @@ describe("SearchBar", () => {
       <SearchBar
         query=""
         onQueryChange={onQueryChange}
-        onFilterChange={() => {}}
+        onFilterChange={vi.fn()}
       />,
     );
 
