@@ -1,0 +1,98 @@
+.book-details {
+  display: flex;
+  flex-direction: row;
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-top: 60px;
+  padding: 40px;
+  gap: 10px;
+
+  @media only screen and (max-width: 900px) {
+    flex-direction: column;
+  }
+}
+
+.go-back-button {
+  position: absolute;
+  top: -42px;
+  left: 0;
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 0.925rem;
+
+  &:hover {
+    border-color: var(--theme-color);
+  }
+}
+
+.browse-buttons {
+  position: absolute;
+  top: -42px;
+  right: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.browse-button {
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 0.925rem;
+
+  &:hover:not(:disabled) {
+    border-color: var(--theme-color);
+  }
+
+  &:disabled {
+    color: #9ca3af;
+    cursor: not-allowed;
+  }
+}
+
+.cover-section {
+  position: relative;
+  flex: 0 0 40%;
+  padding: 30px;
+  background-color: white;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info {
+  flex: 1;
+  padding: 30px;
+  background-color: white;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+}
+
+.title {
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+}
+
+.description {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  line-height: 1.5;
+}
+
+@media only screen and (max-width: 900px) and (min-width: 750px) {
+  .cover-section img {
+    margin: 50px;
+  }
+}
+@media only screen and (max-width: 1000px) and (min-width: 901px) {
+  .cover-section {
+    padding: 15px;
+  }
+}

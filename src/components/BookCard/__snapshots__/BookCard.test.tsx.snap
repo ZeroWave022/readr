@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`BookCard > matches the snapshot 1`] = `
+<div>
+  <article
+    class="bookCard"
+  >
+    <button
+      aria-label="Add The Blade Itself to favorites"
+      aria-pressed="false"
+      class="favoriteButton "
+    >
+      +
+    </button>
+    <button
+      aria-label="View details for The Blade Itself"
+      class="bookCardButton"
+    >
+      <img
+        alt="Book cover of The Blade Itself"
+        class="coverImage"
+        src="https://covers.openlibrary.org/b/id/14543422-M.jpg?default=false"
+      />
+      <section
+        class="info"
+      >
+        <h3
+          class="title"
+        >
+          The Blade Itself
+        </h3>
+        <p>
+          Joe Abercrombie
+        </p>
+        <p>
+          2001
+        </p>
+      </section>
+    </button>
+  </article>
+</div>
+`;
