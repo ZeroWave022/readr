@@ -42,4 +42,11 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  // Some rules are disabled only for test files
+  {
+    files: ["**/*.test.{ts,tsx}"],
+    rules: {
+      "@typescript-eslint/no-non-null-assertion": "off",
+    },
+  },
 ]);
