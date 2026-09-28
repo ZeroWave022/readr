@@ -26,13 +26,13 @@ describe("FavoriteButton", () => {
       "Remove The Blade Itself from favorites",
     );
 
-    const favorites = localStorage.getItem("favorites") as string;
+    const favorites = localStorage.getItem("favorites")!;
 
     expect(JSON.parse(favorites)).toEqual([book.id]);
 
     await user.click(button);
 
-    const updatedFavorites = localStorage.getItem("favorites") as string;
+    const updatedFavorites = localStorage.getItem("favorites")!;
 
     expect(button).toHaveAttribute("aria-pressed", "false");
     expect(JSON.parse(updatedFavorites)).toEqual([]);
