@@ -10,15 +10,17 @@ import type { Book, BookFilters, BookSearchParams } from "./api/types.ts";
 function App() {
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
 
-  const rawFilters = sessionStorage.getItem("filters");
-  const initFilters = JSON.parse(rawFilters ?? "{}") as BookFilters;
-
   // Search state and the fetched books live here instead of in BookGrid, so
   // they survive switching to BookDetails and back.
-  const [search, setSearch] = useState<BookSearchParams>({
-    query: "",
-    page: 1,
-    filters: initFilters,
+  const [search, setSearch] = useState<BookSearchParams>(() => {
+    const rawFilters = sessionStorage.getItem("filters");
+    const initFilters = JSON.parse(rawFilters ?? "{}") as BookFilters;
+
+    return {
+      query: "",
+      page: 1,
+      filters: initFilters,
+    };
   });
 
   const debouncedSearch = useDebounce(search, 500);
