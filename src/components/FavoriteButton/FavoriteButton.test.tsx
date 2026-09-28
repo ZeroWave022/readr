@@ -25,12 +25,17 @@ describe("FavoriteButton", () => {
     expect(button).toHaveAccessibleName(
       "Remove The Blade Itself from favorites",
     );
-    expect(JSON.parse(localStorage.getItem("favorites")!)).toEqual([book.id]);
+
+    const favorites = localStorage.getItem("favorites") as string;
+
+    expect(JSON.parse(favorites)).toEqual([book.id]);
 
     await user.click(button);
 
+    const updatedFavorites = localStorage.getItem("favorites") as string;
+
     expect(button).toHaveAttribute("aria-pressed", "false");
-    expect(JSON.parse(localStorage.getItem("favorites")!)).toEqual([]);
+    expect(JSON.parse(updatedFavorites)).toEqual([]);
   });
 
   it("reads favorites saved in localStorage when it mounts", () => {

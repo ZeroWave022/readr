@@ -50,6 +50,7 @@ function FilterBooksSection({
     const newFilters = { ...filters, [field]: value };
 
     if (value === "") {
+      // eslint-disable-next-line @typescript-eslint/no-dynamic-delete -- It is safe to remove the property from the BookFilter object.
       delete newFilters[field];
     }
 

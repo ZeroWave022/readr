@@ -29,7 +29,9 @@ async function searchBooks(
   if (params.filters) {
     for (const key in params.filters) {
       if (key.length === 0) continue;
-      filterString += `${key}:${params.filters[key as keyof BookFilters]} `;
+      const filterParam = params.filters[key as keyof BookFilters];
+      if (!filterParam) continue;
+      filterString += `${key}:${filterParam} `;
     }
   }
 

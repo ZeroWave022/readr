@@ -57,7 +57,7 @@ function BookGrid({
     );
   }
 
-  if (!data || data.books.length === 0) {
+  if (data.books.length === 0) {
     return (
       <>
         {searchBar}
