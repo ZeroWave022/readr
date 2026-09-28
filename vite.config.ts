@@ -5,7 +5,7 @@ import { defineConfig } from "vitest/config";
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
-  base: "/project1",
+  base: "/project2",
   css: {
     modules: {
       localsConvention: "camelCaseOnly",
