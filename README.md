@@ -133,6 +133,13 @@ Before a pull request can be merged:
    after being approved, ask for another review. This is deliberate: what was
    approved is what gets merged.
 
+## Linting using ESLint
+
+We have enabled the most strict rules for Typescript using [`typescript-eslint`](https://typescript-eslint.io/) and the most strict rules for React using [Eslint React](https://eslint-react.xyz/).
+
+This is done to ensure that the code does not introduce any bugs that can be detected automatically.
+Furthermore, it ensures that we write clean and maintainable code that follows a common code style.
+
 ## Project choices and reasoning
 
 TBA
