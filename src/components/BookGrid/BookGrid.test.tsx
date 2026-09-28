@@ -24,9 +24,9 @@ function renderBookGrid(props: Partial<ComponentProps<typeof BookGrid>> = {}) {
   return renderWithQueryClient(
     <BookGrid
       page={1}
-      onBookSelect={() => {}}
-      onPageChange={() => {}}
-      onSearchChange={() => {}}
+      onBookSelect={vi.fn()}
+      onPageChange={vi.fn()}
+      onSearchChange={vi.fn()}
       search={{
         query: "",
       }}
@@ -63,7 +63,7 @@ describe("BookGrid", () => {
 
   it("calls onPageChange when the Next button is clicked", async () => {
     // jsdom cannot scroll; replace window.scrollTo so Pagination does not warn.
-    vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    vi.spyOn(window, "scrollTo").mockImplementation(vi.fn());
     const user = userEvent.setup();
     const onPageChange = vi.fn();
 

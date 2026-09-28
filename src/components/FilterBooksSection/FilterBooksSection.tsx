@@ -41,15 +41,16 @@ function FilterBooksSection({
 }: {
   onFilterChange?: (filter: BookFilters) => void;
 }) {
-  const rawFilters = sessionStorage.getItem("filters");
-  const initFilters = JSON.parse(rawFilters ?? "{}") as BookFilters;
-
-  const [filters, setFilters] = useState<BookFilters>(initFilters);
+  const [filters, setFilters] = useState<BookFilters>(() => {
+    const rawFilters = sessionStorage.getItem("filters");
+    return JSON.parse(rawFilters ?? "{}") as BookFilters;
+  });
 
   function handleFilterChange(field: keyof BookFilters, value: string) {
     const newFilters = { ...filters, [field]: value };
 
     if (value === "") {
+      // eslint-disable-next-line @typescript-eslint/no-dynamic-delete -- It is safe to remove the property from the BookFilter object.
       delete newFilters[field];
     }
 

@@ -9,12 +9,14 @@ exports[`BookCard > matches the snapshot 1`] = `
       aria-label="Add The Blade Itself to favorites"
       aria-pressed="false"
       class="favoriteButton "
+      type="button"
     >
       +
     </button>
     <button
       aria-label="View details for The Blade Itself"
       class="bookCardButton"
+      type="button"
     >
       <img
         alt="Book cover of The Blade Itself"

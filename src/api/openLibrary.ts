@@ -29,7 +29,9 @@ async function searchBooks(
   if (params.filters) {
     for (const key in params.filters) {
       if (key.length === 0) continue;
-      filterString += `${key}:${params.filters[key as keyof BookFilters]} `;
+      const filterParam = params.filters[key as keyof BookFilters];
+      if (!filterParam) continue;
+      filterString += `${key}:${filterParam} `;
     }
   }
 
@@ -58,7 +60,7 @@ async function searchBooks(
     );
   }
 
-  const data: OpenLibrarySearchResponse = await response.json();
+  const data = (await response.json()) as OpenLibrarySearchResponse;
   return data;
 }
 
@@ -83,7 +85,7 @@ async function fetchWork(key: string): Promise<OpenLibraryWork> {
       `Failed to fetch work ${key} with status ${response.status}`,
     );
   }
-  return response.json();
+  return response.json() as Promise<OpenLibraryWork>;
 }
 
 function toDescription(work: OpenLibraryWork): string | undefined {

@@ -35,6 +35,7 @@ function SearchBar({
           onChange={(e) => onQueryChange(e.target.value)}
         />
         <button
+          type="button"
           onClick={() => setFiltersOpen(!filtersOpen)}
           className={styles.filterButton}
           aria-label="Filter books"

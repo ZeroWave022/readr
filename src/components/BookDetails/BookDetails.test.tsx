@@ -22,8 +22,8 @@ describe("BookDetails", () => {
       <BookDetails
         book={book}
         books={[book]}
-        onGoBack={() => {}}
-        onBookSelect={() => {}}
+        onGoBack={vi.fn()}
+        onBookSelect={vi.fn()}
       />,
     );
 
@@ -41,7 +41,7 @@ describe("BookDetails", () => {
         book={book}
         books={[book]}
         onGoBack={onGoBack}
-        onBookSelect={() => {}}
+        onBookSelect={vi.fn()}
       />,
     );
 

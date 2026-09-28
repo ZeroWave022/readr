@@ -10,12 +10,12 @@ interface FavoriteButtonProps {
 function FavoriteButton({ book }: FavoriteButtonProps) {
   const [favorites, setFavorites] = useState<string[]>(() => {
     const rawFavorites = localStorage.getItem("favorites");
-    return JSON.parse(rawFavorites ?? "[]");
+    return JSON.parse(rawFavorites ?? "[]") as string[];
   });
 
   const saveFavorite = () => {
     const rawFavorites = localStorage.getItem("favorites");
-    let savedFavorites: string[] = JSON.parse(rawFavorites ?? "[]");
+    let savedFavorites = JSON.parse(rawFavorites ?? "[]") as string[];
 
     if (savedFavorites.includes(book.id)) {
       // Remove from favorites if already present
@@ -30,6 +30,7 @@ function FavoriteButton({ book }: FavoriteButtonProps) {
 
   return (
     <button
+      type="button"
       className={`${styles.favoriteButton} ${favorites.includes(book.id) ? styles.favoriteButtonActive : ""}`}
       onClick={saveFavorite}
       aria-label={

@@ -79,7 +79,7 @@ describe("searchBooks", () => {
     const data = await searchBooks({ query: "subject:fantasy" });
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    const url = new URL(String(fetchMock.mock.calls[0][0]));
+    const url = fetchMock.mock.calls[0][0] as URL;
     expect(url.origin + url.pathname).toBe(
       "https://openlibrary.org/search.json",
     );
@@ -93,12 +93,15 @@ describe("searchBooks", () => {
 
   it("adds lang and page defaults, and sort and limit only when given", async () => {
     // A Response body can only be read once, so create a new one per call.
-    const fetchMock = vi
-      .spyOn(globalThis, "fetch")
-      .mockImplementation(async () => Response.json(searchResponse));
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolve(Response.json(searchResponse));
+        }),
+    );
 
     await searchBooks({ query: "subject:fantasy" });
-    const defaults = new URL(String(fetchMock.mock.calls[0][0]));
+    const defaults = fetchMock.mock.calls[0][0] as URL;
     expect(defaults.searchParams.get("lang")).toBe("en");
     expect(defaults.searchParams.get("page")).toBe("1");
     expect(defaults.searchParams.has("sort")).toBe(false);
@@ -109,7 +112,7 @@ describe("searchBooks", () => {
       limit: 5,
       sort: "new",
     });
-    const custom = new URL(String(fetchMock.mock.calls[1][0]));
+    const custom = fetchMock.mock.calls[1][0] as URL;
     expect(custom.searchParams.get("page")).toBe("3");
     expect(custom.searchParams.get("limit")).toBe("5");
     expect(custom.searchParams.get("sort")).toBe("new");
@@ -133,7 +136,8 @@ describe("fetchWork", () => {
       .mockResolvedValue(Response.json(workResponse));
 
     const data = await fetchWork("/works/OL8400950W");
-    expect(String(fetchMock.mock.calls[0][0])).toBe(
+    const url = fetchMock.mock.calls[0][0] as URL;
+    expect(url.toString()).toBe(
       "https://openlibrary.org/works/OL8400950W.json",
     );
     expect(fetchMock).toHaveBeenCalledTimes(1);
