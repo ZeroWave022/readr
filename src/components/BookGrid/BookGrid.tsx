@@ -72,15 +72,13 @@ function BookGrid({
     <>
       {searchBar}
 
-      <>
-        <ul className={styles.bookGrid}>
-          {data.books.map((book) => (
-            <li key={book.id}>
-              <BookCard book={book} onBookSelect={onBookSelect} />
-            </li>
-          ))}
-        </ul>
-      </>
+      <ul className={styles.bookGrid}>
+        {data.books.map((book) => (
+          <li key={book.id}>
+            <BookCard book={book} onBookSelect={onBookSelect} />
+          </li>
+        ))}
+      </ul>
       <Pagination
         currentPage={page}
         totalPages={Math.ceil(data.numFound / SEARCH_LIMIT)}
