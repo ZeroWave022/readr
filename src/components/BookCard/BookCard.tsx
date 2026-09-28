@@ -18,6 +18,7 @@ function BookCard({ book, onBookSelect }: BookCardProps) {
       <FavoriteButton book={book} />
 
       <button
+        type="button"
         onClick={selectBook}
         className={styles.bookCardButton}
         aria-label={`View details for ${book.title}`}

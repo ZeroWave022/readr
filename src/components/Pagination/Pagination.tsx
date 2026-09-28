@@ -17,6 +17,7 @@ function Pagination({
   return (
     <section className={styles.pagination}>
       <button
+        type="button"
         className={styles.paginationButton}
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={currentPage === 1}
@@ -27,6 +28,7 @@ function Pagination({
         {currentPage} of {totalPages}
       </span>
       <button
+        type="button"
         className={styles.paginationButton}
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={currentPage === totalPages}

@@ -30,6 +30,7 @@ function FavoriteButton({ book }: FavoriteButtonProps) {
 
   return (
     <button
+      type="button"
       className={`${styles.favoriteButton} ${favorites.includes(book.id) ? styles.favoriteButtonActive : ""}`}
       onClick={saveFavorite}
       aria-label={
