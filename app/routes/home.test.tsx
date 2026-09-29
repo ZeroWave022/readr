@@ -1,25 +1,25 @@
 import { describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { App } from "./App";
-import { fetchWork, searchBooks } from "./api/openLibrary";
-import { renderWithQueryClient } from "./test/renderWithQueryClient";
-import searchResponse from "./test/fixtures/searchResponse.json";
-import workResponse from "./test/fixtures/workResponse.json";
+import HomePage from "./home";
+import { fetchWork, searchBooks } from "../api/openLibrary";
+import { renderWithQueryClient } from "../test/renderWithQueryClient";
+import searchResponse from "../test/fixtures/searchResponse.json";
+import workResponse from "../test/fixtures/workResponse.json";
 
 // Mock both API functions so nothing is fetched from openlibrary.org.
-vi.mock(import("./api/openLibrary"), async (importOriginal) => ({
+vi.mock(import("../api/openLibrary"), async (importOriginal) => ({
   ...(await importOriginal()),
   searchBooks: vi.fn(),
   fetchWork: vi.fn(),
 }));
 
-describe("App", () => {
+describe("HomePage", () => {
   it("opens a book's details from the grid and goes back", async () => {
     vi.mocked(searchBooks).mockResolvedValue(searchResponse);
     vi.mocked(fetchWork).mockResolvedValue(workResponse);
     const user = userEvent.setup();
-    renderWithQueryClient(<App />);
+    renderWithQueryClient(<HomePage />);
 
     await user.click(
       await screen.findByRole("button", {
