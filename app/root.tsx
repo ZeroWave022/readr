@@ -1,8 +1,8 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./index.css";
-import { App } from "./App.tsx";
+import { Header } from "./components/Header/Header";
+import { Footer } from "./components/Footer/Footer";
+import { Meta, Links, Outlet, ScrollRestoration, Scripts } from "react-router";
 
 // Created outside the component tree so the cache survives re-renders.
 // With the help of claude, these were the default options that suited our needs the best.
@@ -21,16 +21,30 @@ const queryClient = new QueryClient({
   },
 });
 
-const root = document.getElementById("root");
-
-if (!root) {
-  throw new Error("Root element not found");
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon/favicon.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Readr</title>
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        <QueryClientProvider client={queryClient}>
+          <Header />
+          {children}
+          <Footer />
+          <ScrollRestoration />
+          <Scripts />
+        </QueryClientProvider>
+      </body>
+    </html>
+  );
 }
 
-createRoot(root).render(
-  <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <App />
-    </QueryClientProvider>
-  </StrictMode>,
-);
+export default function App() {
+  return <Outlet />;
+}

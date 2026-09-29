@@ -1,11 +1,12 @@
-import react, { reactCompilerPreset } from "@vitejs/plugin-react";
-import babel from "@rolldown/plugin-babel";
+import { reactRouter } from "@react-router/dev/vite";
 import { defineConfig } from "vitest/config";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
-  base: "/project2",
+  plugins: [reactRouter()],
+  resolve: {
+    tsconfigPaths: true,
+  },
   css: {
     modules: {
       localsConvention: "camelCaseOnly",
@@ -16,7 +17,7 @@ export default defineConfig({
     // jsdom simulates a browser DOM so React components can render in Node.
     environment: "jsdom",
     // Runs before every test file: adds jest-dom matchers and cleans up between tests.
-    setupFiles: ["./src/test/setup.ts"],
+    setupFiles: ["./app/test/setup.ts"],
     // Reset mock state and implementations before each test so tests stay independent.
     mockReset: true,
     // CSS is not processed in tests. CSS module keys are returned as written in
