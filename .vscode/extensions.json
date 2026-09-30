@@ -1,10 +1,10 @@
 {
-    "recommendations": [
-        "formulahendry.auto-rename-tag",
-        "streetsidesoftware.code-spell-checker",
-        "dbaeumer.vscode-eslint",
-        "esbenp.prettier-vscode",
-        "YoavBls.pretty-ts-errors",
-        "bradlc.vscode-tailwindcss"
-    ]
+  "recommendations": [
+    "formulahendry.auto-rename-tag",
+    "streetsidesoftware.code-spell-checker",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "YoavBls.pretty-ts-errors",
+    "bradlc.vscode-tailwindcss"
+  ]
 }
