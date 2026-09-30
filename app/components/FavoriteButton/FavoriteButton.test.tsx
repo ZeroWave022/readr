@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { FavoriteButton } from "./FavoriteButton";
-import { bookWithCover as book } from "../../test/fixtures/books";
+import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
+import { bookWithCover as book } from "~/test/fixtures/books";
 
 describe("FavoriteButton", () => {
   it("is not pressed when the book is not a favorite", () => {

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styles from "./FavoriteButton.module.css";
-import { CheckIcon } from "../icons/CheckIcon";
-import type { Book } from "../../api/types";
+import { CheckIcon } from "~/components/icons/CheckIcon";
+import type { Book } from "~/api/types";
 
 interface FavoriteButtonProps {
   book: Book;

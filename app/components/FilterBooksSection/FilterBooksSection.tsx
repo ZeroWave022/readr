@@ -1,8 +1,8 @@
 import { useState } from "react";
 import styles from "./FilterBooksSection.module.css";
-import type { BookFilters } from "../../api/types";
-import { languageCodes } from "../../api/languageCodes";
-import { CircleQuestionMark } from "../icons/CircleQuestionMark";
+import type { BookFilters } from "~/api/types";
+import { languageCodes } from "~/api/languageCodes";
+import { CircleQuestionMark } from "~/components/icons/CircleQuestionMark";
 
 const FILTER_INPUTS: {
   name: keyof BookFilters;

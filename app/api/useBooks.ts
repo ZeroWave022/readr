@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { searchBooks, toBook } from "./openLibrary";
-import type { BookSearchParams, OpenLibrarySearchResponse } from "./types";
+import { searchBooks, toBook } from "~/api/openLibrary";
+import type { BookSearchParams, OpenLibrarySearchResponse } from "~/api/types";
 
 function parseBooks(data: OpenLibrarySearchResponse) {
   return {

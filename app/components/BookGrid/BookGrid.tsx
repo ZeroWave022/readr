@@ -1,10 +1,10 @@
-import { BookCard } from "../BookCard/BookCard";
-import { SearchBar } from "../SearchBar/SearchBar";
+import { BookCard } from "~/components/BookCard/BookCard";
+import { SearchBar } from "~/components/SearchBar/SearchBar";
 import styles from "./BookGrid.module.css";
-import { useBooks } from "../../api/useBooks";
-import type { Book, BookSearchParams } from "../../api/types";
-import { Pagination } from "../Pagination/Pagination";
-import { SEARCH_LIMIT } from "../../api/openLibrary";
+import { useBooks } from "~/api/useBooks";
+import type { Book, BookSearchParams } from "~/api/types";
+import { Pagination } from "~/components/Pagination/Pagination";
+import { SEARCH_LIMIT } from "~/api/openLibrary";
 
 interface BookGridProps {
   // The result of useBooks, owned by App so it outlives this component.

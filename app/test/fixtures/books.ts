@@ -1,4 +1,4 @@
-import type { Book } from "../../api/types";
+import type { Book } from "~/api/types";
 
 // Sample book for component tests. Matches the first doc in searchResponse.json
 // and the work in workResponse.json.

@@ -5,7 +5,7 @@ import type {
   Book,
   BookFilters,
   OpenLibraryWork,
-} from "./types";
+} from "~/api/types";
 
 const BASE_URL = "https://openlibrary.org";
 const SEARCH_LIMIT = 12;

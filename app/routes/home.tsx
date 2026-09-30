@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { BookGrid } from "../components/BookGrid/BookGrid";
-import { BookDetails } from "../components/BookDetails/BookDetails";
-import { useBooks } from "../api/useBooks";
-import { useDebounce } from "../components/BookGrid/useDebounce";
+import { BookGrid } from "~/components/BookGrid/BookGrid";
+import { BookDetails } from "~/components/BookDetails/BookDetails";
+import { useBooks } from "~/api/useBooks";
+import { useDebounce } from "~/components/BookGrid/useDebounce";
 import type { Book, BookFilters, BookSearchParams } from "~/api/types";
 
 export function meta() {

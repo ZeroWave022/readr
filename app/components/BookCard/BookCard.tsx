@@ -1,7 +1,7 @@
 import styles from "./BookCard.module.css";
-import { BookCover } from "../BookCover/BookCover";
-import { FavoriteButton } from "../FavoriteButton/FavoriteButton";
-import type { Book } from "../../api/types";
+import { BookCover } from "~/components/BookCover/BookCover";
+import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
+import type { Book } from "~/api/types";
 
 interface BookCardProps {
   book: Book;

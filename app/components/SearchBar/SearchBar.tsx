@@ -1,8 +1,8 @@
 import { useState } from "react";
 import styles from "./SearchBar.module.css";
-import { FilterIcon } from "../icons/FilterIcon";
-import { FilterBooksSection } from "../FilterBooksSection/FilterBooksSection";
-import type { BookFilters } from "../../api/types";
+import { FilterIcon } from "~/components/icons/FilterIcon";
+import { FilterBooksSection } from "~/components/FilterBooksSection/FilterBooksSection";
+import type { BookFilters } from "~/api/types";
 
 interface SearchBarProps {
   query: string;

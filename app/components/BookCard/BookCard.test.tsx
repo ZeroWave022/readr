@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { BookCard } from "./BookCard";
-import { bookWithCover as book } from "../../test/fixtures/books";
+import { BookCard } from "~/components/BookCard/BookCard";
+import { bookWithCover as book } from "~/test/fixtures/books";
 
 describe("BookCard", () => {
   it("shows title, authors and year from the book prop", () => {

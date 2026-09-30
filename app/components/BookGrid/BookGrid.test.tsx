@@ -2,11 +2,11 @@ import type { ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { BookGrid } from "./BookGrid";
-import { toBook } from "../../api/openLibrary";
-import { renderWithQueryClient } from "../../test/renderWithQueryClient";
-import searchResponse from "../../test/fixtures/searchResponse.json";
-import { useBooks } from "../../api/useBooks";
+import { BookGrid } from "~/components/BookGrid/BookGrid";
+import { toBook } from "~/api/openLibrary";
+import { renderWithQueryClient } from "~/test/renderWithQueryClient";
+import searchResponse from "~/test/fixtures/searchResponse.json";
+import { useBooks } from "~/api/useBooks";
 
 // Helper to create mock booksQuery results
 function createMockBooksQuery(overrides = {}) {

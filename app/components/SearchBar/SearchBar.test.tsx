@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { SearchBar } from "./SearchBar";
+import { SearchBar } from "~/components/SearchBar/SearchBar";
 
 describe("SearchBar", () => {
   it("shows the query it is given", () => {

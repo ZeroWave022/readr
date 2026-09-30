@@ -1,5 +1,5 @@
 import styles from "./BookCover.module.css";
-import type { Book } from "../../api/types";
+import type { Book } from "~/api/types";
 
 interface BookCoverProps {
   book: Book;

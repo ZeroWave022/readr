@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./index.css";
-import { Header } from "./components/Header/Header";
-import { Footer } from "./components/Footer/Footer";
+import { Header } from "~/components/Header/Header";
+import { Footer } from "~/components/Footer/Footer";
 import { Meta, Links, Outlet, ScrollRestoration, Scripts } from "react-router";
 import { MainLoading } from "~/components/MainLoading/MainLoading";
 

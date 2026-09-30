@@ -1,8 +1,8 @@
 import styles from "./BookDetails.module.css";
-import { BookCover } from "../BookCover/BookCover";
-import { FavoriteButton } from "../FavoriteButton/FavoriteButton";
-import type { Book } from "../../api/types";
-import { useBookDescription } from "../../api/useBookDescription";
+import { BookCover } from "~/components/BookCover/BookCover";
+import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
+import type { Book } from "~/api/types";
+import { useBookDescription } from "~/api/useBookDescription";
 
 interface BookDetailsProps {
   book: Book;

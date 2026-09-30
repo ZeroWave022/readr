@@ -1,15 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { BookDetails } from "./BookDetails";
-import { fetchWork } from "../../api/openLibrary";
-import { renderWithQueryClient } from "../../test/renderWithQueryClient";
-import { bookWithCover as book } from "../../test/fixtures/books";
-import workResponse from "../../test/fixtures/workResponse.json";
+import { BookDetails } from "~/components/BookDetails/BookDetails";
+import { fetchWork } from "~/api/openLibrary";
+import { renderWithQueryClient } from "~/test/renderWithQueryClient";
+import { bookWithCover as book } from "~/test/fixtures/books";
+import workResponse from "~/test/fixtures/workResponse.json";
 
 // BookDetails loads the description through useBookDescription -> fetchWork.
 // Mock fetchWork so the component gets the saved work from the fixture.
-vi.mock(import("../../api/openLibrary"), async (importOriginal) => ({
+vi.mock(import("~/api/openLibrary"), async (importOriginal) => ({
   ...(await importOriginal()),
   fetchWork: vi.fn(),
 }));

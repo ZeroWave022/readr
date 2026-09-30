@@ -1,8 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
-import { searchBooks, toBook, fetchWork, toDescription } from "./openLibrary";
-import type { OpenLibraryDoc, OpenLibraryWork } from "./types";
-import searchResponse from "../test/fixtures/searchResponse.json";
-import workResponse from "../test/fixtures/workResponse.json";
+import {
+  searchBooks,
+  toBook,
+  fetchWork,
+  toDescription,
+} from "~/api/openLibrary";
+import type { OpenLibraryDoc, OpenLibraryWork } from "~/api/types";
+import searchResponse from "~/test/fixtures/searchResponse.json";
+import workResponse from "~/test/fixtures/workResponse.json";
 
 describe("toBook", () => {
   it("maps an Open Library doc to our Book type", () => {
