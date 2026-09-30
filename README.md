@@ -55,7 +55,7 @@ pnpm test:watch
 ```
 
 Test files live next to the code they test (`*.test.ts` / `*.test.tsx`).
-Shared helpers and fixtures live in `src/test/`:
+Shared helpers and fixtures live in `app/test/`:
 
 - `setup.ts` adds the [jest-dom](https://github.com/testing-library/jest-dom)
   matchers (e.g. `toBeInTheDocument`) and clears the DOM and `localStorage`
@@ -71,7 +71,7 @@ We test where there is logic, state or several parts working together. Static
 markup (like `Header` and `Footer`) is not tested: such tests break on every
 intended change without catching real bugs.
 
-- **Unit tests** for the API layer (`src/api/openLibrary.test.ts`): `toBook`
+- **Unit tests** for the API layer (`app/api/openLibrary.test.ts`): `toBook`
   and `toDescription` map Open Library data to our types (with fallbacks for
   missing fields), and `searchBooks` and `fetchWork` build the right request
   and throw on HTTP errors.
@@ -90,7 +90,7 @@ intended change without catching real bugs.
 No test sends requests to openlibrary.org:
 
 - `openLibrary.test.ts` replaces the global `fetch` with a mock (`vi.spyOn`)
-  that answers with the saved responses in `src/test/fixtures/`.
+  that answers with the saved responses in `app/test/fixtures/`.
 - The `App` and `BookDetails` tests replace `searchBooks` and `fetchWork`
   with mocks (`vi.mock`), so the components receive the fixture data
   (`searchResponse.json`, `workResponse.json`) right away.
@@ -164,5 +164,5 @@ short, it was used for:
   the `description` field of a work.
 
 Where AI contributed directly to a piece of code, there is a comment saying
-so, for example in [src/api/types.ts](src/api/types.ts) and
-[src/main.tsx](src/main.tsx).
+so, for example in [app/api/types.ts](app/api/types.ts) and
+[app/root.tsx](app/root.tsx).
