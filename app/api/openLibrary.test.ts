@@ -20,7 +20,7 @@ describe("toBook", () => {
     };
 
     expect(toBook(doc)).toEqual({
-      id: "/works/OL8400950W",
+      id: "OL8400950W",
       title: "The Blade Itself",
       author: ["Joe Abercrombie"],
       publishedYear: 2001,
@@ -140,7 +140,7 @@ describe("fetchWork", () => {
       .spyOn(globalThis, "fetch")
       .mockResolvedValue(Response.json(workResponse));
 
-    const data = await fetchWork("/works/OL8400950W");
+    const data = await fetchWork("OL8400950W");
     const url = fetchMock.mock.calls[0][0] as URL;
     expect(url.toString()).toBe(
       "https://openlibrary.org/works/OL8400950W.json",
@@ -154,8 +154,8 @@ describe("fetchWork", () => {
       new Response(null, { status: 429 }),
     );
 
-    await expect(fetchWork("/works/OL8400950W")).rejects.toThrow(
-      "Failed to fetch work /works/OL8400950W with status 429",
+    await expect(fetchWork("OL8400950W")).rejects.toThrow(
+      "Failed to fetch work OL8400950W with status 429",
     );
   });
 });
