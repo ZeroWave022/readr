@@ -3,6 +3,7 @@ import "./index.css";
 import { Header } from "./components/Header/Header";
 import { Footer } from "./components/Footer/Footer";
 import { Meta, Links, Outlet, ScrollRestoration, Scripts } from "react-router";
+import { MainLoading } from "~/components/MainLoading/MainLoading";
 
 // Created outside the component tree so the cache survives re-renders.
 // With the help of claude, these were the default options that suited our needs the best.
@@ -20,6 +21,10 @@ const queryClient = new QueryClient({
     },
   },
 });
+
+export function HydrateFallback() {
+  return <MainLoading />;
+}
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
