@@ -66,7 +66,7 @@ async function searchBooks(
 
 function toBook(doc: OpenLibraryDoc): Book {
   return {
-    id: doc.key,
+    id: doc.key.replace("/works/", ""),
     title: doc.title,
     author: doc.author_name ?? ["Unknown author"],
     publishedYear: doc.first_publish_year,
@@ -78,7 +78,7 @@ function toBook(doc: OpenLibraryDoc): Book {
 }
 
 async function fetchWork(key: string): Promise<OpenLibraryWork> {
-  const response = await fetch(`${BASE_URL}${key}.json`);
+  const response = await fetch(`${BASE_URL}/works/${key}.json`);
 
   if (!response.ok) {
     throw new Error(

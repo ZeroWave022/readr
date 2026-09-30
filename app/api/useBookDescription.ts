@@ -3,7 +3,7 @@ import { fetchWork, toDescription } from "~/api/openLibrary";
 
 function useBookDescription(key: string) {
   return useQuery({
-    queryKey: ["work", key],
+    queryKey: ["bookDescription", key],
     queryFn: () => fetchWork(key),
     select: toDescription,
   });

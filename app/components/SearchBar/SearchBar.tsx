@@ -1,24 +1,35 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./SearchBar.module.css";
 import { FilterIcon } from "~/components/icons/FilterIcon";
 import { FilterBooksSection } from "~/components/FilterBooksSection/FilterBooksSection";
-import type { BookFilters } from "~/api/types";
+import { useSearchParams } from "react-router";
+import { useDebounce } from "~/api/useDebounce";
+import { useBookSearchParams } from "~/api/useBookSearchParams";
 
-interface SearchBarProps {
-  query: string;
-  filters?: BookFilters;
-  onQueryChange: (newQuery: string) => void;
-  onFilterChange: (filter: BookFilters) => void;
-}
+const SEARCH_DEBOUNCE_MS = 500;
 
-function SearchBar({
-  query,
-  filters,
-  onQueryChange,
-  onFilterChange,
-}: SearchBarProps) {
+function SearchBar() {
+  const { rawQuery: query, filters } = useBookSearchParams();
+  const [, setSearchParams] = useSearchParams();
+
+  const [inputField, setInputField] = useState(query);
+  const debouncedQuery = useDebounce(inputField, SEARCH_DEBOUNCE_MS);
+
+  useEffect(() => {
+    if (debouncedQuery !== inputField || debouncedQuery === query) {
+      return;
+    }
+
+    setSearchParams((searchParams) => {
+      searchParams.set("q", debouncedQuery);
+      return searchParams;
+    });
+  }, [debouncedQuery, inputField, query, setSearchParams]);
+
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const filtersCount = filters ? Object.keys(filters).length : 0;
+  const filtersCount = Object.values(filters).filter(
+    (value) => value !== undefined,
+  ).length;
 
   const filtersDescription = `${filtersCount} ${filtersCount === 1 ? "filter" : "filters"} active`;
 
@@ -31,8 +42,8 @@ function SearchBar({
           aria-label="Search for books"
           className={styles.searchBar}
           placeholder="Search books..."
-          value={query}
-          onChange={(e) => onQueryChange(e.target.value)}
+          value={inputField}
+          onChange={(e) => setInputField(e.target.value)}
         />
         <button
           type="button"
@@ -46,7 +57,7 @@ function SearchBar({
           )}
         </button>
       </section>
-      {filtersOpen && <FilterBooksSection onFilterChange={onFilterChange} />}
+      {filtersOpen && <FilterBooksSection />}
     </>
   );
 }

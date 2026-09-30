@@ -1,31 +1,24 @@
 import { describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { BookDetails } from "~/components/BookDetails/BookDetails";
 import { fetchWork } from "~/api/openLibrary";
 import { renderWithQueryClient } from "~/test/renderWithQueryClient";
 import { bookWithCover as book } from "~/test/fixtures/books";
 import workResponse from "~/test/fixtures/workResponse.json";
+import SelectedBookPage from "~/routes/book/selectedBook";
 
-// BookDetails loads the description through useBookDescription -> fetchWork.
+// SelectedBookPage loads the description through useBookDescription -> fetchWork.
 // Mock fetchWork so the component gets the saved work from the fixture.
 vi.mock(import("~/api/openLibrary"), async (importOriginal) => ({
   ...(await importOriginal()),
   fetchWork: vi.fn(),
 }));
 
-describe("BookDetails", () => {
+describe("SelectedBookPage", () => {
   it("shows the description once it has loaded", async () => {
     vi.mocked(fetchWork).mockResolvedValue(workResponse);
 
-    renderWithQueryClient(
-      <BookDetails
-        book={book}
-        books={[book]}
-        onGoBack={vi.fn()}
-        onBookSelect={vi.fn()}
-      />,
-    );
+    renderWithQueryClient(<SelectedBookPage params={{ bookId: book.id }} />);
 
     expect(screen.getByText("Loading description...")).toBeInTheDocument();
     expect(await screen.findByText(/Logen Ninefingers/)).toBeInTheDocument();
@@ -36,14 +29,7 @@ describe("BookDetails", () => {
     vi.mocked(fetchWork).mockResolvedValue(workResponse);
     const user = userEvent.setup();
     const onGoBack = vi.fn();
-    renderWithQueryClient(
-      <BookDetails
-        book={book}
-        books={[book]}
-        onGoBack={onGoBack}
-        onBookSelect={vi.fn()}
-      />,
-    );
+    renderWithQueryClient(<SelectedBookPage params={{ bookId: book.id }} />);
 
     await user.click(screen.getByRole("button", { name: "Go back" }));
 

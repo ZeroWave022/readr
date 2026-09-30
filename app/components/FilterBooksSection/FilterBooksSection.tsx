@@ -1,8 +1,9 @@
-import { useState } from "react";
 import styles from "./FilterBooksSection.module.css";
 import type { BookFilters } from "~/api/types";
 import { languageCodes } from "~/api/languageCodes";
 import { CircleQuestionMark } from "~/components/icons/CircleQuestionMark";
+import { useSearchParams } from "react-router";
+import { useBookSearchParams } from "~/api/useBookSearchParams";
 
 const FILTER_INPUTS: {
   name: keyof BookFilters;
@@ -36,15 +37,9 @@ const FILTER_INPUTS: {
   },
 ];
 
-function FilterBooksSection({
-  onFilterChange,
-}: {
-  onFilterChange?: (filter: BookFilters) => void;
-}) {
-  const [filters, setFilters] = useState<BookFilters>(() => {
-    const rawFilters = sessionStorage.getItem("filters");
-    return JSON.parse(rawFilters ?? "{}") as BookFilters;
-  });
+function FilterBooksSection() {
+  const [, setSearchParams] = useSearchParams();
+  const { filters } = useBookSearchParams();
 
   function handleFilterChange(field: keyof BookFilters, value: string) {
     const newFilters = { ...filters, [field]: value };
@@ -54,9 +49,14 @@ function FilterBooksSection({
       delete newFilters[field];
     }
 
-    setFilters(newFilters);
-    sessionStorage.setItem("filters", JSON.stringify(newFilters));
-    onFilterChange?.(newFilters);
+    setSearchParams((searchParams) => {
+      if (value === "") {
+        searchParams.delete(field);
+      } else {
+        searchParams.set(field, value);
+      }
+      return searchParams;
+    });
   }
 
   return (
