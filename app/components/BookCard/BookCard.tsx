@@ -18,20 +18,16 @@ function BookCard({ book }: BookCardProps) {
       <Link
         to={`/book/${book.id}?${searchParams}`}
         className={styles.bookCardLink}
-      >
-        <button
-          type="button"
-          className={styles.bookCardButton}
-          aria-label={`View details for ${book.title}`}
-        >
-          <BookCover book={book} />
 
-          <section className={styles.info}>
-            <h3 className={styles.title}>{book.title}</h3>
-            <p>{book.author.join(", ")}</p>
-            <p>{book.publishedYear ?? "Unknown"}</p>
-          </section>
-        </button>
+        aria-label={`View details for ${book.title}`}
+      >
+        <BookCover book={book} />
+
+        <section className={styles.info}>
+          <h3 className={styles.title}>{book.title}</h3>
+          <p>{book.author.join(", ")}</p>
+          <p>{book.publishedYear ?? "Unknown"}</p>
+        </section>
       </Link>
     </article>
   );
