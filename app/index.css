@@ -9,18 +9,6 @@
   --muted: #6b7280;
   --muted-background: rgba(255, 255, 255, 0.25);
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-ul,
-ol {
-  list-style: none;
-}
-
 body {
   background-color: var(--background-color);
   display: flex;
