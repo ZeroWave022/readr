@@ -34,19 +34,19 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   if (isBooksPending || isDescriptionPending) {
     return (
-      <>
+      <main className={styles.infoText}>
         <h1>Loading Book Details</h1>
         <p>The requested book details are currently being loaded.</p>
-      </>
+      </main>
     );
   }
 
   if (!books || !book) {
     return (
-      <>
+      <main className={styles.infoText}>
         <h1>Book Not Found</h1>
         <p>The requested book could not be found.</p>
-      </>
+      </main>
     );
   }
 
