@@ -67,25 +67,27 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
             Go back
           </Link>
           <nav className={styles.browseButtons} aria-label="Browse books">
-            <Link to={`/book/${previousBook?.id}?${searchParams}`}>
-              <button
-                type="button"
-                className={styles.browseButton}
-                disabled={!previousBook}
-                aria-label="Previous book"
-              >
-                Previous
-              </button>
+            <Link
+              to={
+                previousBook ? `/book/${previousBook.id}?${searchParams}` : "#"
+              }
+              className={
+                previousBook ? styles.browseButton : styles.browseButtonDisabled
+              }
+              aria-disabled={!previousBook}
+              aria-label="Previous book"
+            >
+              Previous
             </Link>
-            <Link to={`/book/${nextBook?.id}?${searchParams}`}>
-              <button
-                type="button"
-                className={styles.browseButton}
-                disabled={!nextBook}
-                aria-label="Next book"
-              >
-                Next
-              </button>
+            <Link
+              to={nextBook ? `/book/${nextBook.id}?${searchParams}` : "#"}
+              className={
+                nextBook ? styles.browseButton : styles.browseButtonDisabled
+              }
+              aria-disabled={!nextBook}
+              aria-label="Next book"
+            >
+              Next
             </Link>
           </nav>
           <FavoriteButton book={book} />

@@ -38,6 +38,7 @@
 }
 
 .browse-button {
+  all: unset;
   background-color: white;
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius);
@@ -53,6 +54,17 @@
     color: #9ca3af;
     cursor: not-allowed;
   }
+}
+
+.browse-button-disabled {
+  all: unset;
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 8px 16px;
+  cursor: not-allowed;
+  font-size: 0.925rem;
+  color: #9ca3af;
 }
 
 .cover-section {
