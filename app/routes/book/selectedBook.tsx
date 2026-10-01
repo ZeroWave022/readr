@@ -7,8 +7,6 @@ import { Link, useSearchParams } from "react-router";
 import { useBooks } from "~/api/useBooks";
 
 export default function SelectedBookPage({ params }: Route.ComponentProps) {
-  const bookId = String(params.bookId);
-
   const [searchParams] = useSearchParams();
   const query = searchParams.get("q") ?? "subject:fantasy";
   const page = Number(searchParams.get("page") ?? "1");
@@ -22,10 +20,10 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
     data: description,
     isPending: isDescriptionPending,
     isError,
-  } = useBookDescription(bookId);
+  } = useBookDescription(params.bookId);
 
   const books = bookQuery?.books;
-  const book = books?.find((b) => b.id === bookId);
+  const book = books?.find((b) => b.id === params.bookId);
 
   const descriptionText = isDescriptionPending
     ? "Loading description..."
@@ -53,7 +51,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   // index is -1 if the list has changed since the book was opened; then both
   // browse buttons are disabled.
-  const index = books.findIndex((b) => b.id === bookId);
+  const index = books.findIndex((b) => b.id === params.bookId);
   const previousBook = index > 0 ? books[index - 1] : undefined;
   const nextBook = index >= 0 ? books[index + 1] : undefined;
 
@@ -61,10 +59,12 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
     <main>
       <article className={styles.bookDetails}>
         <section className={styles.coverSection}>
-          <Link to="/">
-            <button type="button" className={styles.goBackButton}>
-              Go back
-            </button>
+          <Link
+            to={`/?${searchParams}`}
+            aria-label="Go back to search results"
+            className={styles.goBackButton}
+          >
+            Go back
           </Link>
           <nav className={styles.browseButtons} aria-label="Browse books">
             <Link to={`/book/${previousBook?.id}?${searchParams}`}>

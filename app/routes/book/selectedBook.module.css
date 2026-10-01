@@ -13,6 +13,7 @@
 }
 
 .go-back-button {
+  all: unset;
   position: absolute;
   top: -42px;
   left: 0;
