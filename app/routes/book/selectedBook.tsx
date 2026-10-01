@@ -5,14 +5,15 @@ import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
 import { useBookDescription } from "~/api/useBookDescription";
 import { Link, useSearchParams } from "react-router";
 import { useBooks } from "~/api/useBooks";
+import { useBookSearchParams } from "~/api/useBookSearchParams";
 
 export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
-  const query = searchParams.get("q") ?? "subject:fantasy";
-  const page = Number(searchParams.get("page") ?? "1");
+  const { query, page, filters } = useBookSearchParams();
 
   const { data: bookQuery, isPending: isBooksPending } = useBooks({
     query,
+    filters,
     page,
   });
 
