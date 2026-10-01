@@ -21,7 +21,11 @@ function SearchBar() {
     }
 
     setSearchParams((searchParams) => {
-      searchParams.set("q", debouncedQuery);
+      if (debouncedQuery.length > 0) {
+        searchParams.set("q", debouncedQuery);
+      } else {
+        searchParams.delete("q");
+      }
       return searchParams;
     });
   }, [debouncedQuery, inputField, query, setSearchParams]);
