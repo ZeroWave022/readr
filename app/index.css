@@ -1,20 +1,38 @@
 @import "tailwindcss";
 
-:root {
-  --theme-color: #0a2a3f;
-  --background-color: #f6f3f1;
-  --footer-background-color: #2b2a2a;
-  --border-color: #ebe9e6;
-  --border-radius: 8px;
-  --muted: #6b7280;
-  --muted-background: rgba(255, 255, 255, 0.25);
+@theme {
+  --color-theme: #0a2a3f;
+  --color-background: #f6f3f1;
+  --color-footer: #2b2a2a;
+  --color-surface: #ffffff;
+  --color-border: #ebe9e6;
+  --color-muted: #6b7280;
+  --color-muted-background: rgba(255, 255, 255, 0.25);
+  --color-control-hover: #f3f4f6;
+  --color-control-hover-border: #9ca3af;
+  --color-success: #129b44;
+  --color-disabled: #9ca3af;
+  --radius-base: 8px;
+  --font-sans: "Open Sans", sans-serif;
 }
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 700;
+  }
+}
+
 body {
-  background-color: var(--background-color);
+  background-color: var(--color-background);
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  font-family: "Open Sans", sans-serif;
+  font-family: var(--font-sans);
 }
 
 main {
