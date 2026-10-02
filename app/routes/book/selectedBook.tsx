@@ -61,7 +61,10 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
       <article className={styles.bookDetails}>
         <section className={styles.coverSection}>
           <Link
-            to={`/?${searchParams}`}
+            to={{
+              pathname: "/",
+              search: searchParams.toString(),
+            }}
             aria-label="Go back to search results"
             className={styles.goBackButton}
           >
@@ -70,9 +73,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
           <nav className={styles.browseButtons} aria-label="Browse books">
             <Link
               to={{
-                pathname: previousBook
-                  ? `/book/${previousBook.id}?${searchParams}`
-                  : "",
+                pathname: previousBook ? `/book/${previousBook.id}` : "",
                 search: searchParams.toString(),
               }}
               className={
@@ -84,7 +85,10 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
               Previous
             </Link>
             <Link
-              to={nextBook ? `/book/${nextBook.id}?${searchParams}` : "#"}
+              to={{
+                pathname: nextBook ? `/book/${nextBook.id}` : "",
+                search: searchParams.toString(),
+              }}
               className={
                 nextBook ? styles.browseButton : styles.browseButtonDisabled
               }
