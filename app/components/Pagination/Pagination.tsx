@@ -1,5 +1,4 @@
 import { useSearchParams } from "react-router";
-import styles from "./Pagination.module.css";
 
 function Pagination({ totalPages }: { totalPages: number }) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -15,21 +14,21 @@ function Pagination({ totalPages }: { totalPages: number }) {
   };
 
   return (
-    <section className={styles.pagination}>
+    <section className="flex items-center justify-center gap-4 py-3 mb-10">
       <button
         type="button"
-        className={styles.paginationButton}
+        className="flex items-center justify-center w-24 cursor-pointer rounded-base border border-border bg-surface px-5 py-2 text-theme transition duration-150 ease-in-out hover:border-control-hover-border hover:bg-control-hover disabled:cursor-not-allowed disabled:border-border disabled:bg-muted-background disabled:text-muted"
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={currentPage === 1}
       >
         Previous
       </button>
-      <span className={styles.paginationInfo}>
+      <span className="w-20 text-center font-medium">
         {currentPage} of {totalPages}
       </span>
       <button
         type="button"
-        className={styles.paginationButton}
+        className="flex items-center justify-center w-24 cursor-pointer rounded-base border border-border bg-surface px-5 py-2 text-theme transition duration-150 ease-in-out hover:border-control-hover-border hover:bg-control-hover disabled:cursor-not-allowed disabled:border-border disabled:bg-muted-background disabled:text-muted"
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
       >
