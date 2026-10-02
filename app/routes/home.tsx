@@ -1,7 +1,6 @@
 import { Pagination } from "~/components/Pagination/Pagination";
 import { SEARCH_LIMIT } from "~/api/openLibrary";
 import { useBooks } from "~/api/useBooks";
-import styles from "./home.module.css";
 import { SearchBar } from "~/components/SearchBar/SearchBar";
 import { BookCard } from "~/components/BookCard/BookCard";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
@@ -26,7 +25,7 @@ export default function HomePage() {
     return (
       <main>
         <SearchBar />
-        <p role="status" className={styles.message}>
+        <p role="status" className="grid place-items-center min-h-[50svh] px-10 text-center">
           Loading books...
         </p>
       </main>
@@ -37,7 +36,7 @@ export default function HomePage() {
     return (
       <main>
         <SearchBar />
-        <p role="status" className={styles.message}>
+        <p role="status" className="grid place-items-center min-h-[50svh] px-10 text-center">
           Error: {error.message}
         </p>
       </main>
@@ -48,7 +47,7 @@ export default function HomePage() {
     return (
       <main>
         <SearchBar />
-        <p role="status" className={styles.message}>
+        <p role="status" className="grid place-items-center min-h-[50svh] px-10 text-center">
           No books found for this search
         </p>
       </main>
@@ -58,7 +57,7 @@ export default function HomePage() {
   return (
     <main>
       <SearchBar />
-      <ul className={styles.bookGrid}>
+      <ul className="grid grid-cols-4 justify-center gap-4 mx-auto px-10 py-10 max-w-300  max-[1200px]:grid-cols-3 max-[1000px]:grid-cols-2 max-[600px]:grid-cols-1">
         {data.books.map((book) => (
           <li key={book.id}>
             <BookCard book={book} />
