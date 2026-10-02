@@ -1,40 +1,43 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Pagination } from "~/components/Pagination/Pagination";
+import { createRoutesStub } from "react-router";
+
+// Pagination reads and writes the current page in the "page" search param.
+const Stub = createRoutesStub([
+  {
+    path: "/",
+    Component: () => <Pagination totalPages={5} />,
+  },
+]);
 
 describe("Pagination", () => {
   it("disables Previous on the first page and Next on the last page", () => {
-    const { rerender } = render(
-      <Pagination currentPage={1} totalPages={5} onPageChange={vi.fn()} />,
-    );
+    const { unmount } = render(<Stub />);
 
     expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Next" })).toBeEnabled();
 
-    // rerender updates the props of the component that is already rendered.
-    rerender(
-      <Pagination currentPage={5} totalPages={5} onPageChange={vi.fn()} />,
-    );
+    // A fresh render is needed because the page comes from the URL.
+    unmount();
+    render(<Stub initialEntries={["/?page=5"]} />);
 
     expect(screen.getByRole("button", { name: "Previous" })).toBeEnabled();
     expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
   });
 
-  it("calls onPageChange with the next or previous page and scrolls to the top", async () => {
+  it("moves to the next or previous page and scrolls to the top", async () => {
     // jsdom cannot scroll; replace window.scrollTo so it does not warn.
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(vi.fn());
     const user = userEvent.setup();
-    const onPageChange = vi.fn();
-    render(
-      <Pagination currentPage={3} totalPages={5} onPageChange={onPageChange} />,
-    );
+    render(<Stub initialEntries={["/?page=3"]} />);
 
     await user.click(screen.getByRole("button", { name: "Next" }));
-    expect(onPageChange).toHaveBeenCalledWith(4);
+    await waitFor(() => expect(screen.getByText("4 of 5")).toBeInTheDocument());
 
     await user.click(screen.getByRole("button", { name: "Previous" }));
-    expect(onPageChange).toHaveBeenCalledWith(2);
+    await waitFor(() => expect(screen.getByText("3 of 5")).toBeInTheDocument());
 
     expect(scrollTo).toHaveBeenCalledTimes(2);
   });

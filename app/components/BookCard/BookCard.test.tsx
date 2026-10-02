@@ -1,12 +1,19 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { BookCard } from "~/components/BookCard/BookCard";
 import { bookWithCover as book } from "~/test/fixtures/books";
+import { createRoutesStub } from "react-router";
+
+const Stub = createRoutesStub([
+  {
+    path: "/",
+    Component: () => <BookCard book={book} />,
+  },
+]);
 
 describe("BookCard", () => {
   it("shows title, authors and year from the book prop", () => {
-    render(<BookCard book={book} onBookSelect={vi.fn()} />);
+    render(<Stub />);
 
     expect(
       screen.getByRole("heading", { name: "The Blade Itself" }),
@@ -15,26 +22,20 @@ describe("BookCard", () => {
     expect(screen.getByText("2001")).toBeInTheDocument();
   });
 
-  it("calls onBookSelect with the book when clicked", async () => {
-    const user = userEvent.setup();
-    const onBookSelect = vi.fn();
-    render(<BookCard book={book} onBookSelect={onBookSelect} />);
+  it("links to the book's details page, keeping the current search", () => {
+    render(<Stub initialEntries={["/?q=fantasy"]} />);
 
-    await user.click(
-      screen.getByRole("button", { name: "View details for The Blade Itself" }),
+    expect(screen.getByRole("link")).toHaveAttribute(
+      "href",
+      `/book/${book.id}?q=fantasy`,
     );
-
-    expect(onBookSelect).toHaveBeenCalledTimes(1);
-    expect(onBookSelect).toHaveBeenCalledWith(book);
   });
 
   // Snapshot test: the rendered HTML is saved in __snapshots__/ the first time
   // the test runs. Later runs fail if the markup changes unexpectedly.
   // Run `pnpm test -u` to update the snapshot when a change is intended.
   it("matches the snapshot", () => {
-    const { container } = render(
-      <BookCard book={book} onBookSelect={vi.fn()} />,
-    );
+    const { container } = render(<Stub />);
 
     expect(container).toMatchSnapshot();
   });

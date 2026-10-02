@@ -1,8 +1,11 @@
-import { useState } from "react";
 import styles from "./FilterBooksSection.module.css";
 import type { BookFilters } from "~/api/types";
 import { languageCodes } from "~/api/languageCodes";
 import { CircleQuestionMark } from "~/components/icons/CircleQuestionMark";
+import { useSearchParams } from "react-router";
+import { useBookSearchParams } from "~/api/useBookSearchParams";
+import { useDebounce } from "~/api/useDebounce";
+import { useEffect, useRef, useState } from "react";
 
 const FILTER_INPUTS: {
   name: keyof BookFilters;
@@ -36,28 +39,36 @@ const FILTER_INPUTS: {
   },
 ];
 
-function FilterBooksSection({
-  onFilterChange,
-}: {
-  onFilterChange?: (filter: BookFilters) => void;
-}) {
-  const [filters, setFilters] = useState<BookFilters>(() => {
-    const rawFilters = sessionStorage.getItem("filters");
-    return JSON.parse(rawFilters ?? "{}") as BookFilters;
-  });
+function FilterBooksSection() {
+  const [, setSearchParams] = useSearchParams();
+  const { filters: rawFilters } = useBookSearchParams();
 
-  function handleFilterChange(field: keyof BookFilters, value: string) {
-    const newFilters = { ...filters, [field]: value };
+  const [filters, setFilters] = useState(rawFilters);
+  const newFiltersFromInputRef = useRef(false);
 
-    if (value === "") {
-      // eslint-disable-next-line @typescript-eslint/no-dynamic-delete -- It is safe to remove the property from the BookFilter object.
-      delete newFilters[field];
+  const debouncedFilters = useDebounce(filters, 500);
+
+  useEffect(() => {
+    // If the filters are not changed using the input, e.g. browser navigation,
+    // we want to use those filters immediately.
+    if (!newFiltersFromInputRef.current) {
+      setFilters(rawFilters);
+      return;
     }
 
-    setFilters(newFilters);
-    sessionStorage.setItem("filters", JSON.stringify(newFilters));
-    onFilterChange?.(newFilters);
-  }
+    setSearchParams((searchParams) => {
+      Object.entries(debouncedFilters).forEach(([key, value]) => {
+        if (value && value.length > 0) {
+          searchParams.set(key, value);
+        } else {
+          searchParams.delete(key);
+        }
+      });
+      return searchParams;
+    });
+
+    newFiltersFromInputRef.current = false;
+  }, [debouncedFilters, rawFilters, setSearchParams]);
 
   return (
     <section className={styles.filterBooksSection}>
@@ -75,7 +86,10 @@ function FilterBooksSection({
               aria-label={input.ariaLabel}
               placeholder={input.placeholder}
               value={filters[input.name] ?? ""}
-              onChange={(e) => handleFilterChange(input.name, e.target.value)}
+              onChange={(e) => {
+                newFiltersFromInputRef.current = true;
+                setFilters({ ...filters, [input.name]: e.target.value });
+              }}
             />
           </li>
         ))}
@@ -94,7 +108,10 @@ function FilterBooksSection({
             name="language"
             aria-label="Search for language"
             value={filters.language ?? ""}
-            onChange={(e) => handleFilterChange("language", e.target.value)}
+            onChange={(e) => {
+              newFiltersFromInputRef.current = true;
+              setFilters({ ...filters, language: e.target.value });
+            }}
           >
             <option value="">Select a language</option>
             {languageCodes.map((lang) => (

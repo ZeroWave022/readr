@@ -13,10 +13,11 @@ exports[`BookCard > matches the snapshot 1`] = `
     >
       +
     </button>
-    <button
+    <a
       aria-label="View details for The Blade Itself"
-      class="bookCardButton"
-      type="button"
+      class="bookCardLink"
+      data-discover="true"
+      href="/book/OL8400950W"
     >
       <img
         alt="Book cover of The Blade Itself"
@@ -38,7 +39,7 @@ exports[`BookCard > matches the snapshot 1`] = `
           2001
         </p>
       </section>
-    </button>
+    </a>
   </article>
 </div>
 `;

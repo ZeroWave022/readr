@@ -1,9 +1,10 @@
-import { useState } from "react";
-import { BookGrid } from "~/components/BookGrid/BookGrid";
-import { BookDetails } from "~/components/BookDetails/BookDetails";
+import { Pagination } from "~/components/Pagination/Pagination";
+import { SEARCH_LIMIT } from "~/api/openLibrary";
 import { useBooks } from "~/api/useBooks";
-import { useDebounce } from "~/components/BookGrid/useDebounce";
-import type { Book, BookFilters, BookSearchParams } from "~/api/types";
+import styles from "./home.module.css";
+import { SearchBar } from "~/components/SearchBar/SearchBar";
+import { BookCard } from "~/components/BookCard/BookCard";
+import { useBookSearchParams } from "~/api/useBookSearchParams";
 
 export function meta() {
   return [
@@ -13,56 +14,58 @@ export function meta() {
 }
 
 export default function HomePage() {
-  const [selectedBook, setSelectedBook] = useState<Book | null>(null);
+  const { query, page, filters } = useBookSearchParams();
 
-  // Search state and the fetched books live here instead of in BookGrid, so
-  // they survive switching to BookDetails and back.
-  const [search, setSearch] = useState<BookSearchParams>(() => {
-    const rawFilters = sessionStorage.getItem("filters");
-    const initFilters = JSON.parse(rawFilters ?? "{}") as BookFilters;
-
-    return {
-      query: "",
-      page: 1,
-      filters: initFilters,
-    };
-  });
-
-  const debouncedSearch = useDebounce(search, 500);
-  // We can perform a search if we have either a string query,
-  // or at least one filter.
-  // If we have neither, use the default "subject:fantasy".
-  const hasFilters = Object.keys(debouncedSearch.filters ?? {}).length > 0;
-  const query =
-    hasFilters || debouncedSearch.query.length > 0
-      ? debouncedSearch.query
-      : "subject:fantasy";
-
-  const booksQuery = useBooks({
+  const { data, isPending, isError, error } = useBooks({
     query,
-    page: search.page,
-    filters: debouncedSearch.filters,
+    page,
+    filters,
   });
+
+  if (isPending) {
+    return (
+      <main>
+        <SearchBar />
+        <p role="status" className={styles.message}>
+          Loading books...
+        </p>
+      </main>
+    );
+  }
+
+  if (isError) {
+    return (
+      <main>
+        <SearchBar />
+        <p role="status" className={styles.message}>
+          Error: {error.message}
+        </p>
+      </main>
+    );
+  }
+
+  if (data.books.length === 0) {
+    return (
+      <main>
+        <SearchBar />
+        <p role="status" className={styles.message}>
+          No books found for this search
+        </p>
+      </main>
+    );
+  }
 
   return (
     <main>
-      {selectedBook ? (
-        <BookDetails
-          book={selectedBook}
-          books={booksQuery.data?.books ?? []}
-          onBookSelect={setSelectedBook}
-          onGoBack={() => setSelectedBook(null)}
-        />
-      ) : (
-        <BookGrid
-          booksQuery={booksQuery}
-          search={search}
-          onSearchChange={setSearch}
-          page={search.page ?? 1}
-          onBookSelect={setSelectedBook}
-          onPageChange={(page) => setSearch({ ...search, page })}
-        />
-      )}
+      <SearchBar />
+      <ul className={styles.bookGrid}>
+        {data.books.map((book) => (
+          <li key={book.id}>
+            <BookCard book={book} />
+          </li>
+        ))}
+      </ul>
+      <Pagination totalPages={Math.ceil(data.numFound / SEARCH_LIMIT)} />
     </main>
   );
 }

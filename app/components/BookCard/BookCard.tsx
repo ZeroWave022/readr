@@ -2,25 +2,26 @@ import styles from "./BookCard.module.css";
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
 import type { Book } from "~/api/types";
+import { Link, useSearchParams } from "react-router";
 
 interface BookCardProps {
   book: Book;
-  onBookSelect: (book: Book) => void;
 }
 
-function BookCard({ book, onBookSelect }: BookCardProps) {
-  const selectBook = () => {
-    onBookSelect(book);
-  };
+function BookCard({ book }: BookCardProps) {
+  const [searchParams] = useSearchParams();
 
   return (
     <article className={styles.bookCard}>
       <FavoriteButton book={book} />
 
-      <button
-        type="button"
-        onClick={selectBook}
-        className={styles.bookCardButton}
+      <Link
+        to={{
+          pathname: `/book/${book.id}`,
+          search: searchParams.toString(),
+        }}
+        className={styles.bookCardLink}
+
         aria-label={`View details for ${book.title}`}
       >
         <BookCover book={book} />
@@ -30,7 +31,7 @@ function BookCard({ book, onBookSelect }: BookCardProps) {
           <p>{book.author.join(", ")}</p>
           <p>{book.publishedYear ?? "Unknown"}</p>
         </section>
-      </button>
+      </Link>
     </article>
   );
 }

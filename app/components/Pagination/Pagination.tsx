@@ -1,17 +1,17 @@
+import { useSearchParams } from "react-router";
 import styles from "./Pagination.module.css";
 
-function Pagination({
-  totalPages,
-  currentPage,
-  onPageChange,
-}: {
-  totalPages: number;
-  currentPage: number;
-  onPageChange: (page: number) => void;
-}) {
+function Pagination({ totalPages }: { totalPages: number }) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const currentPage = parseInt(searchParams.get("page") ?? "1");
+
   const handlePageChange = (newPage: number) => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-    onPageChange(newPage);
+
+    setSearchParams((prev) => {
+      prev.set("page", newPage.toString());
+      return prev;
+    });
   };
 
   return (
