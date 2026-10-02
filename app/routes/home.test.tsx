@@ -35,7 +35,7 @@ describe("HomePage", () => {
     renderWithQueryClient(<HomePageStub />);
 
     await user.click(
-      await screen.findByRole("button", {
+      await screen.findByRole("link", {
         name: "View details for The Blade Itself",
       }),
     );
@@ -46,14 +46,14 @@ describe("HomePage", () => {
     expect(await screen.findByText(/Logen Ninefingers/)).toBeInTheDocument();
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Go back" }));
+    await user.click(
+      screen.getByRole("link", { name: "Go back to search results" }),
+    );
 
     expect(screen.getByRole("list")).toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(5);
-    // Going back reuses the cached grid instead of searching again. The detail
-    // page searched once more because it omits `filters` from its params, so it
-    // gets its own cache entry.
-    expect(searchBooks).toHaveBeenCalledTimes(2);
+
+    expect(searchBooks).toHaveBeenCalledTimes(1);
     expect(fetchWork).toHaveBeenCalledTimes(1);
   });
 });
