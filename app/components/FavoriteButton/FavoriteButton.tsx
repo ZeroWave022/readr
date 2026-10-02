@@ -1,5 +1,4 @@
 import { useState } from "react";
-import styles from "./FavoriteButton.module.css";
 import { CheckIcon } from "~/components/icons/CheckIcon";
 import type { Book } from "~/api/types";
 
@@ -31,7 +30,7 @@ function FavoriteButton({ book }: FavoriteButtonProps) {
   return (
     <button
       type="button"
-      className={`${styles.favoriteButton} ${favorites.includes(book.id) ? styles.favoriteButtonActive : ""}`}
+      className={`absolute right-2 top-2 flex items-center justify-center h-8 w-8 cursor-pointer bg-surface text-2xl rounded-base border ${favorites.includes(book.id) ? "border-success text-success" : "border-border text-theme hover:border-theme"}`}
       onClick={saveFavorite}
       aria-label={
         // Toggle the accessibility label based on the current state for screen readers
