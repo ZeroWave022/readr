@@ -1,5 +1,11 @@
 # IT2810 Gruppe 37: Readr (Prosjekt 2)
 
+## Specification for first delivery
+
+The specification for the first delivery is in [specifications.md](specifications.md).
+
+---
+
 Repository for team IT2810-H26-T37 in IT2810-H26.
 
 Visit our project here: [Readr](http://it2810-37.idi.ntnu.no/project2/)
