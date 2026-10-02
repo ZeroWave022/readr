@@ -69,9 +69,12 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
           </Link>
           <nav className={styles.browseButtons} aria-label="Browse books">
             <Link
-              to={
-                previousBook ? `/book/${previousBook.id}?${searchParams}` : "#"
-              }
+              to={{
+                pathname: previousBook
+                  ? `/book/${previousBook.id}?${searchParams}`
+                  : "",
+                search: searchParams.toString(),
+              }}
               className={
                 previousBook ? styles.browseButton : styles.browseButtonDisabled
               }
