@@ -2,7 +2,7 @@
 
 ## Specification for first delivery
 
-The specification for the first delivery is in [specifications.md](specifications.md).
+The specification for the first delivery is in [specifications.md](docs/specifications.md).
 
 ---
 
