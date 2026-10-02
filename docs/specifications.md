@@ -2,18 +2,18 @@
 
 ## Data
 
-- **Source:** Books from [Open Library](https://openlibrary.org/developers).
+- **Source:** Books from an open-source books dataset, possibly one from [Kaggle](https://kaggle.com).
   We will import a selection of books into our own database, so that search,
-  filtering and sorting happen on our server. Cover images are still loaded
-  from Open Library, because storing them would quickly fill the 10 GB of
-  storage on our VM. We only store each book's cover ID.
+  filtering and sorting happens on our server. Cover images are still loaded
+  from the internet, because storing them would quickly fill the 10 GB of
+  storage on our VM. We only store each book's cover link or ID.
 - **Fields per book:** title, authors, first publish year, subjects, language,
-  cover ID, average rating and description.
+  cover ID, average rating, description and possibly more if the dataset includes it.
 
 ## Design
 
-![Search page](app/assets//images/book_grid.png)
-![Book details page](app/assets/images/book_details.png)
+![Search page](./images/book-grid.png)
+![Book details page](app/assets/images/book-details.png)
 Add the book_details png when it arrives at the following path ^
 
 - The search page with the grid works well, so we only plan to polish it.

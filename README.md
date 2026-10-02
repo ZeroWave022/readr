@@ -11,7 +11,7 @@ Repository for team IT2810-H26-T37 in IT2810-H26.
 Visit our project here: [Readr](http://it2810-37.idi.ntnu.no/project2/)
 
 > [!NOTE]
-> The project is not yet deployed.
+> The project is not deployed yet.
 
 ## Contributing and getting started
 
