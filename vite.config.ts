@@ -3,6 +3,8 @@ import { defineConfig } from "vitest/config";
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Must match `basename` in react-router.config.ts.
+  base: "/project2/",
   // React Router does not work in Vitest's environment.
   // See GitHub discussion: https://github.com/remix-run/react-router/discussions/12655
   plugins: [!process.env.VITEST && reactRouter()],
