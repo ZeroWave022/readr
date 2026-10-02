@@ -13,12 +13,11 @@
 ## Design
 
 ![Search page](./images/book-grid.png)
-![Book details page](app/assets/images/book-details.png)
-Add the book_details png when it arrives at the following path ^
+![Sketches of homepage and login](./images/sketches.png)
 
 - The search page with the grid works well, so we only plan to polish it.
 - The book details page will be redesigned. Reviews will be shown and written
-  here.
+  there.
 - We will add a separate page that lists the user's favorite books.
 
 ## User interaction
