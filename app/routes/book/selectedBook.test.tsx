@@ -51,7 +51,9 @@ describe("SelectedBookPage", () => {
 
     renderWithQueryClient(<Stub initialEntries={[`/book/${book.id}`]} />);
 
-    await user.click(await screen.findByRole("button", { name: "Go back" }));
+    await user.click(
+      await screen.findByRole("link", { name: "Go back to search results" }),
+    );
 
     // The grid comes back, so the navigation to "/" resolved.
     expect(await screen.findByRole("list")).toBeInTheDocument();

@@ -14,36 +14,31 @@ exports[`BookCard > matches the snapshot 1`] = `
       +
     </button>
     <a
+      aria-label="View details for The Blade Itself"
       class="bookCardLink"
       data-discover="true"
       href="/book/OL8400950W"
     >
-      <button
-        aria-label="View details for The Blade Itself"
-        class="bookCardButton"
-        type="button"
+      <img
+        alt="Book cover of The Blade Itself"
+        class="coverImage"
+        src="https://covers.openlibrary.org/b/id/14543422-M.jpg?default=false"
+      />
+      <section
+        class="info"
       >
-        <img
-          alt="Book cover of The Blade Itself"
-          class="coverImage"
-          src="https://covers.openlibrary.org/b/id/14543422-M.jpg?default=false"
-        />
-        <section
-          class="info"
+        <h3
+          class="title"
         >
-          <h3
-            class="title"
-          >
-            The Blade Itself
-          </h3>
-          <p>
-            Joe Abercrombie
-          </p>
-          <p>
-            2001
-          </p>
-        </section>
-      </button>
+          The Blade Itself
+        </h3>
+        <p>
+          Joe Abercrombie
+        </p>
+        <p>
+          2001
+        </p>
+      </section>
     </a>
   </article>
 </div>

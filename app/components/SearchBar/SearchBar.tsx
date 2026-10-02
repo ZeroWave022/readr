@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FilterIcon } from "~/components/icons/FilterIcon";
 import { FilterBooksSection } from "~/components/FilterBooksSection/FilterBooksSection";
 import { useSearchParams } from "react-router";
@@ -13,9 +13,17 @@ function SearchBar() {
 
   const [inputField, setInputField] = useState(query);
   const debouncedQuery = useDebounce(inputField, SEARCH_DEBOUNCE_MS);
+  const newQueryFromInputRef = useRef(false);
 
   useEffect(() => {
     if (debouncedQuery !== inputField || debouncedQuery === query) {
+      return;
+    }
+
+    // If the filters are not changed using the input, e.g. browser navigation,
+    // we want to use those filters immediately.
+    if (!newQueryFromInputRef.current) {
+      setInputField(query);
       return;
     }
 
@@ -27,6 +35,7 @@ function SearchBar() {
       }
       return searchParams;
     });
+    newQueryFromInputRef.current = false;
   }, [debouncedQuery, inputField, query, setSearchParams]);
 
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -46,7 +55,10 @@ function SearchBar() {
           className="h-12 w-125 px-4 rounded-base border border-border bg-surface text-base font-[inherit] hover:border-theme"
           placeholder="Search books..."
           value={inputField}
-          onChange={(e) => setInputField(e.target.value)}
+          onChange={(e) => {
+            newQueryFromInputRef.current = true;
+            setInputField(e.target.value);
+          }}
         />
         <button
           type="button"
@@ -56,7 +68,10 @@ function SearchBar() {
         >
           <FilterIcon />
           {filtersCount > 0 && (
-            <span className="absolute bottom-0 right-0 flex items-center justify-center min-h-8 min-w-8 translate-x-1/2 translate-y-1/2 rounded-full bg-theme text-surface" aria-label={filtersDescription}>
+            <span
+              className="absolute bottom-0 right-0 flex items-center justify-center min-h-8 min-w-8 translate-x-1/2 translate-y-1/2 rounded-full bg-theme text-surface"
+              aria-label={filtersDescription}
+            >
               {filtersCount}
             </span>
           )}

@@ -15,7 +15,10 @@ function BookCard({ book }: BookCardProps) {
       <FavoriteButton book={book} />
 
       <Link
-        to={`/book/${book.id}?${searchParams}`}
+        to={{
+          pathname: `/book/${book.id}`,
+          search: searchParams.toString(),
+        }}
         className="flex flex-1 flex-col h-full w-full cursor-pointer box-border rounded-base p-6 hover:border hover:border-theme"
 
         aria-label={`View details for ${book.title}`}

@@ -4,7 +4,7 @@ import { CircleQuestionMark } from "~/components/icons/CircleQuestionMark";
 import { useSearchParams } from "react-router";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
 import { useDebounce } from "~/api/useDebounce";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const FILTER_INPUTS: {
   name: keyof BookFilters;
@@ -40,13 +40,21 @@ const FILTER_INPUTS: {
 
 function FilterBooksSection() {
   const [, setSearchParams] = useSearchParams();
-  const { filters: initFilters } = useBookSearchParams();
+  const { filters: rawFilters } = useBookSearchParams();
 
-  const [filters, setFilters] = useState(() => initFilters);
+  const [filters, setFilters] = useState(rawFilters);
+  const newFiltersFromInputRef = useRef(false);
 
   const debouncedFilters = useDebounce(filters, 500);
 
   useEffect(() => {
+    // If the filters are not changed using the input, e.g. browser navigation,
+    // we want to use those filters immediately.
+    if (!newFiltersFromInputRef.current) {
+      setFilters(rawFilters);
+      return;
+    }
+
     setSearchParams((searchParams) => {
       Object.entries(debouncedFilters).forEach(([key, value]) => {
         if (value && value.length > 0) {
@@ -57,7 +65,9 @@ function FilterBooksSection() {
       });
       return searchParams;
     });
-  }, [debouncedFilters, setSearchParams]);
+
+    newFiltersFromInputRef.current = false;
+  }, [debouncedFilters, rawFilters, setSearchParams]);
 
   return (
     <section className="flex flex-col items-center mb-8">
@@ -75,9 +85,10 @@ function FilterBooksSection() {
               aria-label={input.ariaLabel}
               placeholder={input.placeholder}
               value={filters[input.name] ?? ""}
-              onChange={(e) =>
-                setFilters({ ...filters, [input.name]: e.target.value })
-              }
+              onChange={(e) => {
+                newFiltersFromInputRef.current = true;
+                setFilters({ ...filters, [input.name]: e.target.value });
+              }}
             />
           </li>
         ))}
@@ -97,9 +108,10 @@ function FilterBooksSection() {
             name="language"
             aria-label="Search for language"
             value={filters.language ?? ""}
-            onChange={(e) =>
-              setFilters({ ...filters, language: e.target.value })
-            }
+            onChange={(e) => {
+              newFiltersFromInputRef.current = true;
+              setFilters({ ...filters, language: e.target.value });
+            }}
           >
             <option value="">Select a language</option>
             {languageCodes.map((lang) => (
