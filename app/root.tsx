@@ -12,6 +12,8 @@ import {
 } from "react-router";
 import { MainLoading } from "~/components/MainLoading/MainLoading";
 import type { Route } from "./+types/root";
+import { Toaster } from "~/components/ui/Toast";
+import { TooltipProvider } from "~/components/ui/Tooltip";
 
 // Created outside the component tree so the cache survives re-renders.
 // With the help of claude, these were the default options that suited our needs the best.
@@ -70,11 +72,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <QueryClientProvider client={queryClient}>
-          <Header />
-          {children}
-          <Footer />
-          <ScrollRestoration />
-          <Scripts />
+          <TooltipProvider>
+            <Header />
+            {children}
+            <Footer />
+            <ScrollRestoration />
+            <Scripts />
+            <Toaster />
+          </TooltipProvider>
         </QueryClientProvider>
       </body>
     </html>
