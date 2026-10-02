@@ -10,37 +10,9 @@ Repository for team IT2810-H26-T37 in IT2810-H26.
 
 Visit our project here: [Readr](http://it2810-37.idi.ntnu.no/project2/)
 
-## Getting started
+## Contributing and getting started
 
-Install [Node.js](https://nodejs.org/en/download) and verify you have `npm` installed as well.
-
-Install [pnpm](https://pnpm.io/) if you haven't already.
-
-The easiest way to install pnpm is to use npm:
-
-```sh
-npx get-pnpm
-```
-
-To learn about other ways to install pnpm, see the [pnpm installation instructions](https://pnpm.io/installation).
-
-Next, install dependencies:
-
-```sh
-pnpm i # or: pnpm install
-```
-
-Run the application:
-
-```sh
-pnpm dev # or: pnpm run dev
-```
-
-In order to prepare a production-ready version of the app, run:
-
-```sh
-pnpm build # or: pnpm run build
-```
+In order to get started with the project, check the [Contributing guidelines](./CONTRIBUTING.md).
 
 ## Testing
 
