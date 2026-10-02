@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import styles from "./SearchBar.module.css";
 import { FilterIcon } from "~/components/icons/FilterIcon";
 import { FilterBooksSection } from "~/components/FilterBooksSection/FilterBooksSection";
 import { useSearchParams } from "react-router";
@@ -39,12 +38,12 @@ function SearchBar() {
 
   return (
     <>
-      <section className={styles.searchBarContainer}>
+      <section className="flex items-center justify-center gap-4 mx-auto mt-20 w-full max-[600px]:mx-10 max-[600px]:mt-10 max-[600px]:w-[calc(100%-80px)]">
         <input
           type="search"
           name="search"
           aria-label="Search for books"
-          className={styles.searchBar}
+          className="h-12 w-125 px-4 rounded-base border border-border bg-surface text-base font-[inherit] hover:border-theme"
           placeholder="Search books..."
           value={inputField}
           onChange={(e) => setInputField(e.target.value)}
@@ -52,12 +51,14 @@ function SearchBar() {
         <button
           type="button"
           onClick={() => setFiltersOpen(!filtersOpen)}
-          className={styles.filterButton}
+          className="relative h-12 px-4 cursor-pointer rounded-base border border-border bg-surface text-base hover:border-theme"
           aria-label="Filter books"
         >
           <FilterIcon />
           {filtersCount > 0 && (
-            <span aria-label={filtersDescription}>{filtersCount}</span>
+            <span className="absolute bottom-0 right-0 flex items-center justify-center min-h-8 min-w-8 translate-x-1/2 translate-y-1/2 rounded-full bg-theme text-surface" aria-label={filtersDescription}>
+              {filtersCount}
+            </span>
           )}
         </button>
       </section>
