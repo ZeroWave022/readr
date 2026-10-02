@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./SearchBar.module.css";
 import { FilterIcon } from "~/components/icons/FilterIcon";
 import { FilterBooksSection } from "~/components/FilterBooksSection/FilterBooksSection";
@@ -14,9 +14,17 @@ function SearchBar() {
 
   const [inputField, setInputField] = useState(query);
   const debouncedQuery = useDebounce(inputField, SEARCH_DEBOUNCE_MS);
+  const newQueryFromInputRef = useRef(false);
 
   useEffect(() => {
     if (debouncedQuery !== inputField || debouncedQuery === query) {
+      return;
+    }
+
+    // If the filters are not changed using the input, e.g. browser navigation,
+    // we want to use those filters immediately.
+    if (!newQueryFromInputRef.current) {
+      setInputField(query);
       return;
     }
 
@@ -28,6 +36,7 @@ function SearchBar() {
       }
       return searchParams;
     });
+    newQueryFromInputRef.current = false;
   }, [debouncedQuery, inputField, query, setSearchParams]);
 
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -47,7 +56,10 @@ function SearchBar() {
           className={styles.searchBar}
           placeholder="Search books..."
           value={inputField}
-          onChange={(e) => setInputField(e.target.value)}
+          onChange={(e) => {
+            newQueryFromInputRef.current = true;
+            setInputField(e.target.value);
+          }}
         />
         <button
           type="button"
