@@ -10,6 +10,9 @@ Repository for team IT2810-H26-T37 in IT2810-H26.
 
 Visit our project here: [Readr](http://it2810-37.idi.ntnu.no/project2/)
 
+> [!NOTE]
+> The project is not yet deployed.
+
 ## Contributing and getting started
 
 In order to get started with the project, check the [Contributing guidelines](./CONTRIBUTING.md).
@@ -120,7 +123,7 @@ Furthermore, it ensures that we write clean and maintainable code that follows a
 
 ## Project choices and reasoning
 
-TBA
+This section will be expanded upon after the project has been developed more and choices have been made on the way.
 
 ## Use of AI in this project
 
