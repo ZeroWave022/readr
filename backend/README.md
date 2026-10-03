@@ -2,6 +2,9 @@
 
 ## Getting started
 
+This guide assumes you have set up `pnpm` and have a running frontend app.
+If not, please follow the frontend guide in the [README.md for the frontend](../frontend/README.md) first.
+
 ### Installing PostgreSQL
 
 As we do not use Docker, a local installation of PostgreSQL will be required.
