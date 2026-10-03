@@ -13,9 +13,9 @@ Visit our project here: [Readr](http://it2810-37.idi.ntnu.no/project2/)
 > [!NOTE]
 > The project is not deployed yet.
 
-## Contributing and getting started
+## Getting started
 
-In order to get started with the project, check the [Contributing guidelines](./CONTRIBUTING.md).
+In order to get started with the project, check the [README.md for the frontend](./frontend/README.md) and the [README.md for the backend](./backend/README.md).
 
 ## Testing
 

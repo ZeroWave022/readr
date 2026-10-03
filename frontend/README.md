@@ -1,6 +1,4 @@
-# Contributing to Readr
-
-This is a guide on setting up and contributing to the project.
+# Readr - frontend
 
 ## Getting started
 
@@ -19,17 +17,20 @@ To learn about other ways to install pnpm, see the [pnpm installation instructio
 Next, install dependencies:
 
 ```sh
+cd frontend
 pnpm i # or: pnpm install
 ```
 
 Run the application:
 
 ```sh
+cd frontend
 pnpm dev # or: pnpm run dev
 ```
 
 In order to prepare a production-ready version of the app, run:
 
 ```sh
+cd frontend
 pnpm build # or: pnpm run build
 ```
