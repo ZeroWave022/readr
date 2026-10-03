@@ -6,13 +6,14 @@
       "es2023"
     ],
     "target": "es2023",
-    "module": "esnext",
-    "moduleResolution": "bundler",
+    "module": "node18",
+    "moduleResolution": "node16",
     "esModuleInterop": true,
     "types": [
       "node"
     ],
     "rewriteRelativeImportExtensions": true,
+    "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
     "strict": true,
