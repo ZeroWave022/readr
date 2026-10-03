@@ -4,9 +4,8 @@ import express, { type Express } from "express";
 import http from "http";
 import cors from "cors";
 import { expressMiddleware } from "@as-integrations/express5";
-import { bookTypeDefs } from "./typeDefs/book";
-import { bookResolvers } from "./resolvers/book";
-import { mergeResolvers } from "@graphql-tools/merge";
+import { typeDefs } from "./typeDefs/index.ts";
+import { bookResolvers } from "./resolvers/book.ts";
 
 type ApolloContext = {
   token?: string;
@@ -23,8 +22,8 @@ const app: Express = express();
 const httpServer = http.createServer(app);
 
 const server = new ApolloServer<ApolloContext>({
-  typeDefs: [bookTypeDefs],
-  resolvers: mergeResolvers([bookResolvers]),
+  typeDefs,
+  resolvers: [bookResolvers],
   plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],
 });
 
