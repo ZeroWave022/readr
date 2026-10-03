@@ -10,7 +10,7 @@ type ApolloContext = {
   token?: string;
 };
 
-const typeDefs = `
+const typeDefs = `#graphql
   type Book {
     title: String
     author: String
@@ -55,12 +55,6 @@ const server = new ApolloServer<ApolloContext>({
 });
 
 await server.start();
-
-// according to RFC8259, only UTF-8 is allowed in JSON text
-// (see https://datatracker.ietf.org/doc/html/rfc8259#section-8.1)
-// RFC 7159 also specifies that JSON could be UTF-16 or UTF-32,
-// so we allow for that too
-const validCharset = /^utf-(8|((16|32)(le|be)?))$/i;
 
 app.use(
   "/",
