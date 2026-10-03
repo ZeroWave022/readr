@@ -12,10 +12,18 @@
   "scripts": {
     "compile": "tsc",
     "start": "pnpm compile && node ./dist/src/index.js",
+    "db:init": "initdb -D db-data -U postgres -E UTF8 --auth=trust",
+    "db:start": "pg_ctl -D db-data -l ./db-data/db-data.log -w -o \"-p 5433 -c listen_addresses=127.0.0.1\" start",
+    "db:create": "createdb -h 127.0.0.1 -p 5433 -U postgres readr",
+    "db:stop": "pg_ctl -D db-data stop",
+    "db:status": "pg_ctl -D db-data status",
+    "db:psql": "psql -h 127.0.0.1 -p 5433 -U postgres readr",
+    "db:delete": "node -e \"require('child_process').spawnSync('pg_ctl',['-D','db-data','stop'],{stdio:'inherit'});require('fs').rmSync('db-data',{recursive:true,force:true})\"",
     "db:push": "drizzle-kit push",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "db:setup": "pnpm db:delete && pnpm run db:init && pnpm run db:start && pnpm run db:create && pnpm run db:push && pnpm run db:seed"
   },
   "keywords": [],
   "author": "",
