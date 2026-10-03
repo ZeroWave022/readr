@@ -1,41 +1,15 @@
 import { ApolloServer } from "@apollo/server";
 import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHttpServer";
-import express, { type Express, type Request, type Response } from "express";
+import express, { type Express } from "express";
 import http from "http";
 import cors from "cors";
 import { expressMiddleware } from "@as-integrations/express5";
-import { parse as parseContentType } from "content-type";
+import { bookTypeDefs } from "./typeDefs/book";
+import { bookResolvers } from "./resolvers/book";
+import { mergeResolvers } from "@graphql-tools/merge";
 
 type ApolloContext = {
   token?: string;
-};
-
-const typeDefs = `#graphql
-  type Book {
-    title: String
-    author: String
-  }
-
-  type Query {
-    books: [Book]
-  }
-`;
-
-const books = [
-  {
-    title: "The Awakening",
-    author: "Kate Chopin",
-  },
-  {
-    title: "City of Glass",
-    author: "Paul Auster",
-  },
-];
-
-const resolvers = {
-  Query: {
-    books: () => books,
-  },
 };
 
 const PORT = 3001;
@@ -49,8 +23,8 @@ const app: Express = express();
 const httpServer = http.createServer(app);
 
 const server = new ApolloServer<ApolloContext>({
-  typeDefs,
-  resolvers,
+  typeDefs: [bookTypeDefs],
+  resolvers: mergeResolvers([bookResolvers]),
   plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],
 });
 
