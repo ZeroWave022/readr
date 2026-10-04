@@ -6,7 +6,6 @@ const config: CodegenConfig = {
   schema: "**/schema.graphql",
   generates: {
     "src/schema": defineConfig({
-      importExtension: ".ts",
       typesPluginsConfig: { useTypeImports: true },
     }),
   },

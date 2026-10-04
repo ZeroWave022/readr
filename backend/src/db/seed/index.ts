@@ -2,8 +2,8 @@ import { createReadStream } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "csv-parse";
-import { db } from "../index.ts";
-import { books, type InsertBook } from "../schema.ts";
+import { db } from "~/db";
+import { books, type InsertBook } from "~/db/schema";
 
 type BookRow = {
   bookId: string;

@@ -1,4 +1,4 @@
-import type { QueryResolvers } from "./../../../types.generated.ts";
+import type { QueryResolvers } from "~/schema/types.generated";
 
 const bookData = [
   {
