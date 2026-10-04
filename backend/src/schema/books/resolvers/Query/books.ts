@@ -11,7 +11,7 @@ const bookData = [
   },
 ];
 
-export const books: NonNullable<QueryResolvers['books']> = async (
+export const books: NonNullable<QueryResolvers["books"]> = async (
   _parent,
   _arg,
   _ctx,
