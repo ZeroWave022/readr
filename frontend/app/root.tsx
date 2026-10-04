@@ -12,6 +12,10 @@ import {
 } from "react-router";
 import { MainLoading } from "~/components/MainLoading/MainLoading";
 import type { Route } from "./+types/root";
+import { ApolloClient } from "@apollo/client";
+import { HttpLink } from "@apollo/client";
+import { InMemoryCache } from "@apollo/client";
+import { ApolloProvider } from "@apollo/client/react";
 
 // Created outside the component tree so the cache survives re-renders.
 // With the help of claude, these were the default options that suited our needs the best.
@@ -28,6 +32,11 @@ const queryClient = new QueryClient({
       retry: 1,
     },
   },
+});
+
+const apolloClient = new ApolloClient({
+  link: new HttpLink({ uri: "http://localhost:3001/graphql" }),
+  cache: new InMemoryCache(),
 });
 
 export function HydrateFallback() {
@@ -69,13 +78,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <QueryClientProvider client={queryClient}>
-          <Header />
-          {children}
-          <Footer />
-          <ScrollRestoration />
-          <Scripts />
-        </QueryClientProvider>
+        <ApolloProvider client={apolloClient}>
+          <QueryClientProvider client={queryClient}>
+            <Header />
+            {children}
+            <Footer />
+            <ScrollRestoration />
+            <Scripts />
+          </QueryClientProvider>
+        </ApolloProvider>
       </body>
     </html>
   );
