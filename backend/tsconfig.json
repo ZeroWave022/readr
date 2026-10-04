@@ -1,17 +1,13 @@
 {
   "compilerOptions": {
-    "rootDir": "./src",
+    "rootDir": ".",
     "outDir": "dist",
-    "lib": [
-      "es2023"
-    ],
+    "lib": ["es2023"],
     "target": "es2023",
     "module": "node18",
     "moduleResolution": "node16",
     "esModuleInterop": true,
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "rewriteRelativeImportExtensions": true,
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
