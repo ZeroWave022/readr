@@ -1,8 +1,28 @@
 type Book {
-  title: String
-  author: String
+  id: Int!
+  isbn: String!
+  title: String!
+  series: String
+  author: String!
+  description: String
+  language: String
+  bookFormat: String!
+  edition: String
+  pages: Int!
+  publisher: String
+  publishDate: String
+  coverImgUrl: String
 }
 
 extend type Query {
-  books: [Book]
+  searchBooks(
+    title: String
+    series: String
+    author: String
+    language: String
+    bookFormat: String
+    publisher: String
+    limit: Int = 12
+    offset: Int = 0
+  ): [Book]
 }
