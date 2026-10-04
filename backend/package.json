@@ -11,7 +11,7 @@
   "main": "dist/src/index.js",
   "scripts": {
     "compile": "tsc",
-    "start": "pnpm compile && node ./dist/src/index.js",
+    "start": "pnpm compile && node ./dist/src/src/index.js",
     "db:init": "initdb -D db-data -U postgres -E UTF8 --auth=trust",
     "db:start": "pg_ctl -D db-data -l ./db-data/db-data.log -w -o \"-p 5433 -c listen_addresses=127.0.0.1\" start",
     "db:create": "createdb -h 127.0.0.1 -p 5433 -U postgres readr",
@@ -50,6 +50,8 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@eddeee888/gcg-typescript-resolver-files": "^0.19.0",
+    "@graphql-codegen/cli": "^7.4.3",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.4",

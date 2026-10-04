@@ -91,3 +91,13 @@ The command `pnpm db:setup` does multiple steps automatically:
 The database files will be placed in a folder named `db-data`.
 
 You can also use the `pnpm db:studio` command in order to inspect the database live.
+
+## GraphQL automatically generated types
+
+Whenever you change the GraphQL schema in the folder [./src/schema](./src/schema/), please run the following command:
+
+```sh
+pnpm exec graphql-codegen
+```
+
+This will create new TypeScript types for the modified schema.
