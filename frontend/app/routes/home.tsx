@@ -4,6 +4,8 @@ import { useBooks } from "~/api/useBooks";
 import { SearchBar } from "~/components/SearchBar/SearchBar";
 import { BookCard } from "~/components/BookCard/BookCard";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
+import { useQuery } from "@apollo/client/react";
+import { gql } from "@apollo/client";
 
 export function meta() {
   return [
@@ -15,6 +17,19 @@ export function meta() {
 export default function HomePage() {
   const { query, page, filters } = useBookSearchParams();
 
+  // Simple GraphQL demo.
+  // Remove when using our own backend instead of OpenLibrary.
+  const { data: exampleBooks } = useQuery(gql`
+    query FetchBooks {
+      books {
+        title
+        author
+      }
+    }
+  `);
+
+  console.log("Fetched example books from GraphQL:", exampleBooks);
+
   const { data, isPending, isError, error } = useBooks({
     query,
     page,
@@ -25,7 +40,10 @@ export default function HomePage() {
     return (
       <main>
         <SearchBar />
-        <p role="status" className="grid place-items-center min-h-[50svh] px-10 text-center">
+        <p
+          role="status"
+          className="grid place-items-center min-h-[50svh] px-10 text-center"
+        >
           Loading books...
         </p>
       </main>
@@ -36,7 +54,10 @@ export default function HomePage() {
     return (
       <main>
         <SearchBar />
-        <p role="status" className="grid place-items-center min-h-[50svh] px-10 text-center">
+        <p
+          role="status"
+          className="grid place-items-center min-h-[50svh] px-10 text-center"
+        >
           Error: {error.message}
         </p>
       </main>
@@ -47,7 +68,10 @@ export default function HomePage() {
     return (
       <main>
         <SearchBar />
-        <p role="status" className="grid place-items-center min-h-[50svh] px-10 text-center">
+        <p
+          role="status"
+          className="grid place-items-center min-h-[50svh] px-10 text-center"
+        >
           No books found for this search
         </p>
       </main>
