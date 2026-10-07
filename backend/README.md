@@ -71,6 +71,17 @@ After downloading:
 
 Now you're ready to insert the data to the database!
 
+### Setting up the database
+
+Copy the `.env.example` file and create your own, private and gitignored version:
+
+```sh
+cd backend
+cp .env.example .env
+```
+
+The default values work fine for local development.
+
 ### Using the database
 
 When running the database and backend, please go into the backend folder using `cd backend`.
