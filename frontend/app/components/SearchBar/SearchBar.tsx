@@ -52,7 +52,7 @@ function SearchBar() {
           type="search"
           name="search"
           aria-label="Search for books"
-          className="h-12 w-125 px-4 rounded-base border border-border bg-surface text-base font-[inherit] hover:border-theme"
+          className="bg-white h-12 w-125 px-4 rounded-md border text-base hover:border-primary"
           placeholder="Search books..."
           value={inputField}
           onChange={(e) => {
@@ -63,13 +63,13 @@ function SearchBar() {
         <button
           type="button"
           onClick={() => setFiltersOpen(!filtersOpen)}
-          className="relative h-12 px-4 cursor-pointer rounded-base border border-border bg-surface text-base hover:border-theme"
+          className="bg-white relative h-12 px-4 cursor-pointer rounded-md border text-base hover:border-primary"
           aria-label="Filter books"
         >
           <FilterIcon />
           {filtersCount > 0 && (
             <span
-              className="absolute bottom-0 right-0 flex items-center justify-center min-h-8 min-w-8 translate-x-1/2 translate-y-1/2 rounded-full bg-theme text-surface"
+              className="absolute bottom-0 right-0 flex items-center justify-center min-h-8 min-w-8 translate-x-1/2 translate-y-1/2 rounded-full bg-primary text-primary-foreground"
               aria-label={filtersDescription}
             >
               {filtersCount}

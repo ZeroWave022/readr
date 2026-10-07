@@ -71,7 +71,7 @@ function FilterBooksSection() {
 
   return (
     <section className="flex flex-col items-center mb-8">
-      <h2 className="my-4">Filter Books</h2>
+      <h2 className="my-4 text-2xl font-bold">Filter Books</h2>
       <ul className="grid grid-cols-2 gap-4 max-[900px]:grid-cols-1">
         {FILTER_INPUTS.map((input) => (
           <li key={input.name} className="flex flex-col gap-2">
@@ -80,7 +80,7 @@ function FilterBooksSection() {
             </label>
             <input
               type="text"
-              className="rounded-base border border-border bg-surface p-2 text-base hover:border-theme"
+              className="bg-white rounded-md border p-2 text-base h-full hover:border-primary"
               name={input.name}
               aria-label={input.ariaLabel}
               placeholder={input.placeholder}
@@ -104,7 +104,7 @@ function FilterBooksSection() {
             </span>
           </label>
           <select
-            className="rounded-base border border-border bg-surface p-2 text-base hover:border-theme"
+            className="bg-white rounded-md border p-2 text-base h-full hover:border-primary"
             name="language"
             aria-label="Search for language"
             value={filters.language ?? ""}

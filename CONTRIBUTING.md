@@ -33,3 +33,10 @@ In order to prepare a production-ready version of the app, run:
 ```sh
 pnpm build # or: pnpm run build
 ```
+
+## Note on Shadcn CLI
+
+The shadcn CLI which is used to install components using commands like `pnpm dlx shadcn@latest add card` uses a different file name casing style.
+While the CLI uses `kebab-case.tsx` as the file name for components, e.g. `alert-dialog.tsx`, we would use `PascalCase.tsx`, e.g. `AlertDialog.tsx`.
+
+If you are adding new Shadcn components to the project using the CLI, please make sure to change the name to the correct casing (PascalCase).
