@@ -1,11 +1,17 @@
 {
   "compilerOptions": {
-    "target": "esnext",
-    "module": "nodenext",
+    "rootDir": ".",
+    "outDir": "dist",
+    "lib": ["es2023"],
+    "target": "es2023",
+    "module": "node18",
+    "moduleResolution": "node16",
+    "esModuleInterop": true,
+    "types": ["node"],
     "rewriteRelativeImportExtensions": true,
+    "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
-    "noEmit": true,
     "strict": true,
     "skipLibCheck": true
   }

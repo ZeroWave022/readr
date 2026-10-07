@@ -1,0 +1,15 @@
+import { defineConfig } from "@eddeee888/gcg-typescript-resolver-files";
+import type { CodegenConfig } from "@graphql-codegen/cli";
+
+// Guide: https://the-guild.dev/graphql/codegen/docs/guides/graphql-server-apollo-yoga-with-server-preset
+const config: CodegenConfig = {
+  schema: "**/schema.graphql",
+  generates: {
+    "src/schema": defineConfig({
+      importExtension: ".ts",
+      typesPluginsConfig: { useTypeImports: true },
+    }),
+  },
+};
+
+export default config;
