@@ -73,6 +73,8 @@ Now you're ready to insert the data to the database!
 
 ### Using the database
 
+When running the database and backend, please go into the backend folder using `cd backend`.
+
 We have multiple commands defined in [package.json](./package.json) which will make our lives easier.
 
 The command `pnpm db:setup` does multiple steps automatically:
