@@ -9,22 +9,22 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   return db.query.books.findMany({
     where: {
       title: {
-        ilike: `%${args.title ?? ""}%`,
+        ilike: args.title ? `%${args.title ?? ""}%` : undefined,
       },
       series: {
-        ilike: `%${args.series ?? ""}%`,
+        ilike: args.series ? `%${args.series ?? ""}%` : undefined,
       },
       author: {
-        ilike: `%${args.author ?? ""}%`,
+        ilike: args.author ? `%${args.author ?? ""}%` : undefined,
       },
       language: {
-        ilike: `%${args.language ?? ""}%`,
+        ilike: args.language ? `%${args.language ?? ""}%` : undefined,
       },
       bookFormat: {
-        ilike: `%${args.bookFormat ?? ""}%`,
+        ilike: args.bookFormat ? `%${args.bookFormat ?? ""}%` : undefined,
       },
       publisher: {
-        ilike: `%${args.publisher ?? ""}%`,
+        ilike: args.publisher ? `%${args.publisher ?? ""}%` : undefined,
       },
     },
     limit: args.limit,
