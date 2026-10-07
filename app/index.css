@@ -6,10 +6,6 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-theme: #0a2a3f;
-  --color-background: #f6f3f1;
-  --color-footer: #2b2a2a;
-  --color-surface: #ffffff;
   --color-border: #ebe9e6;
   --color-muted: #6b7280;
   --color-muted-background: rgba(255, 255, 255, 0.25);
@@ -100,7 +96,7 @@ footer {
 }
 
 :root {
-  --background: oklch(1 0 0);
+  --background: #f6f3f1;
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
