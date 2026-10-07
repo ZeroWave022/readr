@@ -11,7 +11,7 @@ function BookCard({ book }: BookCardProps) {
   const [searchParams] = useSearchParams();
 
   return (
-    <article className="relative flex flex-col h-full box-border rounded-md border border-border bg-surface">
+    <article className="relative flex flex-col h-full box-border rounded-md border bg-surface">
       <FavoriteButton book={book} />
 
       <Link

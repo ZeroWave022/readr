@@ -58,14 +58,14 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
   return (
     <main>
       <article className="flex flex-row gap-2 px-10 py-10 mx-auto mt-15 max-w-300 max-[900px]:flex-col">
-        <section className="relative flex flex-[0_0_40%] items-center justify-center rounded-md border border-border bg-card p-7.5 max-[1000px]:min-[901px]:p-3.75 max-[900px]:min-[750px]:[&>img]:m-12.5">
+        <section className="relative flex flex-[0_0_40%] items-center justify-center rounded-md border bg-card p-7.5 max-[1000px]:min-[901px]:p-3.75 max-[900px]:min-[750px]:[&>img]:m-12.5">
           <Link
             to={{
               pathname: "/",
               search: searchParams.toString(),
             }}
             aria-label="Go back to search results"
-            className="absolute left-0 -top-11 cursor-pointer rounded-md border border-border bg-card px-4 py-2 text-[0.925rem] hover:border-theme"
+            className="absolute left-0 -top-11 cursor-pointer rounded-md border bg-card px-4 py-2 text-[0.925rem] hover:border-theme"
           >
             Go back
           </Link>
@@ -78,7 +78,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
                 pathname: previousBook ? `/book/${previousBook.id}` : "",
                 search: searchParams.toString(),
               }}
-              className={`cursor-pointer rounded-md border border-border bg-card px-4 py-2 text-[0.925rem] ${previousBook ? "hover:border-theme" : "cursor-not-allowed text-disabled"}`}
+              className={`cursor-pointer rounded-md border bg-card px-4 py-2 text-[0.925rem] ${previousBook ? "hover:border-theme" : "cursor-not-allowed text-disabled"}`}
               aria-disabled={!previousBook}
               aria-label="Previous book"
             >
@@ -89,7 +89,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
                 pathname: nextBook ? `/book/${nextBook.id}` : "",
                 search: searchParams.toString(),
               }}
-              className={`cursor-pointer rounded-md border border-border bg-card px-4 py-2 text-[0.925rem] ${nextBook ? "hover:border-theme" : "cursor-not-allowed text-disabled"}`}
+              className={`cursor-pointer rounded-md border bg-card px-4 py-2 text-[0.925rem] ${nextBook ? "hover:border-theme" : "cursor-not-allowed text-disabled"}`}
               aria-disabled={!nextBook}
               aria-label="Next book"
             >
@@ -99,13 +99,11 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
           <FavoriteButton book={book} />
           <BookCover book={book} />
         </section>
-        <section className="flex-1 p-7.5 rounded-md border border-border bg-card">
+        <section className="flex-1 p-7.5 rounded-md border bg-card">
           <h3 className="mb-2 text-2xl">{book.title}</h3>
           <p>{book.author.join(", ")}</p>
           <p>{book.publishedYear ?? "Unknown"}</p>
-          <h4 className="mt-4 pt-4 border-t border-border leading-normal">
-            Description
-          </h4>
+          <h4 className="mt-4 pt-4 border-t leading-normal">Description</h4>
           <p>{descriptionText}</p>
         </section>
       </article>

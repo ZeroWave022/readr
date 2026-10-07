@@ -6,7 +6,6 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-border: #ebe9e6;
   --color-muted: #6b7280;
   --color-muted-background: rgba(255, 255, 255, 0.25);
   --color-control-hover: #f3f4f6;
