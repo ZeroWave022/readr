@@ -10,6 +10,7 @@
   "description": "",
   "main": "dist/index.js",
   "scripts": {
+    "prestart": "pnpm exec graphql-codegen",
     "typecheck": "tsc",
     "dev": "tsx src/index.ts",
     "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node24 --packages=external --outfile=dist/index.js",
