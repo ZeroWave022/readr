@@ -52,7 +52,7 @@ function SearchBar() {
           type="search"
           name="search"
           aria-label="Search for books"
-          className="h-12 w-125 px-4 rounded-md border text-base font-[inherit] hover:border-primary"
+          className="bg-white h-12 w-125 px-4 rounded-md border text-base hover:border-primary"
           placeholder="Search books..."
           value={inputField}
           onChange={(e) => {
@@ -63,7 +63,7 @@ function SearchBar() {
         <button
           type="button"
           onClick={() => setFiltersOpen(!filtersOpen)}
-          className="relative h-12 px-4 cursor-pointer rounded-md border text-base hover:border-primary"
+          className="bg-white relative h-12 px-4 cursor-pointer rounded-md border text-base hover:border-primary"
           aria-label="Filter books"
         >
           <FilterIcon />
