@@ -6,10 +6,6 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-muted: #6b7280;
-  --color-muted-background: rgba(255, 255, 255, 0.25);
-  --color-control-hover: #f3f4f6;
-  --color-control-hover-border: #9ca3af;
   --color-success: #129b44;
   --color-disabled: #9ca3af;
   --font-sans: "Open Sans", sans-serif;
@@ -95,7 +91,7 @@ footer {
 }
 
 :root {
-  --background: #f6f3f1;
+  --background: oklch(0.9659 0.0042 56.37);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -107,7 +103,7 @@ footer {
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
+  --accent: oklch(93.7% 0.03 260.75);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
