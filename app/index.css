@@ -17,28 +17,21 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
   }
-}
 
-body {
-  background-color: var(--color-background);
-  display: flex;
-  flex-direction: column;
-  min-height: 100svh;
-  font-family: var(--font-sans);
-}
+  body {
+    @apply flex flex-col min-h-svh bg-background text-foreground;
+  }
 
-main {
-  flex: 1;
-}
+  main {
+    @apply flex-1;
+  }
 
-footer {
-  margin-top: auto;
+  footer {
+    @apply mt-auto;
+  }
 }
 
 @theme inline {
