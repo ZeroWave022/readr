@@ -80,7 +80,7 @@ function FilterBooksSection() {
             </label>
             <input
               type="text"
-              className="rounded-base border border-border bg-surface p-2 text-base hover:border-theme"
+              className="rounded-md border border-border bg-surface p-2 text-base hover:border-theme"
               name={input.name}
               aria-label={input.ariaLabel}
               placeholder={input.placeholder}
