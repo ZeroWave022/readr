@@ -80,7 +80,7 @@ function FilterBooksSection() {
             </label>
             <input
               type="text"
-              className="rounded-md border bg-surface p-2 text-base hover:border-primary"
+              className="rounded-md border p-2 text-base hover:border-primary"
               name={input.name}
               aria-label={input.ariaLabel}
               placeholder={input.placeholder}
@@ -104,7 +104,7 @@ function FilterBooksSection() {
             </span>
           </label>
           <select
-            className="rounded-base border bg-surface p-2 text-base hover:border-primary"
+            className="rounded-md border p-2 text-base hover:border-primary"
             name="language"
             aria-label="Search for language"
             value={filters.language ?? ""}
