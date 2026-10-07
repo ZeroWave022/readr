@@ -30,7 +30,7 @@ function FavoriteButton({ book }: FavoriteButtonProps) {
   return (
     <button
       type="button"
-      className={`absolute right-2 top-2 flex items-center justify-center h-8 w-8 cursor-pointer bg-surface text-2xl rounded-md border ${favorites.includes(book.id) ? "border-success text-success" : "border-border text-theme hover:border-theme"}`}
+      className={`absolute right-2 top-2 flex items-center justify-center h-8 w-8 cursor-pointer bg-surface text-2xl rounded-md border ${favorites.includes(book.id) ? "border-primary text-primary" : ""}`}
       onClick={saveFavorite}
       aria-label={
         // Toggle the accessibility label based on the current state for screen readers

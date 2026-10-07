@@ -65,7 +65,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
               search: searchParams.toString(),
             }}
             aria-label="Go back to search results"
-            className="absolute left-0 -top-11 cursor-pointer rounded-md border bg-card px-4 py-2 text-[0.925rem] hover:border-theme"
+            className="absolute left-0 -top-11 cursor-pointer rounded-md border bg-card px-4 py-2 text-[0.925rem] hover:border-primary"
           >
             Go back
           </Link>
@@ -78,7 +78,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
                 pathname: previousBook ? `/book/${previousBook.id}` : "",
                 search: searchParams.toString(),
               }}
-              className={`cursor-pointer rounded-md border bg-card px-4 py-2 text-[0.925rem] ${previousBook ? "hover:border-theme" : "cursor-not-allowed text-disabled"}`}
+              className={`cursor-pointer rounded-md border bg-card px-4 py-2 text-[0.925rem] ${previousBook ? "hover:border-primary" : "cursor-not-allowed bg-muted text-muted-foreground"}`}
               aria-disabled={!previousBook}
               aria-label="Previous book"
             >
@@ -89,7 +89,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
                 pathname: nextBook ? `/book/${nextBook.id}` : "",
                 search: searchParams.toString(),
               }}
-              className={`cursor-pointer rounded-md border bg-card px-4 py-2 text-[0.925rem] ${nextBook ? "hover:border-theme" : "cursor-not-allowed text-disabled"}`}
+              className={`cursor-pointer rounded-md border bg-card px-4 py-2 text-[0.925rem] ${nextBook ? "hover:border-primary" : "cursor-not-allowed bg-muted text-muted-foreground"}`}
               aria-disabled={!nextBook}
               aria-label="Next book"
             >

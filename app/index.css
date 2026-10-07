@@ -5,12 +5,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-  --color-success: #129b44;
-  --color-disabled: #9ca3af;
-  --font-sans: "Open Sans", sans-serif;
-}
-
 @layer base {
   h1,
   h2,

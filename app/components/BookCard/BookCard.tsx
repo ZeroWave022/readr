@@ -19,7 +19,7 @@ function BookCard({ book }: BookCardProps) {
           pathname: `/book/${book.id}`,
           search: searchParams.toString(),
         }}
-        className="flex flex-1 flex-col h-full w-full cursor-pointer box-border rounded-md p-6 hover:border hover:border-theme"
+        className="flex flex-1 flex-col h-full w-full cursor-pointer box-border rounded-md p-6 hover:border"
 
         aria-label={`View details for ${book.title}`}
       >
