@@ -10,6 +10,7 @@
   "description": "",
   "main": "dist/src/index.js",
   "scripts": {
+    "prestart": "pnpm exec graphql-codegen",
     "compile": "tsc",
     "start": "pnpm compile && node ./dist/src/index.js"
   },
