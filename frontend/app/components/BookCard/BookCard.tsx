@@ -11,7 +11,7 @@ function BookCard({ book }: BookCardProps) {
   const [searchParams] = useSearchParams();
 
   return (
-    <article className="relative flex flex-col h-full box-border rounded-base border border-border bg-surface">
+    <article className="relative flex flex-col h-full box-border bg-card rounded-md border-2 border-transparent hover:border-border">
       <FavoriteButton book={book} />
 
       <Link
@@ -19,7 +19,7 @@ function BookCard({ book }: BookCardProps) {
           pathname: `/book/${book.id}`,
           search: searchParams.toString(),
         }}
-        className="flex flex-1 flex-col h-full w-full cursor-pointer box-border rounded-base p-6 hover:border hover:border-theme"
+        className="flex flex-1 flex-col h-full w-full cursor-pointer box-border rounded-md p-6"
 
         aria-label={`View details for ${book.title}`}
       >
