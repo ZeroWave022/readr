@@ -4,8 +4,8 @@ import express, { type Express } from "express";
 import http from "http";
 import cors from "cors";
 import { expressMiddleware } from "@as-integrations/express5";
-import { typeDefs } from "./typeDefs/index.ts";
-import { bookResolvers } from "./resolvers/book.ts";
+import { typeDefs } from "./schema/typeDefs.generated.ts";
+import { resolvers } from "./schema/resolvers.generated.ts";
 
 type ApolloContext = {
   token?: string;
@@ -23,7 +23,7 @@ const httpServer = http.createServer(app);
 
 const server = new ApolloServer<ApolloContext>({
   typeDefs,
-  resolvers: [bookResolvers],
+  resolvers,
   plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],
 });
 

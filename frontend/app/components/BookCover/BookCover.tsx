@@ -12,7 +12,7 @@ function BookCover({ book }: BookCoverProps) {
       className="w-full object-contain px-6 py-3"
     />
   ) : (
-    <p className="flex items-center justify-center mx-6 my-3 aspect-2/3 rounded-base bg-background text-center text-sm text-theme">
+    <p className="flex items-center justify-center mx-6 my-3 aspect-2/3 rounded-md bg-background text-center text-sm">
       No cover available
     </p>
   );

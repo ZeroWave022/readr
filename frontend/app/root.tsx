@@ -16,6 +16,8 @@ import { ApolloClient } from "@apollo/client";
 import { HttpLink } from "@apollo/client";
 import { InMemoryCache } from "@apollo/client";
 import { ApolloProvider } from "@apollo/client/react";
+import { Toaster } from "~/components/ui/Toast";
+import { TooltipProvider } from "~/components/ui/Tooltip";
 
 // Created outside the component tree so the cache survives re-renders.
 // With the help of claude, these were the default options that suited our needs the best.
@@ -80,11 +82,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <ApolloProvider client={apolloClient}>
           <QueryClientProvider client={queryClient}>
-            <Header />
-            {children}
-            <Footer />
-            <ScrollRestoration />
-            <Scripts />
+            <TooltipProvider>
+              <Header />
+              {children}
+              <Footer />
+              <ScrollRestoration />
+              <Scripts />
+              <Toaster />
+            </TooltipProvider>
           </QueryClientProvider>
         </ApolloProvider>
       </body>
