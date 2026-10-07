@@ -17,7 +17,7 @@ function Pagination({ totalPages }: { totalPages: number }) {
     <section className="flex items-center justify-center gap-4 py-3 mb-10">
       <button
         type="button"
-        className="flex items-center justify-center w-24 cursor-pointer rounded-md border px-5 py-2 transition duration-150 ease-in-out hover:not-disabled:bg-accent disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted"
+        className="flex items-center justify-center w-24 cursor-pointer rounded-md border px-5 py-2 transition duration-150 ease-in-out hover:not-disabled:bg-accent disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={currentPage === 1}
       >
@@ -28,7 +28,7 @@ function Pagination({ totalPages }: { totalPages: number }) {
       </span>
       <button
         type="button"
-        className="flex items-center justify-center w-24 cursor-pointer rounded-md border px-5 py-2 transition duration-150 ease-in-out hover:not-disabled:bg-accent disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted"
+        className="flex items-center justify-center w-24 cursor-pointer rounded-md border px-5 py-2 transition duration-150 ease-in-out hover:not-disabled:bg-accent disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
       >
