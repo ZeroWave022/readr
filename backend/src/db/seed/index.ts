@@ -58,16 +58,16 @@ for await (const book of parser as AsyncIterable<BookRow>) {
   booksToInsert.push({
     isbn: book.isbn,
     title: book.title,
-    series: book.series,
+    series: book.series || null,
     author: book.author,
-    description: book.description,
-    language: book.language,
+    description: book.description || null,
+    language: book.language || null,
     bookFormat: book.bookFormat,
-    edition: book.edition,
+    edition: book.edition || null,
     pages: book.pages,
-    publisher: book.publisher,
-    publishDate: book.publishDate,
-    coverImgUrl: book.coverImg,
+    publisher: book.publisher || null,
+    publishDate: book.publishDate || null,
+    coverImgUrl: book.coverImg || null,
   });
 
   try {
