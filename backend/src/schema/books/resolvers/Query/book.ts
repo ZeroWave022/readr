@@ -1,8 +1,11 @@
 import type { QueryResolvers } from "./../../../types.generated";
+import { db } from "~/db";
 export const book: NonNullable<QueryResolvers["book"]> = async (
   _parent,
-  _arg,
+  args,
   _ctx,
 ) => {
-  /* Implement Query.book resolver logic here */
+  const foundBook = await db.query.books.findFirst({ where: { id: args.id } });
+
+  return foundBook ?? null;
 };
