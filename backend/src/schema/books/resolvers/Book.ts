@@ -1,3 +1,3 @@
-import type { BookResolvers } from "./../../types.generated.ts";
+import type { BookResolvers } from "~/schema/types.generated";
 
 export const Book: BookResolvers = {};

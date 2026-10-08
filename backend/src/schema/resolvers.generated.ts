@@ -1,9 +1,9 @@
 /* This file was automatically generated. DO NOT UPDATE MANUALLY. */
-    import type   { Resolvers } from './types.generated.ts';
-    import    { books as Query_books } from './books/resolvers/Query/books.ts';
-import    { Book } from './books/resolvers/Book.ts';
+    import type   { Resolvers } from './types.generated';
+    import    { searchBooks as Query_searchBooks } from './books/resolvers/Query/searchBooks';
+import    { Book } from './books/resolvers/Book';
     export const resolvers: Resolvers = {
-      Query: { books: Query_books },
+      Query: { searchBooks: Query_searchBooks },
       
       
       Book: Book
