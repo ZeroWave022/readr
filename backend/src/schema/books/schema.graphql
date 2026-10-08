@@ -24,5 +24,11 @@ extend type Query {
     publisher: String
     limit: Int = 12
     offset: Int = 0
-  ): [Book]
+  ): BookSearchResult!
+  book(id: Int!): Book
+}
+
+type BookSearchResult {
+  books: [Book!]!
+  totalCount: Int!
 }
