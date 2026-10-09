@@ -9,6 +9,7 @@ export default defineConfig([
   globalIgnores(["dist"]),
   {
     files: ["app/**/*.{ts,tsx}"],
+    ignores: ["**/*.generated.{ts,tsx}"],
     extends: [
       js.configs.recommended,
       tseslint.configs.strictTypeChecked,
