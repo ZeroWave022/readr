@@ -14,7 +14,7 @@ export function meta() {
 // Eslint fails while filters is not used. Kept since it will be used in the future,
 // and will be fixed before milestone 2.
 export default function HomePage() {
-  const { rawQuery, page, filters } = useBookSearchParams();
+  const { rawQuery, page } = useBookSearchParams();
 
   const { books, totalCount, loading, error } = useSearchBooks(
     rawQuery,

@@ -1,9 +1,17 @@
-import { gql } from "@apollo/client";
+import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import { toBook } from "~/api/toBook";
 import type { BackendBook } from "~/api/toBook";
 
-const BOOK = gql`
+interface BookVariables {
+  id: number;
+}
+
+interface BookResponse {
+  book: (BackendBook & { description: string | null }) | null;
+}
+
+const BOOK: TypedDocumentNode<BookResponse, BookVariables> = gql`
   query Book($id: Int!) {
     book(id: $id) {
       id
@@ -16,13 +24,9 @@ const BOOK = gql`
   }
 `;
 
-interface BookResponse {
-  book: (BackendBook & { description: string | null }) | null;
-}
-
 export const useBook = (id: string) => {
   const numericId = Number(id);
-  const { data, loading, error } = useQuery<BookResponse>(BOOK, {
+  const { data, loading, error } = useQuery(BOOK, {
     variables: { id: numericId },
     skip: !Number.isInteger(numericId),
   });
