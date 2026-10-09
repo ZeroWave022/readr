@@ -37,7 +37,7 @@ const queryClient = new QueryClient({
 });
 
 const apolloClient = new ApolloClient({
-  link: new HttpLink({ uri: "http://localhost:3001/graphql" }),
+  link: new HttpLink({ uri: "http://localhost:3001/" }),
   cache: new InMemoryCache(),
 });
 

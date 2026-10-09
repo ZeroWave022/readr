@@ -21,9 +21,13 @@ export default function HomePage() {
   // Remove when using our own backend instead of OpenLibrary.
   const { data: exampleBooks } = useQuery(gql`
     query FetchBooks {
-      books {
-        title
-        author
+      searchBooks(title: "harry", limit: 3) {
+        totalCount
+        books {
+          id
+          title
+          author
+        }
       }
     }
   `);
