@@ -1,12 +1,8 @@
 import type { Book } from "~/api/types";
-
-export interface BackendBook {
-  id: number;
-  title: string;
-  author: string;
-  publishDate: string | null;
-  coverImgUrl: string | null;
-}
+import type {
+  BookQuery,
+  SearchBooksQuery,
+} from "~/api/types/graphql.generated";
 
 // This complicated regex is to extract the year from the
 // publishDate string from the dataset we used in Kaggle.
@@ -20,7 +16,11 @@ function yearFromPublishDate(publishDate: string | null): number | undefined {
 }
 
 // Converts a book from our GraphQL API to the Book type used by the components.
-export function toBook(book: BackendBook): Book {
+export function toBook(
+  book:
+    | NonNullable<BookQuery["book"]>
+    | NonNullable<SearchBooksQuery["searchBooks"]>["books"][number],
+): Book {
   return {
     id: String(book.id),
     title: book.title,

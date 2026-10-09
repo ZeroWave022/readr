@@ -1,17 +1,12 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import { toBook } from "~/api/toBook";
-import type { BackendBook } from "~/api/toBook";
+import type {
+  BookQuery,
+  BookQueryVariables,
+} from "~/api/types/graphql.generated";
 
-interface BookVariables {
-  id: number;
-}
-
-interface BookResponse {
-  book: (BackendBook & { description: string | null }) | null;
-}
-
-const BOOK: TypedDocumentNode<BookResponse, BookVariables> = gql`
+const BOOK: TypedDocumentNode<BookQuery, BookQueryVariables> = gql`
   query Book($id: Int!) {
     book(id: $id) {
       id

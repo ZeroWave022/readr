@@ -1,25 +1,16 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
-import { toBook, type BackendBook } from "~/api/toBook";
+import { toBook } from "~/api/toBook";
+import type {
+  SearchBooksQuery,
+  SearchBooksQueryVariables,
+} from "~/api/types/graphql.generated";
 
 export const SEARCH_LIMIT = 12;
 
-interface SearchBooksResponse {
-  searchBooks: {
-    totalCount: number;
-    books: BackendBook[];
-  };
-}
-
-interface SearchBooksVariables {
-  title: string;
-  limit: number;
-  offset: number;
-}
-
 const SEARCH_BOOKS: TypedDocumentNode<
-  SearchBooksResponse,
-  SearchBooksVariables
+  SearchBooksQuery,
+  SearchBooksQueryVariables
 > = gql`
   query SearchBooks($title: String, $limit: Int, $offset: Int) {
     searchBooks(title: $title, limit: $limit, offset: $offset) {
