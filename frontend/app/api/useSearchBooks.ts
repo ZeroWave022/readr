@@ -2,6 +2,8 @@ import { gql } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import type { Book } from "~/api/types";
 
+export const SEARCH_LIMIT = 12;
+
 const SEARCH_BOOKS = gql`
   query SearchBooks($title: String, $limit: Int, $offset: Int) {
     searchBooks(title: $title, limit: $limit, offset: $offset) {
