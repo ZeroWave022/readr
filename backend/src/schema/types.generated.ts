@@ -28,9 +28,21 @@ export type Book = {
   title: Scalars['String']['output'];
 };
 
+export type BookSearchResult = {
+  __typename?: 'BookSearchResult';
+  books: Array<Book>;
+  totalCount: Scalars['Int']['output'];
+};
+
 export type Query = {
   __typename?: 'Query';
-  searchBooks?: Maybe<Array<Maybe<Book>>>;
+  book?: Maybe<Book>;
+  searchBooks: BookSearchResult;
+};
+
+
+export type QuerybookArgs = {
+  id: Scalars['Int']['input'];
 };
 
 
@@ -121,6 +133,7 @@ export type ResolversTypes = {
   Book: ResolverTypeWrapper<Book>;
   String: ResolverTypeWrapper<Scalars['String']['output']>;
   Int: ResolverTypeWrapper<Scalars['Int']['output']>;
+  BookSearchResult: ResolverTypeWrapper<BookSearchResult>;
   Query: ResolverTypeWrapper<Record<PropertyKey, never>>;
   Boolean: ResolverTypeWrapper<Scalars['Boolean']['output']>;
 };
@@ -130,6 +143,7 @@ export type ResolversParentTypes = {
   Book: Book;
   String: Scalars['String']['output'];
   Int: Scalars['Int']['output'];
+  BookSearchResult: BookSearchResult;
   Query: Record<PropertyKey, never>;
   Boolean: Scalars['Boolean']['output'];
 };
@@ -150,12 +164,19 @@ export type BookResolvers<ContextType = any, ParentType extends ResolversParentT
   title?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
 };
 
+export type BookSearchResultResolvers<ContextType = any, ParentType extends ResolversParentTypes['BookSearchResult'] = ResolversParentTypes['BookSearchResult']> = {
+  books?: Resolver<Array<ResolversTypes['Book']>, ParentType, ContextType>;
+  totalCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+};
+
 export type QueryResolvers<ContextType = any, ParentType extends ResolversParentTypes['Query'] = ResolversParentTypes['Query']> = {
-  searchBooks?: Resolver<Maybe<Array<Maybe<ResolversTypes['Book']>>>, ParentType, ContextType, RequireFields<QuerysearchBooksArgs, 'limit' | 'offset'>>;
+  book?: Resolver<Maybe<ResolversTypes['Book']>, ParentType, ContextType, RequireFields<QuerybookArgs, 'id'>>;
+  searchBooks?: Resolver<ResolversTypes['BookSearchResult'], ParentType, ContextType, RequireFields<QuerysearchBooksArgs, 'limit' | 'offset'>>;
 };
 
 export type Resolvers<ContextType = any> = {
   Book?: BookResolvers<ContextType>;
+  BookSearchResult?: BookSearchResultResolvers<ContextType>;
   Query?: QueryResolvers<ContextType>;
 };
 
