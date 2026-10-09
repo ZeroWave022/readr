@@ -4,8 +4,8 @@ import express, { type Express } from "express";
 import http from "http";
 import cors from "cors";
 import { expressMiddleware } from "@as-integrations/express5";
-import { typeDefs } from "./schema/typeDefs.generated.ts";
-import { resolvers } from "./schema/resolvers.generated.ts";
+import { typeDefs } from "~/schema/typeDefs.generated";
+import { resolvers } from "~/schema/resolvers.generated";
 
 type ApolloContext = {
   token?: string;

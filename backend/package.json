@@ -8,11 +8,26 @@
     "pnpm": ">=12.4.2"
   },
   "description": "",
-  "main": "dist/src/index.js",
+  "main": "dist/index.js",
   "scripts": {
     "prestart": "pnpm exec graphql-codegen",
-    "compile": "tsc",
-    "start": "pnpm compile && node ./dist/src/index.js"
+    "typecheck": "tsc",
+    "dev": "tsx src/index.ts",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node24 --packages=external --outfile=dist/index.js",
+    "start": "pnpm build && node dist/index.js",
+    "db:init": "initdb -D db-data -U postgres -E UTF8 --auth=trust",
+    "db:start": "pg_ctl -D db-data -l ./db-data/db-data.log -w -o \"-p 5433 -c listen_addresses=127.0.0.1\" start",
+    "db:create": "createdb -h 127.0.0.1 -p 5433 -U postgres readr",
+    "db:stop": "pg_ctl -D db-data stop",
+    "db:status": "pg_ctl -D db-data status",
+    "db:psql": "psql -h 127.0.0.1 -p 5433 -U postgres readr",
+    "db:delete": "node -e \"require('child_process').spawnSync('pg_ctl',['-D','db-data','stop'],{stdio:'inherit'});require('fs').rmSync('db-data',{recursive:true,force:true})\"",
+    "db:push": "drizzle-kit push",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
+    "db:seed": "tsx src/db/seed/index.ts",
+    "db:setup": "pnpm db:delete && pnpm run db:init && pnpm run db:start && pnpm run db:create && pnpm run db:push && pnpm run db:seed"
   },
   "keywords": [],
   "author": "",
@@ -30,8 +45,12 @@
     "@as-integrations/express5": "^1.1.2",
     "@graphql-tools/merge": "^9.2.6",
     "cors": "^2.8.6",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.5",
+    "drizzle-orm": "1.0.0-rc.4",
     "express": "^5.2.1",
-    "graphql": "^17.0.2"
+    "graphql": "^17.0.2",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@eddeee888/gcg-typescript-resolver-files": "^0.19.0",
@@ -39,7 +58,11 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.4",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "1.0.0-rc.4",
+    "esbuild": "0.28.2",
     "prettier": "3.9.9",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
 }

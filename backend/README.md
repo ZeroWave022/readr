@@ -1,5 +1,110 @@
 # Readr - backend
 
+## Getting started
+
+This guide assumes you have set up `pnpm` and have a running frontend app.
+If not, please follow the frontend guide in the [README.md for the frontend](../frontend/README.md) first.
+
+### Installing PostgreSQL
+
+As we do not use Docker, a local installation of PostgreSQL will be required.
+
+#### Linux
+
+Install Postgres using your package manager:
+
+```sh
+apt install postgresql # For Debian-based distributions
+dnf install postgresql-server # For Red Hat-based distributions
+```
+
+Make sure the PostgreSQL version is 18.
+
+#### Windows
+
+Download and install PostgreSQL from the official [download page](https://www.postgresql.org/download/).
+
+After installation, attempt to run these commands:
+
+```sh
+postgres --version
+initdb --version
+```
+
+If both succeed, you can proceed with the instructions.
+
+Otherwise, Postgres and its utilities need to be added to your `PATH`.
+
+If you need help, you can use [this guide](https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/).
+The most likely path that you need to add is `C:\Program Files\PostgreSQL\18\bin`, however, if you chose a different installation folder, you need to adjust this path.
+
+#### MacOS
+
+The simplest way to install Postgres on MacOS is to use [homebrew](https://brew.sh/):
+
+```sh
+brew install postgresql@18
+```
+
+### Setting the environment variables
+
+Copy the [.env.example](./.env.example) and replace the `DATABASE_URL` if needed.
+
+### Downloading the book dataset
+
+The book dataset is quite large (~70 MB), so we prefer to not keep it inside the Git repository.
+
+The book dataset is available on Kaggle:
+[Comprehensive Literary Greats Dataset](https://www.kaggle.com/datasets/thedevastator/comprehensive-literary-greats-dataset)
+
+The easiest way to download it is using cURL:
+
+```sh
+curl -L -o comprehensive-literary-greats-dataset.zip https://www.kaggle.com/api/v1/datasets/download/thedevastator/comprehensive-literary-greats-dataset
+```
+
+After downloading:
+
+- Extract the `.csv` file
+- Rename it to `book-data.csv`
+- Move it to [./src/db/seed](./src/db/seed/)
+
+Now you're ready to insert the data to the database!
+
+### Setting up the database
+
+Copy the `.env.example` file and create your own, private and gitignored version:
+
+```sh
+cd backend
+cp .env.example .env
+```
+
+The default values work fine for local development.
+
+### Using the database
+
+When running the database and backend, please go into the backend folder using `cd backend`.
+
+We have multiple commands defined in [package.json](./package.json) which will make our lives easier.
+
+The command `pnpm db:setup` does multiple steps automatically:
+
+- Deletes any previously running database using `pnpm db:delete`
+- Initializes the database using `pnpm db:init`
+- Starts the database using `pnpm db:start`
+- Creates the SQL database itself using `pnpm db:create`
+- Pushes the newest version of our SQL schema using `pnpm db:push`
+- Seeds the database with our dataset using `pnpm db:seed`
+
+> [!CAUTION]
+> `pnpm db:setup` and `pnpm db:delete` are destructive commands!
+> They delete the local database running from the `db-data` folder.
+
+The database files will be placed in a folder named `db-data`.
+
+You can also use the `pnpm db:studio` command in order to inspect the database live.
+
 ## GraphQL automatically generated types
 
 Whenever you change the GraphQL schema in the folder [./src/schema](./src/schema/), please run the following command:

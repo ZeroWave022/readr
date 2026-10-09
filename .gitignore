@@ -26,3 +26,6 @@ dist-ssr
 # React Router
 .react-router/
 build/
+
+db-data/
+book-data.csv
