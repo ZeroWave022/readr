@@ -1,0 +1,44 @@
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> =
+  | T
+  | {
+      [P in keyof T]?: P extends " $fragmentName" | "__typename" ? T[P] : never;
+    };
+export type BookQueryVariables = Exact<{
+  id: number;
+}>;
+
+export type BookQuery = {
+  book: {
+    __typename: "Book";
+    id: number;
+    title: string;
+    author: string;
+    publishDate: string | null;
+    coverImgUrl: string | null;
+    description: string | null;
+  } | null;
+};
+
+export type SearchBooksQueryVariables = Exact<{
+  title?: string | null | undefined;
+  limit?: number | null | undefined;
+  offset?: number | null | undefined;
+}>;
+
+export type SearchBooksQuery = {
+  searchBooks: {
+    __typename: "BookSearchResult";
+    totalCount: number;
+    books: Array<{
+      __typename: "Book";
+      id: number;
+      title: string;
+      author: string;
+      publishDate: string | null;
+      coverImgUrl: string | null;
+    }>;
+  };
+};
