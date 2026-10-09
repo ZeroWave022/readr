@@ -14,4 +14,3 @@ export interface BookFilters {
   language?: string;
   publisher?: string;
 }
-
