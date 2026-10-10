@@ -1,37 +1,24 @@
 import type { Route } from "./+types/selectedBook";
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
-import { useBookDescription } from "~/api/useBookDescription";
 import { Link, useSearchParams } from "react-router";
-import { useBooks } from "~/api/useBooks";
+import { useBook } from "~/api/useBook";
+import { SEARCH_LIMIT, useSearchBooks } from "~/api/useSearchBooks";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
 
 export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
-  const { query, page, filters } = useBookSearchParams();
+  const { rawQuery, page } = useBookSearchParams();
 
-  const { data: bookQuery, isPending: isBooksPending } = useBooks({
-    query,
-    filters,
-    page,
-  });
+  const { book, loading, error, description } = useBook(params.bookId);
 
-  const {
-    data: description,
-    isPending: isDescriptionPending,
-    isError,
-  } = useBookDescription(params.bookId);
+  const { books } = useSearchBooks(
+    rawQuery,
+    SEARCH_LIMIT,
+    (page - 1) * SEARCH_LIMIT,
+  );
 
-  const books = bookQuery?.books;
-  const book = books?.find((b) => b.id === params.bookId);
-
-  const descriptionText = isDescriptionPending
-    ? "Loading description..."
-    : isError
-      ? "Error loading description"
-      : (description ?? "No description available");
-
-  if (isBooksPending || isDescriptionPending) {
+  if (loading) {
     return (
       <main className="flex flex-col items-center justify-center h-full">
         <h1>Loading Book Details</h1>
@@ -40,7 +27,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
     );
   }
 
-  if (!books || !book) {
+  if (error || !book) {
     return (
       <main className="flex flex-col items-center justify-center h-full">
         <h1>Book Not Found</h1>
@@ -49,9 +36,9 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
     );
   }
 
-  // index is -1 if the list has changed since the book was opened; then both
-  // browse buttons are disabled.
-  const index = books.findIndex((b) => b.id === params.bookId);
+  // index is -1 if the book is not on the current search page;
+  // then both browse buttons are disabled.
+  const index = books.findIndex((b) => b.id === book.id);
   const previousBook = index > 0 ? books[index - 1] : undefined;
   const nextBook = index >= 0 ? books[index + 1] : undefined;
 
@@ -104,7 +91,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
           <p>{book.author.join(", ")}</p>
           <p>{book.publishedYear ?? "Unknown"}</p>
           <h4 className="mt-4 pt-4 border-t leading-normal">Description</h4>
-          <p>{descriptionText}</p>
+          <p>{description ?? "No description available"}</p>
         </section>
       </article>
     </main>

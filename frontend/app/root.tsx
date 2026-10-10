@@ -1,4 +1,3 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./index.css";
 import { Header } from "~/components/Header/Header";
 import { Footer } from "~/components/Footer/Footer";
@@ -12,24 +11,15 @@ import {
 } from "react-router";
 import { MainLoading } from "~/components/MainLoading/MainLoading";
 import type { Route } from "./+types/root";
+import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
+import { ApolloProvider } from "@apollo/client/react";
 import { Toaster } from "~/components/ui/Toast";
 import { TooltipProvider } from "~/components/ui/Tooltip";
 
 // Created outside the component tree so the cache survives re-renders.
-// With the help of claude, these were the default options that suited our needs the best.
-// staleTime is how long fetched data counts as fresh. Stale data is not refetched right away,
-// only the next time it is needed, e.g. when a component using it mounts.
-// refetchOnWindowFocus is whether to refetch the data when the window is focused.
-// retry is the number of times to retry the request if it fails. OpenLibrary has a rate limit of 1 request per second.
-// Since we're building a digital library, we don't need to refresh the data too often, and I think these settings will work for us.
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 10 * 60 * 1000,
-      refetchOnWindowFocus: false,
-      retry: 1,
-    },
-  },
+const apolloClient = new ApolloClient({
+  link: new HttpLink({ uri: "http://localhost:3001/" }),
+  cache: new InMemoryCache(),
 });
 
 export function HydrateFallback() {
@@ -71,7 +61,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <QueryClientProvider client={queryClient}>
+        <ApolloProvider client={apolloClient}>
           <TooltipProvider>
             <Header />
             {children}
@@ -80,7 +70,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <Scripts />
             <Toaster />
           </TooltipProvider>
-        </QueryClientProvider>
+        </ApolloProvider>
       </body>
     </html>
   );
