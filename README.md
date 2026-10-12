@@ -41,10 +41,7 @@ Shared helpers and fixtures live in `app/test/`:
 - `setup.ts` adds the [jest-dom](https://github.com/testing-library/jest-dom)
   matchers (e.g. `toBeInTheDocument`) and clears the DOM and `localStorage`
   after every test.
-- `renderWithQueryClient.tsx` renders components inside a
-  `QueryClientProvider`, which components that use `useBooks` need.
-- `fixtures/` holds saved Open Library responses (a search and a work) and a
-  sample book.
+- `fixtures/` holds a sample book.
 
 ### What is tested
 
@@ -52,31 +49,16 @@ We test where there is logic, state or several parts working together. Static
 markup (like `Header` and `Footer`) is not tested: such tests break on every
 intended change without catching real bugs.
 
-- **Unit tests** for the API layer (`app/api/openLibrary.test.ts`): `toBook`
-  and `toDescription` map Open Library data to our types (with fallbacks for
-  missing fields), and `searchBooks` and `fetchWork` build the right request
-  and throw on HTTP errors.
-- **Component tests** for `BookCard`, `BookDetails`, `FavoriteButton`,
-  `Pagination`, `SearchBar` and `BookGrid`: rendering based on props, user
-  interaction (clicks, typing) and state (favorites in `localStorage`; loading,
-  error and empty states; paging; loading the description).
+- **Component tests** for `BookCard`, `FavoriteButton`, `Pagination` and
+  `SearchBar`: rendering based on props, user interaction (clicks, typing)
+  and state (favorites in `localStorage`, paging).
 - **Snapshot test** for `BookCard`. The rendered HTML is stored in
   `__snapshots__/` next to the test and compared on every run. If a markup
   change is intended, update the snapshot with `pnpm test -u`.
-- **Integration test** for `App`: selecting a book shows its details and
-  description, and going back shows the grid again without a new API request.
 
 ### Mocking
 
-No test sends requests to openlibrary.org:
-
-- `openLibrary.test.ts` replaces the global `fetch` with a mock (`vi.spyOn`)
-  that answers with the saved responses in `app/test/fixtures/`.
-- The `App` and `BookDetails` tests replace `searchBooks` and `fetchWork`
-  with mocks (`vi.mock`), so the components receive the fixture data
-  (`searchResponse.json`, `workResponse.json`) right away.
-- `BookGrid` does not fetch anything itself; its tests pass a fake query
-  result in as a prop.
+The page tests (home and selectedBook) were removed when the frontend moved from Open Library to our GraphQL API. They will be rewritten with Apollo's MockedProvider in #33. The remaining component tests get their data through props, so they do not need any mocking.
 
 ### Browsers and devices
 
@@ -145,5 +127,5 @@ short, it was used for:
   the `description` field of a work.
 
 Where AI contributed directly to a piece of code, there is a comment saying
-so, for example in [app/api/types.ts](app/api/types.ts) and
-[app/root.tsx](app/root.tsx).
+so, for example in [frontend/app/api/types/index.ts](frontend/app/api/types/index.ts) and
+[frontend/app/root.tsx](frontend/app/root.tsx).
