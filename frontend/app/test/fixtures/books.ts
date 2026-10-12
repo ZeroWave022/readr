@@ -1,8 +1,6 @@
 import type { Book } from "~/api/types";
 
-// Sample book for component tests. Matches the first doc in searchResponse.json
-// and the work in workResponse.json. The id has no "/works/" prefix, the same
-// way toBook() maps an Open Library doc (app/api/openLibrary.ts).
+// Sample book for component tests.
 const bookWithCover: Book = {
   id: "OL8400950W",
   title: "The Blade Itself",
