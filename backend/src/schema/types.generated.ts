@@ -1,4 +1,5 @@
 import type { GraphQLResolveInfo } from 'graphql';
+import type { ApolloContext } from '~/index';
 export type Maybe<T> = T | null | undefined;
 export type InputMaybe<T> = T | null | undefined;
 export type RequireFields<T, K extends keyof T> = Omit<T, K> & { [P in K]-?: NonNullable<T[P]> };
@@ -18,6 +19,7 @@ export type Book = {
   coverImgUrl?: Maybe<Scalars['String']['output']>;
   description?: Maybe<Scalars['String']['output']>;
   edition?: Maybe<Scalars['String']['output']>;
+  genres: Array<Scalars['String']['output']>;
   id: Scalars['Int']['output'];
   isbn: Scalars['String']['output'];
   language?: Maybe<Scalars['String']['output']>;
@@ -34,15 +36,38 @@ export type BookSearchResult = {
   totalCount: Scalars['Int']['output'];
 };
 
+export type Mutation = {
+  __typename?: 'Mutation';
+  addFavoriteBook: Book;
+  removeFavoriteBook: Scalars['Boolean']['output'];
+};
+
+
+export type MutationaddFavoriteBookArgs = {
+  bookId: Scalars['Int']['input'];
+};
+
+
+export type MutationremoveFavoriteBookArgs = {
+  bookId: Scalars['Int']['input'];
+};
+
 export type Query = {
   __typename?: 'Query';
   book?: Maybe<Book>;
+  /** Favorite books of the logged-in user, newest first. */
+  favoriteBooks: Array<Book>;
   searchBooks: BookSearchResult;
 };
 
 
 export type QuerybookArgs = {
   id: Scalars['Int']['input'];
+};
+
+
+export type QueryfavoriteBooksArgs = {
+  offset?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -134,8 +159,9 @@ export type ResolversTypes = {
   String: ResolverTypeWrapper<Scalars['String']['output']>;
   Int: ResolverTypeWrapper<Scalars['Int']['output']>;
   BookSearchResult: ResolverTypeWrapper<BookSearchResult>;
-  Query: ResolverTypeWrapper<Record<PropertyKey, never>>;
+  Mutation: ResolverTypeWrapper<Record<PropertyKey, never>>;
   Boolean: ResolverTypeWrapper<Scalars['Boolean']['output']>;
+  Query: ResolverTypeWrapper<Record<PropertyKey, never>>;
 };
 
 /** Mapping between all available schema types and the resolvers parents */
@@ -144,16 +170,18 @@ export type ResolversParentTypes = {
   String: Scalars['String']['output'];
   Int: Scalars['Int']['output'];
   BookSearchResult: BookSearchResult;
-  Query: Record<PropertyKey, never>;
+  Mutation: Record<PropertyKey, never>;
   Boolean: Scalars['Boolean']['output'];
+  Query: Record<PropertyKey, never>;
 };
 
-export type BookResolvers<ContextType = any, ParentType extends ResolversParentTypes['Book'] = ResolversParentTypes['Book']> = {
+export type BookResolvers<ContextType = ApolloContext, ParentType extends ResolversParentTypes['Book'] = ResolversParentTypes['Book']> = {
   author?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   bookFormat?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   coverImgUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   description?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   edition?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  genres?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
   id?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   isbn?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   language?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
@@ -164,19 +192,26 @@ export type BookResolvers<ContextType = any, ParentType extends ResolversParentT
   title?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
 };
 
-export type BookSearchResultResolvers<ContextType = any, ParentType extends ResolversParentTypes['BookSearchResult'] = ResolversParentTypes['BookSearchResult']> = {
+export type BookSearchResultResolvers<ContextType = ApolloContext, ParentType extends ResolversParentTypes['BookSearchResult'] = ResolversParentTypes['BookSearchResult']> = {
   books?: Resolver<Array<ResolversTypes['Book']>, ParentType, ContextType>;
   totalCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
 };
 
-export type QueryResolvers<ContextType = any, ParentType extends ResolversParentTypes['Query'] = ResolversParentTypes['Query']> = {
+export type MutationResolvers<ContextType = ApolloContext, ParentType extends ResolversParentTypes['Mutation'] = ResolversParentTypes['Mutation']> = {
+  addFavoriteBook?: Resolver<ResolversTypes['Book'], ParentType, ContextType, RequireFields<MutationaddFavoriteBookArgs, 'bookId'>>;
+  removeFavoriteBook?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<MutationremoveFavoriteBookArgs, 'bookId'>>;
+};
+
+export type QueryResolvers<ContextType = ApolloContext, ParentType extends ResolversParentTypes['Query'] = ResolversParentTypes['Query']> = {
   book?: Resolver<Maybe<ResolversTypes['Book']>, ParentType, ContextType, RequireFields<QuerybookArgs, 'id'>>;
+  favoriteBooks?: Resolver<Array<ResolversTypes['Book']>, ParentType, ContextType, RequireFields<QueryfavoriteBooksArgs, 'offset'>>;
   searchBooks?: Resolver<ResolversTypes['BookSearchResult'], ParentType, ContextType, RequireFields<QuerysearchBooksArgs, 'limit' | 'offset'>>;
 };
 
-export type Resolvers<ContextType = any> = {
+export type Resolvers<ContextType = ApolloContext> = {
   Book?: BookResolvers<ContextType>;
   BookSearchResult?: BookSearchResultResolvers<ContextType>;
+  Mutation?: MutationResolvers<ContextType>;
   Query?: QueryResolvers<ContextType>;
 };
 
