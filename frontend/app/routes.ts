@@ -5,4 +5,5 @@ export default [
   route("book/:bookId", "routes/book/selectedBook.tsx"),
   route("signup", "routes/signup.tsx"),
   route("login", "routes/login.tsx"),
+  route("profile", "routes/profile.tsx"),
 ] satisfies RouteConfig;

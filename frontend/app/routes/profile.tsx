@@ -1,0 +1,146 @@
+import { Link, Navigate } from "react-router";
+import { authClient } from "~/api/auth";
+import { useFavoriteBooks } from "~/api/useFavoriteBooks";
+import { BookCard } from "~/components/BookCard/BookCard";
+import { Avatar, AvatarFallback } from "~/components/ui/Avatar";
+import { Badge } from "~/components/ui/Badge";
+import { buttonVariants } from "~/components/ui/Button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "~/components/ui/Card";
+import { Skeleton } from "~/components/ui/Skeleton";
+
+export function meta() {
+  return [{ title: "Profile | Readr" }];
+}
+
+export default function ProfilePage() {
+  const { data: session, isPending } = authClient.useSession();
+  const { books, topGenres, loading, error } = useFavoriteBooks({
+    enabled: !!session,
+  });
+
+  if (isPending) {
+    return (
+      <main className="mx-auto grid w-full max-w-300 gap-6 px-10 py-10 md:grid-cols-3">
+        <Skeleton className="h-96" />
+        <Skeleton className="h-96 md:col-span-2" />
+      </main>
+    );
+  }
+
+  if (!session) {
+    return <Navigate to="/login" replace />;
+  }
+
+  const { user } = session;
+
+  const nameParts = user.name.split(" ");
+  const initialsText =
+    nameParts.length > 1 ? nameParts[0][0] + nameParts[1][0] : nameParts[0][0];
+
+  return (
+    <main className="mx-auto grid w-full max-w-300 items-start gap-6 px-10 py-10 md:grid-cols-3">
+      <Card>
+        <CardHeader className="justify-items-center text-center">
+          <Avatar className="size-24">
+            <AvatarFallback className="text-3xl">{initialsText}</AvatarFallback>
+          </Avatar>
+          <CardTitle>
+            <h1 className="text-xl">{user.name}</h1>
+          </CardTitle>
+          <CardDescription>{user.email}</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          {user.bio ? (
+            <p className="whitespace-pre-line">{user.bio}</p>
+          ) : (
+            <p className="text-muted-foreground">No bio yet.</p>
+          )}
+          <p className="text-muted-foreground">
+            Joined{" "}
+            <time dateTime={user.createdAt.toISOString()}>
+              {user.createdAt.toLocaleDateString("en", {
+                month: "long",
+                year: "numeric",
+              })}
+            </time>
+          </p>
+          {topGenres.length > 0 && (
+            <section className="flex flex-col gap-2">
+              <h2 className="font-medium">Favorite genres</h2>
+              <ul className="flex flex-wrap gap-2">
+                {topGenres.map((genre) => (
+                  <li key={genre}>
+                    <Badge variant="secondary">{genre}</Badge>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </CardContent>
+        <CardFooter>
+          <Link
+            to="/settings"
+            className={buttonVariants({
+              variant: "outline",
+              className: "w-full",
+            })}
+          >
+            Edit profile
+          </Link>
+        </CardFooter>
+      </Card>
+
+      <section
+        aria-labelledby="favorite-books-heading"
+        className="flex flex-col gap-4 md:col-span-2"
+      >
+        <h2 id="favorite-books-heading" className="text-xl font-medium">
+          Favorite books
+        </h2>
+        {loading ? (
+          <ul
+            aria-hidden="true"
+            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {/* Mirrors BookCard's layout so the grid doesn't jump when books load */}
+            {Array.from({ length: 3 }, (_, i) => (
+              <li
+                key={i}
+                className="flex flex-col rounded-md border-2 border-transparent bg-card p-6"
+              >
+                <Skeleton className="mx-6 my-3 aspect-2/3" />
+                <Skeleton className="mt-4 mb-2 h-6 w-3/4" />
+                <Skeleton className="mb-1 h-5 w-1/2" />
+                <Skeleton className="h-5 w-1/4" />
+              </li>
+            ))}
+          </ul>
+        ) : error ? (
+          <p>Could not load your favorite books. Please try again later.</p>
+        ) : books.length === 0 ? (
+          <p className="text-muted-foreground">
+            You have no favorite books yet.{" "}
+            <Link to="/" className="text-primary underline">
+              Browse books
+            </Link>
+          </p>
+        ) : (
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {books.map((book) => (
+              <li key={book.id}>
+                <BookCard book={book} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </main>
+  );
+}

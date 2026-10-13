@@ -1,6 +1,7 @@
 import type { Book } from "~/api/types";
 import type {
   BookQuery,
+  FavoriteBooksQuery,
   SearchBooksQuery,
 } from "~/api/types/graphql.generated";
 
@@ -19,7 +20,8 @@ function yearFromPublishDate(publishDate: string | null): number | undefined {
 export function toBook(
   book:
     | NonNullable<BookQuery["book"]>
-    | NonNullable<SearchBooksQuery["searchBooks"]>["books"][number],
+    | NonNullable<SearchBooksQuery["searchBooks"]>["books"][number]
+    | FavoriteBooksQuery["favoriteBooks"][number],
 ): Book {
   return {
     id: String(book.id),
