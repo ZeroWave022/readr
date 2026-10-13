@@ -21,7 +21,7 @@ export function toBook(
   book:
     | NonNullable<BookQuery["book"]>
     | NonNullable<SearchBooksQuery["searchBooks"]>["books"][number]
-    | FavoriteBooksQuery["favoriteBooks"][number],
+    | FavoriteBooksQuery["favoriteBooks"]["books"][number],
 ): Book {
   return {
     id: String(book.id),

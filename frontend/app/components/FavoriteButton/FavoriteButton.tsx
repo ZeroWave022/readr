@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { authClient } from "~/api/auth";
-import { useFavoriteBooks } from "~/api/useFavoriteBooks";
+import { useFavoriteStatus } from "~/api/useFavoriteBooks";
 import { CheckIcon } from "~/components/icons/CheckIcon";
 import {
   AlertDialog,
@@ -23,7 +23,7 @@ interface FavoriteButtonProps {
 function FavoriteButton({ book }: FavoriteButtonProps) {
   const { data: session } = authClient.useSession();
   const { isFavorite, addFavoriteBook, removeFavoriteBook, saving } =
-    useFavoriteBooks({ enabled: !!session });
+    useFavoriteStatus({ enabled: !!session });
 
   const [loginDialogOpen, setLoginDialogOpen] = useState(false);
 

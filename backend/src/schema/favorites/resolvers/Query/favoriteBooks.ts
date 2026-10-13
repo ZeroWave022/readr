@@ -1,6 +1,8 @@
 import { GraphQLError } from "graphql/error";
-import type { QueryResolvers } from "./../../../types.generated";
+import { eq } from "drizzle-orm";
+import type { QueryResolvers } from "~/schema/types.generated";
 import { db } from "~/db";
+import { favoriteBooks as favoriteBooksTable } from "~/db/schema";
 
 export const favoriteBooks: NonNullable<
   QueryResolvers["favoriteBooks"]
@@ -14,21 +16,30 @@ export const favoriteBooks: NonNullable<
     );
   }
 
-  const favoriteBooks = await db.query.favoriteBooks.findMany({
-    where: {
-      userId: ctx.session.user.id,
-    },
-    with: {
-      book: true,
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-    limit: 12,
-    offset: arg.offset,
-  });
+  const [foundBooks, totalCount] = await Promise.all([
+    db.query.favoriteBooks.findMany({
+      where: {
+        userId: ctx.session.user.id,
+      },
+      with: {
+        book: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+      limit: arg.limit,
+      offset: arg.offset,
+    }),
+    db.$count(
+      favoriteBooksTable,
+      eq(favoriteBooksTable.userId, ctx.session.user.id),
+    ),
+  ]);
 
-  return favoriteBooks
-    .filter((favoriteBook) => favoriteBook.book)
-    .map((favoriteBook) => favoriteBook.book!);
+  const books = foundBooks.flatMap(({ book }) => (book ? [book] : []));
+
+  return {
+    books,
+    totalCount,
+  };
 };

@@ -1,6 +1,10 @@
 extend type Query {
   "Favorite books of the logged-in user, newest first."
-  favoriteBooks(offset: Int = 0): [Book!]!
+  favoriteBooks(limit: Int = 12, offset: Int = 0): BookSearchResult!
+  "ID of every book the logged-in user that has been added to their favorites."
+  favoriteBookIds: [Int!]!
+  "The logged-in user's most common genres among their favorite books."
+  favoriteGenres(limit: Int = 3): [String!]!
 }
 
 extend type Mutation {

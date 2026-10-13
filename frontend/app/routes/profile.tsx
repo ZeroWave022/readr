@@ -1,7 +1,8 @@
-import { Link, Navigate } from "react-router";
+import { Link, Navigate, useSearchParams } from "react-router";
 import { authClient } from "~/api/auth";
-import { useFavoriteBooks } from "~/api/useFavoriteBooks";
+import { FAVORITES_LIMIT, useFavoriteBooks } from "~/api/useFavoriteBooks";
 import { BookCard } from "~/components/BookCard/BookCard";
+import { Pagination } from "~/components/Pagination/Pagination";
 import { Avatar, AvatarFallback } from "~/components/ui/Avatar";
 import { Badge } from "~/components/ui/Badge";
 import { buttonVariants } from "~/components/ui/Button";
@@ -21,9 +22,15 @@ export function meta() {
 
 export default function ProfilePage() {
   const { data: session, isPending } = authClient.useSession();
-  const { books, topGenres, loading, error } = useFavoriteBooks({
+  const [searchParams] = useSearchParams();
+  const page = parseInt(searchParams.get("page") ?? "1", 10);
+
+  const { books, totalCount, topGenres, loading, error } = useFavoriteBooks({
     enabled: !!session,
+    page,
   });
+
+  const totalPages = Math.ceil(totalCount / FAVORITES_LIMIT);
 
   if (isPending) {
     return (
@@ -140,6 +147,7 @@ export default function ProfilePage() {
             ))}
           </ul>
         )}
+        {totalPages > 1 && <Pagination totalPages={totalPages} />}
       </section>
     </main>
   );

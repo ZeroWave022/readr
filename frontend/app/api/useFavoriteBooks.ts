@@ -4,25 +4,41 @@ import { toBook } from "~/api/toBook";
 import type {
   AddFavoriteBookMutation,
   AddFavoriteBookMutationVariables,
+  FavoriteBookIdsQuery,
+  FavoriteBookIdsQueryVariables,
   FavoriteBooksQuery,
   FavoriteBooksQueryVariables,
   RemoveFavoriteBookMutation,
   RemoveFavoriteBookMutationVariables,
 } from "~/api/types/graphql.generated";
 
+export const FAVORITES_LIMIT = 12;
+
 export const FAVORITE_BOOKS: TypedDocumentNode<
   FavoriteBooksQuery,
   FavoriteBooksQueryVariables
 > = gql`
-  query FavoriteBooks {
-    favoriteBooks {
-      id
-      title
-      author
-      publishDate
-      coverImgUrl
-      genres
+  query FavoriteBooks($limit: Int, $offset: Int) {
+    favoriteBooks(limit: $limit, offset: $offset) {
+      totalCount
+      books {
+        id
+        title
+        author
+        publishDate
+        coverImgUrl
+      }
     }
+    favoriteGenres
+  }
+`;
+
+export const FAVORITE_BOOK_IDS: TypedDocumentNode<
+  FavoriteBookIdsQuery,
+  FavoriteBookIdsQueryVariables
+> = gql`
+  query FavoriteBookIds {
+    favoriteBookIds
   }
 `;
 
@@ -46,13 +62,35 @@ export const REMOVE_FAVORITE_BOOK: TypedDocumentNode<
   }
 `;
 
-export const useFavoriteBooks = ({ enabled }: { enabled: boolean }) => {
-  const { data, loading, error } = useQuery(FAVORITE_BOOKS, { skip: !enabled });
-  const favoriteBooks = data?.favoriteBooks ?? [];
+export const useFavoriteBooks = ({
+  enabled,
+  page,
+}: {
+  enabled: boolean;
+  page: number;
+}) => {
+  const { data, loading, error } = useQuery(FAVORITE_BOOKS, {
+    variables: { limit: FAVORITES_LIMIT, offset: (page - 1) * FAVORITES_LIMIT },
+    skip: !enabled,
+    // Favorites could be added on other pages, so we want to refetch our favorites when the user visits their profile page.
+    fetchPolicy: "cache-and-network",
+  });
 
-  // Refetching keeps every FavoriteButton and the profile page in sync.
+  return {
+    books: data?.favoriteBooks.books.map(toBook) ?? [],
+    totalCount: data?.favoriteBooks.totalCount ?? 0,
+    topGenres: data?.favoriteGenres ?? [],
+    loading,
+    error,
+  };
+};
+
+export const useFavoriteStatus = ({ enabled }: { enabled: boolean }) => {
+  const { data } = useQuery(FAVORITE_BOOK_IDS, { skip: !enabled });
+  const favoriteBookIds = data?.favoriteBookIds ?? [];
+
   const options = {
-    refetchQueries: [FAVORITE_BOOKS],
+    refetchQueries: [FAVORITE_BOOK_IDS, FAVORITE_BOOKS],
     awaitRefetchQueries: true,
   };
   const [addFavoriteBook, { loading: adding }] = useMutation(
@@ -64,25 +102,8 @@ export const useFavoriteBooks = ({ enabled }: { enabled: boolean }) => {
     options,
   );
 
-  const genreCounts = new Map<string, number>();
-  for (const book of favoriteBooks) {
-    for (const genre of book.genres) {
-      genreCounts.set(genre, (genreCounts.get(genre) ?? 0) + 1);
-    }
-  }
-
-  const topGenres = [...genreCounts.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3)
-    .map(([genre]) => genre);
-
   return {
-    books: favoriteBooks.map(toBook),
-    topGenres,
-    loading,
-    error,
-    isFavorite: (bookId: string) =>
-      favoriteBooks.some((book) => String(book.id) === bookId),
+    isFavorite: (bookId: string) => favoriteBookIds.includes(Number(bookId)),
     addFavoriteBook: (bookId: string) =>
       addFavoriteBook({ variables: { bookId: Number(bookId) } }),
     removeFavoriteBook: (bookId: string) =>
