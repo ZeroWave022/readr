@@ -11,5 +11,13 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+  user: {
+    additionalFields: {
+      bio: {
+        type: "string",
+        required: false,
+      },
+    },
+  },
   trustedOrigins: [process.env.FRONTEND_URL ?? "http://localhost:5173"],
 });
