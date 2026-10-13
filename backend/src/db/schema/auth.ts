@@ -1,4 +1,3 @@
-import { defineRelationsPart } from "drizzle-orm";
 import { pgTable, text, timestamp, boolean, index } from "drizzle-orm/pg-core";
 
 const user = pgTable("user", {
@@ -74,34 +73,6 @@ const verification = pgTable(
   (table) => [index("verification_identifier_idx").on(table.identifier)],
 );
 
-const authRelations = defineRelationsPart(
-  { user, session, account, verification },
-  (r) => ({
-    user: {
-      sessions: r.many.session({
-        from: r.user.id,
-        to: r.session.userId,
-      }),
-      accounts: r.many.account({
-        from: r.user.id,
-        to: r.account.userId,
-      }),
-    },
-    session: {
-      user: r.one.user({
-        from: r.session.userId,
-        to: r.user.id,
-      }),
-    },
-    account: {
-      user: r.one.user({
-        from: r.account.userId,
-        to: r.user.id,
-      }),
-    },
-  }),
-);
-
 type SelectUser = typeof user.$inferSelect;
 type InsertUser = typeof user.$inferInsert;
 
@@ -119,7 +90,6 @@ export {
   session,
   account,
   verification,
-  authRelations,
   type SelectUser,
   type InsertUser,
   type SelectSession,
