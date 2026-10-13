@@ -16,7 +16,7 @@
     "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node24 --packages=external --outfile=dist/index.js",
     "start": "pnpm build && node dist/index.js",
     "db:init": "initdb -D db-data -U postgres -E UTF8 --auth=trust",
-    "db:start": "pg_ctl -D db-data -l ./db-data/db-data.log -w -o \"-p 5433 -c listen_addresses=127.0.0.1\" start",
+    "db:start": "node -e \"require('child_process').spawnSync('pg_ctl',['-D','db-data','-l','db-data/db-data.log','-w','-o','-p 5433 -c listen_addresses=127.0.0.1','start'],{stdio:'ignore',windowsHide:true})\"",
     "db:create": "createdb -h 127.0.0.1 -p 5433 -U postgres readr",
     "db:stop": "pg_ctl -D db-data stop",
     "db:status": "pg_ctl -D db-data status",
