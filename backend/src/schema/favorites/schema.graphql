@@ -1,0 +1,9 @@
+extend type Query {
+  "Favorite books of the logged-in user, newest first."
+  favoriteBooks(offset: Int = 0): [Book!]!
+}
+
+extend type Mutation {
+  addFavoriteBook(bookId: Int!): Book!
+  removeFavoriteBook(bookId: Int!): Boolean!
+}

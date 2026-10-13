@@ -1,5 +1,6 @@
 import type { QueryResolvers } from "./../../../types.generated";
 import { db } from "~/db";
+
 export const book: NonNullable<QueryResolvers["book"]> = async (
   _parent,
   args,

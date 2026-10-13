@@ -12,6 +12,7 @@ type Book {
   publisher: String
   publishDate: String
   coverImgUrl: String
+  genres: [String!]!
 }
 
 extend type Query {
