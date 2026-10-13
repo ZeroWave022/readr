@@ -55,8 +55,12 @@ export type MutationremoveFavoriteBookArgs = {
 export type Query = {
   __typename?: 'Query';
   book?: Maybe<Book>;
+  /** ID of every book the logged-in user that has been added to their favorites. */
+  favoriteBookIds: Array<Scalars['Int']['output']>;
   /** Favorite books of the logged-in user, newest first. */
-  favoriteBooks: Array<Book>;
+  favoriteBooks: BookSearchResult;
+  /** The logged-in user's most common genres among their favorite books. */
+  favoriteGenres: Array<Scalars['String']['output']>;
   searchBooks: BookSearchResult;
 };
 
@@ -67,7 +71,13 @@ export type QuerybookArgs = {
 
 
 export type QueryfavoriteBooksArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryfavoriteGenresArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -204,7 +214,9 @@ export type MutationResolvers<ContextType = ApolloContext, ParentType extends Re
 
 export type QueryResolvers<ContextType = ApolloContext, ParentType extends ResolversParentTypes['Query'] = ResolversParentTypes['Query']> = {
   book?: Resolver<Maybe<ResolversTypes['Book']>, ParentType, ContextType, RequireFields<QuerybookArgs, 'id'>>;
-  favoriteBooks?: Resolver<Array<ResolversTypes['Book']>, ParentType, ContextType, RequireFields<QueryfavoriteBooksArgs, 'offset'>>;
+  favoriteBookIds?: Resolver<Array<ResolversTypes['Int']>, ParentType, ContextType>;
+  favoriteBooks?: Resolver<ResolversTypes['BookSearchResult'], ParentType, ContextType, RequireFields<QueryfavoriteBooksArgs, 'limit' | 'offset'>>;
+  favoriteGenres?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType, RequireFields<QueryfavoriteGenresArgs, 'limit'>>;
   searchBooks?: Resolver<ResolversTypes['BookSearchResult'], ParentType, ContextType, RequireFields<QuerysearchBooksArgs, 'limit' | 'offset'>>;
 };
 
