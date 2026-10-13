@@ -6,11 +6,11 @@ import cors from "cors";
 import { expressMiddleware } from "@as-integrations/express5";
 import { typeDefs } from "~/schema/typeDefs.generated";
 import { resolvers } from "~/schema/resolvers.generated";
-import { toNodeHandler } from "better-auth/node";
+import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 import { auth } from "~/auth";
 
-type ApolloContext = {
-  token?: string;
+export type ApolloContext = {
+  session: Awaited<ReturnType<typeof auth.api.getSession>>;
 };
 
 const PORT = 3001;
@@ -19,7 +19,7 @@ const PORT = 3001;
 // https://www.apollographql.com/docs/apollo-server/getting-started
 // https://www.apollographql.com/docs/apollo-server/api/standalone#swapping-to-expressmiddleware
 // https://www.apollographql.com/docs/apollo-server/api/express-middleware
-const app: Express = express();
+const app = express();
 
 const httpServer = http.createServer(app);
 
@@ -43,10 +43,17 @@ app.all(
 
 app.use(
   "/",
-  cors<cors.CorsRequest>(),
+  cors<cors.CorsRequest>({
+    origin: process.env.FRONTEND_URL ?? "http://localhost:5173",
+    credentials: true,
+  }),
   express.json(),
   expressMiddleware(server, {
-    context: async ({ req }) => ({ token: req.headers.token }),
+    context: async ({ req }) => ({
+      session: await auth.api.getSession({
+        headers: fromNodeHeaders(req.headers),
+      }),
+    }),
   }),
 );
 
