@@ -9,6 +9,25 @@ export type BookQueryVariables = Exact<{
 
 export type BookQuery = { book: { __typename: 'Book', id: number, title: string, author: string, publishDate: string | null, coverImgUrl: string | null, description: string | null } | null };
 
+export type FavoriteBooksQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type FavoriteBooksQuery = { favoriteBooks: Array<{ __typename: 'Book', id: number, title: string, author: string, publishDate: string | null, coverImgUrl: string | null, genres: Array<string> }> };
+
+export type AddFavoriteBookMutationVariables = Exact<{
+  bookId: number;
+}>;
+
+
+export type AddFavoriteBookMutation = { addFavoriteBook: { __typename: 'Book', id: number } };
+
+export type RemoveFavoriteBookMutationVariables = Exact<{
+  bookId: number;
+}>;
+
+
+export type RemoveFavoriteBookMutation = { removeFavoriteBook: boolean };
+
 export type SearchBooksQueryVariables = Exact<{
   title?: string | null | undefined;
   limit?: number | null | undefined;
