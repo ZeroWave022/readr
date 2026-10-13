@@ -1,0 +1,44 @@
+import { Link, Navigate } from "react-router";
+import { authClient } from "~/api/auth";
+import { Skeleton } from "~/components/ui/Skeleton";
+import { ProfileForm } from "~/components/settings/ProfileForm";
+import { PasswordForm } from "~/components/settings/PasswordForm";
+import { ArrowLeftIcon } from "lucide-react";
+
+export function meta() {
+  return [{ title: "Settings | Readr" }];
+}
+
+export default function SettingsPage() {
+  const { data: session, isPending } = authClient.useSession();
+
+  if (isPending) {
+    return (
+      <main className="mx-auto flex max-w-lg flex-col gap-6 px-4 py-20">
+        <Skeleton className="h-96" />
+      </main>
+    );
+  }
+
+  if (!session) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return (
+    <main className="mx-auto w-full flex max-w-5xl flex-col gap-6 px-4 py-20">
+      <h1 className="text-2xl font-medium">Settings</h1>
+      <Link
+        to="/profile"
+        className="flex items-center text-sm text-blue-600 hover:underline"
+      >
+        <ArrowLeftIcon className="mr-1 inline h-4 w-4" />
+        Back to profile
+      </Link>
+      <p className="text-sm text-gray-600">
+        Update your profile information and change your password.
+      </p>
+      <ProfileForm name={session.user.name} bio={session.user.bio ?? ""} />
+      <PasswordForm />
+    </main>
+  );
+}
