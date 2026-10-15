@@ -129,3 +129,7 @@ short, it was used for:
 Where AI contributed directly to a piece of code, there is a comment saying
 so, for example in [frontend/app/api/types/index.ts](frontend/app/api/types/index.ts) and
 [frontend/app/root.tsx](frontend/app/root.tsx).
+
+## Deployment
+
+For more details on deploying the solution on a VM, see the [deployment documentation](/docs/deployment.md).
