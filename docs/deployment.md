@@ -53,12 +53,13 @@ nano .env # and change variables if needed
 
 ### Build the frontend
 
-Build the frontend and move the content to the correct folder:
+Build the frontend, remove the old version and move the new content:
 
 ```sh
 cd frontend
 pnpm build
-sudo mv build/client/ /var/www/html/project2
+sudo rm -rf /var/www/html/project2
+sudo cp -r build/client/ /var/www/html/project2
 ```
 
 > [!CAUTION]
