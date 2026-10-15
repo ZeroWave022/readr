@@ -79,18 +79,7 @@ pnpm build
 
 ### Prepare the database
 
-Set up the database as usual:
-
-```sh
-cd backend
-pnpm db:setup
-```
-
-> [!NOTE]
-> If you receive permission errors, add your user to the `postgres` group by running the following command:
-> `sudo usermod -aG postgres $USER`
-
-We also need the seed book data file.
+We need the seed book data file.
 For more details, please check the [backend README.md](./backend/README.md).
 
 Let's download the dataset, unzip and place it in the correct folder:
@@ -104,6 +93,17 @@ unzip comprehensive-literary-greats-dataset.zip
 mv books_1.Best_Books_Ever.csv ./backend/src/db/seed/book-data.csv
 rm comprehensive-literary-greats-dataset.zip
 ```
+
+Set up the database as usual:
+
+```sh
+cd backend
+pnpm db:setup
+```
+
+> [!NOTE]
+> If you receive permission errors, add your user to the `postgres` group by running the following command:
+> `sudo usermod -aG postgres $USER`
 
 ## Running the project
 
@@ -124,3 +124,43 @@ Afterwards, after changing the backend and building it, it's enough to restart i
 # This command can be done in any directory on the machine!
 pm2 restart backend
 ```
+
+## Our VM setup
+
+This is what is set up on our VM (`it2810-37.idi.ntnu.no`, Ubuntu 26.04).
+Apache was already installed and running.
+
+### Installed packages
+
+```sh
+# Node 24 from NodeSource
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo bash -
+sudo apt install -y nodejs
+
+# pnpm, installed globally
+sudo npm install -g pnpm@12
+
+# PostgreSQL 18
+sudo apt install -y postgresql
+```
+
+### Apache config for client-side routes
+
+React Router handles routes like `/project2/book/5` in the browser. Without
+this config, opening such a URL directly or reloading the page gives a 404,
+because Apache looks for a file with that path. `FallbackResource` makes
+Apache serve `index.html` instead, so the app can load and show the right page.
+It only applies to the `project2` folder.
+
+```sh
+sudo tee /etc/apache2/conf-available/project2.conf > /dev/null <<'CONF'
+<Directory /var/www/html/project2>
+    FallbackResource /project2/index.html
+</Directory>
+CONF
+sudo a2enconf project2
+sudo apache2ctl configtest   # should print "Syntax OK"
+sudo systemctl reload apache2
+```
+
+This was only done once, and should only need to be run once.
