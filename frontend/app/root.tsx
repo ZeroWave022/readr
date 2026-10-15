@@ -18,7 +18,9 @@ import { TooltipProvider } from "~/components/ui/Tooltip";
 
 // Created outside the component tree so the cache survives re-renders.
 const apolloClient = new ApolloClient({
-  link: new HttpLink({ uri: "http://localhost:3001/" }),
+  link: new HttpLink({
+    uri: (import.meta.env.VITE_API_URL as string) || "http://localhost:3001/",
+  }),
   cache: new InMemoryCache(),
 });
 
