@@ -21,6 +21,7 @@ import {
 import { Input } from "~/components/ui/Input";
 import { Spinner } from "~/components/ui/Spinner";
 import { toast } from "~/components/ui/Toast";
+import { SiGithub } from "@icons-pack/react-simple-icons";
 
 const formSchema = z.object({
   email: z.email("Enter a valid email address."),
@@ -149,6 +150,18 @@ export default function LoginPage() {
               </Button>
             )}
           </form.Subscribe>
+          <Button
+            onClick={() =>
+              void authClient.signIn.social({
+                provider: "github",
+                callbackURL: `${import.meta.env.VITE_APP_URL}/project2/`,
+              })
+            }
+            variant="outline"
+          >
+            <SiGithub className="mr-2 h-4 w-4" />
+            Log in with GitHub
+          </Button>
           <p className="text-muted-foreground">
             Don't have an account?{" "}
             <Link to="/signup" className="text-primary underline">
