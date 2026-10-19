@@ -21,7 +21,13 @@ import {
 import { Input } from "~/components/ui/Input";
 import { Spinner } from "~/components/ui/Spinner";
 import { toast } from "~/components/ui/Toast";
-import { SiGithub } from "@icons-pack/react-simple-icons";
+import { SiDiscord, SiGithub } from "@icons-pack/react-simple-icons";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "~/components/ui/collapsible";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 const formSchema = z.object({
   email: z.email("Enter a valid email address."),
@@ -35,6 +41,7 @@ export function meta() {
 export default function LoginPage() {
   const navigate = useNavigate();
   const [serverError, setServerError] = useState<string | null>(null);
+  const [collapsibleOpen, setCollapsibleOpen] = useState(false);
 
   const form = useForm({
     defaultValues: {
@@ -162,6 +169,37 @@ export default function LoginPage() {
             <SiGithub className="mr-2 h-4 w-4" />
             Log in with GitHub
           </Button>
+          <Collapsible
+            className="space-y-4"
+            onOpenChange={(value) => setCollapsibleOpen(value)}
+          >
+            <div className="flex justify-center items-center gap-4 font-semibold">
+              More options
+              <CollapsibleTrigger>
+                <Button variant="outline">
+                  {collapsibleOpen ? (
+                    <ChevronUp className="h-4 w-4" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4" />
+                  )}
+                </Button>
+              </CollapsibleTrigger>
+            </div>
+            <CollapsibleContent className="block">
+              <Button
+                onClick={() =>
+                  void authClient.signIn.social({
+                    provider: "discord",
+                    callbackURL: `${import.meta.env.VITE_APP_URL}/project2/`,
+                  })
+                }
+                variant="outline"
+              >
+                <SiDiscord className="mr-2 h-4 w-4" />
+                Log in with Discord
+              </Button>
+            </CollapsibleContent>
+          </Collapsible>
           <p className="text-muted-foreground">
             Don't have an account?{" "}
             <Link to="/signup" className="text-primary underline">
