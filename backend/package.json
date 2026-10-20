@@ -48,6 +48,7 @@
     "better-auth": "^1.7.7",
     "cors": "^2.8.6",
     "csv-parse": "^7.0.3",
+    "dataloader": "^2.2.3",
     "dotenv": "^18.0.5",
     "drizzle-orm": "1.0.0-rc.4",
     "express": "^5.2.1",
