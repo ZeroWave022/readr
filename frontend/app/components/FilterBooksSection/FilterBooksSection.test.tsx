@@ -4,18 +4,24 @@ import userEvent from "@testing-library/user-event";
 import { createRoutesStub, useSearchParams } from "react-router";
 import { FilterBooksSection } from "~/components/FilterBooksSection/FilterBooksSection";
 
-vi.mock("~/api/useGenres", () => ({
-  useGenres: () => ({
+vi.mock("~/api/useBookFilters", () => ({
+  useBookFilters: () => ({
     genres: ["Fantasy", "Romance", "Science Fiction"],
+    languages: ["English", "French", "Spanish"],
     loading: false,
     error: undefined,
   }),
 }));
 
-// Shows the current "genre" params so tests can assert what was written to the URL.
+// Shows the current filter params so tests can assert what was written to the URL.
 function SearchParamProbe() {
   const [searchParams] = useSearchParams();
-  return <p data-testid="genres">{searchParams.getAll("genre").join(",")}</p>;
+  return (
+    <>
+      <p data-testid="genres">{searchParams.getAll("genre").join(",")}</p>
+      <p data-testid="language">{searchParams.get("language")}</p>
+    </>
+  );
 }
 
 const Stub = createRoutesStub([
@@ -51,6 +57,24 @@ describe("FilterBooksSection", () => {
       expect(screen.getByTestId("genres")).toHaveTextContent(
         "Fantasy,Science Fiction",
       ),
+    );
+  });
+
+  it("shows the selected language from the URL", () => {
+    render(<Stub initialEntries={["/?language=French"]} />);
+
+    expect(screen.getByLabelText("Language")).toHaveValue("French");
+  });
+
+  it("sets the selected language in the URL", async () => {
+    const user = userEvent.setup();
+    render(<Stub initialEntries={["/"]} />);
+
+    await user.type(screen.getByLabelText("Language"), "Spa");
+    await user.click(await screen.findByRole("option", { name: "Spanish" }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId("language")).toHaveTextContent("Spanish"),
     );
   });
 });
