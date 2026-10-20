@@ -12,7 +12,7 @@ function BookCard({ book }: BookCardProps) {
   const [searchParams] = useSearchParams();
 
   return (
-    <Card className=" relative h-full bg-card p-0">
+    <Card className="group relative h-full bg-card p-0 transition-all duration-200 hover:shadow-xl">
       <FavoriteButton book={book} />
 
       <Link
@@ -23,9 +23,9 @@ function BookCard({ book }: BookCardProps) {
         className="flex h-full flex-col cursor-pointer p-6 rounded-xl"
         aria-label={`View details for ${book.title}`}
       >
-        
+        <figure className="transition-transform duration-200 group-hover:scale-[1.01]">
           <BookCover book={book} />
-        
+        </figure>
 
         <CardHeader className="mt-4">
           <CardTitle className="font-bold">{book.title}</CardTitle>
