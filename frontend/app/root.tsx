@@ -19,7 +19,7 @@ import { TooltipProvider } from "~/components/ui/Tooltip";
 // Created outside the component tree so the cache survives re-renders.
 const apolloClient = new ApolloClient({
   link: new HttpLink({
-    uri: "http://localhost:3001/",
+    uri: (import.meta.env.VITE_API_URL as string) || "http://localhost:3001/",
     credentials: "include",
   }),
   cache: new InMemoryCache(),
@@ -39,21 +39,24 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <link
           rel="apple-touch-icon"
           sizes="180x180"
-          href="/favicon/apple-touch-icon.png"
+          href={`${import.meta.env.BASE_URL}favicon/apple-touch-icon.png`}
         />
         <link
           rel="icon"
           type="image/png"
           sizes="32x32"
-          href="/favicon/favicon-32x32.png"
+          href={`${import.meta.env.BASE_URL}favicon/favicon-32x32.png`}
         />
         <link
           rel="icon"
           type="image/png"
           sizes="16x16"
-          href="/favicon/favicon-16x16.png"
+          href={`${import.meta.env.BASE_URL}favicon/favicon-16x16.png`}
         />
-        <link rel="manifest" href="/favicon/site.webmanifest" />
+        <link
+          rel="manifest"
+          href={`${import.meta.env.BASE_URL}favicon/site.webmanifest`}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" />
         <link
