@@ -16,6 +16,9 @@ type Book {
 }
 
 extend type Query {
+  book(id: Int!): Book
+  genres: [String!]!
+
   searchBooks(
     title: String
     series: String
@@ -23,10 +26,10 @@ extend type Query {
     language: String
     bookFormat: String
     publisher: String
+    genres: [String!]
     limit: Int = 12
     offset: Int = 0
   ): BookSearchResult!
-  book(id: Int!): Book
 }
 
 type BookSearchResult {
