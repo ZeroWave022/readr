@@ -18,6 +18,7 @@ type Book {
 extend type Query {
   book(id: Int!): Book
   genres: [String!]!
+  languages: [String!]!
 
   searchBooks(
     title: String
