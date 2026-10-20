@@ -51,7 +51,7 @@ describe("SearchBar", () => {
   });
 
   it("shows the number of active filters", () => {
-    render(<Stub initialEntries={["/?author=Abercrombie&subject=fantasy"]} />);
+    render(<Stub initialEntries={["/?language=eng&genre=Fantasy"]} />);
 
     expect(
       screen.getByRole("button", { name: "Filter books" }),
