@@ -13,6 +13,7 @@ function useBookSearchParams() {
     const genres = searchParams.getAll("genre");
     return {
       genres: genres.length > 0 ? genres : undefined,
+      language: searchParams.get("language") ?? undefined,
     };
   }, [searchParams]);
 

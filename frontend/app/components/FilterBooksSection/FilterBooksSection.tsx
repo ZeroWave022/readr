@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
-import { useGenres } from "~/api/useGenres";
+import { useBookFilters } from "~/api/useBookFilters";
 import {
   Combobox,
   ComboboxChip,
@@ -8,6 +8,7 @@ import {
   ComboboxChipsInput,
   ComboboxContent,
   ComboboxEmpty,
+  ComboboxInput,
   ComboboxItem,
   ComboboxList,
   ComboboxValue,
@@ -17,7 +18,7 @@ import {
 function FilterBooksSection() {
   const [, setSearchParams] = useSearchParams();
   const { filters } = useBookSearchParams();
-  const { genres } = useGenres();
+  const { genres, languages } = useBookFilters();
   const genresAnchor = useComboboxAnchor();
 
   return (
@@ -61,6 +62,42 @@ function FilterBooksSection() {
                 {(genre: string) => (
                   <ComboboxItem key={genre} value={genre}>
                     {genre}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        </li>
+        <li className="flex flex-col gap-2">
+          <label htmlFor="language" className="flex items-center gap-2">
+            Language
+          </label>
+          <Combobox
+            items={languages}
+            value={filters.language ?? null}
+            onValueChange={(language: string | null) => {
+              setSearchParams((searchParams) => {
+                if (language) {
+                  searchParams.set("language", language);
+                } else {
+                  searchParams.delete("language");
+                }
+                return searchParams;
+              });
+            }}
+          >
+            <ComboboxInput
+              id="language"
+              className="bg-white"
+              placeholder="Search languages..."
+              showClear
+            />
+            <ComboboxContent>
+              <ComboboxEmpty>No languages found.</ComboboxEmpty>
+              <ComboboxList>
+                {(language: string) => (
+                  <ComboboxItem key={language} value={language}>
+                    {language}
                   </ComboboxItem>
                 )}
               </ComboboxList>

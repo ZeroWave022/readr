@@ -1,6 +1,7 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import { toBook } from "~/api/toBook";
+import type { BookFilters } from "~/api/types";
 import type {
   SearchBooksQuery,
   SearchBooksQueryVariables,
@@ -15,12 +16,14 @@ const SEARCH_BOOKS: TypedDocumentNode<
   query SearchBooks(
     $title: String
     $genres: [String!]
+    $language: String
     $limit: Int
     $offset: Int
   ) {
     searchBooks(
       title: $title
       genres: $genres
+      language: $language
       limit: $limit
       offset: $offset
     ) {
@@ -38,12 +41,18 @@ const SEARCH_BOOKS: TypedDocumentNode<
 
 export const useSearchBooks = (
   title: string,
-  genres: string[],
+  filters: BookFilters,
   limit: number,
   offset: number,
 ) => {
   const { data, loading, error } = useQuery(SEARCH_BOOKS, {
-    variables: { title, genres, limit, offset },
+    variables: {
+      title,
+      genres: filters.genres,
+      language: filters.language,
+      limit,
+      offset,
+    },
   });
   return {
     books: data?.searchBooks.books.map(toBook) ?? [],

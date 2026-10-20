@@ -8,4 +8,5 @@ export interface Book {
 
 export interface BookFilters {
   genres?: string[];
+  language?: string;
 }

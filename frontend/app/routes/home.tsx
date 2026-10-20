@@ -16,7 +16,7 @@ export default function HomePage() {
 
   const { books, totalCount, loading, error } = useSearchBooks(
     query,
-    filters.genres ?? [],
+    filters,
     SEARCH_LIMIT,
     (page - 1) * SEARCH_LIMIT,
   );
