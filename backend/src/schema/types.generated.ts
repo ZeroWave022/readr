@@ -63,6 +63,7 @@ export type Query = {
   favoriteBooks: BookSearchResult;
   /** The logged-in user's most common genres among their favorite books. */
   favoriteGenres: Array<Scalars['String']['output']>;
+  genres: Array<Scalars['String']['output']>;
   searchBooks: BookSearchResult;
 };
 
@@ -86,6 +87,7 @@ export type QueryfavoriteGenresArgs = {
 export type QuerysearchBooksArgs = {
   author?: InputMaybe<Scalars['String']['input']>;
   bookFormat?: InputMaybe<Scalars['String']['input']>;
+  genres?: InputMaybe<Array<Scalars['String']['input']>>;
   language?: InputMaybe<Scalars['String']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
@@ -219,6 +221,7 @@ export type QueryResolvers<ContextType = ApolloContext, ParentType extends Resol
   favoriteBookIds?: Resolver<Array<ResolversTypes['Int']>, ParentType, ContextType>;
   favoriteBooks?: Resolver<ResolversTypes['BookSearchResult'], ParentType, ContextType, RequireFields<QueryfavoriteBooksArgs, 'limit' | 'offset'>>;
   favoriteGenres?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType, RequireFields<QueryfavoriteGenresArgs, 'limit'>>;
+  genres?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
   searchBooks?: Resolver<ResolversTypes['BookSearchResult'], ParentType, ContextType, RequireFields<QuerysearchBooksArgs, 'limit' | 'offset'>>;
 };
 

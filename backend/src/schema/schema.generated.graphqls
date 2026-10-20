@@ -38,5 +38,6 @@ type Query {
 
   """The logged-in user's most common genres among their favorite books."""
   favoriteGenres(limit: Int = 3): [String!]!
-  searchBooks(author: String, bookFormat: String, language: String, limit: Int = 12, offset: Int = 0, publisher: String, series: String, title: String): BookSearchResult!
+  genres: [String!]!
+  searchBooks(author: String, bookFormat: String, genres: [String!], language: String, limit: Int = 12, offset: Int = 0, publisher: String, series: String, title: String): BookSearchResult!
 }
