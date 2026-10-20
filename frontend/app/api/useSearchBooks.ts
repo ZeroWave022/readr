@@ -12,8 +12,18 @@ const SEARCH_BOOKS: TypedDocumentNode<
   SearchBooksQuery,
   SearchBooksQueryVariables
 > = gql`
-  query SearchBooks($title: String, $limit: Int, $offset: Int) {
-    searchBooks(title: $title, limit: $limit, offset: $offset) {
+  query SearchBooks(
+    $title: String
+    $genres: [String!]
+    $limit: Int
+    $offset: Int
+  ) {
+    searchBooks(
+      title: $title
+      genres: $genres
+      limit: $limit
+      offset: $offset
+    ) {
       totalCount
       books {
         id
@@ -28,11 +38,12 @@ const SEARCH_BOOKS: TypedDocumentNode<
 
 export const useSearchBooks = (
   title: string,
+  genres: string[],
   limit: number,
   offset: number,
 ) => {
   const { data, loading, error } = useQuery(SEARCH_BOOKS, {
-    variables: { title, limit, offset },
+    variables: { title, genres, limit, offset },
   });
   return {
     books: data?.searchBooks.books.map(toBook) ?? [],

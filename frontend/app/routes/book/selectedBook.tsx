@@ -8,12 +8,13 @@ import { useBookSearchParams } from "~/api/useBookSearchParams";
 
 export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
-  const { rawQuery, page } = useBookSearchParams();
+  const { query, page, filters } = useBookSearchParams();
 
   const { book, loading, error, description } = useBook(params.bookId);
 
   const { books } = useSearchBooks(
-    rawQuery,
+    query,
+    filters.genres ?? [],
     SEARCH_LIMIT,
     (page - 1) * SEARCH_LIMIT,
   );

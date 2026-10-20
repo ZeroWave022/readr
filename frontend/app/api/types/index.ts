@@ -7,10 +7,5 @@ export interface Book {
 }
 
 export interface BookFilters {
-  author?: string;
-  subject?: string;
-  place?: string;
-  person?: string;
-  language?: string;
-  publisher?: string;
+  genres?: string[];
 }

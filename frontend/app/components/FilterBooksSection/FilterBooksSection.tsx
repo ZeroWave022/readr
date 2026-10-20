@@ -1,125 +1,71 @@
-import type { BookFilters } from "~/api/types";
-import { languageCodes } from "~/api/languageCodes";
-import { CircleQuestionMark } from "~/components/icons/CircleQuestionMark";
 import { useSearchParams } from "react-router";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
-import { useDebounce } from "~/api/useDebounce";
-import { useEffect, useRef, useState } from "react";
-
-const FILTER_INPUTS: {
-  name: keyof BookFilters;
-  placeholder: string;
-  ariaLabel: string;
-}[] = [
-  {
-    name: "author",
-    placeholder: "Search book authors...",
-    ariaLabel: "Search for book author",
-  },
-  {
-    name: "subject",
-    placeholder: "Search book subjects...",
-    ariaLabel: "Search for book subject",
-  },
-  {
-    name: "place",
-    placeholder: "Search places... (e.g., New York, London)",
-    ariaLabel: "Search for place",
-  },
-  {
-    name: "person",
-    placeholder: "Search for people...",
-    ariaLabel: "Search for person",
-  },
-  {
-    name: "publisher",
-    placeholder: "Search for publishers...",
-    ariaLabel: "Search for publisher",
-  },
-];
+import { useGenres } from "~/api/useGenres";
+import {
+  Combobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxValue,
+  useComboboxAnchor,
+} from "~/components/ui/Combobox";
 
 function FilterBooksSection() {
   const [, setSearchParams] = useSearchParams();
-  const { filters: rawFilters } = useBookSearchParams();
-
-  const [filters, setFilters] = useState(rawFilters);
-  const newFiltersFromInputRef = useRef(false);
-
-  const debouncedFilters = useDebounce(filters, 500);
-
-  useEffect(() => {
-    // If the filters are not changed using the input, e.g. browser navigation,
-    // we want to use those filters immediately.
-    if (!newFiltersFromInputRef.current) {
-      setFilters(rawFilters);
-      return;
-    }
-
-    setSearchParams((searchParams) => {
-      Object.entries(debouncedFilters).forEach(([key, value]) => {
-        if (value && value.length > 0) {
-          searchParams.set(key, value);
-        } else {
-          searchParams.delete(key);
-        }
-      });
-      return searchParams;
-    });
-
-    newFiltersFromInputRef.current = false;
-  }, [debouncedFilters, rawFilters, setSearchParams]);
+  const { filters } = useBookSearchParams();
+  const { genres } = useGenres();
+  const genresAnchor = useComboboxAnchor();
 
   return (
     <section className="flex flex-col items-center mb-8">
       <h2 className="my-4 text-2xl font-bold">Filter Books</h2>
-      <ul className="grid grid-cols-2 gap-4 max-[900px]:grid-cols-1">
-        {FILTER_INPUTS.map((input) => (
-          <li key={input.name} className="flex flex-col gap-2">
-            <label htmlFor={input.name} className="flex items-center gap-2">
-              {input.name.charAt(0).toUpperCase() + input.name.slice(1)}
-            </label>
-            <input
-              type="text"
-              className="bg-white rounded-md border p-2 text-base h-full hover:border-primary"
-              name={input.name}
-              aria-label={input.ariaLabel}
-              placeholder={input.placeholder}
-              value={filters[input.name] ?? ""}
-              onChange={(e) => {
-                newFiltersFromInputRef.current = true;
-                setFilters({ ...filters, [input.name]: e.target.value });
-              }}
-            />
-          </li>
-        ))}
+      <ul className="grid w-full max-w-3xl grid-cols-2 gap-4 px-4 max-[900px]:grid-cols-1">
         <li className="flex flex-col gap-2">
-          <label htmlFor="language" className="flex items-center gap-2">
-            Language
-            <span
-              className="flex items-center"
-              title="Only show books that have an edition in the selected language"
-              role="tooltip"
-            >
-              <CircleQuestionMark />
-            </span>
+          <label htmlFor="genres" className="flex items-center gap-2">
+            Genres
           </label>
-          <select
-            className="bg-white rounded-md border p-2 text-base h-full hover:border-primary"
-            name="language"
-            aria-label="Search for language"
-            value={filters.language ?? ""}
-            onChange={(e) => {
-              newFiltersFromInputRef.current = true;
-              setFilters({ ...filters, language: e.target.value });
+          <Combobox
+            multiple
+            items={genres}
+            value={filters.genres ?? []}
+            onValueChange={(selected) => {
+              setSearchParams((searchParams) => {
+                searchParams.delete("genre");
+                selected.forEach((genre) =>
+                  searchParams.append("genre", genre),
+                );
+                return searchParams;
+              });
             }}
           >
-            <option value="">Select a language</option>
-            {languageCodes.map((lang) => (
-              <option key={lang.code} value={lang.code}>
-                {lang.name}
-              </option>
-            ))}
-          </select>
+            <ComboboxChips ref={genresAnchor} className="bg-white">
+              <ComboboxValue>
+                {(filters.genres ?? []).map((genre) => (
+                  <ComboboxChip key={genre}>{genre}</ComboboxChip>
+                ))}
+              </ComboboxValue>
+              <ComboboxChipsInput
+                id="genres"
+                placeholder={
+                  filters.genres?.length ? undefined : "Search genres..."
+                }
+              />
+            </ComboboxChips>
+            <ComboboxContent anchor={genresAnchor}>
+              <ComboboxEmpty>No genres found.</ComboboxEmpty>
+              <ComboboxList>
+                {(genre: string) => (
+                  <ComboboxItem key={genre} value={genre}>
+                    {genre}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
         </li>
       </ul>
     </section>
