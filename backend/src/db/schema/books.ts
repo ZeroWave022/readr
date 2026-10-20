@@ -24,7 +24,7 @@ const books = pgTable("books", {
 
 const bookGenres = pgTable("book_genres", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  genre: text("genre").notNull(),
+  genre: text("genre").unique().notNull(),
 });
 
 const bookToGenres = pgTable(
