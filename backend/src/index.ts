@@ -6,6 +6,8 @@ import cors from "cors";
 import { expressMiddleware } from "@as-integrations/express5";
 import { typeDefs } from "~/schema/typeDefs.generated";
 import { resolvers } from "~/schema/resolvers.generated";
+import { toNodeHandler } from "better-auth/node";
+import { auth } from "~/auth";
 
 type ApolloContext = {
   token?: string;
@@ -28,6 +30,16 @@ const server = new ApolloServer<ApolloContext>({
 });
 
 await server.start();
+
+app.all(
+  "/api/auth/{*any}",
+  cors<cors.CorsRequest>({
+    origin: process.env.FRONTEND_URL ?? "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+  }),
+  toNodeHandler(auth),
+);
 
 app.use(
   "/",

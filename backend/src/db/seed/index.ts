@@ -3,7 +3,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "csv-parse";
 import { db } from "~/db";
-import { books, type InsertBook } from "~/db/schema";
+import { books, type InsertBook } from "~/db/schema/books";
 
 type BookRow = {
   bookId: string;
