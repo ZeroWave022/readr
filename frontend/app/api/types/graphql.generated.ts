@@ -45,6 +45,8 @@ export type SearchBooksQueryVariables = Exact<{
   title?: string | null | undefined;
   genres?: Array<string> | string | null | undefined;
   language?: string | null | undefined;
+  minPages?: number | null | undefined;
+  maxPages?: number | null | undefined;
   limit?: number | null | undefined;
   offset?: number | null | undefined;
 }>;

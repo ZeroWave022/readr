@@ -17,6 +17,8 @@ const SEARCH_BOOKS: TypedDocumentNode<
     $title: String
     $genres: [String!]
     $language: String
+    $minPages: Int
+    $maxPages: Int
     $limit: Int
     $offset: Int
   ) {
@@ -24,6 +26,8 @@ const SEARCH_BOOKS: TypedDocumentNode<
       title: $title
       genres: $genres
       language: $language
+      minPages: $minPages
+      maxPages: $maxPages
       limit: $limit
       offset: $offset
     ) {
@@ -50,6 +54,8 @@ export const useSearchBooks = (
       title,
       genres: filters.genres,
       language: filters.language,
+      minPages: filters.pages?.min,
+      maxPages: filters.pages?.max,
       limit,
       offset,
     },

@@ -9,4 +9,5 @@ export interface Book {
 export interface BookFilters {
   genres?: string[];
   language?: string;
+  pages?: { min?: number; max?: number };
 }

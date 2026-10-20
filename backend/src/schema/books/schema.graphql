@@ -28,6 +28,8 @@ extend type Query {
     bookFormat: String
     publisher: String
     genres: [String!]
+    minPages: Int
+    maxPages: Int
     limit: Int = 12
     offset: Int = 0
   ): BookSearchResult!

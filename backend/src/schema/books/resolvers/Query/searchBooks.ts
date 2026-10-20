@@ -1,4 +1,14 @@
-import { and, asc, eq, exists, ilike, or, type SQL } from "drizzle-orm";
+import {
+  and,
+  asc,
+  eq,
+  exists,
+  gte,
+  ilike,
+  lte,
+  or,
+  type SQL,
+} from "drizzle-orm";
 import { db } from "~/db";
 import { bookGenres, books, bookToGenres } from "~/db/schema";
 import type { QueryResolvers } from "~/schema/types.generated";
@@ -18,6 +28,8 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
     conditions.push(ilike(books.bookFormat, `%${args.bookFormat}%`));
   if (args.publisher)
     conditions.push(ilike(books.publisher, `%${args.publisher}%`));
+  if (args.minPages != null) conditions.push(gte(books.pages, args.minPages));
+  if (args.maxPages != null) conditions.push(lte(books.pages, args.maxPages));
 
   const genreConditions: SQL[] = [];
 

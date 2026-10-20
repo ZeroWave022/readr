@@ -14,6 +14,7 @@ import {
   ComboboxValue,
   useComboboxAnchor,
 } from "~/components/ui/Combobox";
+import { PagesFilter } from "~/components/PagesFilter/PagesFilter";
 
 function FilterBooksSection() {
   const [, setSearchParams] = useSearchParams();
@@ -103,6 +104,9 @@ function FilterBooksSection() {
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
+        </li>
+        <li>
+          <PagesFilter />
         </li>
       </ul>
     </section>
