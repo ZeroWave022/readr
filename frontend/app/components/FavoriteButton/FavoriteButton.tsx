@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Button } from "~/components/ui/Button";
 import { CheckIcon } from "~/components/icons/CheckIcon";
 import type { Book } from "~/api/types";
 
@@ -27,21 +28,25 @@ function FavoriteButton({ book }: FavoriteButtonProps) {
     setFavorites(savedFavorites);
   };
 
+  const isFavorite = favorites.includes(book.id);
+
   return (
-    <button
+    <Button
       type="button"
-      className={`absolute right-2 top-2 flex items-center justify-center h-8 w-8 cursor-pointer text-2xl rounded-md border ${favorites.includes(book.id) ? "border-primary text-primary" : ""}`}
+      variant="outline"
+      size="icon"
+      className={`absolute right-2 top-2 bg-favorite-button text-xl ${isFavorite ? "border-primary text-primary" : ""}`}
       onClick={saveFavorite}
       aria-label={
         // Toggle the accessibility label based on the current state for screen readers
-        favorites.includes(book.id)
+        isFavorite
           ? `Remove ${book.title} from favorites`
           : `Add ${book.title} to favorites`
       }
-      aria-pressed={favorites.includes(book.id)}
+      aria-pressed={isFavorite}
     >
-      {favorites.includes(book.id) ? <CheckIcon /> : "+"}
-    </button>
+      {isFavorite ? <CheckIcon /> : "+"}
+    </Button>
   );
 }
 
