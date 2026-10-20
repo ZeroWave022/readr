@@ -1,5 +1,6 @@
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
+import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
 import type { Book } from "~/api/types";
 import { Link, useSearchParams } from "react-router";
 
@@ -11,7 +12,7 @@ function BookCard({ book }: BookCardProps) {
   const [searchParams] = useSearchParams();
 
   return (
-    <article className="relative flex flex-col h-full box-border bg-card rounded-md border-2 border-transparent hover:border-border">
+    <Card className=" relative h-full bg-card p-0">
       <FavoriteButton book={book} />
 
       <Link
@@ -19,19 +20,23 @@ function BookCard({ book }: BookCardProps) {
           pathname: `/book/${book.id}`,
           search: searchParams.toString(),
         }}
-        className="flex flex-1 flex-col h-full w-full cursor-pointer box-border rounded-md p-6"
-
+        className="flex h-full flex-col cursor-pointer p-6 rounded-xl"
         aria-label={`View details for ${book.title}`}
       >
-        <BookCover book={book} />
+        
+          <BookCover book={book} />
+        
 
-        <section className="mt-4 text-[0.9rem]">
-          <h3 className="mb-2 text-base">{book.title}</h3>
+        <CardHeader className="mt-4">
+          <CardTitle className="font-bold">{book.title}</CardTitle>
+        </CardHeader>
+
+        <CardContent className="mt-2">
           <p>{book.author.join(", ")}</p>
           <p>{book.publishedYear ?? "Unknown"}</p>
-        </section>
+        </CardContent>
       </Link>
-    </article>
+    </Card>
   );
 }
 
