@@ -10,9 +10,6 @@ Repository for team IT2810-H26-T37 in IT2810-H26.
 
 Visit our project here: [Readr](http://it2810-37.idi.ntnu.no/project2/)
 
-> [!NOTE]
-> The project is not deployed yet.
-
 ## Getting started
 
 In order to get started with the project, check the [README.md for the frontend](./frontend/README.md) and the [README.md for the backend](./backend/README.md).
@@ -129,3 +126,7 @@ short, it was used for:
 Where AI contributed directly to a piece of code, there is a comment saying
 so, for example in [frontend/app/api/types/index.ts](frontend/app/api/types/index.ts) and
 [frontend/app/root.tsx](frontend/app/root.tsx).
+
+## Deployment
+
+For more details on deploying the solution on a VM, see the [deployment documentation](/docs/deployment.md).
