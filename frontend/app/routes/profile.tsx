@@ -45,6 +45,10 @@ export default function ProfilePage() {
     return <Navigate to="/login" replace />;
   }
 
+  if (books.length === 0 && !loading && page > 1) {
+    return <Navigate to="/profile" replace />;
+  }
+
   const { user } = session;
 
   const nameParts = user.name.split(" ");
