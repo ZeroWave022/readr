@@ -35,7 +35,7 @@ function FavoriteButton({ book }: FavoriteButtonProps) {
       type="button"
       variant="outline"
       size="icon"
-      className={`absolute right-2 top-2 bg-favorite-button text-xl ${isFavorite ? "border-primary text-primary" : ""}`}
+      className={`absolute right-2 top-2 z-10 bg-favorite-button text-xl ${isFavorite ? "border-primary text-primary" : ""}`}
       onClick={saveFavorite}
       aria-label={
         // Toggle the accessibility label based on the current state for screen readers
