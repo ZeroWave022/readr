@@ -57,7 +57,7 @@ export default function ProfilePage() {
 
   return (
     <main className="mx-auto grid w-full max-w-300 items-start gap-6 px-10 py-10 md:grid-cols-3">
-      <Card>
+      <Card className="md:mt-10">
         <CardHeader className="justify-items-center text-center">
           <Avatar className="size-24">
             <AvatarFallback className="text-3xl">{initialsText}</AvatarFallback>
@@ -110,9 +110,9 @@ export default function ProfilePage() {
 
       <section
         aria-labelledby="favorite-books-heading"
-        className="flex flex-col gap-4 md:col-span-2"
+        className="flex flex-col md:col-span-2"
       >
-        <h2 id="favorite-books-heading" className="text-xl font-medium">
+        <h2 id="favorite-books-heading" className="text-xl font-medium h-10">
           Favorite books
         </h2>
         {loading ? (
