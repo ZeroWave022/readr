@@ -3,6 +3,7 @@ import { languageCodes } from "~/api/languageCodes";
 import { CircleQuestionMark } from "~/components/icons/CircleQuestionMark";
 import { Input } from "~/components/ui/Input";
 import { Label } from "~/components/ui/Label";
+import { Button } from "~/components/ui/Button";
 import {
   Select,
   SelectContent,
@@ -52,6 +53,8 @@ const FILTER_INPUTS: {
   },
 ];
 
+const FILTER_KEYS = [...FILTER_INPUTS.map((input) => input.name), "language"];
+
 const LANGUAGE_ITEMS = [
   {
     value: "none",
@@ -94,9 +97,37 @@ function FilterBooksSection() {
     newFiltersFromInputRef.current = false;
   }, [debouncedFilters, rawFilters, setSearchParams]);
 
+  const hasActiveFilters = Object.values(rawFilters).some(Boolean);
+
+  const clearFilters = () => {
+    // Cancel any filter change that are currently being typed but not yet debounced
+    newFiltersFromInputRef.current = false;
+
+    setSearchParams((searchParams) => {
+      FILTER_KEYS.forEach((key) => searchParams.delete(key));
+
+      // Reset the page to 1 when clearing filters. A missing "page" means page 1
+      searchParams.delete("page");
+
+      return searchParams;
+    });
+  };
+
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="text-lg font-bold">Filter Books</h2>
+      <header className="flex items-center justify-between">
+        <h2 className="text-lg font-bold">Filter Books</h2>
+        <Button
+          type="button"
+          variant="link"
+          onClick={clearFilters}
+          disabled={!hasActiveFilters}
+          className="text-foreground hover:text-foreground/85"
+        >
+          Reset
+        </Button>
+      </header>
+
       <ul className="flex flex-col gap-4">
         {FILTER_INPUTS.map((input) => (
           <li key={input.name} className="flex flex-col gap-2">
