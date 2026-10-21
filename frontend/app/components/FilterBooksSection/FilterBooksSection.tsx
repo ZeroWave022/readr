@@ -119,21 +119,19 @@ function FilterBooksSection() {
         ))}
 
         <li className="flex flex-col gap-2">
-          <fieldset className="flex items-center gap-2">
+          <span className="flex items-center gap-2">
             <Label htmlFor="language">Language</Label>
             <Tooltip>
               <TooltipTrigger
                 render={<button type="button" aria-label="More information" />}
               >
-                <CircleQuestionMark />
+                <CircleQuestionMark aria-hidden="true" />
               </TooltipTrigger>
               <TooltipContent>
-                <p>
-                  Only show books that have an edition in the selected language
-                </p>
+                Only show books that have an edition in the selected language
               </TooltipContent>
             </Tooltip>
-          </fieldset>
+          </span>
 
           <Select
             items={LANGUAGE_ITEMS}
