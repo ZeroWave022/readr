@@ -19,7 +19,7 @@ import { PagesFilter } from "~/components/PagesFilter/PagesFilter";
 function FilterBooksSection() {
   const [, setSearchParams] = useSearchParams();
   const { filters } = useBookSearchParams();
-  const { genres, languages } = useBookFilters();
+  const { genres, languages, bookFormats } = useBookFilters();
   const genresAnchor = useComboboxAnchor();
 
   return (
@@ -99,6 +99,42 @@ function FilterBooksSection() {
                 {(language: string) => (
                   <ComboboxItem key={language} value={language}>
                     {language}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        </li>
+        <li className="flex flex-col gap-2">
+          <label htmlFor="bookFormat" className="flex items-center gap-2">
+            Book format
+          </label>
+          <Combobox
+            items={bookFormats}
+            value={filters.bookFormat ?? null}
+            onValueChange={(bookFormat: string | null) => {
+              setSearchParams((searchParams) => {
+                if (bookFormat) {
+                  searchParams.set("bookFormat", bookFormat);
+                } else {
+                  searchParams.delete("bookFormat");
+                }
+                return searchParams;
+              });
+            }}
+          >
+            <ComboboxInput
+              id="bookFormat"
+              className="bg-white"
+              placeholder="Search book formats..."
+              showClear
+            />
+            <ComboboxContent>
+              <ComboboxEmpty>No book formats found.</ComboboxEmpty>
+              <ComboboxList>
+                {(bookFormat: string) => (
+                  <ComboboxItem key={bookFormat} value={bookFormat}>
+                    {bookFormat}
                   </ComboboxItem>
                 )}
               </ComboboxList>

@@ -12,7 +12,7 @@ export type BookQuery = { book: { __typename: 'Book', id: number, title: string,
 export type BookFiltersQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type BookFiltersQuery = { genres: Array<string>, languages: Array<string> };
+export type BookFiltersQuery = { genres: Array<string>, languages: Array<string>, bookFormats: Array<string> };
 
 export type FavoriteBooksQueryVariables = Exact<{
   limit?: number | null | undefined;
@@ -45,6 +45,7 @@ export type SearchBooksQueryVariables = Exact<{
   title?: string | null | undefined;
   genres?: Array<string> | string | null | undefined;
   language?: string | null | undefined;
+  bookFormat?: string | null | undefined;
   minPages?: number | null | undefined;
   maxPages?: number | null | undefined;
   limit?: number | null | undefined;

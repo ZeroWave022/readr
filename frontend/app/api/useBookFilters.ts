@@ -12,6 +12,7 @@ const BOOK_FILTERS: TypedDocumentNode<
   query BookFilters {
     genres
     languages
+    bookFormats
   }
 `;
 
@@ -20,6 +21,7 @@ export const useBookFilters = () => {
   return {
     genres: data?.genres ?? [],
     languages: data?.languages ?? [],
+    bookFormats: data?.bookFormats ?? [],
     loading,
     error,
   };

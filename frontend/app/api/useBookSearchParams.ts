@@ -21,6 +21,7 @@ function useBookSearchParams() {
     return {
       genres: genres.length > 0 ? genres : undefined,
       language: searchParams.get("language") ?? undefined,
+      bookFormat: searchParams.get("bookFormat") ?? undefined,
       pages:
         minPages === undefined && maxPages === undefined
           ? undefined

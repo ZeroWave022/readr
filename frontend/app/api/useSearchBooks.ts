@@ -17,6 +17,7 @@ const SEARCH_BOOKS: TypedDocumentNode<
     $title: String
     $genres: [String!]
     $language: String
+    $bookFormat: String
     $minPages: Int
     $maxPages: Int
     $limit: Int
@@ -26,6 +27,7 @@ const SEARCH_BOOKS: TypedDocumentNode<
       title: $title
       genres: $genres
       language: $language
+      bookFormat: $bookFormat
       minPages: $minPages
       maxPages: $maxPages
       limit: $limit
@@ -54,6 +56,7 @@ export const useSearchBooks = (
       title,
       genres: filters.genres,
       language: filters.language,
+      bookFormat: filters.bookFormat,
       minPages: filters.pages?.min,
       maxPages: filters.pages?.max,
       limit,
