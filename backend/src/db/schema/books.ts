@@ -14,7 +14,7 @@ const books = pgTable("books", {
   author: text("author").notNull(),
   description: text("description"),
   language: text("language"),
-  bookFormat: text("book_format").notNull(),
+  bookFormat: text("book_format"),
   edition: text("edition"),
   pages: integer("pages").notNull(),
   publisher: text("publisher"),

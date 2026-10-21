@@ -21,7 +21,7 @@ type BookRow = {
   isbn: string;
   genres: string;
   characters: string[];
-  bookFormat: string;
+  bookFormat: string | null;
   edition: string | null;
   pages: number | string;
   publisher: string | null;
@@ -100,16 +100,16 @@ for await (const book of parser as AsyncIterable<BookRow>) {
   booksToInsert.push({
     isbn: book.isbn,
     title: book.title,
-    series: book.series || null,
+    series: book.series?.trim() || null,
     author: book.author,
-    description: book.description || null,
-    language: book.language || null,
-    bookFormat: book.bookFormat,
-    edition: book.edition || null,
+    description: book.description?.trim() || null,
+    language: book.language?.trim() || null,
+    bookFormat: book.bookFormat?.trim() || null,
+    edition: book.edition?.trim() || null,
     pages: book.pages,
-    publisher: book.publisher || null,
-    publishDate: book.publishDate || null,
-    coverImgUrl: book.coverImg || null,
+    publisher: book.publisher?.trim() || null,
+    publishDate: book.publishDate?.trim() || null,
+    coverImgUrl: book.coverImg?.trim() || null,
   });
 
   if (book.genres == "[]") {
