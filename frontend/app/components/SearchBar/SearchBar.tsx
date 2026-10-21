@@ -1,13 +1,26 @@
 import { useEffect, useRef, useState } from "react";
 import { FilterIcon } from "~/components/icons/FilterIcon";
+import { SearchIcon } from "~/components/icons/SearchIcon";
 import { FilterBooksSection } from "~/components/FilterBooksSection/FilterBooksSection";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "~/components/ui/InputGroup";
+import { Button } from "~/components/ui/Button";
+import { Badge } from "~/components/ui/Badge";
 import { useSearchParams } from "react-router";
 import { useDebounce } from "~/api/useDebounce";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
 
 const SEARCH_DEBOUNCE_MS = 500;
 
-function SearchBar() {
+interface SearchBarProps {
+  resultCount?: number;
+}
+
+function SearchBar({ resultCount }: SearchBarProps) {
   const { rawQuery: query, filters } = useBookSearchParams();
   const [, setSearchParams] = useSearchParams();
 
@@ -47,35 +60,51 @@ function SearchBar() {
 
   return (
     <>
-      <section className="flex items-center justify-center gap-4 mx-auto mt-20 w-full max-[600px]:mx-10 max-[600px]:mt-10 max-[600px]:w-[calc(100%-80px)]">
-        <input
-          type="search"
-          name="search"
-          aria-label="Search for books"
-          className="bg-white h-12 w-125 px-4 rounded-md border text-base hover:border-primary"
-          placeholder="Search books..."
-          value={inputField}
-          onChange={(e) => {
-            newQueryFromInputRef.current = true;
-            setInputField(e.target.value);
-          }}
-        />
-        <button
+      <section className="flex items-center justify-center gap-4 mx-auto mt-20 w-full max-[1000px]:mx-10 max-[600px]:mt-10 max-[1000px]:w-[calc(100%-80px)]">
+        <InputGroup className="h-10 max-w-150 bg-card">
+          <InputGroupAddon align="inline-start">
+            <SearchIcon />
+          </InputGroupAddon>
+
+          <InputGroupInput
+            type="search"
+            name="search"
+            aria-label="Search for books"
+            placeholder="Search books..."
+            value={inputField}
+            onChange={(e) => {
+              newQueryFromInputRef.current = true;
+              setInputField(e.target.value);
+            }}
+          />
+
+          {resultCount !== undefined && (
+            <InputGroupAddon align="inline-end">
+              <InputGroupText aria-live="polite">
+                {resultCount} {resultCount === 1 ? "result" : "results"}
+              </InputGroupText>
+            </InputGroupAddon>
+          )}
+        </InputGroup>
+
+        <Button
           type="button"
+          variant="outline"
+          size="icon-xl"
+          className="relative bg-card"
           onClick={() => setFiltersOpen(!filtersOpen)}
-          className="bg-white relative h-12 px-4 cursor-pointer rounded-md border text-base hover:border-primary"
           aria-label="Filter books"
         >
           <FilterIcon />
           {filtersCount > 0 && (
-            <span
-              className="absolute bottom-0 right-0 flex items-center justify-center min-h-8 min-w-8 translate-x-1/2 translate-y-1/2 rounded-full bg-primary text-primary-foreground"
+            <Badge
+              className="absolute -right-2 -bottom-2 rounded-full"
               aria-label={filtersDescription}
             >
               {filtersCount}
-            </span>
+            </Badge>
           )}
-        </button>
+        </Button>
       </section>
       {filtersOpen && <FilterBooksSection />}
     </>
