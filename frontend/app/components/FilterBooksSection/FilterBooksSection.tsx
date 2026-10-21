@@ -1,6 +1,20 @@
 import type { BookFilters } from "~/api/types";
 import { languageCodes } from "~/api/languageCodes";
 import { CircleQuestionMark } from "~/components/icons/CircleQuestionMark";
+import { Input } from "~/components/ui/Input";
+import { Label } from "~/components/ui/Label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "~/components/ui/Tooltip";
 import { useSearchParams } from "react-router";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
 import { useDebounce } from "~/api/useDebounce";
@@ -38,6 +52,17 @@ const FILTER_INPUTS: {
   },
 ];
 
+const LANGUAGE_ITEMS = [
+  {
+    value: "none",
+    label: "Select a language",
+  },
+  ...languageCodes.map((lang) => ({
+    value: lang.code,
+    label: lang.name,
+  })),
+];
+
 function FilterBooksSection() {
   const [, setSearchParams] = useSearchParams();
   const { filters: rawFilters } = useBookSearchParams();
@@ -70,17 +95,17 @@ function FilterBooksSection() {
   }, [debouncedFilters, rawFilters, setSearchParams]);
 
   return (
-    <section className="flex flex-col items-center mb-8">
-      <h2 className="my-4 text-2xl font-bold">Filter Books</h2>
-      <ul className="grid grid-cols-2 gap-4 max-[900px]:grid-cols-1">
+    <section className="flex flex-col gap-4">
+      <h2 className="text-lg font-bold">Filter Books</h2>
+      <ul className="flex flex-col gap-4">
         {FILTER_INPUTS.map((input) => (
           <li key={input.name} className="flex flex-col gap-2">
-            <label htmlFor={input.name} className="flex items-center gap-2">
+            <Label htmlFor={input.name}>
               {input.name.charAt(0).toUpperCase() + input.name.slice(1)}
-            </label>
-            <input
+            </Label>
+            <Input
+              id={input.name}
               type="text"
-              className="bg-white rounded-md border p-2 text-base h-full hover:border-primary"
               name={input.name}
               aria-label={input.ariaLabel}
               placeholder={input.placeholder}
@@ -92,34 +117,52 @@ function FilterBooksSection() {
             />
           </li>
         ))}
+
         <li className="flex flex-col gap-2">
-          <label htmlFor="language" className="flex items-center gap-2">
-            Language
-            <span
-              className="flex items-center"
-              title="Only show books that have an edition in the selected language"
-              role="tooltip"
-            >
-              <CircleQuestionMark />
-            </span>
-          </label>
-          <select
-            className="bg-white rounded-md border p-2 text-base h-full hover:border-primary"
-            name="language"
-            aria-label="Search for language"
-            value={filters.language ?? ""}
-            onChange={(e) => {
+          <fieldset className="flex items-center gap-2">
+            <Label htmlFor="language">Language</Label>
+            <Tooltip>
+              <TooltipTrigger
+                render={<button type="button" aria-label="More information" />}
+              >
+                <CircleQuestionMark />
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>
+                  Only show books that have an edition in the selected language
+                </p>
+              </TooltipContent>
+            </Tooltip>
+          </fieldset>
+
+          <Select
+            items={LANGUAGE_ITEMS}
+            value={
+              filters.language === "" ? "none" : (filters.language ?? "none")
+            }
+            onValueChange={(value) => {
               newFiltersFromInputRef.current = true;
-              setFilters({ ...filters, language: e.target.value });
+              setFilters({
+                ...filters,
+                language: value === "none" ? undefined : (value ?? undefined),
+              });
             }}
           >
-            <option value="">Select a language</option>
-            {languageCodes.map((lang) => (
-              <option key={lang.code} value={lang.code}>
-                {lang.name}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger
+              id="language"
+              aria-label="Search for language"
+              className="w-full"
+            >
+              <SelectValue placeholder="Select a language" />
+            </SelectTrigger>
+            <SelectContent>
+              {LANGUAGE_ITEMS.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </li>
       </ul>
     </section>

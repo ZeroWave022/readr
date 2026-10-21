@@ -10,6 +10,11 @@ import {
 } from "~/components/ui/InputGroup";
 import { Button } from "~/components/ui/Button";
 import { Badge } from "~/components/ui/Badge";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "~/components/ui/Popover";
 import { useSearchParams } from "react-router";
 import { useDebounce } from "~/api/useDebounce";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
@@ -51,7 +56,6 @@ function SearchBar({ resultCount }: SearchBarProps) {
     newQueryFromInputRef.current = false;
   }, [debouncedQuery, inputField, query, setSearchParams]);
 
-  const [filtersOpen, setFiltersOpen] = useState(false);
   const filtersCount = Object.values(filters).filter(
     (value) => value !== undefined,
   ).length;
@@ -59,41 +63,44 @@ function SearchBar({ resultCount }: SearchBarProps) {
   const filtersDescription = `${filtersCount} ${filtersCount === 1 ? "filter" : "filters"} active`;
 
   return (
-    <>
-      <section className="flex items-center justify-center gap-4 mx-auto mt-20 w-full max-[1000px]:mx-10 max-[600px]:mt-10 max-[1000px]:w-[calc(100%-80px)]">
-        <InputGroup className="h-10 max-w-150 bg-card">
-          <InputGroupAddon align="inline-start">
-            <SearchIcon />
+    <section className="flex items-center justify-center gap-4 mx-auto mt-20 w-full max-[1000px]:mx-10 max-[600px]:mt-10 max-[1000px]:w-[calc(100%-80px)]">
+      <InputGroup className="h-10 max-w-150 bg-card">
+        <InputGroupAddon align="inline-start">
+          <SearchIcon />
+        </InputGroupAddon>
+
+        <InputGroupInput
+          type="search"
+          name="search"
+          aria-label="Search for books"
+          placeholder="Search books..."
+          value={inputField}
+          onChange={(e) => {
+            newQueryFromInputRef.current = true;
+            setInputField(e.target.value);
+          }}
+        />
+
+        {resultCount !== undefined && (
+          <InputGroupAddon align="inline-end">
+            <InputGroupText aria-live="polite">
+              {resultCount} {resultCount === 1 ? "result" : "results"}
+            </InputGroupText>
           </InputGroupAddon>
+        )}
+      </InputGroup>
 
-          <InputGroupInput
-            type="search"
-            name="search"
-            aria-label="Search for books"
-            placeholder="Search books..."
-            value={inputField}
-            onChange={(e) => {
-              newQueryFromInputRef.current = true;
-              setInputField(e.target.value);
-            }}
-          />
-
-          {resultCount !== undefined && (
-            <InputGroupAddon align="inline-end">
-              <InputGroupText aria-live="polite">
-                {resultCount} {resultCount === 1 ? "result" : "results"}
-              </InputGroupText>
-            </InputGroupAddon>
-          )}
-        </InputGroup>
-
-        <Button
-          type="button"
-          variant="outline"
-          size="icon-xl"
-          className="relative bg-card"
-          onClick={() => setFiltersOpen(!filtersOpen)}
-          aria-label="Filter books"
+      <Popover>
+        <PopoverTrigger
+          render={
+            <Button
+              type="button"
+              variant="outline"
+              size="icon-xl"
+              className="relative bg-card"
+              aria-label="Filter books"
+            />
+          }
         >
           <FilterIcon />
           {filtersCount > 0 && (
@@ -104,10 +111,12 @@ function SearchBar({ resultCount }: SearchBarProps) {
               {filtersCount}
             </Badge>
           )}
-        </Button>
-      </section>
-      {filtersOpen && <FilterBooksSection />}
-    </>
+        </PopoverTrigger>
+        <PopoverContent align="end" className="w-80">
+          <FilterBooksSection />
+        </PopoverContent>
+      </Popover>
+    </section>
   );
 }
 
