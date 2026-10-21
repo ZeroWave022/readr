@@ -42,6 +42,7 @@
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: "Inter Variable", sans-serif;
+  --color-hover-surface: var(--hover-surface);
   --color-favorite-button: var(--favorite-button);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -117,6 +118,7 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
   --favorite-button: oklch(0.985 0 0);
+  --hover-surface: oklch(0.985 0 0);
 }
 
 .dark {
@@ -152,4 +154,5 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
   --favorite-button: oklch(0.220 0 0);
+  --hover-surface: oklch(0.220 0 0);
 }
