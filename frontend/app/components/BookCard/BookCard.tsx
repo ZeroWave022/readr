@@ -12,9 +12,7 @@ function BookCard({ book }: BookCardProps) {
   const [searchParams] = useSearchParams();
 
   return (
-    <Card className="group relative h-full bg-card p-0 transition-all duration-200 hover:shadow-xl">
-      <FavoriteButton book={book} />
-
+    <Card className="group relative h-full bg-card p-0 transition-all duration-200 hover:shadow-xl has-[a:focus-visible]:border-ring has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring/50">
       <Link
         to={{
           pathname: `/book/${book.id}`,
@@ -36,6 +34,8 @@ function BookCard({ book }: BookCardProps) {
           <p>{book.publishedYear ?? "Unknown"}</p>
         </CardContent>
       </Link>
+
+      <FavoriteButton book={book} />
     </Card>
   );
 }
