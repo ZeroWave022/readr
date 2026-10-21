@@ -15,7 +15,15 @@ function Header() {
           <Link to="/profile" className="underline-offset-4 hover:underline">
             {session.user.name}
           </Link>
-          <Button variant="outline" onClick={() => void authClient.signOut()}>
+          <Button
+            variant="outline"
+            onClick={() => {
+              void (async () => {
+                await authClient.signOut();
+                location.reload();
+              })();
+            }}
+          >
             Log out
           </Button>
         </div>
