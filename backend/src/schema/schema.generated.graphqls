@@ -1,6 +1,6 @@
 type Book {
   author: String!
-  bookFormat: String!
+  bookFormat: String
   coverImgUrl: String
   description: String
   edition: String
@@ -27,6 +27,7 @@ type Mutation {
 
 type Query {
   book(id: Int!): Book
+  bookFormats: [String!]!
 
   """
   ID of every book the logged-in user that has been added to their favorites.

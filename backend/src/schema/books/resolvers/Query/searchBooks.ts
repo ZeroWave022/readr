@@ -24,8 +24,7 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   if (args.series) conditions.push(ilike(books.series, `%${args.series}%`));
   if (args.author) conditions.push(ilike(books.author, `%${args.author}%`));
   if (args.language) conditions.push(eq(books.language, args.language));
-  if (args.bookFormat)
-    conditions.push(ilike(books.bookFormat, `%${args.bookFormat}%`));
+  if (args.bookFormat) conditions.push(eq(books.bookFormat, args.bookFormat));
   if (args.publisher)
     conditions.push(ilike(books.publisher, `%${args.publisher}%`));
   if (args.minPages != null) conditions.push(gte(books.pages, args.minPages));
