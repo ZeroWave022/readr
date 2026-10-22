@@ -240,7 +240,7 @@ export default function SignupPage() {
             onClick={() =>
               void authClient.signIn.social({
                 provider: "github",
-                callbackURL: `${import.meta.env.VITE_APP_URL}/project2/`,
+                callbackURL: `${import.meta.env.VITE_APP_URL ?? window.location.origin}${import.meta.env.BASE_URL}`,
               })
             }
             variant="outline"
@@ -252,7 +252,7 @@ export default function SignupPage() {
             onClick={() =>
               void authClient.signIn.social({
                 provider: "discord",
-                callbackURL: `${import.meta.env.VITE_APP_URL}/project2/`,
+                callbackURL: `${import.meta.env.VITE_APP_URL ?? window.location.origin}${import.meta.env.BASE_URL}`,
               })
             }
             variant="outline"
