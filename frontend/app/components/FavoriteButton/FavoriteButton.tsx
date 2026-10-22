@@ -1,5 +1,19 @@
 import { useState } from "react";
+import { Link } from "react-router";
+import { authClient } from "~/api/auth";
+import { useFavoriteStatus } from "~/api/useFavoriteBooks";
 import { CheckIcon } from "~/components/icons/CheckIcon";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "~/components/ui/AlertDialog";
+import { buttonVariants } from "~/components/ui/Button";
+import { toast } from "~/components/ui/Toast";
 import type { Book } from "~/api/types";
 
 interface FavoriteButtonProps {
@@ -7,41 +21,68 @@ interface FavoriteButtonProps {
 }
 
 function FavoriteButton({ book }: FavoriteButtonProps) {
-  const [favorites, setFavorites] = useState<string[]>(() => {
-    const rawFavorites = localStorage.getItem("favorites");
-    return JSON.parse(rawFavorites ?? "[]") as string[];
-  });
+  const { data: session } = authClient.useSession();
+  const { isFavorite, addFavoriteBook, removeFavoriteBook, saving } =
+    useFavoriteStatus({ enabled: !!session });
 
-  const saveFavorite = () => {
-    const rawFavorites = localStorage.getItem("favorites");
-    let savedFavorites = JSON.parse(rawFavorites ?? "[]") as string[];
+  const [loginDialogOpen, setLoginDialogOpen] = useState(false);
 
-    if (savedFavorites.includes(book.id)) {
-      // Remove from favorites if already present
-      savedFavorites = savedFavorites.filter((id) => id !== book.id);
-    } else {
-      savedFavorites.push(book.id);
+  const favorite = isFavorite(book.id);
+
+  const toggleFavorite = async () => {
+    if (!session) {
+      setLoginDialogOpen(true);
+      return;
     }
 
-    localStorage.setItem("favorites", JSON.stringify(savedFavorites));
-    setFavorites(savedFavorites);
+    try {
+      if (favorite) {
+        await removeFavoriteBook(book.id);
+      } else {
+        await addFavoriteBook(book.id);
+      }
+    } catch {
+      toast.add({
+        description: "Could not update your favorites. Please try again.",
+        type: "error",
+      });
+    }
   };
 
   return (
-    <button
-      type="button"
-      className={`absolute right-2 top-2 flex items-center justify-center h-8 w-8 cursor-pointer text-2xl rounded-md border ${favorites.includes(book.id) ? "border-primary text-primary" : ""}`}
-      onClick={saveFavorite}
-      aria-label={
-        // Toggle the accessibility label based on the current state for screen readers
-        favorites.includes(book.id)
-          ? `Remove ${book.title} from favorites`
-          : `Add ${book.title} to favorites`
-      }
-      aria-pressed={favorites.includes(book.id)}
-    >
-      {favorites.includes(book.id) ? <CheckIcon /> : "+"}
-    </button>
+    <>
+      <button
+        type="button"
+        className={`absolute right-2 top-2 flex items-center justify-center h-8 w-8 cursor-pointer text-2xl rounded-md border ${favorite ? "border-primary text-primary" : ""}`}
+        onClick={() => void toggleFavorite()}
+        disabled={saving}
+        aria-label={
+          // Toggle the accessibility label based on the current state for screen readers
+          favorite
+            ? `Remove ${book.title} from favorites`
+            : `Add ${book.title} to favorites`
+        }
+        aria-pressed={favorite}
+      >
+        {favorite ? <CheckIcon /> : "+"}
+      </button>
+      <AlertDialog open={loginDialogOpen} onOpenChange={setLoginDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Log in to save favorites</AlertDialogTitle>
+            <AlertDialogDescription>
+              You need an account to save {book.title} to your favorites.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <Link to="/login" className={buttonVariants()}>
+              Log in
+            </Link>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }
 

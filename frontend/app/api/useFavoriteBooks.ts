@@ -1,0 +1,113 @@
+import { gql, type TypedDocumentNode } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client/react";
+import { toBook } from "~/api/toBook";
+import type {
+  AddFavoriteBookMutation,
+  AddFavoriteBookMutationVariables,
+  FavoriteBookIdsQuery,
+  FavoriteBookIdsQueryVariables,
+  FavoriteBooksQuery,
+  FavoriteBooksQueryVariables,
+  RemoveFavoriteBookMutation,
+  RemoveFavoriteBookMutationVariables,
+} from "~/api/types/graphql.generated";
+
+export const FAVORITES_LIMIT = 12;
+
+export const FAVORITE_BOOKS: TypedDocumentNode<
+  FavoriteBooksQuery,
+  FavoriteBooksQueryVariables
+> = gql`
+  query FavoriteBooks($limit: Int, $offset: Int) {
+    favoriteBooks(limit: $limit, offset: $offset) {
+      totalCount
+      books {
+        id
+        title
+        author
+        publishDate
+        coverImgUrl
+      }
+    }
+    favoriteGenres
+  }
+`;
+
+export const FAVORITE_BOOK_IDS: TypedDocumentNode<
+  FavoriteBookIdsQuery,
+  FavoriteBookIdsQueryVariables
+> = gql`
+  query FavoriteBookIds {
+    favoriteBookIds
+  }
+`;
+
+export const ADD_FAVORITE_BOOK: TypedDocumentNode<
+  AddFavoriteBookMutation,
+  AddFavoriteBookMutationVariables
+> = gql`
+  mutation AddFavoriteBook($bookId: Int!) {
+    addFavoriteBook(bookId: $bookId) {
+      id
+    }
+  }
+`;
+
+export const REMOVE_FAVORITE_BOOK: TypedDocumentNode<
+  RemoveFavoriteBookMutation,
+  RemoveFavoriteBookMutationVariables
+> = gql`
+  mutation RemoveFavoriteBook($bookId: Int!) {
+    removeFavoriteBook(bookId: $bookId)
+  }
+`;
+
+export const useFavoriteBooks = ({
+  enabled,
+  page,
+}: {
+  enabled: boolean;
+  page: number;
+}) => {
+  const { data, loading, error } = useQuery(FAVORITE_BOOKS, {
+    variables: { limit: FAVORITES_LIMIT, offset: (page - 1) * FAVORITES_LIMIT },
+    skip: !enabled,
+    // Favorites could be added on other pages, so we want to refetch our favorites when the user visits their profile page.
+    fetchPolicy: "cache-and-network",
+  });
+
+  return {
+    books: data?.favoriteBooks.books.map(toBook) ?? [],
+    totalCount: data?.favoriteBooks.totalCount ?? 0,
+    topGenres: data?.favoriteGenres ?? [],
+    loading,
+    error,
+  };
+};
+
+export const useFavoriteStatus = ({ enabled }: { enabled: boolean }) => {
+  const { data } = useQuery(FAVORITE_BOOK_IDS, { skip: !enabled });
+  const favoriteBookIds = data?.favoriteBookIds ?? [];
+
+  const options = {
+    refetchQueries: [FAVORITE_BOOK_IDS, FAVORITE_BOOKS],
+    awaitRefetchQueries: true,
+  };
+  const [addFavoriteBook, { loading: adding }] = useMutation(
+    ADD_FAVORITE_BOOK,
+    options,
+  );
+  const [removeFavoriteBook, { loading: removing }] = useMutation(
+    REMOVE_FAVORITE_BOOK,
+    options,
+  );
+
+  return {
+    isFavorite: (bookId: string) => favoriteBookIds.includes(Number(bookId)),
+    addFavoriteBook: (bookId: string) =>
+      addFavoriteBook({ variables: { bookId: Number(bookId) } }),
+    removeFavoriteBook: (bookId: string) =>
+      removeFavoriteBook({ variables: { bookId: Number(bookId) } }),
+    saving: adding || removing,
+  };
+};

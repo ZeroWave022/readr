@@ -6,7 +6,10 @@ const config: CodegenConfig = {
   schema: "**/schema.graphql",
   generates: {
     "src/schema": defineConfig({
-      typesPluginsConfig: { useTypeImports: true },
+      typesPluginsConfig: {
+        useTypeImports: true,
+        contextType: "~/index#ApolloContext",
+      },
     }),
   },
 };
