@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 import { useForm } from "@tanstack/react-form";
 import { z } from "zod";
 import { authClient } from "~/api/auth";
@@ -35,6 +35,7 @@ export function meta() {
 export default function LoginPage() {
   const navigate = useNavigate();
   const [serverError, setServerError] = useState<string | null>(null);
+  const { data: session } = authClient.useSession();
 
   const form = useForm({
     defaultValues: {
@@ -61,6 +62,10 @@ export default function LoginPage() {
       await navigate("/");
     },
   });
+
+  if (session) {
+    return <Navigate to="/" />;
+  }
 
   return (
     <main className="grid place-items-center px-4 py-20">
