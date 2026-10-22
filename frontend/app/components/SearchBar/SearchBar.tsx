@@ -51,6 +51,9 @@ function SearchBar({ resultCount }: SearchBarProps) {
       } else {
         searchParams.delete("q");
       }
+      // A new search starts on page 1
+      searchParams.delete("page");
+
       return searchParams;
     });
     newQueryFromInputRef.current = false;
