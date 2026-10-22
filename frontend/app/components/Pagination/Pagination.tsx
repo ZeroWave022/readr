@@ -10,7 +10,6 @@ import {
 } from "~/components/ui/Pagination";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
-const HOVER_STYLE = "transition-colors duration-200 hover:bg-hover-surface hover:text-foreground/90";
 
 function Pagination({ totalPages }: { totalPages: number }) {
   const [searchParams] = useSearchParams();
@@ -55,7 +54,7 @@ function Pagination({ totalPages }: { totalPages: number }) {
         to={getPageLink(page)}
         onClick={handlePageChange}
         isActive={page === currentPage}
-        className={`min-w-8 w-auto px-3 ${HOVER_STYLE}`}
+        className="min-w-8 w-auto px-3"
       >
         {page}
       </PaginationLink>
@@ -71,7 +70,7 @@ function Pagination({ totalPages }: { totalPages: number }) {
             onClick={handlePageChange}
             aria-disabled={isFirstPage}
             tabIndex={isFirstPage ? -1 : undefined} // -1 means the link is skipped when tabbing
-            className={isFirstPage ? DISABLED_STYLE : HOVER_STYLE}
+            className={isFirstPage ? DISABLED_STYLE : undefined}
           />
         </PaginationItem>
 
@@ -99,7 +98,7 @@ function Pagination({ totalPages }: { totalPages: number }) {
             onClick={handlePageChange}
             aria-disabled={isLastPage}
             tabIndex={isLastPage ? -1 : undefined} // -1 means the link is skipped when tabbing
-            className={isLastPage ? DISABLED_STYLE : HOVER_STYLE}
+            className={isLastPage ? DISABLED_STYLE : undefined}
           />
         </PaginationItem>
       </PaginationContent>

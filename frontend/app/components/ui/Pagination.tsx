@@ -56,6 +56,7 @@ function PaginationLink({
       data-active={isActive}
       className={cn(
         buttonVariants({ variant: isActive ? "outline" : "ghost", size }),
+        "transition-colors duration-200 hover:bg-hover-surface hover:text-foreground/90",
         className,
       )}
       {...props}
