@@ -1,4 +1,5 @@
 import type { Route } from "./+types/selectedBook";
+import { Breadcrumb } from "~/components/Breadcrumb/Breadcrumb";
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
 import { BookDescription } from "~/components/BookDescription/BookDescription";
@@ -58,7 +59,20 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   return (
     <main>
-      <article className="flex flex-col gap-4 mx-auto mt-10 max-w-300 px-10 py-10 max-[901px]:mt-0">
+      <Breadcrumb
+        items={[
+          {
+            label: "Home",
+            to: {
+              pathname: "/",
+              search: searchParams.toString(),
+            },
+          },
+          { label: book.title },
+        ]}
+      />
+
+      <article className="flex flex-col gap-4 mx-auto max-w-300 px-10 py-10">
         <Button
           variant="outline"
           size="lg"
