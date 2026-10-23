@@ -4,6 +4,7 @@ export interface Book {
   author: string[];
   publishedYear?: number;
   coverImage?: string;
+  rating?: number;
 }
 
 export interface BookFilters {
