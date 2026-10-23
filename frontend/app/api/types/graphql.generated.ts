@@ -2,6 +2,14 @@
 type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+export type BookSortField =
+  | 'ID'
+  | 'RATING';
+
+export type SortDirection =
+  | 'ASC'
+  | 'DESC';
+
 export type BookQueryVariables = Exact<{
   id: number;
 }>;
@@ -48,9 +56,11 @@ export type SearchBooksQueryVariables = Exact<{
   bookFormat?: string | null | undefined;
   minPages?: number | null | undefined;
   maxPages?: number | null | undefined;
+  sortBy?: BookSortField | null | undefined;
+  sortDirection?: SortDirection | null | undefined;
   limit?: number | null | undefined;
   offset?: number | null | undefined;
 }>;
 
 
-export type SearchBooksQuery = { searchBooks: { __typename: 'BookSearchResult', totalCount: number, books: Array<{ __typename: 'Book', id: number, title: string, author: string, publishDate: string | null, coverImgUrl: string | null }> } };
+export type SearchBooksQuery = { searchBooks: { __typename: 'BookSearchResult', totalCount: number, books: Array<{ __typename: 'Book', id: number, title: string, author: string, publishDate: string | null, coverImgUrl: string | null, rating: number | null }> } };
