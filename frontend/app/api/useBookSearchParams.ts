@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router";
 import type { BookFilters } from "~/api/types";
+import { parseBookSort } from "~/api/bookSort";
 
 function parsePageCount(value: string | null) {
   const count = Number(value);
@@ -12,6 +13,7 @@ function useBookSearchParams() {
 
   const query = searchParams.get("q") ?? "";
   const page = parseInt(searchParams.get("page") ?? "1", 10);
+  const sort = parseBookSort(searchParams.get("sort"));
 
   // Only update filters when searchParams change to avoid unnecessary re-renders
   const filters = useMemo((): BookFilters => {
@@ -29,7 +31,7 @@ function useBookSearchParams() {
     };
   }, [searchParams]);
 
-  return { query, page, filters };
+  return { query, page, filters, sort };
 }
 
 export { useBookSearchParams };
