@@ -59,7 +59,7 @@ function PagesFilter() {
   return (
     <fieldset className="flex flex-col gap-4">
       <legend id="pages-label" className="mb-2">
-        Pages
+        Book length (pages)
       </legend>
       <Slider
         aria-labelledby="pages-label"
