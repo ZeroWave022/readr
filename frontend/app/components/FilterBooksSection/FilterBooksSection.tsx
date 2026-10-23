@@ -40,6 +40,7 @@ function FilterBooksSection() {
                 selected.forEach((genre) =>
                   searchParams.append("genre", genre),
                 );
+                searchParams.delete("page");
                 return searchParams;
               });
             }}
@@ -83,6 +84,7 @@ function FilterBooksSection() {
                 } else {
                   searchParams.delete("language");
                 }
+                searchParams.delete("page");
                 return searchParams;
               });
             }}
@@ -119,6 +121,7 @@ function FilterBooksSection() {
                 } else {
                   searchParams.delete("bookFormat");
                 }
+                searchParams.delete("page");
                 return searchParams;
               });
             }}

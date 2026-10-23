@@ -47,6 +47,7 @@ function PagesFilter() {
       } else {
         searchParams.delete("maxPages");
       }
+      searchParams.delete("page");
       return searchParams;
     });
   }
