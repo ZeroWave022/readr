@@ -4,6 +4,7 @@ import { FilterBooksSection } from "~/components/FilterBooksSection/FilterBooksS
 import { useSearchParams } from "react-router";
 import { useDebounce } from "~/api/useDebounce";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
+import { SortSelect } from "~/components/SortSelect/SortSelect";
 
 const SEARCH_DEBOUNCE_MS = 500;
 
@@ -76,6 +77,7 @@ function SearchBar() {
             </span>
           )}
         </button>
+        <SortSelect />
       </section>
       {filtersOpen && <FilterBooksSection />}
     </>

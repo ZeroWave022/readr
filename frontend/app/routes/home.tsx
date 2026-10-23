@@ -12,13 +12,14 @@ export function meta() {
 }
 
 export default function HomePage() {
-  const { query, page, filters } = useBookSearchParams();
+  const { query, page, filters, sort } = useBookSearchParams();
 
   const { books, totalCount, loading, error } = useSearchBooks(
     query,
     filters,
     SEARCH_LIMIT,
     (page - 1) * SEARCH_LIMIT,
+    sort,
   );
 
   if (loading) {
