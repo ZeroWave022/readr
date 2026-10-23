@@ -3,6 +3,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "csv-parse";
 import { db } from "~/db";
+import { parseRating } from "~/db/seed/parseRatings";
 import {
   bookGenres,
   books,
@@ -110,6 +111,7 @@ for await (const book of parser as AsyncIterable<BookRow>) {
     publisher: book.publisher?.trim() || null,
     publishDate: book.publishDate?.trim() || null,
     coverImgUrl: book.coverImg?.trim() || null,
+    ...parseRating(book),
   });
 
   if (book.genres == "[]") {

@@ -4,6 +4,7 @@ import {
   varchar,
   text,
   primaryKey,
+  real,
 } from "drizzle-orm/pg-core";
 
 const books = pgTable("books", {
@@ -20,6 +21,8 @@ const books = pgTable("books", {
   publisher: text("publisher"),
   publishDate: text("publish_date"),
   coverImgUrl: text("cover_img_url"),
+  rating: real("rating"),
+  numRatings: integer("num_ratings"),
 });
 
 const bookGenres = pgTable("book_genres", {
