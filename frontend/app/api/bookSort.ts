@@ -1,0 +1,26 @@
+// The sorting options users can choose between. The key is what we store in the
+// URL (?sort=rating_desc), and the other fields are what we send to the API.
+const BOOK_SORTS = {
+  rating_desc: {
+    label: "Rating: high to low",
+    sortBy: "RATING",
+    sortDirection: "DESC",
+  },
+  rating_asc: {
+    label: "Rating: low to high",
+    sortBy: "RATING",
+    sortDirection: "ASC",
+  },
+} as const;
+
+type BookSortKey = keyof typeof BOOK_SORTS;
+
+// Returns undefined for missing or unknown values, so a hand-edited URL
+// falls back to the default order instead of causing an error.
+function parseBookSort(value: string | null): BookSortKey | undefined {
+  return value !== null && Object.hasOwn(BOOK_SORTS, value)
+    ? (value as BookSortKey)
+    : undefined;
+}
+
+export { BOOK_SORTS, parseBookSort, type BookSortKey };
