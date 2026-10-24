@@ -1,6 +1,6 @@
 import { and, asc, ilike, type SQL } from "drizzle-orm";
 import { db } from "~/db";
-import { books } from "~/db/schema";
+import { books } from "~/db/schema/books";
 import type { QueryResolvers } from "~/schema/types.generated";
 
 export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (

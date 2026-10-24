@@ -1,4 +1,3 @@
-import { defineRelations } from "drizzle-orm";
 import {
   integer,
   pgTable,
@@ -41,18 +40,6 @@ const bookToGenres = pgTable(
   (t) => [primaryKey({ columns: [t.bookId, t.genreId] })],
 );
 
-const relations = defineRelations({ books, bookGenres, bookToGenres }, (r) => ({
-  books: {
-    genres: r.many.bookGenres({
-      from: r.books.id.through(r.bookToGenres.bookId),
-      to: r.bookGenres.id.through(r.bookToGenres.genreId),
-    }),
-  },
-  bookGenres: {
-    books: r.many.books(),
-  },
-}));
-
 type InsertBook = typeof books.$inferInsert;
 type SelectBook = typeof books.$inferSelect;
 
@@ -66,7 +53,6 @@ export {
   books,
   bookGenres,
   bookToGenres,
-  relations,
   type InsertBook,
   type SelectBook,
   type InsertBookGenre,

@@ -1,6 +1,80 @@
 import "dotenv/config";
+import { defineRelations } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
-import { relations } from "~/db/schema";
+import {
+  account,
+  bookGenres,
+  books,
+  bookToGenres,
+  favoriteBooks,
+  session,
+  user,
+  verification,
+} from "~/db/schema";
+
+// We define all the relations in one place so the individual schema files don't have to import each other, which makes it easy to create circular dependencies.
+const relations = defineRelations(
+  {
+    user,
+    session,
+    account,
+    verification,
+    favoriteBooks,
+    books,
+    bookGenres,
+    bookToGenres,
+  },
+  (r) => ({
+    // Auth
+    user: {
+      sessions: r.many.session({
+        from: r.user.id,
+        to: r.session.userId,
+      }),
+      accounts: r.many.account({
+        from: r.user.id,
+        to: r.account.userId,
+      }),
+      favoriteBooks: r.many.favoriteBooks({
+        from: r.user.id,
+        to: r.favoriteBooks.userId,
+      }),
+    },
+    session: {
+      user: r.one.user({
+        from: r.session.userId,
+        to: r.user.id,
+      }),
+    },
+    account: {
+      user: r.one.user({
+        from: r.account.userId,
+        to: r.user.id,
+      }),
+    },
+    // Books
+    books: {
+      genres: r.many.bookGenres({
+        from: r.books.id.through(r.bookToGenres.bookId),
+        to: r.bookGenres.id.through(r.bookToGenres.genreId),
+      }),
+    },
+    bookGenres: {
+      books: r.many.books(),
+    },
+    // Favorites
+    favoriteBooks: {
+      user: r.one.user({
+        from: r.favoriteBooks.userId,
+        to: r.user.id,
+      }),
+      book: r.one.books({
+        from: r.favoriteBooks.bookId,
+        to: r.books.id,
+      }),
+    },
+  }),
+);
 
 const db = drizzle(process.env.DATABASE_URL!, { relations });
 
