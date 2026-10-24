@@ -32,11 +32,6 @@
   footer {
     @apply mt-auto;
   }
-
-  button:not(:disabled),
-  [role="button"]:not(:disabled) {
-    cursor: pointer;
-  }
 }
 
 @theme inline {
