@@ -1,5 +1,5 @@
 import type { Route } from "./+types/selectedBook";
-import { Breadcrumb } from "~/components/Breadcrumb/Breadcrumb";
+import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
 import { BookDescription } from "~/components/BookDescription/BookDescription";
@@ -59,7 +59,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   return (
     <main>
-      <Breadcrumb
+      <PageBreadcrumb
         items={[
           {
             label: "Home",

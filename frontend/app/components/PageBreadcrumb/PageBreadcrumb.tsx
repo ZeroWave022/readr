@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { Link, type To } from "react-router";
 import {
-  Breadcrumb as BreadcrumbRoot,
+  Breadcrumb,
   BreadcrumbList,
   BreadcrumbItem,
   BreadcrumbLink,
@@ -16,9 +16,9 @@ interface BreadcrumbProps {
   }[];
 }
 
-function Breadcrumb({ items }: BreadcrumbProps) {
+function PageBreadcrumb({ items }: BreadcrumbProps) {
   return (
-    <BreadcrumbRoot className="mx-auto w-full max-w-300 px-10 pt-6">
+    <Breadcrumb className="mx-auto w-full max-w-300 px-10 pt-6">
       <BreadcrumbList>
         {items.map((item, index) => (
           <Fragment key={item.label}>
@@ -37,8 +37,8 @@ function Breadcrumb({ items }: BreadcrumbProps) {
           </Fragment>
         ))}
       </BreadcrumbList>
-    </BreadcrumbRoot>
+    </Breadcrumb>
   );
 }
 
-export { Breadcrumb };
+export { PageBreadcrumb };
