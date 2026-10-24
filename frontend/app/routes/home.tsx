@@ -1,4 +1,4 @@
-import { Pagination } from "~/components/Pagination/Pagination";
+import { BookPagination } from "~/components/BookPagination/BookPagination";
 import { useSearchBooks, SEARCH_LIMIT } from "~/api/useSearchBooks";
 import { SearchBar } from "~/components/SearchBar/SearchBar";
 import { BookCard } from "~/components/BookCard/BookCard";
@@ -52,7 +52,7 @@ export default function HomePage() {
   if (books.length === 0) {
     return (
       <main>
-        <SearchBar />
+        <SearchBar resultCount={0} />
         <p
           role="status"
           className="grid place-items-center min-h-[50svh] px-10 text-center"
@@ -65,7 +65,7 @@ export default function HomePage() {
 
   return (
     <main>
-      <SearchBar />
+      <SearchBar resultCount={totalCount} />
       <ul className="grid grid-cols-4 justify-center gap-4 mx-auto px-10 py-10 max-w-300  max-[1200px]:grid-cols-3 max-[1000px]:grid-cols-2 max-[600px]:grid-cols-1">
         {books.map((book) => (
           <li key={book.id}>
@@ -73,7 +73,7 @@ export default function HomePage() {
           </li>
         ))}
       </ul>
-      <Pagination totalPages={Math.ceil(totalCount / SEARCH_LIMIT)} />
+      <BookPagination totalPages={Math.ceil(totalCount / SEARCH_LIMIT)} />
     </main>
   );
 }

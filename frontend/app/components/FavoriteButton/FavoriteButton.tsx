@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { authClient } from "~/api/auth";
 import { useFavoriteStatus } from "~/api/useFavoriteBooks";
-import { CheckIcon } from "~/components/icons/CheckIcon";
+import { Button } from "~/components/ui/Button";
+import { CheckIcon } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -15,6 +16,7 @@ import {
 import { buttonVariants } from "~/components/ui/Button";
 import { toast } from "~/components/ui/Toast";
 import type { Book } from "~/api/types";
+import { cn } from "~/lib/utils";
 
 interface FavoriteButtonProps {
   book: Book;
@@ -51,9 +53,16 @@ function FavoriteButton({ book }: FavoriteButtonProps) {
 
   return (
     <>
-      <button
+      <Button
         type="button"
-        className={`absolute right-2 top-2 flex items-center justify-center h-8 w-8 cursor-pointer text-2xl rounded-md border ${favorite ? "border-primary text-primary" : ""}`}
+        variant="outline"
+        size="icon"
+        className={cn(
+          "absolute right-2 top-2 z-10 bg-favorite-button text-xl",
+          {
+            isFavorite: "border-primary text-primary",
+          },
+        )}
         onClick={() => void toggleFavorite()}
         disabled={saving}
         aria-label={
@@ -65,7 +74,7 @@ function FavoriteButton({ book }: FavoriteButtonProps) {
         aria-pressed={favorite}
       >
         {favorite ? <CheckIcon /> : "+"}
-      </button>
+      </Button>
       <AlertDialog open={loginDialogOpen} onOpenChange={setLoginDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>

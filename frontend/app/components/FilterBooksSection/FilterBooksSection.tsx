@@ -1,3 +1,4 @@
+import { Button } from "~/components/ui/Button";
 import { useSearchParams } from "react-router";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
 import { useBookFilters } from "~/api/useBookFilters";
@@ -22,10 +23,36 @@ function FilterBooksSection() {
   const { genres, languages, bookFormats } = useBookFilters();
   const genresAnchor = useComboboxAnchor();
 
+  const hasActiveFilters = Object.values(filters).some(Boolean);
+
+  const clearFilters = () => {
+    setSearchParams((searchParams) => {
+      Object.keys(filters).forEach((key) => searchParams.delete(key));
+
+      // Reset the page to 1 when clearing filters.
+      // A missing "page" search param means page 1
+      searchParams.delete("page");
+
+      return searchParams;
+    });
+  };
+
   return (
-    <section className="flex flex-col items-center mb-8">
-      <h2 className="my-4 text-2xl font-bold">Filter Books</h2>
-      <ul className="grid w-full max-w-3xl grid-cols-2 gap-4 px-4 max-[900px]:grid-cols-1">
+    <section className="flex flex-col gap-4">
+      <header className="flex items-center justify-between">
+        <h2 className="text-lg font-bold">Filter Books</h2>
+        <Button
+          type="button"
+          variant="link"
+          onClick={clearFilters}
+          disabled={!hasActiveFilters}
+          className="text-foreground hover:text-foreground/85"
+        >
+          Reset
+        </Button>
+      </header>
+
+      <ul className="flex flex-col gap-4">
         <li className="flex flex-col gap-2">
           <label htmlFor="genres" className="flex items-center gap-2">
             Genres
