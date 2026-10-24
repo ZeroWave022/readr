@@ -1,13 +1,31 @@
 import { useEffect, useRef, useState } from "react";
-import { FilterIcon } from "~/components/icons/FilterIcon";
+import { FilterIcon } from "lucide-react";
+import { SearchIcon } from "lucide-react";
 import { FilterBooksSection } from "~/components/FilterBooksSection/FilterBooksSection";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "~/components/ui/InputGroup";
+import { Button } from "~/components/ui/Button";
+import { Badge } from "~/components/ui/Badge";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "~/components/ui/Popover";
 import { useSearchParams } from "react-router";
 import { useDebounce } from "~/api/useDebounce";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
 
 const SEARCH_DEBOUNCE_MS = 500;
 
-function SearchBar() {
+interface SearchBarProps {
+  resultCount?: number;
+}
+
+function SearchBar({ resultCount }: SearchBarProps) {
   const { rawQuery: query, filters } = useBookSearchParams();
   const [, setSearchParams] = useSearchParams();
 
@@ -33,12 +51,14 @@ function SearchBar() {
       } else {
         searchParams.delete("q");
       }
+      // A new search starts on page 1
+      searchParams.delete("page");
+
       return searchParams;
     });
     newQueryFromInputRef.current = false;
   }, [debouncedQuery, inputField, query, setSearchParams]);
 
-  const [filtersOpen, setFiltersOpen] = useState(false);
   const filtersCount = Object.values(filters).filter(
     (value) => value !== undefined,
   ).length;
@@ -46,13 +66,16 @@ function SearchBar() {
   const filtersDescription = `${filtersCount} ${filtersCount === 1 ? "filter" : "filters"} active`;
 
   return (
-    <>
-      <section className="flex items-center justify-center gap-4 mx-auto mt-20 w-full max-[600px]:mx-10 max-[600px]:mt-10 max-[600px]:w-[calc(100%-80px)]">
-        <input
+    <section className="flex items-center justify-center gap-4 mx-auto mt-20 w-full max-[1000px]:mx-10 max-[600px]:mt-10 max-[1000px]:w-[calc(100%-80px)]">
+      <InputGroup className="h-10 max-w-150 bg-card">
+        <InputGroupAddon align="inline-start">
+          <SearchIcon />
+        </InputGroupAddon>
+
+        <InputGroupInput
           type="search"
           name="search"
           aria-label="Search for books"
-          className="bg-white h-12 w-125 px-4 rounded-md border text-base hover:border-primary"
           placeholder="Search books..."
           value={inputField}
           onChange={(e) => {
@@ -60,25 +83,43 @@ function SearchBar() {
             setInputField(e.target.value);
           }}
         />
-        <button
-          type="button"
-          onClick={() => setFiltersOpen(!filtersOpen)}
-          className="bg-white relative h-12 px-4 cursor-pointer rounded-md border text-base hover:border-primary"
-          aria-label="Filter books"
+
+        {resultCount !== undefined && (
+          <InputGroupAddon align="inline-end">
+            <InputGroupText aria-live="polite">
+              {resultCount} {resultCount === 1 ? "result" : "results"}
+            </InputGroupText>
+          </InputGroupAddon>
+        )}
+      </InputGroup>
+
+      <Popover>
+        <PopoverTrigger
+          render={
+            <Button
+              type="button"
+              variant="outline"
+              size="icon-xl"
+              className="relative bg-card"
+              aria-label="Filter books"
+            />
+          }
         >
           <FilterIcon />
           {filtersCount > 0 && (
-            <span
-              className="absolute bottom-0 right-0 flex items-center justify-center min-h-8 min-w-8 translate-x-1/2 translate-y-1/2 rounded-full bg-primary text-primary-foreground"
+            <Badge
+              className="absolute -right-2 -bottom-2 rounded-full"
               aria-label={filtersDescription}
             >
               {filtersCount}
-            </span>
+            </Badge>
           )}
-        </button>
-      </section>
-      {filtersOpen && <FilterBooksSection />}
-    </>
+        </PopoverTrigger>
+        <PopoverContent align="end" className="w-80">
+          <FilterBooksSection />
+        </PopoverContent>
+      </Popover>
+    </section>
   );
 }
 

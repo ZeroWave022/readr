@@ -8,8 +8,6 @@ import { cleanup } from "@testing-library/react";
 afterEach(() => {
   // Unmount everything rendered by the previous test.
   cleanup();
-  // FavoriteButton stores favorites in localStorage and App reads filters
-  // from sessionStorage; every test starts clean.
-  localStorage.clear();
+  // App reads filters from sessionStorage; every test starts clean.
   sessionStorage.clear();
 });

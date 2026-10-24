@@ -1,12 +1,17 @@
 /* This file was automatically generated. DO NOT UPDATE MANUALLY. */
     import type   { Resolvers } from './types.generated';
     import    { book as Query_book } from './books/resolvers/Query/book';
+import    { favoriteBookIds as Query_favoriteBookIds } from './favorites/resolvers/Query/favoriteBookIds';
+import    { favoriteBooks as Query_favoriteBooks } from './favorites/resolvers/Query/favoriteBooks';
+import    { favoriteGenres as Query_favoriteGenres } from './favorites/resolvers/Query/favoriteGenres';
 import    { searchBooks as Query_searchBooks } from './books/resolvers/Query/searchBooks';
+import    { addFavoriteBook as Mutation_addFavoriteBook } from './favorites/resolvers/Mutation/addFavoriteBook';
+import    { removeFavoriteBook as Mutation_removeFavoriteBook } from './favorites/resolvers/Mutation/removeFavoriteBook';
 import    { Book } from './books/resolvers/Book';
 import    { BookSearchResult } from './books/resolvers/BookSearchResult';
     export const resolvers: Resolvers = {
-      Query: { book: Query_book,searchBooks: Query_searchBooks },
-      
+      Query: { book: Query_book,favoriteBookIds: Query_favoriteBookIds,favoriteBooks: Query_favoriteBooks,favoriteGenres: Query_favoriteGenres,searchBooks: Query_searchBooks },
+      Mutation: { addFavoriteBook: Mutation_addFavoriteBook,removeFavoriteBook: Mutation_removeFavoriteBook },
       
       Book: Book,
 BookSearchResult: BookSearchResult

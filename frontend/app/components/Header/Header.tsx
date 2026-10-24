@@ -7,11 +7,23 @@ function Header() {
 
   return (
     <header className="flex items-center justify-between border-b-2 border-zinc-800 bg-white px-10 py-3.75">
-      <h1 className="m-0 text-2xl">Readr</h1>
+      <Link to="/">
+        <h1 className="m-0 text-2xl">Readr</h1>
+      </Link>
       {!isPending && session ? (
         <div className="flex items-center gap-4">
-          <p>{session.user.name}</p>
-          <Button variant="outline" onClick={() => void authClient.signOut()}>
+          <Link to="/profile" className="underline-offset-4 hover:underline">
+            {session.user.name}
+          </Link>
+          <Button
+            variant="outline"
+            onClick={() => {
+              void (async () => {
+                await authClient.signOut();
+                location.reload();
+              })();
+            }}
+          >
             Log out
           </Button>
         </div>

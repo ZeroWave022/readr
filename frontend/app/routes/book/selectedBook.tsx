@@ -1,10 +1,25 @@
 import type { Route } from "./+types/selectedBook";
+import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
+import { BookDescription } from "~/components/BookDescription/BookDescription";
+import { Button } from "~/components/ui/Button";
+import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
+import { Separator } from "~/components/ui/Separator";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationNext,
+  PaginationPrevious,
+} from "~/components/ui/Pagination";
 import { Link, useSearchParams } from "react-router";
 import { useBook } from "~/api/useBook";
 import { SEARCH_LIMIT, useSearchBooks } from "~/api/useSearchBooks";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
+import { cn } from "~/lib/utils";
+
+const DISABLED_STYLE = "pointer-events-none opacity-50";
 
 export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
@@ -44,55 +59,104 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   return (
     <main>
-      <article className="flex flex-row gap-2 px-10 py-10 mx-auto mt-15 max-w-300 max-[900px]:flex-col">
-        <section className="relative flex flex-[0_0_40%] items-center justify-center rounded-md border bg-card p-7.5 max-[1000px]:min-[901px]:p-3.75 max-[900px]:min-[750px]:[&>img]:m-12.5">
-          <Link
-            to={{
+      <PageBreadcrumb
+        items={[
+          {
+            label: "Home",
+            to: {
               pathname: "/",
               search: searchParams.toString(),
-            }}
-            aria-label="Go back to search results"
-            className="absolute left-0 -top-11 cursor-pointer rounded-md border bg-card px-4 py-2 text-[0.925rem] hover:border-primary"
-          >
-            Go back
-          </Link>
-          <nav
-            className="absolute right-0 -top-11 flex gap-2"
-            aria-label="Browse books"
-          >
+            },
+          },
+          { label: book.title },
+        ]}
+      />
+
+      <article className="flex flex-col gap-4 mx-auto max-w-300 px-10 py-10">
+        <Button
+          variant="outline"
+          size="lg"
+          className="w-fit bg-card"
+          aria-label="Go back to search results"
+          nativeButton={false}
+          render={
             <Link
               to={{
-                pathname: previousBook ? `/book/${previousBook.id}` : "",
+                pathname: "/",
                 search: searchParams.toString(),
               }}
-              className={`cursor-pointer rounded-md border bg-card px-4 py-2 text-[0.925rem] ${previousBook ? "hover:border-primary" : "cursor-not-allowed bg-muted text-muted-foreground"}`}
-              aria-disabled={!previousBook}
-              aria-label="Previous book"
-            >
-              Previous
-            </Link>
-            <Link
-              to={{
-                pathname: nextBook ? `/book/${nextBook.id}` : "",
-                search: searchParams.toString(),
-              }}
-              className={`cursor-pointer rounded-md border bg-card px-4 py-2 text-[0.925rem] ${nextBook ? "hover:border-primary" : "cursor-not-allowed bg-muted text-muted-foreground"}`}
-              aria-disabled={!nextBook}
-              aria-label="Next book"
-            >
-              Next
-            </Link>
-          </nav>
-          <FavoriteButton book={book} />
-          <BookCover book={book} />
+            />
+          }
+        >
+          Go back
+        </Button>
+
+        <section className="grid grid-cols-1 gap-2 min-[901px]:grid-cols-[2fr_3fr]">
+          <Card className="relative min-h-96 items-center justify-center p-7.5 min-[901px]:sticky min-[901px]:top-4 min-[901px]:h-144 min-[901px]:self-start max-[1000px]:min-[901px]:p-3.75 max-[900px]:min-[750px]:[&>img]:m-12.5">
+            <FavoriteButton book={book} />
+            <BookCover book={book} />
+          </Card>
+
+          <section className="flex flex-col gap-2">
+            <Card className="p-7.5 min-h-116">
+              <CardHeader className="px-0">
+                <CardTitle className="text-2xl font-bold">
+                  {book.title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="px-0 text-md">
+                <p>{book.author.join(", ")}</p>
+                <p>{book.publishedYear ?? "Unknown"}</p>
+                <Separator className="my-4" />
+                <h2 className="text-lg font-bold leading-normal">
+                  Description
+                </h2>
+                <BookDescription key={book.id} description={description} />
+              </CardContent>
+            </Card>
+
+            <Card className="p-7.5">
+              <CardHeader className="px-0">
+                <CardTitle className="text-xl">More info</CardTitle>
+              </CardHeader>
+              <CardContent className="px-0">
+                {/* Add extra details */}
+              </CardContent>
+            </Card>
+          </section>
         </section>
-        <section className="flex-1 p-7.5 rounded-md border bg-card">
-          <h3 className="mb-2 text-2xl">{book.title}</h3>
-          <p>{book.author.join(", ")}</p>
-          <p>{book.publishedYear ?? "Unknown"}</p>
-          <h4 className="mt-4 pt-4 border-t leading-normal">Description</h4>
-          <p>{description ?? "No description available"}</p>
-        </section>
+
+        <Pagination aria-label="Browse books" className="mt-8">
+          <PaginationContent className="gap-8">
+            <PaginationItem>
+              <PaginationPrevious
+                to={{
+                  pathname: `/book/${(previousBook ?? book).id}`,
+                  search: searchParams.toString(),
+                }}
+                aria-label="Go to previous book"
+                aria-disabled={!previousBook}
+                tabIndex={!previousBook ? -1 : undefined} // -1 means the link is skipped when tabbing
+                className={cn(
+                  "[&>span]:block",
+                  !previousBook && DISABLED_STYLE,
+                )}
+              />
+            </PaginationItem>
+            <PaginationItem>
+              <PaginationNext
+                to={{
+                  pathname: `/book/${(nextBook ?? book).id}`,
+                  search: searchParams.toString(),
+                }}
+                aria-label="Go to next book"
+                aria-disabled={!nextBook}
+                tabIndex={!nextBook ? -1 : undefined} // -1 means the link is skipped when tabbing
+                className={cn("[&>span]:block", !nextBook && DISABLED_STYLE)}
+              />
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
       </article>
     </main>
   );
