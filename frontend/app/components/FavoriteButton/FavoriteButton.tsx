@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "~/components/ui/Button";
 import { CheckIcon } from "~/components/icons/CheckIcon";
 import type { Book } from "~/api/types";
+import { cn } from "~/lib/utils";
 
 interface FavoriteButtonProps {
   book: Book;
@@ -35,7 +36,9 @@ function FavoriteButton({ book }: FavoriteButtonProps) {
       type="button"
       variant="outline"
       size="icon"
-      className={`absolute right-2 top-2 z-10 bg-favorite-button text-xl ${isFavorite ? "border-primary text-primary" : ""}`}
+      className={cn("absolute right-2 top-2 z-10 bg-favorite-button text-xl", {
+        isFavorite: "border-primary text-primary",
+      })}
       onClick={saveFavorite}
       aria-label={
         // Toggle the accessibility label based on the current state for screen readers
