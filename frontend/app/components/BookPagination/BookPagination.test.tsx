@@ -1,18 +1,18 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Pagination } from "~/components/Pagination/Pagination";
+import { BookPagination } from "~/components/BookPagination/BookPagination";
 import { createRoutesStub } from "react-router";
 
 // Pagination reads and writes the current page in the "page" search param.
 const Stub = createRoutesStub([
   {
     path: "/",
-    Component: () => <Pagination totalPages={5} />,
+    Component: () => <BookPagination totalPages={5} />,
   },
 ]);
 
-describe("Pagination", () => {
+describe("BookPagination", () => {
   it("disables Previous on the first page and Next on the last page", () => {
     const { unmount } = render(<Stub />);
 

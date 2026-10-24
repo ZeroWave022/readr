@@ -1,6 +1,21 @@
 import type { BookFilters } from "~/api/types";
 import { languageCodes } from "~/api/languageCodes";
-import { CircleQuestionMark } from "~/components/icons/CircleQuestionMark";
+import { CircleQuestionMark } from "lucide-react";
+import { Input } from "~/components/ui/Input";
+import { Label } from "~/components/ui/Label";
+import { Button } from "~/components/ui/Button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "~/components/ui/Tooltip";
 import { useSearchParams } from "react-router";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
 import { useDebounce } from "~/api/useDebounce";
@@ -38,6 +53,19 @@ const FILTER_INPUTS: {
   },
 ];
 
+const FILTER_KEYS = [...FILTER_INPUTS.map((input) => input.name), "language"];
+
+const LANGUAGE_ITEMS = [
+  {
+    value: "none",
+    label: "Select a language",
+  },
+  ...languageCodes.map((lang) => ({
+    value: lang.code,
+    label: lang.name,
+  })),
+];
+
 function FilterBooksSection() {
   const [, setSearchParams] = useSearchParams();
   const { filters: rawFilters } = useBookSearchParams();
@@ -69,18 +97,46 @@ function FilterBooksSection() {
     newFiltersFromInputRef.current = false;
   }, [debouncedFilters, rawFilters, setSearchParams]);
 
+  const hasActiveFilters = Object.values(rawFilters).some(Boolean);
+
+  const clearFilters = () => {
+    // Cancel any filter change that are currently being typed but not yet debounced
+    newFiltersFromInputRef.current = false;
+
+    setSearchParams((searchParams) => {
+      FILTER_KEYS.forEach((key) => searchParams.delete(key));
+
+      // Reset the page to 1 when clearing filters. A missing "page" means page 1
+      searchParams.delete("page");
+
+      return searchParams;
+    });
+  };
+
   return (
-    <section className="flex flex-col items-center mb-8">
-      <h2 className="my-4 text-2xl font-bold">Filter Books</h2>
-      <ul className="grid grid-cols-2 gap-4 max-[900px]:grid-cols-1">
+    <section className="flex flex-col gap-4">
+      <header className="flex items-center justify-between">
+        <h2 className="text-lg font-bold">Filter Books</h2>
+        <Button
+          type="button"
+          variant="link"
+          onClick={clearFilters}
+          disabled={!hasActiveFilters}
+          className="text-foreground hover:text-foreground/85"
+        >
+          Reset
+        </Button>
+      </header>
+
+      <ul className="flex flex-col gap-4">
         {FILTER_INPUTS.map((input) => (
           <li key={input.name} className="flex flex-col gap-2">
-            <label htmlFor={input.name} className="flex items-center gap-2">
+            <Label htmlFor={input.name}>
               {input.name.charAt(0).toUpperCase() + input.name.slice(1)}
-            </label>
-            <input
+            </Label>
+            <Input
+              id={input.name}
               type="text"
-              className="bg-white rounded-md border p-2 text-base h-full hover:border-primary"
               name={input.name}
               aria-label={input.ariaLabel}
               placeholder={input.placeholder}
@@ -92,34 +148,50 @@ function FilterBooksSection() {
             />
           </li>
         ))}
+
         <li className="flex flex-col gap-2">
-          <label htmlFor="language" className="flex items-center gap-2">
-            Language
-            <span
-              className="flex items-center"
-              title="Only show books that have an edition in the selected language"
-              role="tooltip"
-            >
-              <CircleQuestionMark />
-            </span>
-          </label>
-          <select
-            className="bg-white rounded-md border p-2 text-base h-full hover:border-primary"
-            name="language"
-            aria-label="Search for language"
-            value={filters.language ?? ""}
-            onChange={(e) => {
+          <span className="flex items-center gap-2">
+            <Label htmlFor="language">Language</Label>
+            <Tooltip>
+              <TooltipTrigger
+                render={<button type="button" aria-label="More information" />}
+              >
+                <CircleQuestionMark aria-hidden="true" className="size-5" />
+              </TooltipTrigger>
+              <TooltipContent>
+                Only show books that have an edition in the selected language
+              </TooltipContent>
+            </Tooltip>
+          </span>
+
+          <Select
+            items={LANGUAGE_ITEMS}
+            value={
+              filters.language === "" ? "none" : (filters.language ?? "none")
+            }
+            onValueChange={(value) => {
               newFiltersFromInputRef.current = true;
-              setFilters({ ...filters, language: e.target.value });
+              setFilters({
+                ...filters,
+                language: value === "none" ? undefined : (value ?? undefined),
+              });
             }}
           >
-            <option value="">Select a language</option>
-            {languageCodes.map((lang) => (
-              <option key={lang.code} value={lang.code}>
-                {lang.name}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger
+              id="language"
+              aria-label="Search for language"
+              className="w-full"
+            >
+              <SelectValue placeholder="Select a language" />
+            </SelectTrigger>
+            <SelectContent>
+              {LANGUAGE_ITEMS.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </li>
       </ul>
     </section>

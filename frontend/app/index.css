@@ -26,7 +26,7 @@
   }
 
   main {
-    @apply flex-1;
+    @apply flex-1 min-h-[calc(100svh-4rem)] pt-5;
   }
 
   footer {
@@ -37,6 +37,8 @@
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: "Inter Variable", sans-serif;
+  --color-hover-surface: var(--hover-surface);
+  --color-favorite-button: var(--favorite-button);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -75,6 +77,7 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --text-md: 0.9375rem;
 }
 
 :root {
@@ -110,6 +113,8 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --favorite-button: oklch(0.985 0 0);
+  --hover-surface: oklch(0.985 0 0);
 }
 
 .dark {
@@ -144,4 +149,6 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  --favorite-button: oklch(0.22 0 0);
+  --hover-surface: oklch(0.22 0 0);
 }
