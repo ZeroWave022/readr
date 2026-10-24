@@ -55,6 +55,8 @@ function FavoriteButton({ book }: FavoriteButtonProps) {
     <>
       <Button
         type="button"
+        variant="outline"
+        size="icon"
         className={cn(
           "absolute right-2 top-2 z-10 bg-favorite-button text-xl",
           {
