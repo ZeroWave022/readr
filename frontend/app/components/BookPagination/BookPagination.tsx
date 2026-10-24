@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
 import {
-  Pagination as PaginationRoot,
+  Pagination,
   PaginationContent,
   PaginationEllipsis,
   PaginationItem,
@@ -11,7 +11,7 @@ import {
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
 
-function Pagination({ totalPages }: { totalPages: number }) {
+function BookPagination({ totalPages }: { totalPages: number }) {
   const [searchParams] = useSearchParams();
   const currentPage = parseInt(searchParams.get("page") ?? "1");
 
@@ -62,7 +62,7 @@ function Pagination({ totalPages }: { totalPages: number }) {
   );
 
   return (
-    <PaginationRoot className="py-3 mb-10">
+    <Pagination className="py-3 mb-10">
       <PaginationContent>
         <PaginationItem className="mr-2">
           <PaginationPrevious
@@ -102,8 +102,8 @@ function Pagination({ totalPages }: { totalPages: number }) {
           />
         </PaginationItem>
       </PaginationContent>
-    </PaginationRoot>
+    </Pagination>
   );
 }
 
-export { Pagination };
+export { BookPagination };

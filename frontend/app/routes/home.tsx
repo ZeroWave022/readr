@@ -1,4 +1,4 @@
-import { Pagination } from "~/components/Pagination/Pagination";
+import { BookPagination } from "~/components/BookPagination/BookPagination";
 import { useSearchBooks, SEARCH_LIMIT } from "~/api/useSearchBooks";
 import { SearchBar } from "~/components/SearchBar/SearchBar";
 import { BookCard } from "~/components/BookCard/BookCard";
@@ -74,7 +74,7 @@ export default function HomePage() {
           </li>
         ))}
       </ul>
-      <Pagination totalPages={Math.ceil(totalCount / SEARCH_LIMIT)} />
+      <BookPagination totalPages={Math.ceil(totalCount / SEARCH_LIMIT)} />
     </main>
   );
 }
