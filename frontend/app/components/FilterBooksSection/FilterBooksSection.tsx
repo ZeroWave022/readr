@@ -1,6 +1,6 @@
 import type { BookFilters } from "~/api/types";
 import { languageCodes } from "~/api/languageCodes";
-import { CircleQuestionMark } from "~/components/icons/CircleQuestionMark";
+import { CircleQuestionMark } from "lucide-react";
 import { Input } from "~/components/ui/Input";
 import { Label } from "~/components/ui/Label";
 import { Button } from "~/components/ui/Button";
@@ -156,7 +156,7 @@ function FilterBooksSection() {
               <TooltipTrigger
                 render={<button type="button" aria-label="More information" />}
               >
-                <CircleQuestionMark aria-hidden="true" />
+                <CircleQuestionMark aria-hidden="true" className="size-5" />
               </TooltipTrigger>
               <TooltipContent>
                 Only show books that have an edition in the selected language

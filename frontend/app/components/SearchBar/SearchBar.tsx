@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { FilterIcon } from "~/components/icons/FilterIcon";
-import { SearchIcon } from "~/components/icons/SearchIcon";
+import { FilterIcon } from "lucide-react";
+import { SearchIcon } from "lucide-react";
 import { FilterBooksSection } from "~/components/FilterBooksSection/FilterBooksSection";
 import {
   InputGroup,

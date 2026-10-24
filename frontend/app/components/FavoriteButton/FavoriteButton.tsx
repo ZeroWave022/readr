@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "~/components/ui/Button";
-import { CheckIcon } from "~/components/icons/CheckIcon";
+import { CheckIcon } from "lucide-react";
 import type { Book } from "~/api/types";
 import { cn } from "~/lib/utils";
 
