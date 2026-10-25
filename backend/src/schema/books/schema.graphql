@@ -6,7 +6,7 @@ type Book {
   author: String!
   description: String
   language: String
-  bookFormat: String!
+  bookFormat: String
   edition: String
   pages: Int!
   publisher: String
@@ -16,6 +16,11 @@ type Book {
 }
 
 extend type Query {
+  book(id: Int!): Book
+  genres: [String!]!
+  languages: [String!]!
+  bookFormats: [String!]!
+
   searchBooks(
     title: String
     series: String
@@ -23,10 +28,12 @@ extend type Query {
     language: String
     bookFormat: String
     publisher: String
+    genres: [String!]
+    minPages: Int
+    maxPages: Int
     limit: Int = 12
     offset: Int = 0
   ): BookSearchResult!
-  book(id: Int!): Book
 }
 
 type BookSearchResult {

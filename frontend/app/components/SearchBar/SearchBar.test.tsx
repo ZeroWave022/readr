@@ -51,11 +51,17 @@ describe("SearchBar", () => {
   });
 
   it("shows the number of active filters", () => {
-    render(<Stub initialEntries={["/?author=Abercrombie&subject=fantasy"]} />);
+    render(<Stub initialEntries={["/?language=English&genre=Fantasy"]} />);
 
     expect(
       screen.getByRole("button", { name: "Filter books" }),
     ).toBeInTheDocument();
     expect(screen.getByLabelText("2 filters active")).toHaveTextContent("2");
+  });
+
+  it("counts the page range as one filter", () => {
+    render(<Stub initialEntries={["/?minPages=100&maxPages=300"]} />);
+
+    expect(screen.getByLabelText("1 filter active")).toHaveTextContent("1");
   });
 });

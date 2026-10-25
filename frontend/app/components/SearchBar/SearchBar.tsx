@@ -26,7 +26,7 @@ interface SearchBarProps {
 }
 
 function SearchBar({ resultCount }: SearchBarProps) {
-  const { rawQuery: query, filters } = useBookSearchParams();
+  const { query, filters } = useBookSearchParams();
   const [, setSearchParams] = useSearchParams();
 
   const [inputField, setInputField] = useState(query);

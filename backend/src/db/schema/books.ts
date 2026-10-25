@@ -14,7 +14,7 @@ const books = pgTable("books", {
   author: text("author").notNull(),
   description: text("description"),
   language: text("language"),
-  bookFormat: text("book_format").notNull(),
+  bookFormat: text("book_format"),
   edition: text("edition"),
   pages: integer("pages").notNull(),
   publisher: text("publisher"),
@@ -24,7 +24,7 @@ const books = pgTable("books", {
 
 const bookGenres = pgTable("book_genres", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  genre: text("genre").notNull(),
+  genre: text("genre").unique().notNull(),
 });
 
 const bookToGenres = pgTable(
