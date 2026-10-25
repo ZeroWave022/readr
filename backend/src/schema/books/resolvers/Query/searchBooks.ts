@@ -59,6 +59,8 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   const orderBy =
     args.sortBy === "RATING"
       ? [
+          // If the book has no rating (isNull returns true), we want it to be sorted last.
+          // Otherwise, the DESC order would put books with no rating first
           asc(isNull(books.rating)),
           args.sortDirection === "DESC"
             ? desc(books.rating)
