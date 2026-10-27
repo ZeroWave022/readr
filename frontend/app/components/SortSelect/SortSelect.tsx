@@ -25,7 +25,7 @@ function SortSelect() {
 
   return (
     <div className="flex items-center justify-center gap-2 mt-4">
-      <span id="sort-label">Sort by</span>
+      <label htmlFor="sort-select">Sort by</label>
       <Select
         items={items}
         value={sort ?? DEFAULT_SORT}
@@ -42,7 +42,7 @@ function SortSelect() {
           });
         }}
       >
-        <SelectTrigger aria-labelledby="sort-label" className="bg-white w-52">
+        <SelectTrigger id="sort-select" className="bg-white w-52">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
