@@ -13,7 +13,10 @@ function Header() {
       </Link>
       {!isPending && session ? (
         <div className="flex items-center gap-4">
-          <Link to="/profile" className="underline-offset-4 hover:underline">
+          <Link
+            to="/profile"
+            className={cn(buttonVariants({ variant: "link" }), "text-foreground")}
+          >
             {session.user.name}
           </Link>
           <Button
