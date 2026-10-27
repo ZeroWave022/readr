@@ -14,13 +14,13 @@ function Header() {
         </Link>
 
         <nav aria-label="Main">
-          <Link to="/" className={cn(buttonVariants({ variant: "ghost" }))}>
+          <Link to="/" className={buttonVariants({ variant: "ghost" })}>
             Home
           </Link>
           {!isPending && session && (
             <Link
               to="/profile"
-              className={cn(buttonVariants({ variant: "ghost" }))}
+              className={buttonVariants({ variant: "ghost" })}
             >
               Favorites
             </Link>
@@ -51,7 +51,7 @@ function Header() {
       ) : (
         <Link
           to="/login"
-          className={cn(buttonVariants({ variant: "outline" }))}
+          className={buttonVariants({ variant: "outline" })}
         >
           Log in
         </Link>

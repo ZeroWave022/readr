@@ -16,7 +16,6 @@ import {
   CardTitle,
 } from "~/components/ui/Card";
 import { Skeleton } from "~/components/ui/Skeleton";
-import { cn } from "~/lib/utils";
 
 export function meta() {
   return [{ title: "Profile | Readr" }];
@@ -115,12 +114,10 @@ export default function ProfilePage() {
           <CardFooter>
             <Link
               to="/settings"
-              className={cn(
-                buttonVariants({
-                  variant: "outline",
-                  className: "w-full",
-                }),
-              )}
+              className={buttonVariants({
+                variant: "outline",
+                className: "w-full",
+              })}
             >
               Edit profile
             </Link>
