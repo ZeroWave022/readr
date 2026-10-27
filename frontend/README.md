@@ -21,6 +21,16 @@ cd frontend
 pnpm i # or: pnpm install
 ```
 
+Set up environment variables:
+
+```
+cd frontend
+cp .env.example .env
+```
+
+Make sure `VITE_APP_URL` matches the frontend URL.
+We need this URL to use as the callback URL for Social OAuth logins - otherwise we will be redirected to the backend at port `3001`, which is not what we want.
+
 Run the application:
 
 ```sh

@@ -48,7 +48,21 @@ brew install postgresql@18
 
 ### Setting the environment variables
 
-Copy the [.env.example](./.env.example) and replace the `DATABASE_URL` if needed.
+Start by copying the [.env.example](./.env.example) to `.env`:
+
+```sh
+cd backend
+cp .env.example .env
+```
+
+Proceed to do the following:
+
+- Check whether the `DATABASE_URL` needs to be updated for the deployment
+- Make sure the URLs for the frontend and backend are correct
+- Create and insert the GitHub client ID and client secret:
+  - This can be done by creating an OAuth application in [GitHub's Developer settings -> OAuth Apps](https://github.com/settings/developers)
+- Create and insert the Discord client ID and client secret:
+  - This can be done by creating an application in [Discord's Developer Portal](https://discord.com/developers/applications)
 
 ### Downloading the book dataset
 

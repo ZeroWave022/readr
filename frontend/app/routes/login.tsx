@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 import { useForm } from "@tanstack/react-form";
 import { z } from "zod";
 import { authClient } from "~/api/auth";
@@ -21,6 +21,7 @@ import {
 import { Input } from "~/components/ui/Input";
 import { Spinner } from "~/components/ui/Spinner";
 import { toast } from "~/components/ui/Toast";
+import { SiDiscord, SiGithub } from "@icons-pack/react-simple-icons";
 
 const formSchema = z.object({
   email: z.email("Enter a valid email address."),
@@ -34,6 +35,7 @@ export function meta() {
 export default function LoginPage() {
   const navigate = useNavigate();
   const [serverError, setServerError] = useState<string | null>(null);
+  const { data: session } = authClient.useSession();
 
   const form = useForm({
     defaultValues: {
@@ -60,6 +62,10 @@ export default function LoginPage() {
       await navigate("/");
     },
   });
+
+  if (session) {
+    return <Navigate to="/" />;
+  }
 
   return (
     <main className="grid place-items-center px-4 py-20">
@@ -149,6 +155,30 @@ export default function LoginPage() {
               </Button>
             )}
           </form.Subscribe>
+          <Button
+            onClick={() =>
+              void authClient.signIn.social({
+                provider: "github",
+                callbackURL: `${import.meta.env.VITE_APP_URL ?? window.location.origin}${import.meta.env.BASE_URL}`,
+              })
+            }
+            variant="outline"
+          >
+            <SiGithub className="mr-2 h-4 w-4" />
+            Log in with GitHub
+          </Button>
+          <Button
+            onClick={() =>
+              void authClient.signIn.social({
+                provider: "discord",
+                callbackURL: `${import.meta.env.VITE_APP_URL ?? window.location.origin}${import.meta.env.BASE_URL}`,
+              })
+            }
+            variant="outline"
+          >
+            <SiDiscord className="mr-2 h-4 w-4" />
+            Log in with Discord
+          </Button>
           <p className="text-muted-foreground">
             Don't have an account?{" "}
             <Link to="/signup" className="text-primary underline">
