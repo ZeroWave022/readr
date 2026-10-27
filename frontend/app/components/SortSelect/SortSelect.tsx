@@ -24,7 +24,7 @@ function SortSelect() {
   ];
 
   return (
-    <div className="flex items-center justify-center gap-2 mt-4">
+    <section className="flex items-center justify-start gap-2 mx-auto max-w-300 px-10 pt-10">
       <label htmlFor="sort-select">Sort by</label>
       <Select
         items={items}
@@ -53,7 +53,7 @@ function SortSelect() {
           ))}
         </SelectContent>
       </Select>
-    </div>
+    </section>
   );
 }
 
