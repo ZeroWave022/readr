@@ -78,7 +78,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
         <Button
           variant="outline"
           size="lg"
-          className="w-fit bg-card"
+          className="w-fit"
           aria-label="Go back to search results"
           nativeButton={false}
           render={

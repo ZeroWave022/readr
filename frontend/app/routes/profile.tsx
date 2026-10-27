@@ -16,6 +16,7 @@ import {
   CardTitle,
 } from "~/components/ui/Card";
 import { Skeleton } from "~/components/ui/Skeleton";
+import { cn } from "~/lib/utils";
 
 export function meta() {
   return [{ title: "Profile | Readr" }];
@@ -114,10 +115,12 @@ export default function ProfilePage() {
           <CardFooter>
             <Link
               to="/settings"
-              className={buttonVariants({
-                variant: "outline",
-                className: "w-full",
-              })}
+              className={cn(
+                buttonVariants({
+                  variant: "outline",
+                  className: "w-full",
+                }),
+              )}
             >
               Edit profile
             </Link>
@@ -134,7 +137,7 @@ export default function ProfilePage() {
           {loading ? (
             <ul
               aria-hidden="true"
-              className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+              className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 pb-10"
             >
               {/* Mirrors BookCard's layout so the grid doesn't jump when books load */}
               {Array.from({ length: 3 }, (_, i) => (
@@ -159,7 +162,7 @@ export default function ProfilePage() {
               </Link>
             </p>
           ) : (
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 pb-10">
               {books.map((book) => (
                 <li key={book.id}>
                   <BookCard book={book} />

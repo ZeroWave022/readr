@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { authClient } from "~/api/auth";
 import { Button, buttonVariants } from "~/components/ui/Button";
+import { cn } from "~/lib/utils";
 
 function Header() {
   const { data: session, isPending } = authClient.useSession();
@@ -28,7 +29,7 @@ function Header() {
           </Button>
         </div>
       ) : (
-        <Link to="/login" className={buttonVariants({ variant: "outline" })}>
+        <Link to="/login" className={cn(buttonVariants({ variant: "outline" }))}>
           Log in
         </Link>
       )}
