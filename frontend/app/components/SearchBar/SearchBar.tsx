@@ -85,7 +85,7 @@ function SearchBar({ resultCount }: SearchBarProps) {
         />
 
         {resultCount !== undefined && (
-          <InputGroupAddon align="inline-end">
+          <InputGroupAddon align="inline-end" className="max-[400px]:hidden">
             <InputGroupText aria-live="polite">
               {resultCount} {resultCount === 1 ? "result" : "results"}
             </InputGroupText>
