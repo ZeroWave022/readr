@@ -1,112 +1,36 @@
-import type { BookFilters } from "~/api/types";
-import { languageCodes } from "~/api/languageCodes";
-import { CircleQuestionMark } from "lucide-react";
-import { Input } from "~/components/ui/Input";
-import { Label } from "~/components/ui/Label";
 import { Button } from "~/components/ui/Button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/Select";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "~/components/ui/Tooltip";
 import { useSearchParams } from "react-router";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
-import { useDebounce } from "~/api/useDebounce";
-import { useEffect, useRef, useState } from "react";
-
-const FILTER_INPUTS: {
-  name: keyof BookFilters;
-  placeholder: string;
-  ariaLabel: string;
-}[] = [
-  {
-    name: "author",
-    placeholder: "Search book authors...",
-    ariaLabel: "Search for book author",
-  },
-  {
-    name: "subject",
-    placeholder: "Search book subjects...",
-    ariaLabel: "Search for book subject",
-  },
-  {
-    name: "place",
-    placeholder: "Search places... (e.g., New York, London)",
-    ariaLabel: "Search for place",
-  },
-  {
-    name: "person",
-    placeholder: "Search for people...",
-    ariaLabel: "Search for person",
-  },
-  {
-    name: "publisher",
-    placeholder: "Search for publishers...",
-    ariaLabel: "Search for publisher",
-  },
-];
-
-const FILTER_KEYS = [...FILTER_INPUTS.map((input) => input.name), "language"];
-
-const LANGUAGE_ITEMS = [
-  {
-    value: "none",
-    label: "Select a language",
-  },
-  ...languageCodes.map((lang) => ({
-    value: lang.code,
-    label: lang.name,
-  })),
-];
+import { useBookFilters } from "~/api/useBookFilters";
+import {
+  Combobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxValue,
+  useComboboxAnchor,
+} from "~/components/ui/Combobox";
+import { PagesFilter } from "~/components/PagesFilter/PagesFilter";
 
 function FilterBooksSection() {
   const [, setSearchParams] = useSearchParams();
-  const { filters: rawFilters } = useBookSearchParams();
+  const { filters } = useBookSearchParams();
+  const { genres, languages, bookFormats } = useBookFilters();
+  const genresAnchor = useComboboxAnchor();
 
-  const [filters, setFilters] = useState(rawFilters);
-  const newFiltersFromInputRef = useRef(false);
-
-  const debouncedFilters = useDebounce(filters, 500);
-
-  useEffect(() => {
-    // If the filters are not changed using the input, e.g. browser navigation,
-    // we want to use those filters immediately.
-    if (!newFiltersFromInputRef.current) {
-      setFilters(rawFilters);
-      return;
-    }
-
-    setSearchParams((searchParams) => {
-      Object.entries(debouncedFilters).forEach(([key, value]) => {
-        if (value && value.length > 0) {
-          searchParams.set(key, value);
-        } else {
-          searchParams.delete(key);
-        }
-      });
-      return searchParams;
-    });
-
-    newFiltersFromInputRef.current = false;
-  }, [debouncedFilters, rawFilters, setSearchParams]);
-
-  const hasActiveFilters = Object.values(rawFilters).some(Boolean);
+  const hasActiveFilters = Object.values(filters).some(Boolean);
 
   const clearFilters = () => {
-    // Cancel any filter change that are currently being typed but not yet debounced
-    newFiltersFromInputRef.current = false;
-
     setSearchParams((searchParams) => {
-      FILTER_KEYS.forEach((key) => searchParams.delete(key));
+      Object.keys(filters).forEach((key) => searchParams.delete(key));
 
-      // Reset the page to 1 when clearing filters. A missing "page" means page 1
+      // Reset the page to 1 when clearing filters.
+      // A missing "page" search param means page 1
       searchParams.delete("page");
 
       return searchParams;
@@ -129,69 +53,126 @@ function FilterBooksSection() {
       </header>
 
       <ul className="flex flex-col gap-4">
-        {FILTER_INPUTS.map((input) => (
-          <li key={input.name} className="flex flex-col gap-2">
-            <Label htmlFor={input.name}>
-              {input.name.charAt(0).toUpperCase() + input.name.slice(1)}
-            </Label>
-            <Input
-              id={input.name}
-              type="text"
-              name={input.name}
-              aria-label={input.ariaLabel}
-              placeholder={input.placeholder}
-              value={filters[input.name] ?? ""}
-              onChange={(e) => {
-                newFiltersFromInputRef.current = true;
-                setFilters({ ...filters, [input.name]: e.target.value });
-              }}
-            />
-          </li>
-        ))}
-
         <li className="flex flex-col gap-2">
-          <span className="flex items-center gap-2">
-            <Label htmlFor="language">Language</Label>
-            <Tooltip>
-              <TooltipTrigger
-                render={<button type="button" aria-label="More information" />}
-              >
-                <CircleQuestionMark aria-hidden="true" className="size-5" />
-              </TooltipTrigger>
-              <TooltipContent>
-                Only show books that have an edition in the selected language
-              </TooltipContent>
-            </Tooltip>
-          </span>
-
-          <Select
-            items={LANGUAGE_ITEMS}
-            value={
-              filters.language === "" ? "none" : (filters.language ?? "none")
-            }
-            onValueChange={(value) => {
-              newFiltersFromInputRef.current = true;
-              setFilters({
-                ...filters,
-                language: value === "none" ? undefined : (value ?? undefined),
+          <label htmlFor="genres" className="flex items-center gap-2">
+            Genres
+          </label>
+          <Combobox
+            multiple
+            items={genres}
+            value={filters.genres ?? []}
+            onValueChange={(selected) => {
+              setSearchParams((searchParams) => {
+                searchParams.delete("genre");
+                selected.forEach((genre) =>
+                  searchParams.append("genre", genre),
+                );
+                searchParams.delete("page");
+                return searchParams;
               });
             }}
           >
-            <SelectTrigger
+            <ComboboxChips ref={genresAnchor} className="bg-white">
+              <ComboboxValue>
+                {(filters.genres ?? []).map((genre) => (
+                  <ComboboxChip key={genre}>{genre}</ComboboxChip>
+                ))}
+              </ComboboxValue>
+              <ComboboxChipsInput
+                id="genres"
+                placeholder={
+                  filters.genres?.length ? undefined : "Search genres..."
+                }
+              />
+            </ComboboxChips>
+            <ComboboxContent anchor={genresAnchor}>
+              <ComboboxEmpty>No genres found.</ComboboxEmpty>
+              <ComboboxList>
+                {(genre: string) => (
+                  <ComboboxItem key={genre} value={genre}>
+                    {genre}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        </li>
+        <li className="flex flex-col gap-2">
+          <label htmlFor="language" className="flex items-center gap-2">
+            Language
+          </label>
+          <Combobox
+            items={languages}
+            value={filters.language ?? null}
+            onValueChange={(language: string | null) => {
+              setSearchParams((searchParams) => {
+                if (language) {
+                  searchParams.set("language", language);
+                } else {
+                  searchParams.delete("language");
+                }
+                searchParams.delete("page");
+                return searchParams;
+              });
+            }}
+          >
+            <ComboboxInput
               id="language"
-              aria-label="Search for language"
-              className="w-full"
-            >
-              <SelectValue placeholder="Select a language" />
-            </SelectTrigger>
-            <SelectContent>
-              {LANGUAGE_ITEMS.map((item) => (
-                <SelectItem key={item.value} value={item.value}>
-                  {item.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+              className="bg-white"
+              placeholder="Search languages..."
+              showClear
+            />
+            <ComboboxContent>
+              <ComboboxEmpty>No languages found.</ComboboxEmpty>
+              <ComboboxList>
+                {(language: string) => (
+                  <ComboboxItem key={language} value={language}>
+                    {language}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        </li>
+        <li className="flex flex-col gap-2">
+          <label htmlFor="bookFormat" className="flex items-center gap-2">
+            Book format
+          </label>
+          <Combobox
+            items={bookFormats}
+            value={filters.bookFormat ?? null}
+            onValueChange={(bookFormat: string | null) => {
+              setSearchParams((searchParams) => {
+                if (bookFormat) {
+                  searchParams.set("bookFormat", bookFormat);
+                } else {
+                  searchParams.delete("bookFormat");
+                }
+                searchParams.delete("page");
+                return searchParams;
+              });
+            }}
+          >
+            <ComboboxInput
+              id="bookFormat"
+              className="bg-white"
+              placeholder="Search book formats..."
+              showClear
+            />
+            <ComboboxContent>
+              <ComboboxEmpty>No book formats found.</ComboboxEmpty>
+              <ComboboxList>
+                {(bookFormat: string) => (
+                  <ComboboxItem key={bookFormat} value={bookFormat}>
+                    {bookFormat}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        </li>
+        <li>
+          <PagesFilter />
         </li>
       </ul>
     </section>

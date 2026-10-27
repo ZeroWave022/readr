@@ -3,7 +3,13 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "csv-parse";
 import { db } from "~/db";
-import { books, type InsertBook } from "~/db/schema/books";
+import { parseRating } from "~/db/seed/parseRatings";
+import {
+  bookGenres,
+  books,
+  bookToGenres,
+  type InsertBook,
+} from "~/db/schema/books";
 
 type BookRow = {
   bookId: string;
@@ -14,9 +20,9 @@ type BookRow = {
   description: string | null;
   language: string | null;
   isbn: string;
-  genres: string[];
+  genres: string;
   characters: string[];
-  bookFormat: string;
+  bookFormat: string | null;
   edition: string | null;
   pages: number | string;
   publisher: string | null;
@@ -45,6 +51,43 @@ const parser = createReadStream(resolve(__dirname, "book-data.csv")).pipe(
 
 let inserted = 0;
 let booksToInsert: InsertBook[] = [];
+let genresToInsert: string[][] = [];
+const genreIds = new Map<string, number>();
+
+async function insertBatch(batch: InsertBook[], batchGenres: string[][]) {
+  const insertedBooks = await db
+    .insert(books)
+    .values(batch)
+    .returning({ id: books.id });
+
+  const newGenres = [...new Set(batchGenres.flat())].filter(
+    (genre) => !genreIds.has(genre),
+  );
+
+  if (newGenres.length > 0) {
+    const insertedGenres = await db
+      .insert(bookGenres)
+      .values(newGenres.map((genre) => ({ genre })))
+      .returning();
+
+    insertedGenres.forEach(({ id, genre }) => genreIds.set(genre, id));
+  }
+
+  const bookToGenreRows = insertedBooks.flatMap(({ id: bookId }, i) =>
+    [...new Set(batchGenres[i])].map((genre) => {
+      const genreId = genreIds.get(genre);
+
+      if (genreId === undefined) {
+        throw new Error(`Genre ID not found for genre "${genre}"`);
+      }
+      return { bookId, genreId };
+    }),
+  );
+
+  if (bookToGenreRows.length > 0) {
+    await db.insert(bookToGenres).values(bookToGenreRows);
+  }
+}
 
 for await (const book of parser as AsyncIterable<BookRow>) {
   if (typeof book.pages === "string") {
@@ -58,22 +101,30 @@ for await (const book of parser as AsyncIterable<BookRow>) {
   booksToInsert.push({
     isbn: book.isbn,
     title: book.title,
-    series: book.series || null,
+    series: book.series?.trim() || null,
     author: book.author,
-    description: book.description || null,
-    language: book.language || null,
-    bookFormat: book.bookFormat,
-    edition: book.edition || null,
+    description: book.description?.trim() || null,
+    language: book.language?.trim() || null,
+    bookFormat: book.bookFormat?.trim() || null,
+    edition: book.edition?.trim() || null,
     pages: book.pages,
-    publisher: book.publisher || null,
-    publishDate: book.publishDate || null,
-    coverImgUrl: book.coverImg || null,
+    publisher: book.publisher?.trim() || null,
+    publishDate: book.publishDate?.trim() || null,
+    coverImgUrl: book.coverImg?.trim() || null,
+    ...parseRating(book),
   });
+
+  if (book.genres == "[]") {
+    genresToInsert.push([]);
+  } else {
+    genresToInsert.push(book.genres.slice(2, -2).split("', '"));
+  }
 
   try {
     if (booksToInsert.length >= BATCH_SIZE) {
-      await db.insert(books).values(booksToInsert);
+      await insertBatch(booksToInsert, genresToInsert);
       booksToInsert = [];
+      genresToInsert = [];
       inserted += BATCH_SIZE;
     }
   } catch (error) {
@@ -91,7 +142,7 @@ for await (const book of parser as AsyncIterable<BookRow>) {
 }
 
 // Insert last batch if there are any remaining books to insert
-await db.insert(books).values(booksToInsert);
+await insertBatch(booksToInsert, genresToInsert);
 
 console.clear();
 console.log("Seeding complete!");

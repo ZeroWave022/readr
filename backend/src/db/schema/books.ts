@@ -4,6 +4,7 @@ import {
   varchar,
   text,
   primaryKey,
+  real,
 } from "drizzle-orm/pg-core";
 
 const books = pgTable("books", {
@@ -14,17 +15,19 @@ const books = pgTable("books", {
   author: text("author").notNull(),
   description: text("description"),
   language: text("language"),
-  bookFormat: text("book_format").notNull(),
+  bookFormat: text("book_format"),
   edition: text("edition"),
   pages: integer("pages").notNull(),
   publisher: text("publisher"),
   publishDate: text("publish_date"),
   coverImgUrl: text("cover_img_url"),
+  rating: real("rating"),
+  numRatings: integer("num_ratings"),
 });
 
 const bookGenres = pgTable("book_genres", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  genre: text("genre").notNull(),
+  genre: text("genre").unique().notNull(),
 });
 
 const bookToGenres = pgTable(

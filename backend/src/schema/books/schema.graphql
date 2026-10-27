@@ -6,16 +6,33 @@ type Book {
   author: String!
   description: String
   language: String
-  bookFormat: String!
+  bookFormat: String
   edition: String
   pages: Int!
   publisher: String
   publishDate: String
   coverImgUrl: String
   genres: [String!]!
+  rating: Float
+  numRatings: Int
+}
+
+enum BookSortField {
+  ID
+  RATING
+}
+
+enum SortDirection {
+  ASC
+  DESC
 }
 
 extend type Query {
+  book(id: Int!): Book
+  genres: [String!]!
+  languages: [String!]!
+  bookFormats: [String!]!
+
   searchBooks(
     title: String
     series: String
@@ -23,10 +40,14 @@ extend type Query {
     language: String
     bookFormat: String
     publisher: String
+    genres: [String!]
+    minPages: Int
+    maxPages: Int
     limit: Int = 12
     offset: Int = 0
+    sortBy: BookSortField = ID
+    sortDirection: SortDirection = ASC
   ): BookSearchResult!
-  book(id: Int!): Book
 }
 
 type BookSearchResult {

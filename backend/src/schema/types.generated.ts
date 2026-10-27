@@ -4,6 +4,7 @@ import type { ApolloContext } from '~/index';
 export type Maybe<T> = T | null | undefined;
 export type InputMaybe<T> = T | null | undefined;
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
+export type EnumResolverSignature<T, AllowedValues = any> = { [key in keyof T]?: AllowedValues };
 export type RequireFields<T, K extends keyof T> = Omit<T, K> & { [P in K]-?: NonNullable<T[P]> };
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
@@ -17,7 +18,7 @@ export type Scalars = {
 export type Book = {
   __typename?: 'Book';
   author: Scalars['String']['output'];
-  bookFormat: Scalars['String']['output'];
+  bookFormat?: Maybe<Scalars['String']['output']>;
   coverImgUrl?: Maybe<Scalars['String']['output']>;
   description?: Maybe<Scalars['String']['output']>;
   edition?: Maybe<Scalars['String']['output']>;
@@ -25,9 +26,11 @@ export type Book = {
   id: Scalars['Int']['output'];
   isbn: Scalars['String']['output'];
   language?: Maybe<Scalars['String']['output']>;
+  numRatings?: Maybe<Scalars['Int']['output']>;
   pages: Scalars['Int']['output'];
   publishDate?: Maybe<Scalars['String']['output']>;
   publisher?: Maybe<Scalars['String']['output']>;
+  rating?: Maybe<Scalars['Float']['output']>;
   series?: Maybe<Scalars['String']['output']>;
   title: Scalars['String']['output'];
 };
@@ -37,6 +40,10 @@ export type BookSearchResult = {
   books: Array<Book>;
   totalCount: Scalars['Int']['output'];
 };
+
+export type BookSortField =
+  | 'ID'
+  | 'RATING';
 
 export type Mutation = {
   __typename?: 'Mutation';
@@ -57,12 +64,15 @@ export type MutationremoveFavoriteBookArgs = {
 export type Query = {
   __typename?: 'Query';
   book?: Maybe<Book>;
+  bookFormats: Array<Scalars['String']['output']>;
   /** ID of every book the logged-in user that has been added to their favorites. */
   favoriteBookIds: Array<Scalars['Int']['output']>;
   /** Favorite books of the logged-in user, newest first. */
   favoriteBooks: BookSearchResult;
   /** The logged-in user's most common genres among their favorite books. */
   favoriteGenres: Array<Scalars['String']['output']>;
+  genres: Array<Scalars['String']['output']>;
+  languages: Array<Scalars['String']['output']>;
   searchBooks: BookSearchResult;
 };
 
@@ -86,13 +96,22 @@ export type QueryfavoriteGenresArgs = {
 export type QuerysearchBooksArgs = {
   author?: InputMaybe<Scalars['String']['input']>;
   bookFormat?: InputMaybe<Scalars['String']['input']>;
+  genres?: InputMaybe<Array<Scalars['String']['input']>>;
   language?: InputMaybe<Scalars['String']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
+  maxPages?: InputMaybe<Scalars['Int']['input']>;
+  minPages?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   publisher?: InputMaybe<Scalars['String']['input']>;
   series?: InputMaybe<Scalars['String']['input']>;
+  sortBy?: InputMaybe<BookSortField>;
+  sortDirection?: InputMaybe<SortDirection>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
+
+export type SortDirection =
+  | 'ASC'
+  | 'DESC';
 
 
 
@@ -170,10 +189,13 @@ export type ResolversTypes = {
   Book: ResolverTypeWrapper<BookMapper>;
   String: ResolverTypeWrapper<Scalars['String']['output']>;
   Int: ResolverTypeWrapper<Scalars['Int']['output']>;
+  Float: ResolverTypeWrapper<Scalars['Float']['output']>;
   BookSearchResult: ResolverTypeWrapper<Omit<BookSearchResult, 'books'> & { books: Array<ResolversTypes['Book']> }>;
+  BookSortField: ResolverTypeWrapper<'ID' | 'RATING'>;
   Mutation: ResolverTypeWrapper<Record<PropertyKey, never>>;
   Boolean: ResolverTypeWrapper<Scalars['Boolean']['output']>;
   Query: ResolverTypeWrapper<Record<PropertyKey, never>>;
+  SortDirection: ResolverTypeWrapper<'ASC' | 'DESC'>;
 };
 
 /** Mapping between all available schema types and the resolvers parents */
@@ -181,6 +203,7 @@ export type ResolversParentTypes = {
   Book: BookMapper;
   String: Scalars['String']['output'];
   Int: Scalars['Int']['output'];
+  Float: Scalars['Float']['output'];
   BookSearchResult: Omit<BookSearchResult, 'books'> & { books: Array<ResolversParentTypes['Book']> };
   Mutation: Record<PropertyKey, never>;
   Boolean: Scalars['Boolean']['output'];
@@ -189,7 +212,7 @@ export type ResolversParentTypes = {
 
 export type BookResolvers<ContextType = ApolloContext, ParentType extends ResolversParentTypes['Book'] = ResolversParentTypes['Book']> = {
   author?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
-  bookFormat?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  bookFormat?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   coverImgUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   description?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   edition?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
@@ -197,9 +220,11 @@ export type BookResolvers<ContextType = ApolloContext, ParentType extends Resolv
   id?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   isbn?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   language?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  numRatings?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
   pages?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   publishDate?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   publisher?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  rating?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType>;
   series?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   title?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
 };
@@ -209,6 +234,8 @@ export type BookSearchResultResolvers<ContextType = ApolloContext, ParentType ex
   totalCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
 };
 
+export type BookSortFieldResolvers = EnumResolverSignature<{ ID?: any, RATING?: any }, ResolversTypes['BookSortField']>;
+
 export type MutationResolvers<ContextType = ApolloContext, ParentType extends ResolversParentTypes['Mutation'] = ResolversParentTypes['Mutation']> = {
   addFavoriteBook?: Resolver<ResolversTypes['Book'], ParentType, ContextType, RequireFields<MutationaddFavoriteBookArgs, 'bookId'>>;
   removeFavoriteBook?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<MutationremoveFavoriteBookArgs, 'bookId'>>;
@@ -216,16 +243,23 @@ export type MutationResolvers<ContextType = ApolloContext, ParentType extends Re
 
 export type QueryResolvers<ContextType = ApolloContext, ParentType extends ResolversParentTypes['Query'] = ResolversParentTypes['Query']> = {
   book?: Resolver<Maybe<ResolversTypes['Book']>, ParentType, ContextType, RequireFields<QuerybookArgs, 'id'>>;
+  bookFormats?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
   favoriteBookIds?: Resolver<Array<ResolversTypes['Int']>, ParentType, ContextType>;
   favoriteBooks?: Resolver<ResolversTypes['BookSearchResult'], ParentType, ContextType, RequireFields<QueryfavoriteBooksArgs, 'limit' | 'offset'>>;
   favoriteGenres?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType, RequireFields<QueryfavoriteGenresArgs, 'limit'>>;
-  searchBooks?: Resolver<ResolversTypes['BookSearchResult'], ParentType, ContextType, RequireFields<QuerysearchBooksArgs, 'limit' | 'offset'>>;
+  genres?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
+  languages?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
+  searchBooks?: Resolver<ResolversTypes['BookSearchResult'], ParentType, ContextType, RequireFields<QuerysearchBooksArgs, 'limit' | 'offset' | 'sortBy' | 'sortDirection'>>;
 };
+
+export type SortDirectionResolvers = EnumResolverSignature<{ ASC?: any, DESC?: any }, ResolversTypes['SortDirection']>;
 
 export type Resolvers<ContextType = ApolloContext> = {
   Book?: BookResolvers<ContextType>;
   BookSearchResult?: BookSearchResultResolvers<ContextType>;
+  BookSortField?: BookSortFieldResolvers;
   Mutation?: MutationResolvers<ContextType>;
   Query?: QueryResolvers<ContextType>;
+  SortDirection?: SortDirectionResolvers;
 };
 

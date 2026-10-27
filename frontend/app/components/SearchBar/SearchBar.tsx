@@ -18,6 +18,7 @@ import {
 import { useSearchParams } from "react-router";
 import { useDebounce } from "~/api/useDebounce";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
+import { SortSelect } from "~/components/SortSelect/SortSelect";
 
 const SEARCH_DEBOUNCE_MS = 500;
 
@@ -26,7 +27,7 @@ interface SearchBarProps {
 }
 
 function SearchBar({ resultCount }: SearchBarProps) {
-  const { rawQuery: query, filters } = useBookSearchParams();
+  const { query, filters } = useBookSearchParams();
   const [, setSearchParams] = useSearchParams();
 
   const [inputField, setInputField] = useState(query);
@@ -119,6 +120,7 @@ function SearchBar({ resultCount }: SearchBarProps) {
           <FilterBooksSection />
         </PopoverContent>
       </Popover>
+      <SortSelect />
     </section>
   );
 }

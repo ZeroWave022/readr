@@ -1,6 +1,18 @@
-import { and, asc, ilike, type SQL } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  exists,
+  gte,
+  ilike,
+  isNull,
+  lte,
+  or,
+  type SQL,
+} from "drizzle-orm";
 import { db } from "~/db";
-import { books } from "~/db/schema/books";
+import { bookGenres, books, bookToGenres } from "~/db/schema";
 import type { QueryResolvers } from "~/schema/types.generated";
 
 export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
@@ -13,23 +25,57 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   if (args.title) conditions.push(ilike(books.title, `%${args.title}%`));
   if (args.series) conditions.push(ilike(books.series, `%${args.series}%`));
   if (args.author) conditions.push(ilike(books.author, `%${args.author}%`));
-  if (args.language)
-    conditions.push(ilike(books.language, `%${args.language}%`));
-  if (args.bookFormat)
-    conditions.push(ilike(books.bookFormat, `%${args.bookFormat}%`));
+  if (args.language) conditions.push(eq(books.language, args.language));
+  if (args.bookFormat) conditions.push(eq(books.bookFormat, args.bookFormat));
   if (args.publisher)
     conditions.push(ilike(books.publisher, `%${args.publisher}%`));
+  if (args.minPages != null) conditions.push(gte(books.pages, args.minPages));
+  if (args.maxPages != null) conditions.push(lte(books.pages, args.maxPages));
+
+  const genreConditions: SQL[] = [];
+
+  for (const genre of args.genres ?? []) {
+    genreConditions.push(
+      exists(
+        db
+          .select()
+          .from(bookToGenres)
+          .innerJoin(bookGenres, eq(bookGenres.id, bookToGenres.genreId))
+          .where(
+            and(eq(bookToGenres.bookId, books.id), eq(bookGenres.genre, genre)),
+          ),
+      ),
+    );
+  }
+
+  if (genreConditions.length > 0) {
+    conditions.push(or(...genreConditions) as SQL);
+  }
 
   // Here we build the filter once with Drizzle's SQL builder, so the same filter
   // can be used both for fetching one page and for counting all matches.
   const filter = and(...conditions);
+
+  const orderBy =
+    args.sortBy === "RATING"
+      ? [
+          // If the book has no rating (isNull returns true), we want it to be sorted last.
+          // Otherwise, the DESC order would put books with no rating first
+          asc(isNull(books.rating)),
+          args.sortDirection === "DESC"
+            ? desc(books.rating)
+            : asc(books.rating),
+          desc(books.numRatings),
+          asc(books.id),
+        ]
+      : [asc(books.id)];
 
   const [foundBooks, totalCount] = await Promise.all([
     db
       .select()
       .from(books)
       .where(filter)
-      .orderBy(asc(books.id))
+      .orderBy(...orderBy)
       .limit(args.limit)
       .offset(args.offset),
     db.$count(books, filter),

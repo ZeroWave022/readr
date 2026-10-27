@@ -4,13 +4,12 @@ export interface Book {
   author: string[];
   publishedYear?: number;
   coverImage?: string;
+  rating?: number;
 }
 
 export interface BookFilters {
-  author?: string;
-  subject?: string;
-  place?: string;
-  person?: string;
+  genres?: string[];
   language?: string;
-  publisher?: string;
+  bookFormat?: string;
+  pages?: { min?: number; max?: number };
 }
