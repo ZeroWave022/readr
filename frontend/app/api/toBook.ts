@@ -29,5 +29,6 @@ export function toBook(
     author: [book.author],
     publishedYear: yearFromPublishDate(book.publishDate),
     coverImage: book.coverImgUrl ?? undefined,
+    rating: "rating" in book ? (book.rating ?? undefined) : undefined,
   };
 }

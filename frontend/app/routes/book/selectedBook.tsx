@@ -23,7 +23,7 @@ const DISABLED_STYLE = "pointer-events-none opacity-50";
 
 export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
-  const { query, page, filters } = useBookSearchParams();
+  const { query, page, filters, sort } = useBookSearchParams();
 
   const { book, loading, error, description } = useBook(params.bookId);
 
@@ -32,6 +32,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
     filters,
     SEARCH_LIMIT,
     (page - 1) * SEARCH_LIMIT,
+    sort,
   );
 
   if (loading) {

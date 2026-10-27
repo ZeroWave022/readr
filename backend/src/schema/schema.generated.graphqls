@@ -8,9 +8,11 @@ type Book {
   id: Int!
   isbn: String!
   language: String
+  numRatings: Int
   pages: Int!
   publishDate: String
   publisher: String
+  rating: Float
   series: String
   title: String!
 }
@@ -18,6 +20,11 @@ type Book {
 type BookSearchResult {
   books: [Book!]!
   totalCount: Int!
+}
+
+enum BookSortField {
+  ID
+  RATING
 }
 
 type Mutation {
@@ -41,5 +48,10 @@ type Query {
   favoriteGenres(limit: Int = 3): [String!]!
   genres: [String!]!
   languages: [String!]!
-  searchBooks(author: String, bookFormat: String, genres: [String!], language: String, limit: Int = 12, maxPages: Int, minPages: Int, offset: Int = 0, publisher: String, series: String, title: String): BookSearchResult!
+  searchBooks(author: String, bookFormat: String, genres: [String!], language: String, limit: Int = 12, maxPages: Int, minPages: Int, offset: Int = 0, publisher: String, series: String, sortBy: BookSortField = ID, sortDirection: SortDirection = ASC, title: String): BookSearchResult!
+}
+
+enum SortDirection {
+  ASC
+  DESC
 }

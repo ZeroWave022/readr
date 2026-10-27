@@ -13,6 +13,18 @@ type Book {
   publishDate: String
   coverImgUrl: String
   genres: [String!]!
+  rating: Float
+  numRatings: Int
+}
+
+enum BookSortField {
+  ID
+  RATING
+}
+
+enum SortDirection {
+  ASC
+  DESC
 }
 
 extend type Query {
@@ -33,6 +45,8 @@ extend type Query {
     maxPages: Int
     limit: Int = 12
     offset: Int = 0
+    sortBy: BookSortField = ID
+    sortDirection: SortDirection = ASC
   ): BookSearchResult!
 }
 

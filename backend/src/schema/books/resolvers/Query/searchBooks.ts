@@ -1,10 +1,12 @@
 import {
   and,
   asc,
+  desc,
   eq,
   exists,
   gte,
   ilike,
+  isNull,
   lte,
   or,
   type SQL,
@@ -54,12 +56,26 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   // can be used both for fetching one page and for counting all matches.
   const filter = and(...conditions);
 
+  const orderBy =
+    args.sortBy === "RATING"
+      ? [
+          // If the book has no rating (isNull returns true), we want it to be sorted last.
+          // Otherwise, the DESC order would put books with no rating first
+          asc(isNull(books.rating)),
+          args.sortDirection === "DESC"
+            ? desc(books.rating)
+            : asc(books.rating),
+          desc(books.numRatings),
+          asc(books.id),
+        ]
+      : [asc(books.id)];
+
   const [foundBooks, totalCount] = await Promise.all([
     db
       .select()
       .from(books)
       .where(filter)
-      .orderBy(asc(books.id))
+      .orderBy(...orderBy)
       .limit(args.limit)
       .offset(args.offset),
     db.$count(books, filter),

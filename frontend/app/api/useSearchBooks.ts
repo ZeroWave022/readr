@@ -2,6 +2,7 @@ import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import { toBook } from "~/api/toBook";
 import type { BookFilters } from "~/api/types";
+import { BOOK_SORTS, type BookSortKey } from "~/api/bookSort";
 import type {
   SearchBooksQuery,
   SearchBooksQueryVariables,
@@ -20,6 +21,8 @@ const SEARCH_BOOKS: TypedDocumentNode<
     $bookFormat: String
     $minPages: Int
     $maxPages: Int
+    $sortBy: BookSortField
+    $sortDirection: SortDirection
     $limit: Int
     $offset: Int
   ) {
@@ -30,6 +33,8 @@ const SEARCH_BOOKS: TypedDocumentNode<
       bookFormat: $bookFormat
       minPages: $minPages
       maxPages: $maxPages
+      sortBy: $sortBy
+      sortDirection: $sortDirection
       limit: $limit
       offset: $offset
     ) {
@@ -40,6 +45,7 @@ const SEARCH_BOOKS: TypedDocumentNode<
         author
         publishDate
         coverImgUrl
+        rating
       }
     }
   }
@@ -50,6 +56,7 @@ export const useSearchBooks = (
   filters: BookFilters,
   limit: number,
   offset: number,
+  sort?: BookSortKey,
 ) => {
   const { data, loading, error } = useQuery(SEARCH_BOOKS, {
     variables: {
@@ -59,6 +66,8 @@ export const useSearchBooks = (
       bookFormat: filters.bookFormat,
       minPages: filters.pages?.min,
       maxPages: filters.pages?.max,
+      sortBy: sort && BOOK_SORTS[sort].sortBy,
+      sortDirection: sort && BOOK_SORTS[sort].sortDirection,
       limit,
       offset,
     },
