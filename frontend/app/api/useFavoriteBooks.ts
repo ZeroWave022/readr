@@ -66,7 +66,7 @@ export const useFavoriteBooks = ({
   enabled,
   page,
 }: {
-  enabled: boolean;
+  enabled?: boolean;
   page: number;
 }) => {
   const { data, loading, error } = useQuery(FAVORITE_BOOKS, {
