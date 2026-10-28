@@ -74,18 +74,47 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   return (
     <main>
-      <PageBreadcrumb
-        items={[
-          {
-            label: "Home",
-            to: {
-              pathname: "/",
-              search: searchParams.toString(),
+      {origin === "favorites" ? (
+        <PageBreadcrumb
+          items={[
+            {
+              label: "Home",
+              to: {
+                pathname: "/",
+                search: paramsWithoutOrigin.toString(),
+              },
             },
-          },
-          { label: book.title },
-        ]}
-      />
+            {
+              label: "Profile",
+              to: {
+                pathname: "/profile",
+                search: paramsWithoutOrigin.toString(),
+              },
+            },
+            {
+              label: "Favorites",
+              to: {
+                pathname: "/profile",
+                search: paramsWithoutOrigin.toString(),
+              },
+            },
+            { label: book.title },
+          ]}
+        />
+      ) : (
+        <PageBreadcrumb
+          items={[
+            {
+              label: "Home",
+              to: {
+                pathname: "/",
+                search: paramsWithoutOrigin.toString(),
+              },
+            },
+            { label: book.title },
+          ]}
+        />
+      )}
 
       <article className="flex flex-col gap-4 mx-auto max-w-300 px-10 py-10">
         <Button
