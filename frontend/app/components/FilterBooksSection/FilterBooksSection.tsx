@@ -63,9 +63,9 @@ function FilterBooksSection() {
             value={filters.genres ?? []}
             onValueChange={(selected) => {
               setSearchParams((searchParams) => {
-                searchParams.delete("genre");
+                searchParams.delete("genres");
                 selected.forEach((genre) =>
-                  searchParams.append("genre", genre),
+                  searchParams.append("genres", genre),
                 );
                 searchParams.delete("page");
                 return searchParams;

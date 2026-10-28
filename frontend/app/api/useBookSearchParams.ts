@@ -17,7 +17,7 @@ function useBookSearchParams() {
 
   // Only update filters when searchParams change to avoid unnecessary re-renders
   const filters = useMemo((): BookFilters => {
-    const genres = searchParams.getAll("genre");
+    const genres = searchParams.getAll("genres");
     const minPages = parsePageCount(searchParams.get("minPages"));
     const maxPages = parsePageCount(searchParams.get("maxPages"));
     return {
