@@ -57,9 +57,7 @@ function PasswordForm() {
       });
 
       if (error) {
-        setServerError(
-          error.message ?? "Could not change your password. Please try again.",
-        );
+        setServerError("Could not change your password. Please try again.");
         return;
       }
 

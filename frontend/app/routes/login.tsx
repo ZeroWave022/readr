@@ -50,7 +50,7 @@ export default function LoginPage() {
       const { error, data } = await authClient.signIn.email(value);
 
       if (error) {
-        setServerError(error.message ?? "Could not log in. Please try again.");
+        setServerError("Could not log in. Please try again.");
         return;
       }
 

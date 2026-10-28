@@ -51,9 +51,7 @@ function ProfileForm({ name, bio }: { name: string; bio: string }) {
       });
 
       if (error) {
-        setServerError(
-          error.message ?? "Could not update your profile. Please try again.",
-        );
+        setServerError("Could not update your profile. Please try again.");
         return;
       }
 

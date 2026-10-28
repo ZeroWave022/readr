@@ -67,9 +67,7 @@ export default function SignupPage() {
       });
 
       if (error) {
-        setServerError(
-          error.message ?? "Could not create account. Please try again.",
-        );
+        setServerError("Could not create account. Please try again.");
         return;
       }
 
