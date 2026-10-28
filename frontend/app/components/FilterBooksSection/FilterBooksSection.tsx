@@ -1,6 +1,6 @@
 import { Button } from "~/components/ui/Button";
 import { useSearchParams } from "react-router";
-import { useBookSearchParams } from "~/api/useBookSearchParams";
+import { FILTER_KEYS, useBookSearchParams } from "~/api/useBookSearchParams";
 import { useBookFilters } from "~/api/useBookFilters";
 import {
   Combobox,
@@ -27,7 +27,7 @@ function FilterBooksSection() {
 
   const clearFilters = () => {
     setSearchParams((searchParams) => {
-      Object.keys(filters).forEach((key) => searchParams.delete(key));
+      FILTER_KEYS.forEach((key) => searchParams.delete(key));
 
       // Reset the page to 1 when clearing filters.
       // A missing "page" search param means page 1

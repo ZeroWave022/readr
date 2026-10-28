@@ -8,6 +8,14 @@ function parsePageCount(value: string | null) {
   return value && Number.isInteger(count) && count >= 0 ? count : undefined;
 }
 
+const FILTER_KEYS = [
+  "genres",
+  "language",
+  "bookFormat",
+  "minPages",
+  "maxPages",
+] as const;
+
 function useBookSearchParams() {
   const [searchParams] = useSearchParams();
 
@@ -34,4 +42,4 @@ function useBookSearchParams() {
   return { query, page, filters, sort };
 }
 
-export { useBookSearchParams };
+export { FILTER_KEYS, useBookSearchParams };
