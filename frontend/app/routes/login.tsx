@@ -185,6 +185,9 @@ export default function LoginPage() {
               Sign up
             </Link>
           </p>
+          <Link to="/" className="text-primary underline">
+            Continue without an account
+          </Link>
         </CardFooter>
       </Card>
     </main>

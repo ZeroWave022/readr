@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { authClient } from "~/api/auth";
 import { useFavoriteStatus } from "~/api/useFavoriteBooks";
 import { Button } from "~/components/ui/Button";
-import { CheckIcon } from "lucide-react";
+import { HeartIcon } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -59,9 +59,7 @@ function FavoriteButton({ book }: FavoriteButtonProps) {
         size="icon"
         className={cn(
           "absolute right-2 top-2 z-10 bg-favorite-button text-xl",
-          {
-            isFavorite: "border-primary text-primary",
-          },
+          favorite && "text-primary",
         )}
         onClick={() => void toggleFavorite()}
         disabled={saving}
@@ -73,7 +71,10 @@ function FavoriteButton({ book }: FavoriteButtonProps) {
         }
         aria-pressed={favorite}
       >
-        {favorite ? <CheckIcon /> : "+"}
+        <HeartIcon
+          fill={favorite ? "currentColor" : "none"}
+          aria-hidden="true"
+        />
       </Button>
       <AlertDialog open={loginDialogOpen} onOpenChange={setLoginDialogOpen}>
         <AlertDialogContent>

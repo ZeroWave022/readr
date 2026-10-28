@@ -78,7 +78,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
         <Button
           variant="outline"
           size="lg"
-          className="w-fit bg-card"
+          className="w-fit"
           aria-label="Go back to search results"
           nativeButton={false}
           render={
@@ -94,7 +94,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
         </Button>
 
         <section className="grid grid-cols-1 gap-2 min-[901px]:grid-cols-[2fr_3fr]">
-          <Card className="relative min-h-96 items-center justify-center p-7.5 min-[901px]:sticky min-[901px]:top-4 min-[901px]:h-144 min-[901px]:self-start max-[1000px]:min-[901px]:p-3.75 max-[900px]:min-[750px]:[&>img]:m-12.5">
+          <Card className="relative min-h-96 items-center justify-center p-7.5 min-[901px]:sticky min-[901px]:top-4 min-[901px]:h-144 min-[901px]:self-start max-[1000px]:min-[901px]:p-3.75 [&>figure]:w-76 [&>figure]:max-w-full [&>p]:w-80 [&>p]:max-w-full">
             <FavoriteButton book={book} />
             <BookCover book={book} />
           </Card>

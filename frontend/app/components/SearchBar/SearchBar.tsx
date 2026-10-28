@@ -18,7 +18,6 @@ import {
 import { useSearchParams } from "react-router";
 import { useDebounce } from "~/api/useDebounce";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
-import { SortSelect } from "~/components/SortSelect/SortSelect";
 
 const SEARCH_DEBOUNCE_MS = 500;
 
@@ -86,7 +85,7 @@ function SearchBar({ resultCount }: SearchBarProps) {
         />
 
         {resultCount !== undefined && (
-          <InputGroupAddon align="inline-end">
+          <InputGroupAddon align="inline-end" className="max-[400px]:hidden">
             <InputGroupText aria-live="polite">
               {resultCount} {resultCount === 1 ? "result" : "results"}
             </InputGroupText>
@@ -120,7 +119,6 @@ function SearchBar({ resultCount }: SearchBarProps) {
           <FilterBooksSection />
         </PopoverContent>
       </Popover>
-      <SortSelect />
     </section>
   );
 }

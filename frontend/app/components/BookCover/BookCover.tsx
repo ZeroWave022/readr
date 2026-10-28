@@ -6,12 +6,12 @@ interface BookCoverProps {
 
 function BookCover({ book }: BookCoverProps) {
   return book.coverImage ? (
-    <figure className="px-6 py-3 contain-content">
-      <picture className="block overflow-hidden">
+    <figure className="mx-6 my-3 aspect-2/3 contain-content">
+      <picture className="block h-full overflow-hidden">
         <img
           src={book.coverImage}
           alt={`Book cover of ${book.title}`}
-          className="w-full object-contain transition-transform duration-200 group-hover:scale-103"
+          className="size-full object-cover transition-transform duration-200 group-hover:scale-103"
         />
       </picture>
     </figure>

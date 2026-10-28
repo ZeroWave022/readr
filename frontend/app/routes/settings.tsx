@@ -1,5 +1,6 @@
 import { Link, Navigate } from "react-router";
 import { authClient } from "~/api/auth";
+import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { Skeleton } from "~/components/ui/Skeleton";
 import { ProfileForm } from "~/components/settings/ProfileForm";
 import { PasswordForm } from "~/components/settings/PasswordForm";
@@ -25,20 +26,40 @@ export default function SettingsPage() {
   }
 
   return (
-    <main className="mx-auto w-full flex max-w-5xl flex-col gap-6 px-4 py-20">
-      <h1 className="text-2xl font-medium">Settings</h1>
-      <Link
-        to="/profile"
-        className="flex items-center text-sm text-blue-600 hover:underline"
-      >
-        <ArrowLeftIcon className="mr-1 inline h-4 w-4" />
-        Back to profile
-      </Link>
-      <p className="text-sm text-gray-600">
-        Update your profile information and change your password.
-      </p>
-      <ProfileForm name={session.user.name} bio={session.user.bio ?? ""} />
-      <PasswordForm />
+    <main>
+      <PageBreadcrumb
+        items={[
+          {
+            label: "Home",
+            to: {
+              pathname: "/",
+            },
+          },
+          {
+            label: "Profile",
+            to: {
+              pathname: "/profile",
+            },
+          },
+          { label: "Settings" },
+        ]}
+      />
+
+      <section className="mx-auto w-full flex max-w-5xl flex-col gap-6 px-4 pt-10 pb-20">
+        <h1 className="text-2xl font-medium">Settings</h1>
+        <Link
+          to="/profile"
+          className="flex items-center text-sm text-blue-600 hover:underline"
+        >
+          <ArrowLeftIcon className="mr-1 inline h-4 w-4" />
+          Back to profile
+        </Link>
+        <p className="text-sm text-gray-600">
+          Update your profile information and change your password.
+        </p>
+        <ProfileForm name={session.user.name} bio={session.user.bio ?? ""} />
+        <PasswordForm />
+      </section>
     </main>
   );
 }
