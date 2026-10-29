@@ -102,9 +102,24 @@ cd backend
 pnpm db:setup
 ```
 
+> [!CAUTION]
+> `pnpm db:setup` deletes the whole database, including all users and their favorites.
+> Only use it for the initial setup. After that, apply schema changes with `pnpm db:migrate`.
+
 > [!NOTE]
 > If you receive permission errors, add your user to the `postgres` group by running the following command:
 > `sudo usermod -aG postgres $USER`
+
+### Whenever the database schema changes
+
+If someone modifies the database schema and creates a migration using `pnpm db:generate`, we need to apply these on the deployment as well.
+
+In order to check for and run new migrations, use the following command:
+
+```sh
+cd backend
+pnpm db:migrate
+```
 
 ## Running the project
 

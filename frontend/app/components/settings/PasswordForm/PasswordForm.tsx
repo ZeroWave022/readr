@@ -1,6 +1,7 @@
 import { useState } from "react";
 import z from "zod";
 import { authClient } from "~/api/auth";
+import { getAuthErrorMessage } from "~/api/authErrors";
 import {
   Card,
   CardContent,
@@ -47,7 +48,10 @@ function PasswordForm() {
 
       if (error) {
         setServerError(
-          error.message ?? "Could not change your password. Please try again.",
+          getAuthErrorMessage(
+            error,
+            "Could not change your password. Please try again.",
+          ),
         );
         return;
       }

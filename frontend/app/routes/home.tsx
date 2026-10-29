@@ -46,7 +46,7 @@ export default function HomePage() {
           role="status"
           className="grid place-items-center min-h-[50svh] px-10 text-center"
         >
-          Error: {error.message}
+          Sorry, there was an error loading the books. Please try again later.
         </p>
       </main>
     );

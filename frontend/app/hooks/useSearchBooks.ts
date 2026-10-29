@@ -1,5 +1,5 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
-import { useQuery } from "@apollo/client/react";
+import { skipToken, useQuery } from "@apollo/client/react";
 import type { BookFilters } from "~/api/types";
 import { BOOK_SORTS, type BookSortKey } from "~/api/bookSort";
 import type {
@@ -54,27 +54,34 @@ function useSearchBooks({
   limit,
   offset,
   sort,
+  enabled = true,
 }: {
   filters: BookFilters;
   title: string;
   limit: number;
   offset: number;
   sort?: BookSortKey;
+  enabled?: boolean;
 }) {
-  const { data, loading, error } = useQuery(SEARCH_BOOKS, {
-    variables: {
-      title,
-      genres: filters.genres,
-      language: filters.language,
-      bookFormat: filters.bookFormat,
-      minPages: filters.pages?.min,
-      maxPages: filters.pages?.max,
-      sortBy: sort && BOOK_SORTS[sort].sortBy,
-      sortDirection: sort && BOOK_SORTS[sort].sortDirection,
-      limit,
-      offset,
-    },
-  });
+  const { data, loading, error } = useQuery(
+    SEARCH_BOOKS,
+    enabled
+      ? {
+          variables: {
+            title,
+            genres: filters.genres,
+            language: filters.language,
+            bookFormat: filters.bookFormat,
+            minPages: filters.pages?.min,
+            maxPages: filters.pages?.max,
+            sortBy: sort && BOOK_SORTS[sort].sortBy,
+            sortDirection: sort && BOOK_SORTS[sort].sortDirection,
+            limit,
+            offset,
+          },
+        }
+      : skipToken,
+  );
 
   const books = data?.searchBooks.books.map((book) => {
     // Extract only the fields we modify, keep the rest in ...rest

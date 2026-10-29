@@ -62,10 +62,10 @@ const REMOVE_FAVORITE_BOOK: TypedDocumentNode<
 `;
 
 const useFavoriteBooks = ({
-  enabled,
+  enabled = true,
   page,
 }: {
-  enabled: boolean;
+  enabled?: boolean;
   page: number;
 }) => {
   const { data, loading, error } = useQuery(FAVORITE_BOOKS, {
