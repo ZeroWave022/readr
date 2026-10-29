@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FilterIcon } from "lucide-react";
 import { SearchIcon } from "lucide-react";
-import { FilterBooksSection } from "~/components/FilterBooksSection/FilterBooksSection";
+import { BookFilters } from "~/components/home/BookFilters/BookFilters";
 import {
   InputGroup,
   InputGroupAddon,
@@ -116,7 +116,7 @@ function SearchBar({ resultCount }: SearchBarProps) {
           )}
         </PopoverTrigger>
         <PopoverContent align="end" className="w-80">
-          <FilterBooksSection />
+          <BookFilters />
         </PopoverContent>
       </Popover>
     </section>

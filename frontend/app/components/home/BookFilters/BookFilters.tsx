@@ -17,7 +17,7 @@ import {
 } from "~/components/ui/Combobox";
 import { PagesFilter } from "~/components/PagesFilter/PagesFilter";
 
-function FilterBooksSection() {
+function BookFilters() {
   const [, setSearchParams] = useSearchParams();
   const { filters } = useBookSearchParams();
   const { genres, languages, bookFormats } = useBookFilters();
@@ -179,4 +179,4 @@ function FilterBooksSection() {
   );
 }
 
-export { FilterBooksSection };
+export { BookFilters };
