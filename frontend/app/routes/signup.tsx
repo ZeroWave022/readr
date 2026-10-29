@@ -22,7 +22,7 @@ import {
 import { Input } from "~/components/ui/Input";
 import { Spinner } from "~/components/ui/Spinner";
 import { toast } from "~/components/ui/Toast";
-import { SiDiscord, SiGithub } from "@icons-pack/react-simple-icons";
+import { SocialLogins } from "~/components/SocialLogins/SocialLogins";
 
 // Matches better-auth's default minPasswordLength.
 const MIN_PASSWORD_LENGTH = 8;
@@ -236,30 +236,7 @@ export default function SignupPage() {
               </Button>
             )}
           </form.Subscribe>
-          <Button
-            onClick={() =>
-              void authClient.signIn.social({
-                provider: "github",
-                callbackURL: `${import.meta.env.VITE_APP_URL ?? window.location.origin}${import.meta.env.BASE_URL}`,
-              })
-            }
-            variant="outline"
-          >
-            <SiGithub className="mr-2 h-4 w-4" />
-            Sign up with GitHub
-          </Button>
-          <Button
-            onClick={() =>
-              void authClient.signIn.social({
-                provider: "discord",
-                callbackURL: `${import.meta.env.VITE_APP_URL ?? window.location.origin}${import.meta.env.BASE_URL}`,
-              })
-            }
-            variant="outline"
-          >
-            <SiDiscord className="mr-2 h-4 w-4" />
-            Sign up with Discord
-          </Button>
+          <SocialLogins loginType="signup" />
           <p className="text-muted-foreground">
             Already have an account?{" "}
             <Link to="/login" className="text-primary underline">
