@@ -13,6 +13,7 @@ const BOOK: TypedDocumentNode<BookQuery, BookQueryVariables> = gql`
       isbn
       title
       author
+      language
       publishDate
       coverImgUrl
       description
@@ -33,6 +34,7 @@ export const useBook = (id: string) => {
     loading,
     error,
     isbn: data?.book?.isbn,
+    language: data?.book?.language,
     description: data?.book?.description,
     rating: data?.book?.rating,
     numRatings: data?.book?.numRatings,

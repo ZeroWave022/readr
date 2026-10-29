@@ -26,9 +26,8 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
   const { query, page, filters, sort } = useBookSearchParams();
 
-  const { book, loading, error, description, numRatings, isbn } = useBook(
-    params.bookId,
-  );
+  const { book, loading, error, description, numRatings, language, isbn } =
+    useBook(params.bookId);
 
   const { books } = useSearchBooks(
     query,
@@ -112,7 +111,8 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
               </CardHeader>
               <CardContent className="px-0 text-md">
                 <p>{book.author.join(", ")}</p>
-                <p>{book.publishedYear ?? "Unknown"}</p>
+                <p>Published: {book.publishedYear ?? "Unknown"}</p>
+                <p>Language: {language ?? "Unknown"}</p>
                 <Separator className="my-4" />
                 <h2 className="text-lg font-bold leading-normal">
                   Description
