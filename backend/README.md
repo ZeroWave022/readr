@@ -108,7 +108,7 @@ The command `pnpm db:setup` does multiple steps automatically:
 - Initializes the database using `pnpm db:init`
 - Starts the database using `pnpm db:start`
 - Creates the SQL database itself using `pnpm db:create`
-- Pushes the newest version of our SQL schema using `pnpm db:push`
+- Pushes the newest version of our SQL schema using `pnpm db:migrate`
 - Seeds the database with our dataset using `pnpm db:seed`
 
 > [!CAUTION]
