@@ -1,8 +1,8 @@
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
-import type { Book } from "~/api/types";
 import { Link, useSearchParams } from "react-router";
+import type { Book } from "~/hooks/useBook";
 
 interface BookCardProps {
   book: Book;
@@ -28,7 +28,7 @@ function BookCard({ book }: BookCardProps) {
         </CardHeader>
 
         <CardContent className="mt-2">
-          <p>{book.author.join(", ")}</p>
+          <p>{book.authors.join(", ")}</p>
           <p>{book.publishedYear ?? "Unknown"}</p>
         </CardContent>
       </Link>

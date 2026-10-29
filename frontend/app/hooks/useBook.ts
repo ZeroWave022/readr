@@ -32,20 +32,28 @@ const useBook = (id: string) => {
 
   const book = data?.book ?? null;
 
-  const { id: bookId, author, publishDate, ...rest } = book ?? {};
+  if (!book) {
+    return {
+      book: null,
+      loading,
+      error,
+    };
+  }
+
+  const { id: bookId, author, publishDate, ...rest } = book;
 
   return {
-    book: book
-      ? {
-          id: String(bookId),
-          authors: author?.split(", ") ?? [],
-          publishedYear: yearFromPublishDate(publishDate),
-          ...rest,
-        }
-      : null,
+    book: {
+      id: String(bookId),
+      authors: author.split(", "),
+      publishedYear: yearFromPublishDate(publishDate),
+      ...rest,
+    },
     loading,
     error,
   };
 };
 
-export { useBook };
+type Book = NonNullable<ReturnType<typeof useBook>["book"]>;
+
+export { useBook, type Book };
