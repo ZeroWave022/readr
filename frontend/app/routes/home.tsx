@@ -1,9 +1,9 @@
 import { BookPagination } from "~/components/BookPagination/BookPagination";
-import { useSearchBooks, SEARCH_LIMIT } from "~/api/useSearchBooks";
+import { useSearchBooks, SEARCH_LIMIT } from "~/hooks/useSearchBooks";
 import { SearchBar } from "~/components/home/SearchBar/SearchBar";
 import { BookCard } from "~/components/BookCard/BookCard";
 import { SortSelect } from "~/components/home/SortSelect/SortSelect";
-import { useBookSearchParams } from "~/api/useBookSearchParams";
+import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 
 export function meta() {
   return [

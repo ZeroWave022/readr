@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { authClient } from "~/api/auth";
-import { useFavoriteStatus } from "~/api/useFavoriteBooks";
+import { useFavoriteStatus } from "~/hooks/useFavoriteBooks";
 import { Button } from "~/components/ui/Button";
 import { HeartIcon } from "lucide-react";
 import {

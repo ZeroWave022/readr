@@ -14,9 +14,9 @@ import {
   PaginationPrevious,
 } from "~/components/ui/Pagination";
 import { Link, useSearchParams } from "react-router";
-import { useBook } from "~/api/useBook";
-import { SEARCH_LIMIT, useSearchBooks } from "~/api/useSearchBooks";
-import { useBookSearchParams } from "~/api/useBookSearchParams";
+import { useBook } from "~/hooks/useBook";
+import { SEARCH_LIMIT, useSearchBooks } from "~/hooks/useSearchBooks";
+import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { cn } from "~/lib/utils";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";

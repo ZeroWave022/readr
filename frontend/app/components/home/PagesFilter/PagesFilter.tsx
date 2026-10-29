@@ -1,6 +1,6 @@
 import { useState, type ComponentProps } from "react";
 import { useSearchParams } from "react-router";
-import { useBookSearchParams } from "~/api/useBookSearchParams";
+import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { Input } from "~/components/ui/Input";
 import { Slider } from "~/components/ui/Slider";
 

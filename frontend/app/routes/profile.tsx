@@ -1,6 +1,6 @@
 import { Link, Navigate, useSearchParams } from "react-router";
 import { authClient } from "~/api/auth";
-import { FAVORITES_LIMIT, useFavoriteBooks } from "~/api/useFavoriteBooks";
+import { FAVORITES_LIMIT, useFavoriteBooks } from "~/hooks/useFavoriteBooks";
 import { BookCard } from "~/components/BookCard/BookCard";
 import { BookPagination } from "~/components/BookPagination/BookPagination";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
