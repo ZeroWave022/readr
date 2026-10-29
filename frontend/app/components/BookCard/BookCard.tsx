@@ -2,10 +2,9 @@ import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
 import { Link, useSearchParams } from "react-router";
-import type { Book } from "~/hooks/useBook";
-
+import type { SearchBook } from "~/hooks/useSearchBooks";
 interface BookCardProps {
-  book: Book;
+  book: SearchBook;
 }
 
 function BookCard({ book }: BookCardProps) {

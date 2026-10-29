@@ -45,19 +45,24 @@ const SEARCH_BOOKS: TypedDocumentNode<
         author
         publishDate
         coverImgUrl
-        rating
       }
     }
   }
 `;
 
-const useSearchBooks = (
-  title: string,
-  filters: BookFilters,
-  limit: number,
-  offset: number,
-  sort?: BookSortKey,
-) => {
+function useSearchBooks({
+  filters,
+  title,
+  limit,
+  offset,
+  sort,
+}: {
+  filters: BookFilters;
+  title: string;
+  limit: number;
+  offset: number;
+  sort?: BookSortKey;
+}) {
   const { data, loading, error } = useQuery(SEARCH_BOOKS, {
     variables: {
       title,
@@ -91,6 +96,10 @@ const useSearchBooks = (
     loading,
     error,
   };
-};
+}
 
-export { useSearchBooks, SEARCH_LIMIT };
+type SearchBook = NonNullable<
+  ReturnType<typeof useSearchBooks>["books"]
+>[number];
+
+export { useSearchBooks, SEARCH_LIMIT, type SearchBook };

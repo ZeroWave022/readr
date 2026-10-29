@@ -15,6 +15,7 @@ const BOOK: TypedDocumentNode<BookQuery, BookQueryVariables> = gql`
       publishDate
       coverImgUrl
       description
+      rating
     }
   }
 `;

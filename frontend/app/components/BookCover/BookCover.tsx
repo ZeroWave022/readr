@@ -1,7 +1,7 @@
-import type { Book } from "~/hooks/useBook";
+import type { SearchBook } from "~/hooks/useSearchBooks";
 
 interface BookCoverProps {
-  book: Book;
+  book: SearchBook;
 }
 
 function BookCover({ book }: BookCoverProps) {

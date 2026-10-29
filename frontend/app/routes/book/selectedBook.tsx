@@ -27,13 +27,13 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   const { book, loading, error } = useBook({ id: params.bookId });
 
-  const { books } = useSearchBooks(
-    query,
+  const { books } = useSearchBooks({
     filters,
-    SEARCH_LIMIT,
-    (page - 1) * SEARCH_LIMIT,
+    title: query,
+    limit: SEARCH_LIMIT,
+    offset: (page - 1) * SEARCH_LIMIT,
     sort,
-  );
+  });
 
   if (loading) {
     return (

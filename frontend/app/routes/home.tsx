@@ -15,13 +15,13 @@ export function meta() {
 export default function HomePage() {
   const { query, page, filters, sort } = useBookSearchParams();
 
-  const { books, totalCount, loading, error } = useSearchBooks(
-    query,
+  const { books, totalCount, loading, error } = useSearchBooks({
     filters,
-    SEARCH_LIMIT,
-    (page - 1) * SEARCH_LIMIT,
+    title: query,
+    limit: SEARCH_LIMIT,
+    offset: (page - 1) * SEARCH_LIMIT,
     sort,
-  );
+  });
 
   if (loading) {
     return (
@@ -51,7 +51,7 @@ export default function HomePage() {
     );
   }
 
-  if (books.length === 0) {
+  if (!books || books.length === 0) {
     return (
       <main>
         <SearchBar resultCount={0} />

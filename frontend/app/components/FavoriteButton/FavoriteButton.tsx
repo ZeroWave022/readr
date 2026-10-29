@@ -15,11 +15,11 @@ import {
 } from "~/components/ui/AlertDialog";
 import { buttonVariants } from "~/components/ui/Button";
 import { toast } from "~/components/ui/Toast";
-import type { Book } from "~/hooks/useBook";
 import { cn } from "~/lib/utils";
+import type { SearchBook } from "~/hooks/useSearchBooks";
 
 interface FavoriteButtonProps {
-  book: Book;
+  book: SearchBook;
 }
 
 function FavoriteButton({ book }: FavoriteButtonProps) {
