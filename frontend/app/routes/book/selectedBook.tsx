@@ -18,6 +18,7 @@ import { useBook } from "~/api/useBook";
 import { SEARCH_LIMIT, useSearchBooks } from "~/api/useSearchBooks";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
 import { cn } from "~/lib/utils";
+import { BookRating } from "~/components/BookRating/BookRating";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
 
@@ -25,7 +26,9 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
   const { query, page, filters, sort } = useBookSearchParams();
 
-  const { book, loading, error, description } = useBook(params.bookId);
+  const { book, loading, error, description, numRatings } = useBook(
+    params.bookId,
+  );
 
   const { books } = useSearchBooks(
     query,
@@ -97,6 +100,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
           <Card className="relative min-h-96 items-center justify-center p-7.5 min-[901px]:sticky min-[901px]:top-4 min-[901px]:h-144 min-[901px]:self-start max-[1000px]:min-[901px]:p-3.75 [&>figure]:w-76 [&>figure]:max-w-full [&>p]:w-80 [&>p]:max-w-full">
             <FavoriteButton book={book} />
             <BookCover book={book} />
+            <BookRating rating={book.rating} numRatings={numRatings} />
           </Card>
 
           <section className="flex flex-col gap-2">

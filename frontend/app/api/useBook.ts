@@ -15,6 +15,8 @@ const BOOK: TypedDocumentNode<BookQuery, BookQueryVariables> = gql`
       publishDate
       coverImgUrl
       description
+      rating
+      numRatings
     }
   }
 `;
@@ -30,5 +32,7 @@ export const useBook = (id: string) => {
     loading,
     error,
     description: data?.book?.description,
+    rating: data?.book?.rating,
+    numRatings: data?.book?.numRatings,
   };
 };
