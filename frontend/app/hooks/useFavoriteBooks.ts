@@ -61,13 +61,13 @@ const REMOVE_FAVORITE_BOOK: TypedDocumentNode<
   }
 `;
 
-const useFavoriteBooks = ({
+function useFavoriteBooks({
   enabled = true,
   page,
 }: {
   enabled?: boolean;
   page: number;
-}) => {
+}) {
   const { data, loading, error } = useQuery(FAVORITE_BOOKS, {
     variables: { limit: BOOK_PAGE_LIMIT, offset: (page - 1) * BOOK_PAGE_LIMIT },
     skip: !enabled,
@@ -94,9 +94,9 @@ const useFavoriteBooks = ({
     loading,
     error,
   };
-};
+}
 
-const useFavoriteStatus = ({ enabled }: { enabled: boolean }) => {
+function useFavoriteStatus({ enabled }: { enabled: boolean }) {
   const { data } = useQuery(FAVORITE_BOOK_IDS, { skip: !enabled });
   const favoriteBookIds = data?.favoriteBookIds ?? [];
 
@@ -121,7 +121,7 @@ const useFavoriteStatus = ({ enabled }: { enabled: boolean }) => {
       removeFavoriteBook({ variables: { bookId: Number(bookId) } }),
     saving: adding || removing,
   };
-};
+}
 
 export {
   useFavoriteBooks,
