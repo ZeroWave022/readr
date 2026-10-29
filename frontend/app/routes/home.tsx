@@ -1,6 +1,6 @@
 import { BookPagination } from "~/components/BookPagination/BookPagination";
 import { useSearchBooks, SEARCH_LIMIT } from "~/api/useSearchBooks";
-import { SearchBar } from "~/components/SearchBar/SearchBar";
+import { SearchBar } from "~/components/home/SearchBar/SearchBar";
 import { BookCard } from "~/components/BookCard/BookCard";
 import { SortSelect } from "~/components/SortSelect/SortSelect";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
