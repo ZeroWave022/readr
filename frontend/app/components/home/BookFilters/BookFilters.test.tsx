@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRoutesStub, Link, useSearchParams } from "react-router";
-import { FilterBooksSection } from "~/components/FilterBooksSection/FilterBooksSection";
+import { BookFilters } from "~/components/home/BookFilters/BookFilters";
 
 vi.mock("~/api/useBookFilters", () => ({
   useBookFilters: () => ({
@@ -32,7 +32,7 @@ const Stub = createRoutesStub([
     path: "/",
     Component: () => (
       <>
-        <FilterBooksSection />
+        <BookFilters />
         <SearchParamProbe />
         <Link to="/?minPages=250">Go to 250+ pages</Link>
       </>
