@@ -23,7 +23,7 @@ pnpm i # or: pnpm install
 
 Set up environment variables:
 
-```
+```sh
 cd frontend
 cp .env.example .env
 ```

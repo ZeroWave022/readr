@@ -12,11 +12,15 @@ Check out our project:
 In order to get started with the project, check the READMEs for the respective part of the project:
 
 - [Frontend README.md](./frontend/README.md)
-- [Backend README.md](./backend/README.md).
+- [Backend README.md](./backend/README.md)
 
 ## Project choices and reasoning
 
 This section will be expanded upon after the project has been developed more and choices have been made on the way.
+
+## Infrastructure
+
+For a full walkthrough of the project's infrastructure and an example of how it's used in practice, please see our [Infrastructure documentation](./docs/infrastructure.md.md).
 
 ## Use of AI in this project
 
