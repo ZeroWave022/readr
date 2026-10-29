@@ -63,7 +63,7 @@ export const REMOVE_FAVORITE_BOOK: TypedDocumentNode<
 `;
 
 export const useFavoriteBooks = ({
-  enabled,
+  enabled = true,
   page,
 }: {
   enabled?: boolean;
