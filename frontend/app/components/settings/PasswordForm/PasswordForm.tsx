@@ -72,12 +72,12 @@ function PasswordForm() {
       </CardHeader>
       <form.AppForm>
         <form
+          className="space-y-6"
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
             void form.handleSubmit();
           }}
-          className="space-y-6"
         >
           <CardContent>
             <FieldGroup>
