@@ -47,7 +47,7 @@ export default function ProfilePage() {
     return <Navigate to="/login" replace />;
   }
 
-  if (books.length === 0 && !loading && page > 1) {
+  if ((!books || books.length === 0) && !loading && page > 1) {
     return <Navigate to="/profile" replace />;
   }
 
@@ -150,7 +150,7 @@ export default function ProfilePage() {
                 </li>
               ))}
             </ul>
-          ) : error ? (
+          ) : error || !books ? (
             <p>Could not load your favorite books. Please try again later.</p>
           ) : books.length === 0 ? (
             <p className="text-muted-foreground">
