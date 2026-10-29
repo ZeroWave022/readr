@@ -1,104 +1,18 @@
 # IT2810 Gruppe 37: Readr (Prosjekt 2)
 
-## Specification for first delivery
-
-The specification for the first delivery is in [specifications.md](docs/specifications.md).
-
----
-
 Repository for team IT2810-H26-T37 in IT2810-H26.
 
-Visit our project here: [Readr](http://it2810-37.idi.ntnu.no/project2/)
+Check out our project:
+
+- [Readr](http://it2810-37.idi.ntnu.no/project2/)
+- [Apollo Server backend](http://it2810-37.idi.ntnu.no:3001), where you can run queries directly
 
 ## Getting started
 
-In order to get started with the project, check the [README.md for the frontend](./frontend/README.md) and the [README.md for the backend](./backend/README.md).
+In order to get started with the project, check the READMEs for the respective part of the project:
 
-## Testing
-
-Tests are written with [Vitest](https://vitest.dev/) and
-[React Testing Library](https://testing-library.com/docs/react-testing-library/intro/),
-and run in a simulated browser DOM ([jsdom](https://github.com/jsdom/jsdom)).
-
-Run all tests once:
-
-```sh
-pnpm test
-```
-
-Run tests in watch mode while developing:
-
-```sh
-pnpm test:watch
-```
-
-Test files live next to the code they test (`*.test.ts` / `*.test.tsx`).
-Shared helpers and fixtures live in `app/test/`:
-
-- `setup.ts` adds the [jest-dom](https://github.com/testing-library/jest-dom)
-  matchers (e.g. `toBeInTheDocument`) and clears the DOM and `localStorage`
-  after every test.
-- `fixtures/` holds a sample book.
-
-### What is tested
-
-We test where there is logic, state or several parts working together. Static
-markup (like `Header` and `Footer`) is not tested: such tests break on every
-intended change without catching real bugs.
-
-- **Component tests** for `BookCard`, `FavoriteButton`, `Pagination` and
-  `SearchBar`: rendering based on props, user interaction (clicks, typing)
-  and state (favorites in `localStorage`, paging).
-- **Snapshot test** for `BookCard`. The rendered HTML is stored in
-  `__snapshots__/` next to the test and compared on every run. If a markup
-  change is intended, update the snapshot with `pnpm test -u`.
-
-### Mocking
-
-The page tests (home and selectedBook) were removed when the frontend moved from Open Library to our GraphQL API. They will be rewritten with Apollo's MockedProvider in #33. The remaining component tests get their data through props, so they do not need any mocking.
-
-### Browsers and devices
-
-The application is checked manually in the browsers and screen sizes below.
-The grid should show 4/3/2/1 columns as the viewport gets narrower, and the
-details view should stack vertically below 900px.
-
-| Browser / device                        | Viewport                      | Result                                                                                            | Date       |
-| --------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------- | ---------- |
-| Chromium (Claude Code built-in browser) | 1280 × 800 (desktop)          | OK: 4-column grid, details side by side                                                           | 2026-09-16 |
-| Chromium (Claude Code built-in browser) | 768 × 1024 (tablet, emulated) | OK: 2-column grid                                                                                 | 2026-09-16 |
-| Chromium (Claude Code built-in browser) | 375 × 812 (phone, emulated)   | OK: grid and details stack in one column. The header overlap found on 2026-09-16 was fixed in #35 | 2026-09-18 |
-| Safari (macOS)                          | Desktop window                | OK                                                                                                | 2026-09-18 |
-| Firefox (macOS)                         | Desktop window                | OK                                                                                                | 2026-09-18 |
-| Mobile phone (real device)              | Native, portrait              | OK: single-column grid, details stack vertically                                                  | 2026-09-18 |
-
-## Working in this repository
-
-`main` is protected — you cannot push to it directly. Work on a branch and
-open a pull request:
-
-```bash
-git checkout -b my-feature
-git push -u origin my-feature
-```
-
-Before a pull request can be merged:
-
-1. **A member of IT2810-H26-T37 must approve it.** You cannot approve your own pull
-   request, and approvals from staff do not count — you review each other's
-   code.
-2. **Every review comment must be marked resolved.** Reply to each one, fix it
-   or explain why not, then click _Resolve conversation_.
-3. **Pushing new commits dismisses the approval**, so if you change something
-   after being approved, ask for another review. This is deliberate: what was
-   approved is what gets merged.
-
-## Linting using ESLint
-
-We have enabled the most strict rules for Typescript using [`typescript-eslint`](https://typescript-eslint.io/) and the most strict rules for React using [Eslint React](https://eslint-react.xyz/).
-
-This is done to ensure that the code does not introduce any bugs that can be detected automatically.
-Furthermore, it ensures that we write clean and maintainable code that follows a common code style.
+- [Frontend README.md](./frontend/README.md)
+- [Backend README.md](./backend/README.md).
 
 ## Project choices and reasoning
 
@@ -130,3 +44,24 @@ so, for example in [frontend/app/api/types/index.ts](frontend/app/api/types/inde
 ## Deployment
 
 For more details on deploying the solution on a VM, see the [deployment documentation](/docs/deployment.md).
+
+## Working in this repository
+
+`main` is protected — you cannot push to it directly. Work on a branch and
+open a pull request:
+
+```bash
+git checkout -b my-feature
+git push -u origin my-feature
+```
+
+Before a pull request can be merged:
+
+1. **A member of IT2810-H26-T37 must approve it.** You cannot approve your own pull
+   request, and approvals from staff do not count — you review each other's
+   code.
+2. **Every review comment must be marked resolved.** Reply to each one, fix it
+   or explain why not, then click _Resolve conversation_.
+3. **Pushing new commits dismisses the approval**, so if you change something
+   after being approved, ask for another review. This is deliberate: what was
+   approved is what gets merged.
