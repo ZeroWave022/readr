@@ -2,8 +2,8 @@ import { Link, Navigate } from "react-router";
 import { authClient } from "~/api/auth";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { Skeleton } from "~/components/ui/Skeleton";
-import { ProfileForm } from "~/components/settings/ProfileForm";
-import { PasswordForm } from "~/components/settings/PasswordForm";
+import { ProfileForm } from "~/components/settings/ProfileForm/ProfileForm";
+import { PasswordForm } from "~/components/settings/PasswordForm/PasswordForm";
 import { ArrowLeftIcon } from "lucide-react";
 
 export function meta() {
