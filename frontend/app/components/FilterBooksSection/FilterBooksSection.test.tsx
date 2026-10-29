@@ -18,7 +18,7 @@ function SearchParamProbe() {
   const [searchParams] = useSearchParams();
   return (
     <>
-      <p data-testid="genres">{searchParams.getAll("genre").join(",")}</p>
+      <p data-testid="genres">{searchParams.getAll("genres").join(",")}</p>
       <p data-testid="language">{searchParams.get("language")}</p>
       <p data-testid="pages">
         {searchParams.get("minPages")}-{searchParams.get("maxPages")}
