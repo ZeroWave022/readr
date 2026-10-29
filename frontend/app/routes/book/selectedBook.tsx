@@ -2,7 +2,7 @@ import type { Route } from "./+types/selectedBook";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
-import { BookDescription } from "~/components/BookDescription/BookDescription";
+import { BookDescription } from "~/components/selectedBook/BookDescription/BookDescription";
 import { Button } from "~/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
 import { Separator } from "~/components/ui/Separator";
