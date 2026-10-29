@@ -1,9 +1,10 @@
 import { BookPagination } from "~/components/BookPagination/BookPagination";
-import { useSearchBooks, SEARCH_LIMIT } from "~/hooks/useSearchBooks";
+import { useSearchBooks } from "~/hooks/useSearchBooks";
 import { SearchBar } from "~/components/home/SearchBar/SearchBar";
 import { BookCard } from "~/components/BookCard/BookCard";
 import { SortSelect } from "~/components/home/SortSelect/SortSelect";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
+import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 export function meta() {
   return [
@@ -18,8 +19,8 @@ export default function HomePage() {
   const { books, totalCount, loading, error } = useSearchBooks({
     filters,
     title: query,
-    limit: SEARCH_LIMIT,
-    offset: (page - 1) * SEARCH_LIMIT,
+    limit: BOOK_PAGE_LIMIT,
+    offset: (page - 1) * BOOK_PAGE_LIMIT,
     sort,
   });
 
@@ -77,7 +78,7 @@ export default function HomePage() {
           </li>
         ))}
       </ul>
-      <BookPagination totalPages={Math.ceil(totalCount / SEARCH_LIMIT)} />
+      <BookPagination totalPages={Math.ceil(totalCount / BOOK_PAGE_LIMIT)} />
     </main>
   );
 }

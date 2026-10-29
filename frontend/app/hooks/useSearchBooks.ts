@@ -8,8 +8,6 @@ import type {
 } from "~/api/types/graphql.generated";
 import { yearFromPublishDate } from "~/api/yearFromPublishDate";
 
-const SEARCH_LIMIT = 12;
-
 const SEARCH_BOOKS: TypedDocumentNode<
   SearchBooksQuery,
   SearchBooksQueryVariables
@@ -102,4 +100,4 @@ type SearchBook = NonNullable<
   ReturnType<typeof useSearchBooks>["books"]
 >[number];
 
-export { useSearchBooks, SEARCH_LIMIT, type SearchBook };
+export { useSearchBooks, type SearchBook };

@@ -1,6 +1,6 @@
 import { Link, Navigate, useSearchParams } from "react-router";
 import { authClient } from "~/api/auth";
-import { FAVORITES_LIMIT, useFavoriteBooks } from "~/hooks/useFavoriteBooks";
+import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
 import { BookCard } from "~/components/BookCard/BookCard";
 import { BookPagination } from "~/components/BookPagination/BookPagination";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
@@ -16,6 +16,7 @@ import {
   CardTitle,
 } from "~/components/ui/Card";
 import { Skeleton } from "~/components/ui/Skeleton";
+import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 export function meta() {
   return [{ title: "Profile | Readr" }];
@@ -31,7 +32,7 @@ export default function ProfilePage() {
     page,
   });
 
-  const totalPages = Math.ceil(totalCount / FAVORITES_LIMIT);
+  const totalPages = Math.ceil(totalCount / BOOK_PAGE_LIMIT);
 
   if (isPending) {
     return (

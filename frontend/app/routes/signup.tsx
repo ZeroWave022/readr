@@ -23,9 +23,7 @@ import { Input } from "~/components/ui/Input";
 import { Spinner } from "~/components/ui/Spinner";
 import { toast } from "~/components/ui/Toast";
 import { SocialLogins } from "~/components/SocialLogins/SocialLogins";
-
-// Matches better-auth's default minPasswordLength.
-const MIN_PASSWORD_LENGTH = 8;
+import { MIN_PASSWORD_LENGTH } from "~/lib/constants";
 
 const formSchema = z.object({
   name: z.string().min(1, "Enter your name."),

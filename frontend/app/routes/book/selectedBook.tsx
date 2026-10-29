@@ -15,9 +15,10 @@ import {
 } from "~/components/ui/Pagination";
 import { Link, useSearchParams } from "react-router";
 import { useBook } from "~/hooks/useBook";
-import { SEARCH_LIMIT, useSearchBooks } from "~/hooks/useSearchBooks";
+import { useSearchBooks } from "~/hooks/useSearchBooks";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { cn } from "~/lib/utils";
+import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
 
@@ -30,8 +31,8 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const { books } = useSearchBooks({
     filters,
     title: query,
-    limit: SEARCH_LIMIT,
-    offset: (page - 1) * SEARCH_LIMIT,
+    limit: BOOK_PAGE_LIMIT,
+    offset: (page - 1) * BOOK_PAGE_LIMIT,
     sort,
   });
 

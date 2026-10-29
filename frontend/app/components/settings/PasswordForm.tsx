@@ -21,9 +21,7 @@ import {
 import { Input } from "~/components/ui/Input";
 import { Spinner } from "~/components/ui/Spinner";
 import { toast } from "~/components/ui/Toast";
-
-// Make sure this matches the minimum password length set in backend/src/auth/index.ts
-const MIN_PASSWORD_LENGTH = 8;
+import { MIN_PASSWORD_LENGTH } from "~/lib/constants";
 
 const passwordFormSchema = z.object({
   currentPassword: z.string().min(1, "Enter your current password."),
