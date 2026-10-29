@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from "react-router";
 import { useForm } from "@tanstack/react-form";
 import { z } from "zod";
 import { authClient } from "~/api/auth";
+import { getAuthErrorMessage } from "~/api/authErrors";
 import { Button } from "~/components/ui/Button";
 import {
   Card,
@@ -67,7 +68,12 @@ export default function SignupPage() {
       });
 
       if (error) {
-        setServerError("Could not create account. Please try again.");
+        setServerError(
+          getAuthErrorMessage(
+            error,
+            "Could not create account. Please try again.",
+          ),
+        );
         return;
       }
 
