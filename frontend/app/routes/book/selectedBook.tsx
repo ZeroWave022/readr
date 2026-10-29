@@ -145,7 +145,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
           </Card>
 
           <section className="flex flex-col gap-2">
-            <Card className="p-7.5 h-3/4">
+            <Card className="p-7.5">
               <CardHeader className="px-0">
                 <CardTitle className="text-2xl font-bold">
                   {book.title}
@@ -163,7 +163,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
               </CardContent>
             </Card>
 
-            <Card className="p-7.5 h-1/4">
+            <Card className="p-7.5 min-h-32">
               <CardHeader className="px-0">
                 <CardTitle className="text-xl">More info</CardTitle>
               </CardHeader>
