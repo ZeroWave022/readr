@@ -1,6 +1,5 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useMutation, useQuery } from "@apollo/client/react";
-import { toBook } from "~/api/toBook";
 import type {
   AddFavoriteBookMutation,
   AddFavoriteBookMutationVariables,
@@ -11,6 +10,7 @@ import type {
   RemoveFavoriteBookMutation,
   RemoveFavoriteBookMutationVariables,
 } from "~/api/types/graphql.generated";
+import { yearFromPublishDate } from "~/api/yearFromPublishDate";
 
 export const FAVORITES_LIMIT = 12;
 
@@ -76,8 +76,20 @@ export const useFavoriteBooks = ({
     fetchPolicy: "cache-and-network",
   });
 
+  const books = data?.favoriteBooks.books.map((book) => {
+    // Extract only the fields we modify, keep the rest in ...rest
+    const { id, author, publishDate, ...rest } = book;
+
+    return {
+      id: String(id),
+      authors: author.split(", "),
+      publishedYear: yearFromPublishDate(publishDate),
+      ...rest,
+    };
+  });
+
   return {
-    books: data?.favoriteBooks.books.map(toBook) ?? [],
+    books,
     totalCount: data?.favoriteBooks.totalCount ?? 0,
     topGenres: data?.favoriteGenres ?? [],
     loading,
