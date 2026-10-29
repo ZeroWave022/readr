@@ -15,7 +15,7 @@ export type BookQueryVariables = Exact<{
 }>;
 
 
-export type BookQuery = { book: { __typename: 'Book', id: number, title: string, author: string, publishDate: string | null, coverImgUrl: string | null, description: string | null, rating: number | null, numRatings: number | null } | null };
+export type BookQuery = { book: { __typename: 'Book', id: number, isbn: string, title: string, author: string, publishDate: string | null, coverImgUrl: string | null, description: string | null, rating: number | null, numRatings: number | null } | null };
 
 export type BookFiltersQueryVariables = Exact<{ [key: string]: never; }>;
 
