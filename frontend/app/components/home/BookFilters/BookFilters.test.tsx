@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { createRoutesStub, Link, useSearchParams } from "react-router";
 import { BookFilters } from "~/components/home/BookFilters/BookFilters";
 
-vi.mock("~/api/useBookFilters", () => ({
+vi.mock("~/hooks/useBookFilters", () => ({
   useBookFilters: () => ({
     genres: ["Fantasy", "Romance", "Science Fiction"],
     languages: ["English", "French", "Spanish"],
