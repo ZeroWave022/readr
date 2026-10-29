@@ -119,6 +119,24 @@ The database files will be placed in a folder named `db-data`.
 
 You can also use the `pnpm db:studio` command in order to inspect the database live.
 
+### After changing the database schema
+
+Migrations are SQL files that run on the database in order to change the schema,
+but keep the already existing data.
+Whenever the database schema changes, a migration should be made so it can be run on the deployed database.
+
+So, please remember to create migrations after having changed the database schema:
+
+```sh
+cd backend
+pnpm db:generate --name [short_migration_name]
+```
+
+> [!NOTE]
+> This should only be done after you're completely sure about the database changes.
+> If you need to test changes locally, use `pnpm db:setup` to start a completely new database immediately,
+> or use `pnpm db:push` to add changes to a database that is running already.
+
 ## GraphQL automatically generated types
 
 Whenever you change the GraphQL schema in the folder [./src/schema](./src/schema/), please run the following command:
