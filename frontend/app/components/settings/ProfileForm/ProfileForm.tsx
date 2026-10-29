@@ -1,8 +1,6 @@
-import { useForm } from "@tanstack/react-form";
 import { useState } from "react";
 import z from "zod";
 import { authClient } from "~/api/auth";
-import { Button } from "~/components/ui/Button";
 import {
   Card,
   CardContent,
@@ -11,17 +9,9 @@ import {
   CardHeader,
   CardTitle,
 } from "~/components/ui/Card";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "~/components/ui/Field";
-import { Input } from "~/components/ui/Input";
-import { Spinner } from "~/components/ui/Spinner";
-import { Textarea } from "~/components/ui/Textarea";
+import { FieldError, FieldGroup } from "~/components/ui/Field";
 import { toast } from "~/components/ui/Toast";
+import { useAppForm } from "~/hooks/useAppForm";
 
 const MAX_BIO_LENGTH = 300;
 
@@ -35,7 +25,7 @@ const profileFormSchema = z.object({
 function ProfileForm({ name, bio }: { name: string; bio: string }) {
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const form = useForm({
+  const form = useAppForm({
     defaultValues: {
       name,
       bio,
@@ -74,85 +64,40 @@ function ProfileForm({ name, bio }: { name: string; bio: string }) {
           Change how your name and bio appear on your profile.
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      <form.AppForm>
         <form
-          id="profile-form"
+          className="space-y-6"
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
             void form.handleSubmit();
           }}
         >
-          <FieldGroup>
-            <form.Field name="name">
-              {(field) => {
-                const isInvalid =
-                  field.state.meta.isTouched && !field.state.meta.isValid;
-                return (
-                  <Field data-invalid={isInvalid}>
-                    <FieldLabel htmlFor={field.name}>Name</FieldLabel>
-                    <Input
-                      id={field.name}
-                      name={field.name}
-                      value={field.state.value}
-                      onBlur={field.handleBlur}
-                      onChange={(e) => field.handleChange(e.target.value)}
-                      aria-invalid={isInvalid}
-                      autoComplete="name"
-                    />
-                    {isInvalid && (
-                      <FieldError errors={field.state.meta.errors} />
-                    )}
-                  </Field>
-                );
-              }}
-            </form.Field>
-            <form.Field name="bio">
-              {(field) => {
-                const isInvalid =
-                  field.state.meta.isTouched && !field.state.meta.isValid;
-                return (
-                  <Field data-invalid={isInvalid}>
-                    <FieldLabel htmlFor={field.name}>Bio</FieldLabel>
-                    <Textarea
-                      id={field.name}
-                      name={field.name}
-                      value={field.state.value}
-                      onBlur={field.handleBlur}
-                      onChange={(e) => field.handleChange(e.target.value)}
-                      aria-invalid={isInvalid}
-                      aria-describedby="bio-description"
-                    />
-                    <FieldDescription id="bio-description">
-                      {field.state.value.length}/{MAX_BIO_LENGTH} characters.
-                    </FieldDescription>
-                    {isInvalid && (
-                      <FieldError errors={field.state.meta.errors} />
-                    )}
-                  </Field>
-                );
-              }}
-            </form.Field>
-            <FieldError>{serverError}</FieldError>
-          </FieldGroup>
-        </form>
-      </CardContent>
-      <CardFooter>
-        <form.Subscribe selector={(state) => state.isSubmitting}>
-          {(isSubmitting) => (
-            <Button
-              type="submit"
-              form="profile-form"
-              size="lg"
-              className="w-full"
-              disabled={isSubmitting}
-            >
-              {isSubmitting && <Spinner aria-hidden="true" />}
+          <CardContent>
+            <FieldGroup>
+              <form.AppField name="name">
+                {(field) => (
+                  <field.TextField label="Name" autoComplete="name" />
+                )}
+              </form.AppField>
+              <form.AppField name="bio">
+                {(field) => (
+                  <field.TextareaField
+                    label="Bio"
+                    description={`${field.state.value.length}/${MAX_BIO_LENGTH} characters.`}
+                  />
+                )}
+              </form.AppField>
+              <FieldError>{serverError}</FieldError>
+            </FieldGroup>
+          </CardContent>
+          <CardFooter>
+            <form.SubmitButton size="lg" className="w-full">
               Save profile
-            </Button>
-          )}
-        </form.Subscribe>
-      </CardFooter>
+            </form.SubmitButton>
+          </CardFooter>
+        </form>
+      </form.AppForm>
     </Card>
   );
 }
