@@ -20,7 +20,7 @@ const BOOK: TypedDocumentNode<BookQuery, BookQueryVariables> = gql`
   }
 `;
 
-const useBook = ({ id }: { id: string }) => {
+function useBook({ id }: { id: string }) {
   const numericId = Number(id);
   const { data, loading, error } = useQuery(
     BOOK,
@@ -53,7 +53,7 @@ const useBook = ({ id }: { id: string }) => {
     loading,
     error,
   };
-};
+}
 
 type Book = NonNullable<ReturnType<typeof useBook>["book"]>;
 
