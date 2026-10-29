@@ -1,5 +1,5 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
-import { useQuery } from "@apollo/client/react";
+import { skipToken, useQuery } from "@apollo/client/react";
 import { toBook } from "~/api/toBook";
 import type { BookFilters } from "~/api/types";
 import { BOOK_SORTS, type BookSortKey } from "~/api/bookSort";
@@ -57,21 +57,28 @@ export const useSearchBooks = (
   limit: number,
   offset: number,
   sort?: BookSortKey,
+  enabled = true,
 ) => {
-  const { data, loading, error } = useQuery(SEARCH_BOOKS, {
-    variables: {
-      title,
-      genres: filters.genres,
-      language: filters.language,
-      bookFormat: filters.bookFormat,
-      minPages: filters.pages?.min,
-      maxPages: filters.pages?.max,
-      sortBy: sort && BOOK_SORTS[sort].sortBy,
-      sortDirection: sort && BOOK_SORTS[sort].sortDirection,
-      limit,
-      offset,
-    },
-  });
+  const { data, loading, error } = useQuery(
+    SEARCH_BOOKS,
+    enabled
+      ? {
+          variables: {
+            title,
+            genres: filters.genres,
+            language: filters.language,
+            bookFormat: filters.bookFormat,
+            minPages: filters.pages?.min,
+            maxPages: filters.pages?.max,
+            sortBy: sort && BOOK_SORTS[sort].sortBy,
+            sortDirection: sort && BOOK_SORTS[sort].sortDirection,
+            limit,
+            offset,
+          },
+        }
+      : skipToken,
+  );
+
   return {
     books: data?.searchBooks.books.map(toBook) ?? [],
     totalCount: data?.searchBooks.totalCount ?? 0,

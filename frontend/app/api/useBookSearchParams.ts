@@ -8,6 +8,14 @@ function parsePageCount(value: string | null) {
   return value && Number.isInteger(count) && count >= 0 ? count : undefined;
 }
 
+const FILTER_KEYS = [
+  "genres",
+  "language",
+  "bookFormat",
+  "minPages",
+  "maxPages",
+] as const;
+
 function useBookSearchParams() {
   const [searchParams] = useSearchParams();
 
@@ -17,7 +25,7 @@ function useBookSearchParams() {
 
   // Only update filters when searchParams change to avoid unnecessary re-renders
   const filters = useMemo((): BookFilters => {
-    const genres = searchParams.getAll("genre");
+    const genres = searchParams.getAll("genres");
     const minPages = parsePageCount(searchParams.get("minPages"));
     const maxPages = parsePageCount(searchParams.get("maxPages"));
     return {
@@ -34,4 +42,4 @@ function useBookSearchParams() {
   return { query, page, filters, sort };
 }
 
-export { useBookSearchParams };
+export { FILTER_KEYS, useBookSearchParams };

@@ -2,6 +2,7 @@ import { useForm } from "@tanstack/react-form";
 import { useState } from "react";
 import z from "zod";
 import { authClient } from "~/api/auth";
+import { getAuthErrorMessage } from "~/api/authErrors";
 import { Button } from "~/components/ui/Button";
 import {
   Card,
@@ -52,7 +53,10 @@ function ProfileForm({ name, bio }: { name: string; bio: string }) {
 
       if (error) {
         setServerError(
-          error.message ?? "Could not update your profile. Please try again.",
+          getAuthErrorMessage(
+            error,
+            "Could not update your profile. Please try again.",
+          ),
         );
         return;
       }

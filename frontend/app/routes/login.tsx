@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from "react-router";
 import { useForm } from "@tanstack/react-form";
 import { z } from "zod";
 import { authClient } from "~/api/auth";
+import { getAuthErrorMessage } from "~/api/authErrors";
 import { Button } from "~/components/ui/Button";
 import {
   Card,
@@ -50,7 +51,9 @@ export default function LoginPage() {
       const { error, data } = await authClient.signIn.email(value);
 
       if (error) {
-        setServerError(error.message ?? "Could not log in. Please try again.");
+        setServerError(
+          getAuthErrorMessage(error, "Could not log in. Please try again."),
+        );
         return;
       }
 

@@ -18,6 +18,7 @@ import { useBook } from "~/api/useBook";
 import { SEARCH_LIMIT, useSearchBooks } from "~/api/useSearchBooks";
 import { useBookSearchParams } from "~/api/useBookSearchParams";
 import { cn } from "~/lib/utils";
+import { useFavoriteBooks } from "~/api/useFavoriteBooks";
 import { BookRating } from "~/components/BookRating/BookRating";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
@@ -26,16 +27,23 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
   const { query, page, filters, sort } = useBookSearchParams();
 
+  const origin = searchParams.get("origin");
   const { book, loading, error, description, numRatings, language, isbn } =
     useBook(params.bookId);
 
-  const { books } = useSearchBooks(
+  const { books: searchBooks } = useSearchBooks(
     query,
     filters,
     SEARCH_LIMIT,
     (page - 1) * SEARCH_LIMIT,
     sort,
+    origin !== "favorites",
   );
+
+  const { books: favoriteBooks } = useFavoriteBooks({
+    page,
+    enabled: origin === "favorites",
+  });
 
   if (loading) {
     return (
@@ -55,6 +63,11 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
     );
   }
 
+  const books = origin === "favorites" ? favoriteBooks : searchBooks;
+
+  const paramsWithoutOrigin = new URLSearchParams(searchParams);
+  paramsWithoutOrigin.delete("origin");
+
   // index is -1 if the book is not on the current search page;
   // then both browse buttons are disabled.
   const index = books.findIndex((b) => b.id === book.id);
@@ -63,18 +76,47 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   return (
     <main>
-      <PageBreadcrumb
-        items={[
-          {
-            label: "Home",
-            to: {
-              pathname: "/",
-              search: searchParams.toString(),
+      {origin === "favorites" ? (
+        <PageBreadcrumb
+          items={[
+            {
+              label: "Home",
+              to: {
+                pathname: "/",
+                search: paramsWithoutOrigin.toString(),
+              },
             },
-          },
-          { label: book.title },
-        ]}
-      />
+            {
+              label: "Profile",
+              to: {
+                pathname: "/profile",
+                search: paramsWithoutOrigin.toString(),
+              },
+            },
+            {
+              label: "Favorites",
+              to: {
+                pathname: "/profile",
+                search: paramsWithoutOrigin.toString(),
+              },
+            },
+            { label: book.title },
+          ]}
+        />
+      ) : (
+        <PageBreadcrumb
+          items={[
+            {
+              label: "Home",
+              to: {
+                pathname: "/",
+                search: paramsWithoutOrigin.toString(),
+              },
+            },
+            { label: book.title },
+          ]}
+        />
+      )}
 
       <article className="flex flex-col gap-4 mx-auto max-w-300 px-10 py-10">
         <Button
@@ -86,8 +128,8 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
           render={
             <Link
               to={{
-                pathname: "/",
-                search: searchParams.toString(),
+                pathname: origin === "favorites" ? "/profile" : "/",
+                search: paramsWithoutOrigin.toString(),
               }}
             />
           }
