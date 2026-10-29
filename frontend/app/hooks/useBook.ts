@@ -19,7 +19,7 @@ const BOOK: TypedDocumentNode<BookQuery, BookQueryVariables> = gql`
   }
 `;
 
-const useBook = (id: string) => {
+const useBook = ({ id }: { id: string }) => {
   const numericId = Number(id);
   const { data, loading, error } = useQuery(
     BOOK,

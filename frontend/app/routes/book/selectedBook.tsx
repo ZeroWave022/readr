@@ -25,7 +25,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
   const { query, page, filters, sort } = useBookSearchParams();
 
-  const { book, loading, error } = useBook(params.bookId);
+  const { book, loading, error } = useBook({ id: params.bookId });
 
   const { books } = useSearchBooks(
     query,
@@ -44,7 +44,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
     );
   }
 
-  if (error || !book) {
+  if (error || !book || !books) {
     return (
       <main className="flex flex-col items-center justify-center h-full">
         <h1>Book Not Found</h1>
