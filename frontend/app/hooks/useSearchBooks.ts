@@ -8,7 +8,7 @@ import type {
 } from "~/api/types/graphql.generated";
 import { yearFromPublishDate } from "~/api/yearFromPublishDate";
 
-export const SEARCH_LIMIT = 12;
+const SEARCH_LIMIT = 12;
 
 const SEARCH_BOOKS: TypedDocumentNode<
   SearchBooksQuery,
@@ -51,7 +51,7 @@ const SEARCH_BOOKS: TypedDocumentNode<
   }
 `;
 
-export const useSearchBooks = (
+const useSearchBooks = (
   title: string,
   filters: BookFilters,
   limit: number,
@@ -92,3 +92,5 @@ export const useSearchBooks = (
     error,
   };
 };
+
+export { useSearchBooks, SEARCH_LIMIT };

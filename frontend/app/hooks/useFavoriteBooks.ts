@@ -12,9 +12,9 @@ import type {
 } from "~/api/types/graphql.generated";
 import { yearFromPublishDate } from "~/api/yearFromPublishDate";
 
-export const FAVORITES_LIMIT = 12;
+const FAVORITES_LIMIT = 12;
 
-export const FAVORITE_BOOKS: TypedDocumentNode<
+const FAVORITE_BOOKS: TypedDocumentNode<
   FavoriteBooksQuery,
   FavoriteBooksQueryVariables
 > = gql`
@@ -33,7 +33,7 @@ export const FAVORITE_BOOKS: TypedDocumentNode<
   }
 `;
 
-export const FAVORITE_BOOK_IDS: TypedDocumentNode<
+const FAVORITE_BOOK_IDS: TypedDocumentNode<
   FavoriteBookIdsQuery,
   FavoriteBookIdsQueryVariables
 > = gql`
@@ -42,7 +42,7 @@ export const FAVORITE_BOOK_IDS: TypedDocumentNode<
   }
 `;
 
-export const ADD_FAVORITE_BOOK: TypedDocumentNode<
+const ADD_FAVORITE_BOOK: TypedDocumentNode<
   AddFavoriteBookMutation,
   AddFavoriteBookMutationVariables
 > = gql`
@@ -53,7 +53,7 @@ export const ADD_FAVORITE_BOOK: TypedDocumentNode<
   }
 `;
 
-export const REMOVE_FAVORITE_BOOK: TypedDocumentNode<
+const REMOVE_FAVORITE_BOOK: TypedDocumentNode<
   RemoveFavoriteBookMutation,
   RemoveFavoriteBookMutationVariables
 > = gql`
@@ -62,7 +62,7 @@ export const REMOVE_FAVORITE_BOOK: TypedDocumentNode<
   }
 `;
 
-export const useFavoriteBooks = ({
+const useFavoriteBooks = ({
   enabled,
   page,
 }: {
@@ -97,7 +97,7 @@ export const useFavoriteBooks = ({
   };
 };
 
-export const useFavoriteStatus = ({ enabled }: { enabled: boolean }) => {
+const useFavoriteStatus = ({ enabled }: { enabled: boolean }) => {
   const { data } = useQuery(FAVORITE_BOOK_IDS, { skip: !enabled });
   const favoriteBookIds = data?.favoriteBookIds ?? [];
 
@@ -122,4 +122,14 @@ export const useFavoriteStatus = ({ enabled }: { enabled: boolean }) => {
       removeFavoriteBook({ variables: { bookId: Number(bookId) } }),
     saving: adding || removing,
   };
+};
+
+export {
+  useFavoriteBooks,
+  useFavoriteStatus,
+  FAVORITES_LIMIT,
+  FAVORITE_BOOKS,
+  FAVORITE_BOOK_IDS,
+  ADD_FAVORITE_BOOK,
+  REMOVE_FAVORITE_BOOK,
 };
