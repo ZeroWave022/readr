@@ -12,7 +12,12 @@ type TextFieldProps = {
   description?: React.ReactNode;
 } & React.ComponentPropsWithoutRef<typeof Input>;
 
-function TextField({ label, description, ...props }: TextFieldProps) {
+function TextField({
+  label,
+  description,
+  type = "text",
+  ...props
+}: TextFieldProps) {
   const field = useFieldContext<string>();
 
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
@@ -22,13 +27,14 @@ function TextField({ label, description, ...props }: TextFieldProps) {
       <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
       <Input
         id={field.name}
+        type={type}
         name={field.name}
         value={field.state.value}
         onBlur={field.handleBlur}
         onChange={(e) => field.handleChange(e.target.value)}
         aria-invalid={isInvalid}
         aria-describedby={description ? `${field.name}-description` : undefined}
-        // Type and additional attributes are set by the parent
+        // Additional attributes are set by the parent
         {...props}
       />
       {!!description && (
