@@ -106,6 +106,17 @@ pnpm db:setup
 > If you receive permission errors, add your user to the `postgres` group by running the following command:
 > `sudo usermod -aG postgres $USER`
 
+### Whenever the database schema changes
+
+If someone modifies the database schema and creates a migration using `pnpm db:generate`, we need to apply these on the deployment as well.
+
+In order to check for and run new migrations, use the following command:
+
+```sh
+cd backend
+pnpm db:migrate
+```
+
 ## Running the project
 
 The frontend is already handling by the Apache web server by being placed in `/var/www/html/project2`.
