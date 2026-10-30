@@ -16,7 +16,11 @@ function BookDescription({ description }: BookDescriptionProps) {
 
   return (
     <>
-      <p className={cn("leading-relaxed", isLong && !expanded && "line-clamp-8")}>{text}</p>
+      <p
+        className={cn("leading-relaxed", isLong && !expanded && "line-clamp-8")}
+      >
+        {text}
+      </p>
       {isLong && (
         <Button
           type="button"

@@ -19,6 +19,7 @@ import { useSearchBooks } from "~/hooks/useSearchBooks";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { cn } from "~/lib/utils";
 import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
+import { BookRating } from "~/components/BookRating/BookRating";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
@@ -137,13 +138,14 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
         </Button>
 
         <section className="grid grid-cols-1 gap-2 min-[901px]:grid-cols-[2fr_3fr]">
-          <Card className="relative min-h-96 items-center justify-center p-7.5 min-[901px]:sticky min-[901px]:top-4 min-[901px]:h-144 min-[901px]:self-start max-[1000px]:min-[901px]:p-3.75 [&>figure]:w-76 [&>figure]:max-w-full [&>p]:w-80 [&>p]:max-w-full">
+          <Card className="relative min-h-96 h-full items-center justify-center p-7.5 min-[901px]:sticky min-[901px]:top-4 min-[901px]:self-start max-[1000px]:min-[901px]:p-3.75 [&>figure]:w-76 [&>figure]:max-w-full [&>p]:w-80 [&>p]:max-w-full">
             <FavoriteButton book={book} />
             <BookCover book={book} />
+            <BookRating rating={book.rating} numRatings={book.numRatings} />
           </Card>
 
           <section className="flex flex-col gap-2">
-            <Card className="p-7.5 min-h-116">
+            <Card className="p-7.5">
               <CardHeader className="px-0">
                 <CardTitle className="text-2xl font-bold">
                   {book.title}
@@ -151,7 +153,8 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
               </CardHeader>
               <CardContent className="px-0 text-md">
                 <p>{book.authors.join(", ")}</p>
-                <p>{book.publishedYear ?? "Unknown"}</p>
+                <p>Published: {book.publishedYear ?? "Unknown"}</p>
+                <p>Language: {book.language ?? "Unknown"}</p>
                 <Separator className="my-4" />
                 <h2 className="text-lg font-bold leading-normal">
                   Description
@@ -160,12 +163,14 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
               </CardContent>
             </Card>
 
-            <Card className="p-7.5">
+            <Card className="p-7.5 min-h-32">
               <CardHeader className="px-0">
                 <CardTitle className="text-xl">More info</CardTitle>
               </CardHeader>
               <CardContent className="px-0">
-                {/* Add extra details */}
+                <p className="text-sm text-muted-foreground">
+                  ISBN: {book.isbn}
+                </p>
               </CardContent>
             </Card>
           </section>

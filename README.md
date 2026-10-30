@@ -130,3 +130,7 @@ so, for example in [frontend/app/api/types/index.ts](frontend/app/api/types/inde
 ## Deployment
 
 For more details on deploying the solution on a VM, see the [deployment documentation](/docs/deployment.md).
+
+## Sustainability
+
+Details about how we have developed the project with sustainability in mind can be found in the [sustainability documentation](/docs/sustainability.md).

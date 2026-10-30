@@ -10,12 +10,15 @@ const BOOK: TypedDocumentNode<BookQuery, BookQueryVariables> = gql`
   query Book($id: Int!) {
     book(id: $id) {
       id
+      isbn
       title
       author
+      language
       publishDate
       coverImgUrl
       description
       rating
+      numRatings
     }
   }
 `;
