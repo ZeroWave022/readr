@@ -103,7 +103,7 @@ In order to illustrate the usage of almost all frameworks and libraries in our p
 
 Take a deep breath - this is going to be quite the journey, but don't worry, we'll explain every step along the way!
 
-- The user opens their browser and navigates to our [login page](http://it2810-37.idi.ntnu.no/login)
+- The user opens their browser and navigates to our [login page](http://it2810-37.idi.ntnu.no/project2/login)
 - The React Router frontend receives the user's request
   - It notices the user is at the `/login` path, so the login page is shown
 - A request to `better-auth` client is performed, asking whether the user is logged in already
