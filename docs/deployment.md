@@ -1,9 +1,15 @@
 # Deployment
 
+We have been provided with a virtual machine running Ubuntu 26.04 LTS.
+Following the project requirements, we will not be using Docker.
+Instead, we will serve the static frontend files using Apache HTTP Server and the backend will run using pm2.
+
 ## Install dependencies
 
 Start by installing our dependencies:
 
+- Install [Apache HTTP Server](https://httpd.apache.org/)
+  - [Ubuntu docs article](https://ubuntu.com/tutorials/install-and-configure-apache) explaining the installation process
 - Install [node 24](https://nodejs.org/en/download)
 - Install [pnpm](https://pnpm.io/installation)
 - Install [PostgreSQL 18](https://www.postgresql.org/download/)

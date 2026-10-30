@@ -138,10 +138,3 @@ Now, we need to show the contents of the homepage!
 
 Congratulations, you've made it!
 That's approximately how the project works - all the way from logging in, to showing books on the homepage.
-
-## Deployment setup
-
-We have been provided with a virtual machine running Ubuntu 26.04 LTS.
-The VM has been set up with the [Apache HTTP Server](https://httpd.apache.org/), PostgreSQL and the project runs using [pm2](https://pm2.keymetrics.io/).
-
-For further details on replicating the deployment, please see the [Deployment documentation](./deployment.md).
