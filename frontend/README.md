@@ -61,12 +61,14 @@ and run in a simulated browser DOM ([jsdom](https://github.com/jsdom/jsdom)).
 Run all tests once:
 
 ```sh
+cd frontend
 pnpm test
 ```
 
 Run tests in watch mode while developing:
 
 ```sh
+cd frontend
 pnpm test:watch
 ```
 
@@ -74,7 +76,7 @@ Test files live next to the code they test (`*.test.ts` / `*.test.tsx`).
 Shared helpers and fixtures live in `app/test/`:
 
 - `setup.ts` adds the [jest-dom](https://github.com/testing-library/jest-dom)
-  matchers (e.g. `toBeInTheDocument`) and clears the DOM and `localStorage`
+  matchers (e.g. `toBeInTheDocument`) and clears the DOM and `sessionStorage`
   after every test.
 - `fixtures/` holds a sample book.
 
@@ -84,22 +86,28 @@ We test where there is logic, state or several parts working together. Static
 markup (like `Header` and `Footer`) is not tested: such tests break on every
 intended change without catching real bugs.
 
-- **Component tests** for `BookCard`, `FavoriteButton`, `Pagination` and
-  `SearchBar`: rendering based on props, user interaction (clicks, typing)
-  and state (favorites in `localStorage`, paging).
+- **Component tests** for `BookCard`, `BookPagination`, `FavoriteButton`,
+  `FilterBooksSection` and `SearchBar`: rendering based on props, user
+  interaction (clicks, typing), keeping search and filters in sync with the
+  URL, and paging.
 - **Snapshot test** for `BookCard`. The rendered HTML is stored in
   `__snapshots__/` next to the test and compared on every run. If a markup
   change is intended, update the snapshot with `pnpm test -u`.
 
 ### Mocking
 
-The page tests (home and selectedBook) were removed when the frontend moved from Open Library to our GraphQL API. They will be rewritten with Apollo's MockedProvider in #33. The remaining component tests get their data through props, so they do not need any mocking.
+The page tests (home and selectedBook) were removed when the frontend moved from Open Library to our GraphQL API. Several component tests have not been updated after recent changes and currently fail, for example `FavoriteButton`, which now uses Apollo instead of `localStorage`. We will fix them and rewrite the page tests with Apollo's MockedProvider in #33.
 
 ### Browsers and devices
 
 The application is checked manually in the browsers and screen sizes below.
 The grid should show 4/3/2/1 columns as the viewport gets narrower, and the
 details view should stack vertically below 900px.
+
+> [!NOTE]
+> These checks were done in September, before the move to our GraphQL API and
+> before login, the profile page and the filters were added. They will be
+> repeated for the current version.
 
 | Browser / device                        | Viewport                      | Result                                                                                            | Date       |
 | --------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------- | ---------- |
