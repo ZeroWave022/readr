@@ -137,6 +137,17 @@ pnpm db:generate --name [short_migration_name]
 > If you need to test changes locally, use `pnpm db:setup` to start a completely new database immediately,
 > or use `pnpm db:push` to add changes to a database that is running already.
 
+## Running the backend along with the frontend
+
+Make sure the frontend is running in another terminal window or background process.
+
+Then, after completing all of the steps outlined above, run the backend itself:
+
+```sh
+cd backend
+pnpm dev # or: pnpm run dev
+```
+
 ## GraphQL automatically generated types
 
 Whenever you change the GraphQL schema in the folder [./src/schema](./src/schema/), please run the following command:

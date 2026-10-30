@@ -2,7 +2,7 @@ import type { Route } from "./+types/selectedBook";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
-import { BookDescription } from "~/components/BookDescription/BookDescription";
+import { BookDescription } from "~/components/selectedBook/BookDescription/BookDescription";
 import { Button } from "~/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
 import { Separator } from "~/components/ui/Separator";
@@ -14,12 +14,13 @@ import {
   PaginationPrevious,
 } from "~/components/ui/Pagination";
 import { Link, useSearchParams } from "react-router";
-import { useBook } from "~/api/useBook";
-import { SEARCH_LIMIT, useSearchBooks } from "~/api/useSearchBooks";
-import { useBookSearchParams } from "~/api/useBookSearchParams";
+import { useBook } from "~/hooks/useBook";
+import { useSearchBooks } from "~/hooks/useSearchBooks";
+import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { cn } from "~/lib/utils";
-import { useFavoriteBooks } from "~/api/useFavoriteBooks";
+import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
 import { BookRating } from "~/components/BookRating/BookRating";
+import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
 
@@ -28,22 +29,23 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const { query, page, filters, sort } = useBookSearchParams();
 
   const origin = searchParams.get("origin");
-  const { book, loading, error, description, numRatings, language, isbn } =
-    useBook(params.bookId);
+  const { book, loading, error } = useBook({ id: params.bookId });
 
-  const { books: searchBooks } = useSearchBooks(
-    query,
+  const { books: searchBooks } = useSearchBooks({
     filters,
-    SEARCH_LIMIT,
-    (page - 1) * SEARCH_LIMIT,
+    title: query,
+    limit: BOOK_PAGE_LIMIT,
+    offset: (page - 1) * BOOK_PAGE_LIMIT,
     sort,
-    origin !== "favorites",
-  );
+    enabled: origin !== "favorites",
+  });
 
   const { books: favoriteBooks } = useFavoriteBooks({
     page,
     enabled: origin === "favorites",
   });
+
+  const books = origin === "favorites" ? favoriteBooks : searchBooks;
 
   if (loading) {
     return (
@@ -54,7 +56,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
     );
   }
 
-  if (error || !book) {
+  if (error || !book || !books) {
     return (
       <main className="flex flex-col items-center justify-center h-full">
         <h1>Book Not Found</h1>
@@ -62,8 +64,6 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
       </main>
     );
   }
-
-  const books = origin === "favorites" ? favoriteBooks : searchBooks;
 
   const paramsWithoutOrigin = new URLSearchParams(searchParams);
   paramsWithoutOrigin.delete("origin");
@@ -141,7 +141,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
           <Card className="relative min-h-96 h-full items-center justify-center p-7.5 min-[901px]:sticky min-[901px]:top-4 min-[901px]:self-start max-[1000px]:min-[901px]:p-3.75 [&>figure]:w-76 [&>figure]:max-w-full [&>p]:w-80 [&>p]:max-w-full">
             <FavoriteButton book={book} />
             <BookCover book={book} />
-            <BookRating rating={book.rating} numRatings={numRatings} />
+            <BookRating rating={book.rating} numRatings={book.numRatings} />
           </Card>
 
           <section className="flex flex-col gap-2">
@@ -152,14 +152,14 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
                 </CardTitle>
               </CardHeader>
               <CardContent className="px-0 text-md">
-                <p>{book.author.join(", ")}</p>
+                <p>{book.authors.join(", ")}</p>
                 <p>Published: {book.publishedYear ?? "Unknown"}</p>
-                <p>Language: {language ?? "Unknown"}</p>
+                <p>Language: {book.language ?? "Unknown"}</p>
                 <Separator className="my-4" />
                 <h2 className="text-lg font-bold leading-normal">
                   Description
                 </h2>
-                <BookDescription key={book.id} description={description} />
+                <BookDescription key={book.id} description={book.description} />
               </CardContent>
             </Card>
 
@@ -169,7 +169,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
               </CardHeader>
               <CardContent className="px-0">
                 <p className="text-sm text-muted-foreground">
-                  ISBN: {isbn ?? "Unknown"}
+                  ISBN: {book.isbn}
                 </p>
               </CardContent>
             </Card>

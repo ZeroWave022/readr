@@ -1,14 +1,12 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { skipToken, useQuery } from "@apollo/client/react";
-import { toBook } from "~/api/toBook";
 import type { BookFilters } from "~/api/types";
 import { BOOK_SORTS, type BookSortKey } from "~/api/bookSort";
 import type {
   SearchBooksQuery,
   SearchBooksQueryVariables,
 } from "~/api/types/graphql.generated";
-
-export const SEARCH_LIMIT = 12;
+import { yearFromPublishDate } from "~/api/yearFromPublishDate";
 
 const SEARCH_BOOKS: TypedDocumentNode<
   SearchBooksQuery,
@@ -45,20 +43,26 @@ const SEARCH_BOOKS: TypedDocumentNode<
         author
         publishDate
         coverImgUrl
-        rating
       }
     }
   }
 `;
 
-export const useSearchBooks = (
-  title: string,
-  filters: BookFilters,
-  limit: number,
-  offset: number,
-  sort?: BookSortKey,
+function useSearchBooks({
+  filters,
+  title,
+  limit,
+  offset,
+  sort,
   enabled = true,
-) => {
+}: {
+  filters: BookFilters;
+  title: string;
+  limit: number;
+  offset: number;
+  sort?: BookSortKey;
+  enabled?: boolean;
+}) {
   const { data, loading, error } = useQuery(
     SEARCH_BOOKS,
     enabled
@@ -79,10 +83,28 @@ export const useSearchBooks = (
       : skipToken,
   );
 
+  const books = data?.searchBooks.books.map((book) => {
+    // Extract only the fields we modify, keep the rest in ...rest
+    const { id, author, publishDate, ...rest } = book;
+
+    return {
+      id: String(id),
+      authors: author.split(", "),
+      publishedYear: yearFromPublishDate(publishDate),
+      ...rest,
+    };
+  });
+
   return {
-    books: data?.searchBooks.books.map(toBook) ?? [],
+    books,
     totalCount: data?.searchBooks.totalCount ?? 0,
     loading,
     error,
   };
-};
+}
+
+type SearchBook = NonNullable<
+  ReturnType<typeof useSearchBooks>["books"]
+>[number];
+
+export { useSearchBooks, type SearchBook };

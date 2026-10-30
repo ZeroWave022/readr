@@ -6,7 +6,7 @@ function BookRating({
   rating,
   numRatings,
 }: {
-  rating?: number;
+  rating?: number | null;
   numRatings?: number | null;
 }) {
   const value = rating ?? 0;

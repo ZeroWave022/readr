@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { authClient } from "~/api/auth";
-import { useFavoriteStatus } from "~/api/useFavoriteBooks";
+import { useFavoriteStatus } from "~/hooks/useFavoriteBooks";
 import { Button } from "~/components/ui/Button";
 import { HeartIcon } from "lucide-react";
 import {
@@ -15,11 +15,11 @@ import {
 } from "~/components/ui/AlertDialog";
 import { buttonVariants } from "~/components/ui/Button";
 import { toast } from "~/components/ui/Toast";
-import type { Book } from "~/api/types";
 import { cn } from "~/lib/utils";
+import type { SearchBook } from "~/hooks/useSearchBooks";
 
 interface FavoriteButtonProps {
-  book: Book;
+  book: SearchBook;
 }
 
 function FavoriteButton({ book }: FavoriteButtonProps) {

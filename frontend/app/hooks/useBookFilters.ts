@@ -16,7 +16,7 @@ const BOOK_FILTERS: TypedDocumentNode<
   }
 `;
 
-export const useBookFilters = () => {
+function useBookFilters() {
   const { data, loading, error } = useQuery(BOOK_FILTERS);
   return {
     genres: data?.genres ?? [],
@@ -25,4 +25,6 @@ export const useBookFilters = () => {
     loading,
     error,
   };
-};
+}
+
+export { useBookFilters };

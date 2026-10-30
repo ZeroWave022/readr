@@ -1,6 +1,5 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useMutation, useQuery } from "@apollo/client/react";
-import { toBook } from "~/api/toBook";
 import type {
   AddFavoriteBookMutation,
   AddFavoriteBookMutationVariables,
@@ -11,10 +10,10 @@ import type {
   RemoveFavoriteBookMutation,
   RemoveFavoriteBookMutationVariables,
 } from "~/api/types/graphql.generated";
+import { yearFromPublishDate } from "~/api/yearFromPublishDate";
+import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
-export const FAVORITES_LIMIT = 12;
-
-export const FAVORITE_BOOKS: TypedDocumentNode<
+const FAVORITE_BOOKS: TypedDocumentNode<
   FavoriteBooksQuery,
   FavoriteBooksQueryVariables
 > = gql`
@@ -33,7 +32,7 @@ export const FAVORITE_BOOKS: TypedDocumentNode<
   }
 `;
 
-export const FAVORITE_BOOK_IDS: TypedDocumentNode<
+const FAVORITE_BOOK_IDS: TypedDocumentNode<
   FavoriteBookIdsQuery,
   FavoriteBookIdsQueryVariables
 > = gql`
@@ -42,7 +41,7 @@ export const FAVORITE_BOOK_IDS: TypedDocumentNode<
   }
 `;
 
-export const ADD_FAVORITE_BOOK: TypedDocumentNode<
+const ADD_FAVORITE_BOOK: TypedDocumentNode<
   AddFavoriteBookMutation,
   AddFavoriteBookMutationVariables
 > = gql`
@@ -53,7 +52,7 @@ export const ADD_FAVORITE_BOOK: TypedDocumentNode<
   }
 `;
 
-export const REMOVE_FAVORITE_BOOK: TypedDocumentNode<
+const REMOVE_FAVORITE_BOOK: TypedDocumentNode<
   RemoveFavoriteBookMutation,
   RemoveFavoriteBookMutationVariables
 > = gql`
@@ -62,30 +61,42 @@ export const REMOVE_FAVORITE_BOOK: TypedDocumentNode<
   }
 `;
 
-export const useFavoriteBooks = ({
+function useFavoriteBooks({
   enabled = true,
   page,
 }: {
   enabled?: boolean;
   page: number;
-}) => {
+}) {
   const { data, loading, error } = useQuery(FAVORITE_BOOKS, {
-    variables: { limit: FAVORITES_LIMIT, offset: (page - 1) * FAVORITES_LIMIT },
+    variables: { limit: BOOK_PAGE_LIMIT, offset: (page - 1) * BOOK_PAGE_LIMIT },
     skip: !enabled,
     // Favorites could be added on other pages, so we want to refetch our favorites when the user visits their profile page.
     fetchPolicy: "cache-and-network",
   });
 
+  const books = data?.favoriteBooks.books.map((book) => {
+    // Extract only the fields we modify, keep the rest in ...rest
+    const { id, author, publishDate, ...rest } = book;
+
+    return {
+      id: String(id),
+      authors: author.split(", "),
+      publishedYear: yearFromPublishDate(publishDate),
+      ...rest,
+    };
+  });
+
   return {
-    books: data?.favoriteBooks.books.map(toBook) ?? [],
+    books,
     totalCount: data?.favoriteBooks.totalCount ?? 0,
     topGenres: data?.favoriteGenres ?? [],
     loading,
     error,
   };
-};
+}
 
-export const useFavoriteStatus = ({ enabled }: { enabled: boolean }) => {
+function useFavoriteStatus({ enabled }: { enabled: boolean }) {
   const { data } = useQuery(FAVORITE_BOOK_IDS, { skip: !enabled });
   const favoriteBookIds = data?.favoriteBookIds ?? [];
 
@@ -110,4 +121,13 @@ export const useFavoriteStatus = ({ enabled }: { enabled: boolean }) => {
       removeFavoriteBook({ variables: { bookId: Number(bookId) } }),
     saving: adding || removing,
   };
+}
+
+export {
+  useFavoriteBooks,
+  useFavoriteStatus,
+  FAVORITE_BOOKS,
+  FAVORITE_BOOK_IDS,
+  ADD_FAVORITE_BOOK,
+  REMOVE_FAVORITE_BOOK,
 };

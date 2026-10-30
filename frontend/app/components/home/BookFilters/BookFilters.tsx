@@ -1,7 +1,7 @@
 import { Button } from "~/components/ui/Button";
 import { useSearchParams } from "react-router";
-import { FILTER_KEYS, useBookSearchParams } from "~/api/useBookSearchParams";
-import { useBookFilters } from "~/api/useBookFilters";
+import { FILTER_KEYS, useBookSearchParams } from "~/hooks/useBookSearchParams";
+import { useBookFilters } from "~/hooks/useBookFilters";
 import {
   Combobox,
   ComboboxChip,
@@ -15,9 +15,9 @@ import {
   ComboboxValue,
   useComboboxAnchor,
 } from "~/components/ui/Combobox";
-import { PagesFilter } from "~/components/PagesFilter/PagesFilter";
+import { PagesFilter } from "~/components/home/PagesFilter/PagesFilter";
 
-function FilterBooksSection() {
+function BookFilters() {
   const [, setSearchParams] = useSearchParams();
   const { filters } = useBookSearchParams();
   const { genres, languages, bookFormats } = useBookFilters();
@@ -179,4 +179,4 @@ function FilterBooksSection() {
   );
 }
 
-export { FilterBooksSection };
+export { BookFilters };

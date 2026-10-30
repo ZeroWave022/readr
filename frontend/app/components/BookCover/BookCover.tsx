@@ -1,15 +1,15 @@
-import type { Book } from "~/api/types";
+import type { SearchBook } from "~/hooks/useSearchBooks";
 
 interface BookCoverProps {
-  book: Book;
+  book: SearchBook;
 }
 
 function BookCover({ book }: BookCoverProps) {
-  return book.coverImage ? (
+  return book.coverImgUrl ? (
     <figure className="mx-6 my-3 aspect-2/3 contain-content">
       <picture className="block h-full overflow-hidden">
         <img
-          src={book.coverImage}
+          src={book.coverImgUrl}
           alt={`Book cover of ${book.title}`}
           className="size-full object-cover transition-transform duration-200 group-hover:scale-103"
         />

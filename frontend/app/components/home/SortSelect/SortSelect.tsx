@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
 import { BOOK_SORTS, parseBookSort } from "~/api/bookSort";
-import { useBookSearchParams } from "~/api/useBookSearchParams";
+import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import {
   Select,
   SelectContent,
