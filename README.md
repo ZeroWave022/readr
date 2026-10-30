@@ -26,6 +26,10 @@ For a full walkthrough of the project's infrastructure and an example of how it'
 
 For more details on deploying the solution on a VM, see the [deployment documentation](/docs/deployment.md).
 
+## Sustainability
+
+Details about how we have developed the project with sustainability in mind can be found in the [sustainability documentation](/docs/sustainability.md).
+
 ## Use of AI in this project
 
 We have used Claude (through Claude Code) as a tool during development. In
