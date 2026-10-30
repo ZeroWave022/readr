@@ -4,7 +4,7 @@ Readr is a full-stack application using modern technologies, allowing users to i
 
 ## Overview
 
-The diagram shows how the parts of Readr talk to each other when it runs on our VM.
+The diagram gives a general overview of how the parts of Readr talk to each other when it runs on our VM. It is meant to give an understanding of the setup, and doesn't follow a formal notation such as UML or C4, and was created with AI
 
 ```mermaid
 flowchart TB
@@ -12,7 +12,8 @@ flowchart TB
 
     subgraph vm["VM: it2810-37.idi.ntnu.no"]
         apache["Apache HTTP Server<br/>static frontend files in /var/www/html/project2"]
-        backend["Backend, run by pm2<br/>Express on port 3001<br/>/ → Apollo Server (GraphQL)<br/>/api/auth → better-auth"]
+        apollo["Apollo Server<br/>GraphQL API at :3001/"]
+        auth["better-auth<br/>auth API at :3001/api/auth"]
         db[("PostgreSQL 18<br/>backend/db-data<br/>127.0.0.1:5433")]
     end
 
@@ -23,9 +24,11 @@ flowchart TB
     end
 
     browser -- "HTML, JS and CSS" --> apache
-    browser -- "GraphQL, login and sessions" --> backend
-    backend -- "SQL with Drizzle ORM" --> db
-    backend -- "exchange OAuth code" --> oauth
+    browser -- "GraphQL queries" --> apollo
+    browser -- "login and sessions" --> auth
+    apollo -- "SQL with Drizzle ORM" --> db
+    auth -- "users and sessions" --> db
+    auth -- "exchange OAuth code" --> oauth
     browser -- "OAuth login" --> oauth
     browser -- "cover images" --> covers
     browser -- "font files" --> fonts
