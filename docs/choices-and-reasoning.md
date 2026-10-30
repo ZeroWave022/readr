@@ -2,8 +2,8 @@
 
 Some parts of the stack were given by the course: React with TypeScript and Vite, a GraphQL backend, and our own database running directly on the VM without Docker. The choices below are the ones we made ourselves.
 
-Our original plan is in the [specification](docs/specifications.md).
-We ended up doing things differently - this is described at the end of this section.
+Our original plan is in the [specification](./specifications.md).
+We ended up doing things differently - this is described at the end of this document.
 
 ## PostgreSQL as the database
 
