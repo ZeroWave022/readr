@@ -16,11 +16,15 @@ In order to get started with the project, check the READMEs for the respective p
 
 ## Project choices and reasoning
 
-For more information about our project choices and reasoning for these, please see the [Project choices and reasoning documentation](./docs/choices-and-reasoning.md)
+For more information about our project choices and reasoning for these, please see the [Project choices and reasoning documentation](./docs/choices-and-reasoning.md).
 
 ## Infrastructure
 
 For a full walkthrough of the project's infrastructure and an example of how it's used in practice, please see our [Infrastructure documentation](./docs/infrastructure.md).
+
+## Deployment
+
+For more details on deploying the solution on a VM, see the [deployment documentation](/docs/deployment.md).
 
 ## Use of AI in this project
 
@@ -44,10 +48,6 @@ short, it was used for:
 Where AI contributed directly to a piece of code, there is a comment saying
 so, for example in [frontend/app/api/types/index.ts](frontend/app/api/types/index.ts) and
 [frontend/app/root.tsx](frontend/app/root.tsx).
-
-## Deployment
-
-For more details on deploying the solution on a VM, see the [deployment documentation](/docs/deployment.md).
 
 ## Working in this repository
 
