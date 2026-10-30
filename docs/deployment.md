@@ -10,17 +10,24 @@ Start by installing our dependencies:
 - Install [pm2](https://pm2.keymetrics.io/)
 
 The binaries provided by PostgreSQL may not be added to path automatically.
-If the commands `pg_ctl` and `initdb` fail, do the following:
+If the commands `pg_ctl`, `initdb` or `pm2` fail, do the following:
 
 ```sh
 cd ~
 touch .profile
 nano .profile
-# And add the following line: PATH=$PATH:/usr/lib/postgresql/18/bin/
+# And add the following content:
+# PATH=$PATH:/usr/lib/postgresql/18/bin/
+#
+# if [ -f ~/.bashrc ]; then
+#     . ~/.bashrc
+# fi
 
 # Apply the changes
 source .profile
 ```
+
+This will ensure that the PostgreSQL binaries and binaries installed with pnpm (like pm2) are added to PATH.
 
 ## Clone the project and set it up
 
