@@ -68,8 +68,9 @@ When several genres are selected, we show books that belong to at least one of t
 
 Base UI provides accessible components (keyboard navigation, focus handling and ARIA attributes), and shadcn/ui gives us styled versions whose code lives in our repository, so we can adjust them to our needs. We use Tailwind CSS for styling, which replaced our CSS module files.
 
-## Changes from our specification
+## Changes/not implemented yet from our specification
 
 - **Filters:** We filter on genres, language, book format and number of pages. The specification also mentioned author, publisher, place and person, which we have not implemented yet.
 - **Login:** Instead of Google login, we support email/password and GitHub and Discord login. Google was rejected since it required https connection, which we do not provide.
 - **Reviews:** Reviews with a star rating are planned for the next delivery.
+- **Search:** The specification mentioned search on both title and author. We currently search on titles only, and searching by author is planned for the next delivery.
