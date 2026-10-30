@@ -1,76 +1,42 @@
 # IT2810 Gruppe 37: Readr (Prosjekt 2)
 
-## Specification for first delivery
-
-The specification for the first delivery is in [specifications.md](docs/specifications.md).
-
----
-
 Repository for team IT2810-H26-T37 in IT2810-H26.
 
-Visit our project here: [Readr](http://it2810-37.idi.ntnu.no/project2/)
+Check out our project:
+
+- [Readr](http://it2810-37.idi.ntnu.no/project2/)
+- [Apollo Server backend](http://it2810-37.idi.ntnu.no:3001), where you can run queries directly
 
 ## Getting started
 
-In order to get started with the project, check the [README.md for the frontend](./frontend/README.md) and the [README.md for the backend](./backend/README.md).
+In order to get started with the project, check the READMEs for the respective part of the project:
 
-## Testing
+- [Frontend README.md](./frontend/README.md)
+- [Backend README.md](./backend/README.md)
 
-Tests are written with [Vitest](https://vitest.dev/) and
-[React Testing Library](https://testing-library.com/docs/react-testing-library/intro/),
-and run in a simulated browser DOM ([jsdom](https://github.com/jsdom/jsdom)).
+## Project choices and reasoning
 
-Run all tests once:
+For more information about our project choices and reasoning for these, please see the [Project choices and reasoning documentation](./docs/choices-and-reasoning.md).
 
-```sh
-pnpm test
-```
+## Infrastructure
 
-Run tests in watch mode while developing:
+For a full walkthrough of the project's infrastructure and an example of how it's used in practice, please see our [Infrastructure documentation](./docs/infrastructure.md).
 
-```sh
-pnpm test:watch
-```
+## Deployment
 
-Test files live next to the code they test (`*.test.ts` / `*.test.tsx`).
-Shared helpers and fixtures live in `app/test/`:
+For more details on deploying the solution on a VM, see the [deployment documentation](/docs/deployment.md).
 
-- `setup.ts` adds the [jest-dom](https://github.com/testing-library/jest-dom)
-  matchers (e.g. `toBeInTheDocument`) and clears the DOM and `localStorage`
-  after every test.
-- `fixtures/` holds a sample book.
+## Sustainability
 
-### What is tested
+Details about how we have developed the project with sustainability in mind can be found in the [sustainability documentation](/docs/sustainability.md).
 
-We test where there is logic, state or several parts working together. Static
-markup (like `Header` and `Footer`) is not tested: such tests break on every
-intended change without catching real bugs.
+## Accessibility
 
-- **Component tests** for `BookCard`, `FavoriteButton`, `Pagination` and
-  `SearchBar`: rendering based on props, user interaction (clicks, typing)
-  and state (favorites in `localStorage`, paging).
-- **Snapshot test** for `BookCard`. The rendered HTML is stored in
-  `__snapshots__/` next to the test and compared on every run. If a markup
-  change is intended, update the snapshot with `pnpm test -u`.
+Details about how we have worked with accessibility can be found in the [accessibility documentation](/docs/accessibility.md).
 
-### Mocking
+## Use of AI in this project
 
-The page tests (home and selectedBook) were removed when the frontend moved from Open Library to our GraphQL API. They will be rewritten with Apollo's MockedProvider in #33. The remaining component tests get their data through props, so they do not need any mocking.
-
-### Browsers and devices
-
-The application is checked manually in the browsers and screen sizes below.
-The grid should show 4/3/2/1 columns as the viewport gets narrower, and the
-details view should stack vertically below 900px.
-
-| Browser / device                        | Viewport                      | Result                                                                                            | Date       |
-| --------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------- | ---------- |
-| Chromium (Claude Code built-in browser) | 1280 × 800 (desktop)          | OK: 4-column grid, details side by side                                                           | 2026-09-16 |
-| Chromium (Claude Code built-in browser) | 768 × 1024 (tablet, emulated) | OK: 2-column grid                                                                                 | 2026-09-16 |
-| Chromium (Claude Code built-in browser) | 375 × 812 (phone, emulated)   | OK: grid and details stack in one column. The header overlap found on 2026-09-16 was fixed in #35 | 2026-09-18 |
-| Safari (macOS)                          | Desktop window                | OK                                                                                                | 2026-09-18 |
-| Firefox (macOS)                         | Desktop window                | OK                                                                                                | 2026-09-18 |
-| Mobile phone (real device)              | Native, portrait              | OK: single-column grid, details stack vertically                                                  | 2026-09-18 |
+Details about how we have used AI during development can be found in the [AI documentation](/docs/ai-documentation.md).
 
 ## Working in this repository
 
@@ -92,45 +58,3 @@ Before a pull request can be merged:
 3. **Pushing new commits dismisses the approval**, so if you change something
    after being approved, ask for another review. This is deliberate: what was
    approved is what gets merged.
-
-## Linting using ESLint
-
-We have enabled the most strict rules for Typescript using [`typescript-eslint`](https://typescript-eslint.io/) and the most strict rules for React using [Eslint React](https://eslint-react.xyz/).
-
-This is done to ensure that the code does not introduce any bugs that can be detected automatically.
-Furthermore, it ensures that we write clean and maintainable code that follows a common code style.
-
-## Project choices and reasoning
-
-This section will be expanded upon after the project has been developed more and choices have been made on the way.
-
-## Use of AI in this project
-
-We have used Claude (through Claude Code) as a tool during development. In
-short, it was used for:
-
-- **Code review and requirements checks.** Reviewing our own code before
-  pull requests, and checking the project against the functional and
-  technical requirements.
-- **Test setup.** Setting up Vitest and React Testing Library and writing the
-  initial tests. We then removed the tests that did not add value and wrote
-  new ones ourselves (for example the tests for `fetchWork`, `toDescription`
-  and `SearchBar`).
-- **Understanding.** Explaining how mocking, spies and `vi.mock` work, so that
-  we can explain every test in the project ourselves. Team members less experienced
-  with React and TypeScript also found AI useful as a resource to ask questions
-  about concepts while learning and working with the project.
-- **Open Library API.** Working out the shape of some API responses, such as
-  the `description` field of a work.
-
-Where AI contributed directly to a piece of code, there is a comment saying
-so, for example in [frontend/app/api/types/index.ts](frontend/app/api/types/index.ts) and
-[frontend/app/root.tsx](frontend/app/root.tsx).
-
-## Deployment
-
-For more details on deploying the solution on a VM, see the [deployment documentation](/docs/deployment.md).
-
-## Sustainability
-
-Details about how we have developed the project with sustainability in mind can be found in the [sustainability documentation](/docs/sustainability.md).

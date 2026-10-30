@@ -23,7 +23,7 @@ pnpm i # or: pnpm install
 
 Set up environment variables:
 
-```
+```sh
 cd frontend
 cp .env.example .env
 ```
@@ -51,3 +51,76 @@ The shadcn CLI which is used to install components using commands like `pnpm dlx
 While the CLI uses `kebab-case.tsx` as the file name for components, e.g. `alert-dialog.tsx`, we would use `PascalCase.tsx`, e.g. `AlertDialog.tsx`.
 
 If you are adding new Shadcn components to the project using the CLI, please make sure to change the name to the correct casing (PascalCase).
+
+## Testing
+
+Tests are written with [Vitest](https://vitest.dev/) and
+[React Testing Library](https://testing-library.com/docs/react-testing-library/intro/),
+and run in a simulated browser DOM ([jsdom](https://github.com/jsdom/jsdom)).
+
+Run all tests once:
+
+```sh
+cd frontend
+pnpm test
+```
+
+Run tests in watch mode while developing:
+
+```sh
+cd frontend
+pnpm test:watch
+```
+
+Test files live next to the code they test (`*.test.ts` / `*.test.tsx`).
+Shared helpers and fixtures live in `app/test/`:
+
+- `setup.ts` adds the [jest-dom](https://github.com/testing-library/jest-dom)
+  matchers (e.g. `toBeInTheDocument`) and clears the DOM and `sessionStorage`
+  after every test.
+- `fixtures/` holds a sample book.
+
+### What is tested
+
+We test where there is logic, state or several parts working together. Static
+markup (like `Header` and `Footer`) is not tested: such tests break on every
+intended change without catching real bugs.
+
+- **Component tests** for `BookCard`, `BookPagination`, `FavoriteButton`,
+  `FilterBooksSection` and `SearchBar`: rendering based on props, user
+  interaction (clicks, typing), keeping search and filters in sync with the
+  URL, and paging.
+- **Snapshot test** for `BookCard`. The rendered HTML is stored in
+  `__snapshots__/` next to the test and compared on every run. If a markup
+  change is intended, update the snapshot with `pnpm test -u`.
+
+### Mocking
+
+The page tests (home and selectedBook) were removed when the frontend moved from Open Library to our GraphQL API. Several component tests have not been updated after recent changes and currently fail, for example `FavoriteButton`, which now uses Apollo instead of `localStorage`. We will fix them and rewrite the page tests with Apollo's MockedProvider in #33.
+
+### Browsers and devices
+
+The application is checked manually in the browsers and screen sizes below.
+The grid should show 4/3/2/1 columns as the viewport gets narrower, and the
+details view should stack vertically below 900px.
+
+> [!NOTE]
+> These checks were done in September, before the move to our GraphQL API and
+> before login, the profile page and the filters were added. They will be
+> repeated for the current version.
+
+| Browser / device                        | Viewport                      | Result                                                                                            | Date       |
+| --------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------- | ---------- |
+| Chromium (Claude Code built-in browser) | 1280 × 800 (desktop)          | OK: 4-column grid, details side by side                                                           | 2026-09-16 |
+| Chromium (Claude Code built-in browser) | 768 × 1024 (tablet, emulated) | OK: 2-column grid                                                                                 | 2026-09-16 |
+| Chromium (Claude Code built-in browser) | 375 × 812 (phone, emulated)   | OK: grid and details stack in one column. The header overlap found on 2026-09-16 was fixed in #35 | 2026-09-18 |
+| Safari (macOS)                          | Desktop window                | OK                                                                                                | 2026-09-18 |
+| Firefox (macOS)                         | Desktop window                | OK                                                                                                | 2026-09-18 |
+| Mobile phone (real device)              | Native, portrait              | OK: single-column grid, details stack vertically                                                  | 2026-09-18 |
+
+## Linting using ESLint
+
+We have enabled the most strict rules for Typescript using [`typescript-eslint`](https://typescript-eslint.io/) and the most strict rules for React using [Eslint React](https://eslint-react.xyz/).
+
+This is done to ensure that the code does not introduce any bugs that can be detected automatically.
+Furthermore, it ensures that we write clean and maintainable code that follows a common code style.

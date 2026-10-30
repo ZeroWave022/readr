@@ -1,26 +1,39 @@
 # Deployment
 
+We have been provided with a virtual machine running Ubuntu 26.04 LTS.
+Following the project requirements, we will not be using Docker.
+Instead, we will serve the static frontend files using Apache HTTP Server and the backend will run using pm2.
+
 ## Install dependencies
 
 Start by installing our dependencies:
 
+- Install [Apache HTTP Server](https://httpd.apache.org/)
+  - [Ubuntu docs article](https://ubuntu.com/tutorials/install-and-configure-apache) explaining the installation process
 - Install [node 24](https://nodejs.org/en/download)
 - Install [pnpm](https://pnpm.io/installation)
 - Install [PostgreSQL 18](https://www.postgresql.org/download/)
 - Install [pm2](https://pm2.keymetrics.io/)
 
 The binaries provided by PostgreSQL may not be added to path automatically.
-If the commands `pg_ctl` and `initdb` fail, do the following:
+If the commands `pg_ctl`, `initdb` or `pm2` fail, do the following:
 
 ```sh
 cd ~
 touch .profile
 nano .profile
-# And add the following line: PATH=$PATH:/usr/lib/postgresql/18/bin/
+# And add the following content:
+# PATH=$PATH:/usr/lib/postgresql/18/bin/
+#
+# if [ -f ~/.bashrc ]; then
+#     . ~/.bashrc
+# fi
 
 # Apply the changes
 source .profile
 ```
+
+This will ensure that the PostgreSQL binaries and binaries installed with pnpm (like pm2) are added to PATH.
 
 ## Clone the project and set it up
 
