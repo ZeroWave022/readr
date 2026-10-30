@@ -2,6 +2,40 @@
 
 Readr is a full-stack application using modern technologies, allowing users to interact with books, save them as favorites, rate them (soon) and write reviews (soon).
 
+## Overview
+
+The diagram shows how the parts of Readr talk to each other when it runs on our VM.
+
+```mermaid
+flowchart TB
+    browser["User's browser<br/>React app with React Router and Apollo Client"]
+
+    subgraph vm["VM: it2810-37.idi.ntnu.no"]
+        apache["Apache HTTP Server<br/>static frontend files in /var/www/html/project2"]
+        backend["Backend, run by pm2<br/>Express on port 3001<br/>/ → Apollo Server (GraphQL)<br/>/api/auth → better-auth"]
+        db[("PostgreSQL 18<br/>backend/db-data<br/>127.0.0.1:5433")]
+    end
+
+    subgraph external["External services"]
+        oauth["GitHub and Discord"]
+        covers["Goodreads image servers"]
+        fonts["Google Fonts"]
+    end
+
+    browser -- "HTML, JS and CSS" --> apache
+    browser -- "GraphQL, login and sessions" --> backend
+    backend -- "SQL with Drizzle ORM" --> db
+    backend -- "exchange OAuth code" --> oauth
+    browser -- "OAuth login" --> oauth
+    browser -- "cover images" --> covers
+    browser -- "font files" --> fonts
+```
+
+- **Apache** only serves the built frontend files. React Router runs in the browser, since we don't use server-side rendering, and `FallbackResource` makes Apache return `index.html` for routes like `/project2/book/5`.
+- **The backend** runs in pm2 on port 3001. The same Express server handles GraphQL requests at `/` and authentication at `/api/auth`, and only accepts requests from the frontend's address (CORS).
+- **PostgreSQL** runs from the project folder (`backend/db-data`) and only listens on `127.0.0.1`, so it can't be reached from outside the VM.
+- **Cover images and fonts** are loaded by the browser directly from Goodreads and Google Fonts, not through our VM.
+
 ## Common technologies
 
 These are used in both the frontend and backend:
