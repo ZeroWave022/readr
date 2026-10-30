@@ -32,26 +32,7 @@ Details about how we have developed the project with sustainability in mind can 
 
 ## Use of AI in this project
 
-We have used Claude (through Claude Code) as a tool during development. In
-short, it was used for:
-
-- **Code review and requirements checks.** Reviewing our own code before
-  pull requests, and checking the project against the functional and
-  technical requirements.
-- **Test setup.** Setting up Vitest and React Testing Library and writing the
-  initial tests. We then removed the tests that did not add value and wrote
-  new ones ourselves (for example the tests for `fetchWork`, `toDescription`
-  and `SearchBar`).
-- **Understanding.** Explaining how mocking, spies and `vi.mock` work, so that
-  we can explain every test in the project ourselves. Team members less experienced
-  with React and TypeScript also found AI useful as a resource to ask questions
-  about concepts while learning and working with the project.
-- **Open Library API.** Working out the shape of some API responses, such as
-  the `description` field of a work.
-
-Where AI contributed directly to a piece of code, there is a comment saying
-so, for example in [frontend/app/api/types/index.ts](frontend/app/api/types/index.ts) and
-[frontend/app/root.tsx](frontend/app/root.tsx).
+Details about how we have used AI during development can be found in the [AI documentation](/docs/ai-documentation.md).
 
 ## Working in this repository
 
