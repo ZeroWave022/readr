@@ -64,7 +64,7 @@ The backend is built using the following frameworks and libraries:
 
 In order to illustrate the usage of almost all frameworks and libraries in our project, we will describe a simple use case - logging in and moving to the homepage - and what happens behind the scenes.
 
-This is going to be quite the journey, but don't worry, we'll explain every step along the way!
+Take a deep breath - this is going to be quite the journey, but don't worry, we'll explain every step along the way!
 
 - The user opens their browser and navigates to our [login page](http://it2810-37.idi.ntnu.no/login)
 - The React Router frontend receives the user's request
