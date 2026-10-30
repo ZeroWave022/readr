@@ -30,6 +30,10 @@ For more details on deploying the solution on a VM, see the [deployment document
 
 Details about how we have developed the project with sustainability in mind can be found in the [sustainability documentation](/docs/sustainability.md).
 
+## Accessibility
+
+Details about how we have worked with accessibility can be found in the [accessibility documentation](/docs/accessibility.md).
+
 ## Use of AI in this project
 
 Details about how we have used AI during development can be found in the [AI documentation](/docs/ai-documentation.md).
