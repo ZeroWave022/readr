@@ -20,7 +20,7 @@ This section will be expanded upon after the project has been developed more and
 
 ## Infrastructure
 
-For a full walkthrough of the project's infrastructure and an example of how it's used in practice, please see our [Infrastructure documentation](./docs/infrastructure.md.md).
+For a full walkthrough of the project's infrastructure and an example of how it's used in practice, please see our [Infrastructure documentation](./docs/infrastructure.md).
 
 ## Use of AI in this project
 
