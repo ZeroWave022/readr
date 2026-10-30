@@ -4,9 +4,12 @@ import type { Book } from "~/hooks/useBook";
 const bookWithCover: Book = {
   __typename: "Book",
   id: "OL8400950W",
+  isbn: "9781591025948",
   title: "The Blade Itself",
   description: null,
+  language: "English",
   rating: null,
+  numRatings: null,
   authors: ["Joe Abercrombie"],
   publishedYear: 2001,
   coverImgUrl:
