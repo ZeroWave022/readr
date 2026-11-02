@@ -15,6 +15,7 @@ import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
 import { ApolloProvider } from "@apollo/client/react";
 import { Toaster } from "~/components/ui/Toast";
 import { TooltipProvider } from "~/components/ui/Tooltip";
+import { ThemeProvider, ThemeScript } from "~/lib/themeProvider";
 
 // Created outside the component tree so the cache survives re-renders.
 const apolloClient = new ApolloClient({
@@ -31,7 +32,8 @@ export function HydrateFallback() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: ThemeScript adds the theme class before hydration.
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -63,20 +65,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
           href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
           rel="stylesheet"
         />
+        <ThemeScript />
         <Meta />
         <Links />
       </head>
       <body>
-        <ApolloProvider client={apolloClient}>
-          <TooltipProvider>
-            <Header />
-            {children}
-            <Footer />
-            <ScrollRestoration />
-            <Scripts />
-            <Toaster />
-          </TooltipProvider>
-        </ApolloProvider>
+        <ThemeProvider>
+          <ApolloProvider client={apolloClient}>
+            <TooltipProvider>
+              <Header />
+              {children}
+              <Footer />
+              <ScrollRestoration />
+              <Scripts />
+              <Toaster />
+            </TooltipProvider>
+          </ApolloProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
