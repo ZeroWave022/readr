@@ -118,7 +118,7 @@ function PageInput({
       type="number"
       min={0}
       max={PAGES_LIMIT}
-      className="w-24 bg-white"
+      className="w-24"
       onBlur={onCommit}
       onKeyDown={(event) => {
         if (event.key === "Enter") onCommit();

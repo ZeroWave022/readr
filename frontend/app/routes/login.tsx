@@ -161,11 +161,11 @@ export default function LoginPage() {
           <SocialLogins loginType="login" />
           <p className="text-muted-foreground">
             Don't have an account?{" "}
-            <Link to="/signup" className="text-primary underline">
+            <Link to="/signup" className="text-blue-300 underline">
               Sign up
             </Link>
           </p>
-          <Link to="/" className="text-primary underline">
+          <Link to="/" className="text-blue-300 underline">
             Continue without an account
           </Link>
         </CardFooter>

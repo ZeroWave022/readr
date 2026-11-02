@@ -72,7 +72,7 @@ function BookFilters() {
               });
             }}
           >
-            <ComboboxChips ref={genresAnchor} className="bg-white">
+            <ComboboxChips ref={genresAnchor}>
               <ComboboxValue>
                 {(filters.genres ?? []).map((genre) => (
                   <ComboboxChip key={genre}>{genre}</ComboboxChip>
@@ -118,7 +118,6 @@ function BookFilters() {
           >
             <ComboboxInput
               id="language"
-              className="bg-white"
               placeholder="Search languages..."
               showClear
             />
@@ -155,7 +154,6 @@ function BookFilters() {
           >
             <ComboboxInput
               id="bookFormat"
-              className="bg-white"
               placeholder="Search book formats..."
               showClear
             />
