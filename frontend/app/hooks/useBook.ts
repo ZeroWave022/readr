@@ -60,4 +60,4 @@ function useBook({ id }: { id: string }) {
 
 type Book = NonNullable<ReturnType<typeof useBook>["book"]>;
 
-export { useBook, type Book };
+export { useBook, BOOK, type Book };

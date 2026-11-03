@@ -1,41 +1,40 @@
-import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { screen } from "@testing-library/react";
 import { BookCard } from "~/components/BookCard/BookCard";
 import { bookWithCover as book } from "~/test/fixtures/books";
-import { createRoutesStub } from "react-router";
+import { renderRoutes } from "~/test/renderRoutes";
+import { loggedOut } from "~/test/session";
 
-const Stub = createRoutesStub([
-  {
-    path: "/",
-    Component: () => <BookCard book={book} />,
-  },
-]);
+// BookCard contains FavoriteButton, which reads the session. Logged out, it
+// sends no GraphQL requests, so no Apollo mocks are needed here.
+vi.mock("~/api/auth", () => ({
+  authClient: { useSession: vi.fn(() => loggedOut) },
+}));
+
+const routes = [{ path: "/", Component: () => <BookCard book={book} /> }];
 
 describe("BookCard", () => {
   it("shows title, authors and year from the book prop", () => {
-    render(<Stub />);
+    renderRoutes(routes);
 
-    expect(
-      screen.getByRole("heading", { name: "The Blade Itself" }),
-    ).toBeInTheDocument();
+    expect(screen.getByText("The Blade Itself")).toBeInTheDocument();
     expect(screen.getByText("Joe Abercrombie")).toBeInTheDocument();
     expect(screen.getByText("2001")).toBeInTheDocument();
   });
 
   it("links to the book's details page, keeping the current search", () => {
-    render(<Stub initialEntries={["/?q=fantasy"]} />);
+    renderRoutes(routes, { initialEntries: ["/?q=fantasy"] });
 
-    expect(screen.getByRole("link")).toHaveAttribute(
-      "href",
-      `/book/${book.id}?q=fantasy`,
-    );
+    expect(
+      screen.getByRole("link", { name: "View details for The Blade Itself" }),
+    ).toHaveAttribute("href", `/book/${book.id}?q=fantasy`);
   });
 
   // Snapshot test: the rendered HTML is saved in __snapshots__/ the first time
   // the test runs. Later runs fail if the markup changes unexpectedly.
   // Run `pnpm test -u` to update the snapshot when a change is intended.
   it("matches the snapshot", () => {
-    const { container } = render(<Stub />);
+    const { container } = renderRoutes(routes);
 
     expect(container).toMatchSnapshot();
   });

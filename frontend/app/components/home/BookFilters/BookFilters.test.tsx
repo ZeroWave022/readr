@@ -42,7 +42,7 @@ const Stub = createRoutesStub([
 
 describe("FilterBooksSection", () => {
   it("shows the selected genres from the URL", () => {
-    render(<Stub initialEntries={["/?genre=Fantasy&genre=Romance"]} />);
+    render(<Stub initialEntries={["/?genres=Fantasy&genres=Romance"]} />);
 
     expect(screen.getByText("Fantasy")).toBeInTheDocument();
     expect(screen.getByText("Romance")).toBeInTheDocument();
@@ -50,7 +50,7 @@ describe("FilterBooksSection", () => {
 
   it("adds a selected genre to the URL", async () => {
     const user = userEvent.setup();
-    render(<Stub initialEntries={["/?genre=Fantasy"]} />);
+    render(<Stub initialEntries={["/?genres=Fantasy"]} />);
 
     await user.type(screen.getByLabelText("Genres"), "Sci");
     await user.click(
