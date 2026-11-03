@@ -241,7 +241,10 @@ export default function SignupPage() {
           <SocialLogins loginType="signup" />
           <p className="text-muted-foreground">
             Already have an account?{" "}
-            <Link to="/login" className="text-primary underline">
+            <Link
+              to="/login"
+              className="text-primary underline dark:text-blue-300"
+            >
               Log in
             </Link>
           </p>
