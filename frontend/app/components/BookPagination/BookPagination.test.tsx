@@ -12,19 +12,26 @@ const Stub = createRoutesStub([
   },
 ]);
 
+const currentPage = () =>
+  screen.getByRole("link", { current: "page" }).textContent;
+
 describe("BookPagination", () => {
   it("disables Previous on the first page and Next on the last page", () => {
     const { unmount } = render(<Stub />);
 
-    expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Next" })).toBeEnabled();
+    const previous = () =>
+      screen.getByRole("link", { name: "Go to previous page" });
+    const next = () => screen.getByRole("link", { name: "Go to next page" });
+
+    expect(previous()).toHaveAttribute("aria-disabled", "true");
+    expect(next()).toHaveAttribute("aria-disabled", "false");
 
     // A fresh render is needed because the page comes from the URL.
     unmount();
     render(<Stub initialEntries={["/?page=5"]} />);
 
-    expect(screen.getByRole("button", { name: "Previous" })).toBeEnabled();
-    expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
+    expect(previous()).toHaveAttribute("aria-disabled", "false");
+    expect(next()).toHaveAttribute("aria-disabled", "true");
   });
 
   it("moves to the next or previous page and scrolls to the top", async () => {
@@ -33,12 +40,20 @@ describe("BookPagination", () => {
     const user = userEvent.setup();
     render(<Stub initialEntries={["/?page=3"]} />);
 
-    await user.click(screen.getByRole("button", { name: "Next" }));
-    await waitFor(() => expect(screen.getByText("4 of 5")).toBeInTheDocument());
+    await user.click(screen.getByRole("link", { name: "Go to next page" }));
+    await waitFor(() => expect(currentPage()).toBe("4"));
 
-    await user.click(screen.getByRole("button", { name: "Previous" }));
-    await waitFor(() => expect(screen.getByText("3 of 5")).toBeInTheDocument());
+    await user.click(screen.getByRole("link", { name: "Go to previous page" }));
+    await waitFor(() => expect(currentPage()).toBe("3"));
 
     expect(scrollTo).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps the search and filters when changing page", () => {
+    render(<Stub initialEntries={["/?q=blade&genres=Fantasy&page=2"]} />);
+
+    expect(
+      screen.getByRole("link", { name: "Go to next page" }),
+    ).toHaveAttribute("href", "/?q=blade&genres=Fantasy&page=3");
   });
 });

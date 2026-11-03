@@ -107,4 +107,4 @@ type SearchBook = NonNullable<
   ReturnType<typeof useSearchBooks>["books"]
 >[number];
 
-export { useSearchBooks, type SearchBook };
+export { useSearchBooks, SEARCH_BOOKS, type SearchBook };
