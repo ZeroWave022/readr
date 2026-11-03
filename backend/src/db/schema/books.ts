@@ -5,25 +5,33 @@ import {
   text,
   primaryKey,
   real,
+  index,
 } from "drizzle-orm/pg-core";
 
-const books = pgTable("books", {
-  id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  isbn: varchar("isbn", { length: 13 }).notNull(),
-  title: text("title").notNull(),
-  series: text("series"),
-  author: text("author").notNull(),
-  description: text("description"),
-  language: text("language"),
-  bookFormat: text("book_format"),
-  edition: text("edition"),
-  pages: integer("pages").notNull(),
-  publisher: text("publisher"),
-  publishDate: text("publish_date"),
-  coverImgUrl: text("cover_img_url"),
-  rating: real("rating"),
-  numRatings: integer("num_ratings"),
-});
+const books = pgTable(
+  "books",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    isbn: varchar("isbn", { length: 13 }).notNull(),
+    title: text("title").notNull(),
+    series: text("series"),
+    author: text("author").notNull(),
+    description: text("description"),
+    language: text("language"),
+    bookFormat: text("book_format"),
+    edition: text("edition"),
+    pages: integer("pages").notNull(),
+    publisher: text("publisher"),
+    publishDate: text("publish_date"),
+    coverImgUrl: text("cover_img_url"),
+    rating: real("rating"),
+    numRatings: integer("num_ratings"),
+  },
+  (t) => [
+    index("books_language_idx").on(t.language),
+    index("books_book_format_idx").on(t.bookFormat),
+  ],
+);
 
 const bookGenres = pgTable("book_genres", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
@@ -40,7 +48,10 @@ const bookToGenres = pgTable(
       .notNull()
       .references(() => bookGenres.id, { onDelete: "cascade" }),
   },
-  (t) => [primaryKey({ columns: [t.bookId, t.genreId] })],
+  (t) => [
+    primaryKey({ columns: [t.bookId, t.genreId] }),
+    index("book_to_genres_genre_id_idx").on(t.genreId),
+  ],
 );
 
 type InsertBook = typeof books.$inferInsert;

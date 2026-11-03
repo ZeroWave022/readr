@@ -1,4 +1,5 @@
 import {
+  index,
   integer,
   pgTable,
   primaryKey,
@@ -19,7 +20,11 @@ const favoriteBooks = pgTable(
       .references(() => books.id, { onDelete: "cascade" }),
     createdAt: timestamp("created_at").defaultNow().notNull(),
   },
-  (t) => [primaryKey({ columns: [t.userId, t.bookId] })],
+  (t) => [
+    primaryKey({ columns: [t.userId, t.bookId] }),
+    index("favorite_books_user_id_created_at_idx").on(t.userId, t.createdAt),
+    index("favorite_books_book_id_idx").on(t.bookId),
+  ],
 );
 
 type InsertFavoriteBook = typeof favoriteBooks.$inferInsert;
