@@ -173,18 +173,34 @@ sudo npm install -g pnpm@12
 sudo apt install -y postgresql
 ```
 
-### Apache config for client-side routes
+### Apache config
 
-React Router handles routes like `/project2/book/5` in the browser. Without
-this config, opening such a URL directly or reloading the page gives a 404,
-because Apache looks for a file with that path. `FallbackResource` makes
-Apache serve `index.html` instead, so the app can load and show the right page.
-It only applies to the `project2` folder.
+The config below does two things, and only applies to the `project2` folder:
+
+- **Client-side routes.** React Router handles routes like `/project2/book/5` in
+  the browser. Without this config, opening such a URL directly or reloading the
+  page gives a 404, because Apache looks for a file with that path.
+  `FallbackResource` makes Apache serve `index.html` instead, so the app can load
+  and show the right page.
+- **Browser caching.** The files in `assets/` (JavaScript, CSS and fonts) get a
+  new name whenever their content changes, so browsers can keep them for a year
+  without asking the server again. `index.html` points to the current files, so
+  browsers must check it on every visit to get a new version after a deploy.
+  This needs Apache's `headers` module.
 
 ```sh
+sudo a2enmod headers
 sudo tee /etc/apache2/conf-available/project2.conf > /dev/null <<'CONF'
 <Directory /var/www/html/project2>
     FallbackResource /project2/index.html
+
+    <Files "index.html">
+        Header set Cache-Control "no-cache"
+    </Files>
+</Directory>
+
+<Directory /var/www/html/project2/assets>
+    Header set Cache-Control "public, max-age=31536000, immutable"
 </Directory>
 CONF
 sudo a2enconf project2
@@ -192,4 +208,12 @@ sudo apache2ctl configtest   # should print "Syntax OK"
 sudo systemctl reload apache2
 ```
 
-This was only done once, and should only need to be run once.
+This only needs to be run once (and again if the config changes). To check that
+it works:
+
+```sh
+# Should show "Cache-Control: no-cache"
+curl -sI http://it2810-37.idi.ntnu.no/project2/ | grep -i cache-control
+# Should show "Cache-Control: public, max-age=31536000, immutable"
+curl -sI http://it2810-37.idi.ntnu.no/project2/assets/$(ls /var/www/html/project2/assets | grep -m1 '\.js$') | grep -i cache-control
+```
