@@ -56,6 +56,7 @@ const recommendationsMock = (genre: string) =>
   searchBooksMock({
     title: "",
     genres: [genre],
+    minRatings: 1000,
     sortBy: "RATING",
     sortDirection: "DESC",
     limit: 12,
@@ -64,15 +65,25 @@ const recommendationsMock = (genre: string) =>
 
 const topRatedMock = searchBooksMock({
   title: "",
+  minRatings: 1000,
   sortBy: "RATING",
   sortDirection: "DESC",
   limit: 8,
   offset: 0,
 });
 
+// The number of books in the whole library, for the stats and "Surprise me".
+const bookCountMock = searchBooksMock(
+  { title: "", limit: 0, offset: 0 },
+  [],
+  apiSearchBooks.length,
+);
+
 describe("HomePage", () => {
   it("shows the top rated books from the API", async () => {
-    renderRoutes(routes, { mocks: [topRatedMock, bookFiltersMock()] });
+    renderRoutes(routes, {
+      mocks: [topRatedMock, bookCountMock, bookFiltersMock()],
+    });
 
     expect(
       await screen.findAllByRole("link", { name: /View details for/ }),
@@ -80,7 +91,7 @@ describe("HomePage", () => {
     // The details page browses the same top rated list with previous/next.
     expect(
       screen.getByRole("link", { name: "View details for The Blade Itself" }),
-    ).toHaveAttribute("href", "/book/1?sort=rating_desc");
+    ).toHaveAttribute("href", "/book/1?sort=rating_desc&minRatings=1000");
   });
 
   it("searches for books on the books page", async () => {
@@ -88,6 +99,7 @@ describe("HomePage", () => {
     renderRoutes(routes, {
       mocks: [
         topRatedMock,
+        bookCountMock,
         bookFiltersMock(),
         searchBooksMock({ title: "blade", limit: 12, offset: 0 }),
       ],
@@ -105,7 +117,12 @@ describe("HomePage", () => {
   it("shows all books when searching with only whitespace", async () => {
     const user = userEvent.setup();
     renderRoutes(routes, {
-      mocks: [topRatedMock, bookFiltersMock(), searchBooksMock()],
+      mocks: [
+        topRatedMock,
+        bookCountMock,
+        bookFiltersMock(),
+        searchBooksMock(),
+      ],
     });
 
     await user.type(
@@ -118,7 +135,9 @@ describe("HomePage", () => {
   });
 
   it("shows how many books, genres and languages there are", async () => {
-    renderRoutes(routes, { mocks: [topRatedMock, bookFiltersMock()] });
+    renderRoutes(routes, {
+      mocks: [topRatedMock, bookCountMock, bookFiltersMock()],
+    });
 
     const stats = screen.getByRole("region", { name: "Library statistics" });
     // The counts come from two queries, so wait for both: 3 books and 3 genres.
@@ -133,6 +152,7 @@ describe("HomePage", () => {
     renderRoutes(routes, {
       mocks: [
         topRatedMock,
+        bookCountMock,
         bookFiltersMock(),
         searchBooksMock({
           title: "",
@@ -149,7 +169,9 @@ describe("HomePage", () => {
   });
 
   it("invites logged out users to create an account", async () => {
-    renderRoutes(routes, { mocks: [topRatedMock, bookFiltersMock()] });
+    renderRoutes(routes, {
+      mocks: [topRatedMock, bookCountMock, bookFiltersMock()],
+    });
 
     expect(
       await screen.findByRole("region", { name: "Start your reading list" }),
@@ -162,6 +184,7 @@ describe("HomePage", () => {
     renderRoutes(routes, {
       mocks: [
         topRatedMock,
+        bookCountMock,
         bookFiltersMock(),
         ...favoritesMocks(["Fantasy"]),
         recommendationsMock("Fantasy"),
@@ -179,7 +202,10 @@ describe("HomePage", () => {
       within(forYou).getByRole("link", {
         name: "View details for Good Omens",
       }),
-    ).toHaveAttribute("href", "/book/3?genres=Fantasy&sort=rating_desc");
+    ).toHaveAttribute(
+      "href",
+      "/book/3?genres=Fantasy&sort=rating_desc&minRatings=1000",
+    );
     expect(
       screen.queryByRole("region", { name: "Start your reading list" }),
     ).not.toBeInTheDocument();
@@ -191,6 +217,7 @@ describe("HomePage", () => {
     renderRoutes(routes, {
       mocks: [
         topRatedMock,
+        bookCountMock,
         bookFiltersMock(),
         // 0.5 of 3 books is offset 1, the second book.
         searchBooksMock({ title: "", limit: 1, offset: 1 }, [
@@ -216,6 +243,7 @@ describe("HomePage", () => {
     renderRoutes(routes, {
       mocks: [
         topRatedMock,
+        bookCountMock,
         bookFiltersMock(),
         ...favoritesMocks(["Fantasy", "Romance"]),
         recommendationsMock("Fantasy"),
@@ -233,13 +261,15 @@ describe("HomePage", () => {
     expect(romance).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("link", { name: /More Romance/ })).toHaveAttribute(
       "href",
-      "/books?genres=Romance&sort=rating_desc",
+      "/books?genres=Romance&sort=rating_desc&minRatings=1000",
     );
   });
 
   it("explains the surprise me button in a tooltip", async () => {
     const user = userEvent.setup();
-    renderRoutes(routes, { mocks: [topRatedMock, bookFiltersMock()] });
+    renderRoutes(routes, {
+      mocks: [topRatedMock, bookCountMock, bookFiltersMock()],
+    });
 
     const button = screen.getByRole("button", { name: "Surprise me" });
     // Disabled until the number of books has loaded.
@@ -259,6 +289,7 @@ describe("HomePage", () => {
     renderRoutes(routes, {
       mocks: [
         topRatedMock,
+        bookCountMock,
         bookFiltersMock(),
         ...favoritesMocks(["Fantasy"]),
         recommendationsMock("Fantasy"),

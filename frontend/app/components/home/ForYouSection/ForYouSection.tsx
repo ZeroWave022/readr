@@ -7,6 +7,7 @@ import { Skeleton } from "~/components/ui/Skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/Tabs";
 import { useFavoriteBooks, useFavoriteStatus } from "~/hooks/useFavoriteBooks";
 import { useSearchBooks } from "~/hooks/useSearchBooks";
+import { HOME_MIN_RATINGS } from "~/lib/constants";
 
 const RECOMMENDATION_LIMIT = 4;
 const BOOK_GRID =
@@ -35,7 +36,10 @@ function ForYouSection() {
   const genre = selectedGenre ?? topGenres.at(0);
 
   const { books, loading } = useSearchBooks({
-    filters: { genres: genre ? [genre] : undefined },
+    filters: {
+      genres: genre ? [genre] : undefined,
+      minRatings: HOME_MIN_RATINGS,
+    },
     title: "",
     // Fetch extra, since books the user has already saved are left out.
     limit: RECOMMENDATION_LIMIT * 3,
@@ -56,6 +60,7 @@ function ForYouSection() {
   const genreSearch = new URLSearchParams({
     genres: genre,
     sort: "rating_desc",
+    minRatings: String(HOME_MIN_RATINGS),
   }).toString();
 
   const recommendationList = loading ? (

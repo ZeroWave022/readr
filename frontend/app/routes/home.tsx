@@ -7,6 +7,7 @@ import { SignUpBanner } from "~/components/home/SignUpBanner/SignUpBanner";
 import { StatsSection } from "~/components/home/StatsSection/StatsSection";
 import { TopRatedSection } from "~/components/home/TopRatedSection/TopRatedSection";
 import { useSearchBooks } from "~/hooks/useSearchBooks";
+import { HOME_MIN_RATINGS } from "~/lib/constants";
 
 const TOP_RATED_LIMIT = 8;
 
@@ -20,19 +21,26 @@ export function meta() {
 export default function HomePage() {
   const { data: session, isPending } = authClient.useSession();
 
-  // Shared by the hero covers and the top rated list, so only one request is sent.
-  const { books, totalCount, loading } = useSearchBooks({
-    filters: {},
+  const { books, loading } = useSearchBooks({
+    filters: { minRatings: HOME_MIN_RATINGS },
     title: "",
     limit: TOP_RATED_LIMIT,
     offset: 0,
     sort: "rating_desc",
   });
 
+  // Only the number of books in the whole library, for the stats and "Surprise me"
+  const { totalCount: bookCount } = useSearchBooks({
+    filters: {},
+    title: "",
+    limit: 0,
+    offset: 0,
+  });
+
   return (
     <main className="pb-10">
-      <HeroSection books={books ?? []} bookCount={totalCount} />
-      <StatsSection bookCount={totalCount} />
+      <HeroSection books={books ?? []} bookCount={bookCount} />
+      <StatsSection bookCount={bookCount} />
       {session && <ForYouSection />}
       <TopRatedSection books={books} loading={loading} />
       <GenresSection />
