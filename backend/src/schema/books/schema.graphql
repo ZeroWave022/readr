@@ -43,6 +43,7 @@ extend type Query {
     genres: [String!]
     minPages: Int
     maxPages: Int
+    minRatings: Int
     limit: Int = 12
     offset: Int = 0
     sortBy: BookSortField = ID

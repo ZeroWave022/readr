@@ -31,6 +31,8 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
     conditions.push(ilike(books.publisher, `%${args.publisher}%`));
   if (args.minPages != null) conditions.push(gte(books.pages, args.minPages));
   if (args.maxPages != null) conditions.push(lte(books.pages, args.maxPages));
+  if (args.minRatings != null)
+    conditions.push(gte(books.numRatings, args.minRatings));
 
   const genreConditions: SQL[] = [];
 

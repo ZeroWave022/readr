@@ -101,6 +101,7 @@ export type QuerysearchBooksArgs = {
   limit?: InputMaybe<Scalars['Int']['input']>;
   maxPages?: InputMaybe<Scalars['Int']['input']>;
   minPages?: InputMaybe<Scalars['Int']['input']>;
+  minRatings?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   publisher?: InputMaybe<Scalars['String']['input']>;
   series?: InputMaybe<Scalars['String']['input']>;
