@@ -53,7 +53,11 @@ function SurpriseMeButton({ bookCount }: SurpriseMeButtonProps) {
           />
         }
       >
-        {loading ? <Spinner aria-hidden="true" /> : <ShuffleIcon aria-hidden="true" />}
+        {loading ? (
+          <Spinner aria-hidden="true" />
+        ) : (
+          <ShuffleIcon aria-hidden="true" />
+        )}
         Surprise me
       </TooltipTrigger>
       <TooltipContent>Open a random book from the library</TooltipContent>
