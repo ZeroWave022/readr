@@ -19,6 +19,7 @@ const SEARCH_BOOKS: TypedDocumentNode<
     $bookFormat: String
     $minPages: Int
     $maxPages: Int
+    $minRatings: Int
     $sortBy: BookSortField
     $sortDirection: SortDirection
     $limit: Int
@@ -31,6 +32,7 @@ const SEARCH_BOOKS: TypedDocumentNode<
       bookFormat: $bookFormat
       minPages: $minPages
       maxPages: $maxPages
+      minRatings: $minRatings
       sortBy: $sortBy
       sortDirection: $sortDirection
       limit: $limit
@@ -43,6 +45,8 @@ const SEARCH_BOOKS: TypedDocumentNode<
         author
         publishDate
         coverImgUrl
+        rating
+        numRatings
       }
     }
   }
@@ -74,6 +78,7 @@ function useSearchBooks({
             bookFormat: filters.bookFormat,
             minPages: filters.pages?.min,
             maxPages: filters.pages?.max,
+            minRatings: filters.minRatings,
             sortBy: sort && BOOK_SORTS[sort].sortBy,
             sortDirection: sort && BOOK_SORTS[sort].sortDirection,
             limit,

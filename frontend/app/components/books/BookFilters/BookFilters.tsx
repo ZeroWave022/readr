@@ -15,6 +15,7 @@ import {
   ComboboxValue,
   useComboboxAnchor,
 } from "~/components/ui/Combobox";
+import { MinRatingsFilter } from "~/components/books/MinRatingsFilter/MinRatingsFilter";
 import { PagesFilter } from "~/components/books/PagesFilter/PagesFilter";
 
 function BookFilters() {
@@ -168,6 +169,9 @@ function BookFilters() {
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
+        </li>
+        <li className="flex flex-col gap-2">
+          <MinRatingsFilter />
         </li>
         <li>
           <PagesFilter />

@@ -46,7 +46,7 @@ describe("BooksPage", () => {
     renderRoutes(routes, {
       initialEntries: [
         "/books?q=blade&genres=Fantasy&genres=Romance&language=English" +
-          "&bookFormat=Paperback&minPages=100&maxPages=500" +
+          "&bookFormat=Paperback&minPages=100&maxPages=500&minRatings=1000" +
           "&sort=rating_desc&page=2",
       ],
       mocks: [
@@ -58,6 +58,7 @@ describe("BooksPage", () => {
             bookFormat: "Paperback",
             minPages: 100,
             maxPages: 500,
+            minRatings: 1000,
             sortBy: "RATING",
             sortDirection: "DESC",
             limit: 12,
