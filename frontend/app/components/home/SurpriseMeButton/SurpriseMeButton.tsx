@@ -4,6 +4,11 @@ import { ShuffleIcon } from "lucide-react";
 import { Button } from "~/components/ui/Button";
 import { Spinner } from "~/components/ui/Spinner";
 import { toast } from "~/components/ui/Toast";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "~/components/ui/Tooltip";
 import { SEARCH_BOOKS } from "~/hooks/useSearchBooks";
 
 interface SurpriseMeButtonProps {
@@ -37,15 +42,22 @@ function SurpriseMeButton({ bookCount }: SurpriseMeButtonProps) {
   }
 
   return (
-    <Button
-      variant="ghost"
-      size="lg"
-      disabled={bookCount === 0 || loading}
-      onClick={() => void openRandomBook()}
-    >
-      {loading ? <Spinner aria-hidden="true" /> : <ShuffleIcon aria-hidden="true" />}
-      Surprise me
-    </Button>
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="lg"
+            disabled={bookCount === 0 || loading}
+            onClick={() => void openRandomBook()}
+          />
+        }
+      >
+        {loading ? <Spinner aria-hidden="true" /> : <ShuffleIcon aria-hidden="true" />}
+        Surprise me
+      </TooltipTrigger>
+      <TooltipContent>Open a random book from the library</TooltipContent>
+    </Tooltip>
   );
 }
 
