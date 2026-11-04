@@ -15,7 +15,7 @@ import {
   ComboboxValue,
   useComboboxAnchor,
 } from "~/components/ui/Combobox";
-import { PagesFilter } from "~/components/home/PagesFilter/PagesFilter";
+import { PagesFilter } from "~/components/books/PagesFilter/PagesFilter";
 
 function BookFilters() {
   const [, setSearchParams] = useSearchParams();

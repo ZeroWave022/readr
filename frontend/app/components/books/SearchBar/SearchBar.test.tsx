@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { SearchBar } from "~/components/home/SearchBar/SearchBar";
+import { SearchBar } from "~/components/books/SearchBar/SearchBar";
 import { createRoutesStub, useSearchParams } from "react-router";
 
 // Shows the current "q" param so tests can assert what SearchBar wrote to the URL.

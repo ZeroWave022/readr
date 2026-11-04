@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRoutesStub, Link, useSearchParams } from "react-router";
-import { BookFilters } from "~/components/home/BookFilters/BookFilters";
+import { BookFilters } from "~/components/books/BookFilters/BookFilters";
 
 vi.mock("~/hooks/useBookFilters", () => ({
   useBookFilters: () => ({

@@ -1,10 +1,8 @@
-import { BookPagination } from "~/components/BookPagination/BookPagination";
+import { HeroSection } from "~/components/home/HeroSection/HeroSection";
+import { TopRatedSection } from "~/components/home/TopRatedSection/TopRatedSection";
 import { useSearchBooks } from "~/hooks/useSearchBooks";
-import { SearchBar } from "~/components/home/SearchBar/SearchBar";
-import { BookCard } from "~/components/BookCard/BookCard";
-import { SortSelect } from "~/components/home/SortSelect/SortSelect";
-import { useBookSearchParams } from "~/hooks/useBookSearchParams";
-import { BOOK_PAGE_LIMIT } from "~/lib/constants";
+
+const TOP_RATED_LIMIT = 8;
 
 export function meta() {
   return [
@@ -14,71 +12,19 @@ export function meta() {
 }
 
 export default function HomePage() {
-  const { query, page, filters, sort } = useBookSearchParams();
-
-  const { books, totalCount, loading, error } = useSearchBooks({
-    filters,
-    title: query,
-    limit: BOOK_PAGE_LIMIT,
-    offset: (page - 1) * BOOK_PAGE_LIMIT,
-    sort,
+  // Shared by the hero covers and the top rated list, so only one request is sent.
+  const { books, loading } = useSearchBooks({
+    filters: {},
+    title: "",
+    limit: TOP_RATED_LIMIT,
+    offset: 0,
+    sort: "rating_desc",
   });
 
-  if (loading) {
-    return (
-      <main>
-        <SearchBar />
-        <p
-          role="status"
-          className="grid place-items-center min-h-[50svh] px-10 text-center"
-        >
-          Loading books...
-        </p>
-      </main>
-    );
-  }
-
-  if (error) {
-    return (
-      <main>
-        <SearchBar />
-        <p
-          role="status"
-          className="grid place-items-center min-h-[50svh] px-10 text-center"
-        >
-          Sorry, there was an error loading the books. Please try again later.
-        </p>
-      </main>
-    );
-  }
-
-  if (!books || books.length === 0) {
-    return (
-      <main>
-        <SearchBar resultCount={0} />
-        <p
-          role="status"
-          className="grid place-items-center min-h-[50svh] px-10 text-center"
-        >
-          No books found for this search
-        </p>
-      </main>
-    );
-  }
-
   return (
-    <main>
-      <SearchBar resultCount={totalCount} />
-
-      <SortSelect />
-      <ul className="grid grid-cols-4 justify-center gap-4 mx-auto px-10 pb-10 pt-4 max-w-300 max-[1200px]:grid-cols-3 max-[1000px]:grid-cols-2 max-[600px]:grid-cols-1">
-        {books.map((book) => (
-          <li key={book.id}>
-            <BookCard book={book} />
-          </li>
-        ))}
-      </ul>
-      <BookPagination totalPages={Math.ceil(totalCount / BOOK_PAGE_LIMIT)} />
+    <main className="pb-10">
+      <HeroSection books={books ?? []} />
+      <TopRatedSection books={books} loading={loading} />
     </main>
   );
 }

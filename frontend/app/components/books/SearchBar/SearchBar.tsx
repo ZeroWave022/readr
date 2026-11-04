@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FilterIcon } from "lucide-react";
 import { SearchIcon } from "lucide-react";
-import { BookFilters } from "~/components/home/BookFilters/BookFilters";
+import { BookFilters } from "~/components/books/BookFilters/BookFilters";
 import {
   InputGroup,
   InputGroupAddon,

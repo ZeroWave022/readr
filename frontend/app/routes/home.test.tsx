@@ -2,137 +2,68 @@ import { describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import HomePage from "~/routes/home";
-import SelectedBookPage from "~/routes/book/selectedBook";
-import { SEARCH_BOOKS } from "~/hooks/useSearchBooks";
-import { apiBook } from "~/test/fixtures/books";
-import { bookMock, searchBooksMock } from "~/test/mocks";
+import BooksPage from "~/routes/books";
+import { searchBooksMock } from "~/test/mocks";
 import { renderRoutes } from "~/test/renderRoutes";
 import { loggedOut } from "~/test/session";
 
-// FavoriteButton on each book card reads the session. Logged out, it sends
-// no GraphQL requests.
 vi.mock("~/api/auth", () => ({
   authClient: { useSession: vi.fn(() => loggedOut) },
 }));
 
-// Every book card is a link to the book's details page.
-const findBookLinks = () =>
-  screen.findAllByRole("link", { name: /View details for/ });
-
 const routes = [
   { path: "/", Component: HomePage },
-  { path: "/book/:bookId", Component: SelectedBookPage },
+  { path: "/books", Component: BooksPage },
 ];
 
+const topRatedMock = searchBooksMock({
+  title: "",
+  sortBy: "RATING",
+  sortDirection: "DESC",
+  limit: 8,
+  offset: 0,
+});
+
 describe("HomePage", () => {
-  it("shows the books and the number of results from the API", async () => {
-    renderRoutes(routes, { mocks: [searchBooksMock()] });
-
-    expect(await findBookLinks()).toHaveLength(3);
-    expect(screen.getByText("Good Omens")).toBeInTheDocument();
-    expect(
-      screen.getByText("Terry Pratchett, Neil Gaiman"),
-    ).toBeInTheDocument();
-    expect(screen.getByText("3 results")).toBeInTheDocument();
-  });
-
-  // Searching, filtering and sorting happen in the backend on the whole
-  // result set, so the page has to pass all of it on to the API. The mock
-  // only answers a request with exactly these variables.
-  it("sends the search, filters, sort and page from the URL to the API", async () => {
-    renderRoutes(routes, {
-      initialEntries: [
-        "/?q=blade&genres=Fantasy&genres=Romance&language=English" +
-          "&bookFormat=Paperback&minPages=100&maxPages=500" +
-          "&sort=rating_desc&page=2",
-      ],
-      mocks: [
-        searchBooksMock(
-          {
-            title: "blade",
-            genres: ["Fantasy", "Romance"],
-            language: "English",
-            bookFormat: "Paperback",
-            minPages: 100,
-            maxPages: 500,
-            sortBy: "RATING",
-            sortDirection: "DESC",
-            limit: 12,
-            offset: 12,
-          },
-          undefined,
-          15,
-        ),
-      ],
-    });
-
-    expect(await screen.findByText("15 results")).toBeInTheDocument();
-    expect(screen.getByRole("link", { current: "page" })).toHaveTextContent(
-      "2",
-    );
-  });
-
-  it("tells the user when no books match the search", async () => {
-    renderRoutes(routes, {
-      initialEntries: ["/?q=zzzz"],
-      mocks: [searchBooksMock({ title: "zzzz", limit: 12, offset: 0 }, [])],
-    });
+  it("shows the top rated books from the API", async () => {
+    renderRoutes(routes, { mocks: [topRatedMock] });
 
     expect(
-      await screen.findByText("No books found for this search"),
-    ).toBeInTheDocument();
-    expect(screen.getByText("0 results")).toBeInTheDocument();
-  });
-
-  it("shows an error message when the API request fails", async () => {
-    renderRoutes(routes, {
-      mocks: [
-        {
-          request: {
-            query: SEARCH_BOOKS,
-            variables: { title: "", limit: 12, offset: 0 },
-          },
-          error: new Error("Network error"),
-        },
-      ],
-    });
-
+      await screen.findAllByRole("link", { name: /View details for/ }),
+    ).toHaveLength(3);
     expect(
-      await screen.findByText(
-        "Sorry, there was an error loading the books. Please try again later.",
-      ),
+      screen.getByRole("link", { name: "Create an account" }),
     ).toBeInTheDocument();
   });
 
-  it("opens a book's details and goes back to the same search", async () => {
+  it("searches for books on the books page", async () => {
     const user = userEvent.setup();
-    const variables = { title: "blade", limit: 12, offset: 0 };
     renderRoutes(routes, {
-      initialEntries: ["/?q=blade"],
-      // Each request is mocked once: the search results are reused from
-      // Apollo's cache on the details page and when going back.
-      mocks: [searchBooksMock(variables), bookMock(1, apiBook)],
+      mocks: [
+        topRatedMock,
+        searchBooksMock({ title: "blade", limit: 12, offset: 0 }),
+      ],
     });
 
-    await user.click(
-      await screen.findByRole("link", {
-        name: "View details for The Blade Itself",
-      }),
-    );
-
-    expect(await screen.findByText(/Logen Ninefingers/)).toBeInTheDocument();
-    expect(
-      screen.queryByRole("link", { name: /View details for/ }),
-    ).not.toBeInTheDocument();
-
-    await user.click(
-      // Rendered as a link, but exposed with role="button" by the Button component.
-      screen.getByRole("button", { name: "Go back to search results" }),
-    );
-
-    expect(await findBookLinks()).toHaveLength(3);
-    expect(
+    await user.type(
       screen.getByRole("searchbox", { name: "Search for books" }),
-    ).toHaveValue("blade");
+      "blade",
+    );
+    await user.click(screen.getByRole("button", { name: "Search" }));
+
+    expect(await screen.findByText("3 results")).toBeInTheDocument();
+  });
+
+  it("shows all books when searching with only whitespace", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, { mocks: [topRatedMock, searchBooksMock()] });
+
+    await user.type(
+      screen.getByRole("searchbox", { name: "Search for books" }),
+      "   ",
+    );
+    await user.click(screen.getByRole("button", { name: "Search" }));
+
+    expect(await screen.findByText("3 results")).toBeInTheDocument();
   });
 });
