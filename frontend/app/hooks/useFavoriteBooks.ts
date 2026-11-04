@@ -26,6 +26,8 @@ const FAVORITE_BOOKS: TypedDocumentNode<
         author
         publishDate
         coverImgUrl
+        rating
+        numRatings
       }
     }
     favoriteGenres

@@ -1,3 +1,4 @@
+import { StarIcon } from "lucide-react";
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
@@ -41,6 +42,22 @@ function BookCard({ book, searchListParams }: BookCardProps) {
         <CardContent className="mt-2">
           <p>{book.authors.join(", ")}</p>
           <p>{book.publishedYear ?? "Unknown"}</p>
+          <p className="mt-2 flex items-center gap-1 text-sm text-muted-foreground">
+            {book.rating == null ? (
+              "No ratings yet"
+            ) : (
+              <>
+                <StarIcon
+                  aria-hidden="true"
+                  className="size-4 fill-amber-400 text-amber-400"
+                />
+                <span className="font-medium text-foreground">
+                  {book.rating.toFixed(2)}
+                </span>
+                ({(book.numRatings ?? 0).toLocaleString("en")} ratings)
+              </>
+            )}
+          </p>
         </CardContent>
       </Link>
 
