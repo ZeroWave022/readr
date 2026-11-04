@@ -53,6 +53,11 @@ function ForYouSection() {
     .filter((book) => !initialFavorites?.bookIds.includes(Number(book.id)))
     .slice(0, RECOMMENDATION_LIMIT);
 
+  const genreSearch = new URLSearchParams({
+    genres: genre,
+    sort: "rating_desc",
+  }).toString();
+
   const recommendationList = loading ? (
     <ul aria-label="Loading recommendations" className={BOOK_GRID}>
       {Array.from({ length: RECOMMENDATION_LIMIT }, (_, index) => (
@@ -65,7 +70,7 @@ function ForYouSection() {
     <ul className={BOOK_GRID}>
       {recommendations.map((book) => (
         <li key={book.id}>
-          <BookCard book={book} />
+          <BookCard book={book} searchListParams={genreSearch} />
         </li>
       ))}
     </ul>
@@ -90,13 +95,7 @@ function ForYouSection() {
           </p>
         </hgroup>
         <Link
-          to={{
-            pathname: "/books",
-            search: new URLSearchParams({
-              genres: genre,
-              sort: "rating_desc",
-            }).toString(),
-          }}
+          to={{ pathname: "/books", search: genreSearch }}
           className="flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline dark:text-blue-300"
         >
           More {genre} <ArrowRightIcon className="size-4" />

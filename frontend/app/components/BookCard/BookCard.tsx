@@ -6,13 +6,17 @@ import type { SearchBook } from "~/hooks/useSearchBooks";
 
 interface BookCardProps {
   book: SearchBook;
+  // Overwrite the search params for the book details page, for example when coming from the homepage.
+  searchListParams?: string;
 }
 
-function BookCard({ book }: BookCardProps) {
+function BookCard({ book, searchListParams }: BookCardProps) {
   const [searchParams] = useSearchParams();
   const location = useLocation();
 
-  const nextSearchParams = new URLSearchParams(searchParams);
+  const nextSearchParams = new URLSearchParams(
+    searchListParams ?? searchParams,
+  );
 
   if (location.pathname === "/profile") {
     nextSearchParams.set("origin", "favorites");

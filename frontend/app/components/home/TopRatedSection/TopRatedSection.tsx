@@ -5,6 +5,9 @@ import { RevealSection } from "~/components/home/RevealSection/RevealSection";
 import { Skeleton } from "~/components/ui/Skeleton";
 import type { SearchBook } from "~/hooks/useSearchBooks";
 
+// The same books on the books page, for "See all" and for browsing from a book.
+const TOP_RATED_SEARCH = "?sort=rating_desc";
+
 function TopRatedSection({
   books,
   loading,
@@ -29,7 +32,7 @@ function TopRatedSection({
           </p>
         </hgroup>
         <Link
-          to="/books?sort=rating_desc"
+          to={{ pathname: "/books", search: TOP_RATED_SEARCH }}
           className="flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline dark:text-blue-300"
         >
           See all <ArrowRightIcon className="size-4" />
@@ -44,7 +47,7 @@ function TopRatedSection({
           {hasBooks
             ? books.map((book) => (
                 <li key={book.id}>
-                  <BookCard book={book} />
+                  <BookCard book={book} searchListParams={TOP_RATED_SEARCH} />
                 </li>
               ))
             : Array.from({ length: 4 }, (_, index) => (

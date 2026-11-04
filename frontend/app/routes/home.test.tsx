@@ -77,6 +77,10 @@ describe("HomePage", () => {
     expect(
       await screen.findAllByRole("link", { name: /View details for/ }),
     ).toHaveLength(3);
+    // The details page browses the same top rated list with previous/next.
+    expect(
+      screen.getByRole("link", { name: "View details for The Blade Itself" }),
+    ).toHaveAttribute("href", "/book/1?sort=rating_desc");
   });
 
   it("searches for books on the books page", async () => {
@@ -171,6 +175,11 @@ describe("HomePage", () => {
       await within(forYou).findAllByRole("link", { name: /View details for/ }),
     ).toHaveLength(2);
     expect(within(forYou).queryByText(savedBook.title)).not.toBeInTheDocument();
+    expect(
+      within(forYou).getByRole("link", {
+        name: "View details for Good Omens",
+      }),
+    ).toHaveAttribute("href", "/book/3?genres=Fantasy&sort=rating_desc");
     expect(
       screen.queryByRole("region", { name: "Start your reading list" }),
     ).not.toBeInTheDocument();
