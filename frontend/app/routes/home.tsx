@@ -71,7 +71,7 @@ export default function HomePage() {
       <SearchBar resultCount={totalCount} />
 
       <SortSelect />
-      <ul className="grid grid-cols-4 justify-center gap-4 mx-auto px-10 pb-10 pt-4 max-w-300 max-[1200px]:grid-cols-3 max-[1000px]:grid-cols-2 max-[600px]:grid-cols-1">
+      <ul className="grid grid-cols-1 justify-center gap-4 mx-auto px-10 pb-10 pt-4 max-w-300 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {books.map((book) => (
           <li key={book.id}>
             <BookCard book={book} />
