@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import HomePage from "~/routes/home";
 import BooksPage from "~/routes/books";
-import { searchBooksMock } from "~/test/mocks";
+import { bookFiltersMock, searchBooksMock } from "~/test/mocks";
 import { renderRoutes } from "~/test/renderRoutes";
 import { loggedOut } from "~/test/session";
 
@@ -26,7 +26,7 @@ const topRatedMock = searchBooksMock({
 
 describe("HomePage", () => {
   it("shows the top rated books from the API", async () => {
-    renderRoutes(routes, { mocks: [topRatedMock] });
+    renderRoutes(routes, { mocks: [topRatedMock, bookFiltersMock()] });
 
     expect(
       await screen.findAllByRole("link", { name: /View details for/ }),
@@ -41,6 +41,7 @@ describe("HomePage", () => {
     renderRoutes(routes, {
       mocks: [
         topRatedMock,
+        bookFiltersMock(),
         searchBooksMock({ title: "blade", limit: 12, offset: 0 }),
       ],
     });
@@ -56,13 +57,46 @@ describe("HomePage", () => {
 
   it("shows all books when searching with only whitespace", async () => {
     const user = userEvent.setup();
-    renderRoutes(routes, { mocks: [topRatedMock, searchBooksMock()] });
+    renderRoutes(routes, {
+      mocks: [topRatedMock, bookFiltersMock(), searchBooksMock()],
+    });
 
     await user.type(
       screen.getByRole("searchbox", { name: "Search for books" }),
       "   ",
     );
     await user.click(screen.getByRole("button", { name: "Search" }));
+
+    expect(await screen.findByText("3 results")).toBeInTheDocument();
+  });
+
+  it("shows how many books, genres and languages there are", async () => {
+    renderRoutes(routes, { mocks: [topRatedMock, bookFiltersMock()] });
+
+    const stats = screen.getByRole("region", { name: "Library statistics" });
+    // The counts come from two queries, so wait for both: 3 books and 3 genres.
+    await waitFor(() => {
+      expect(within(stats).getAllByText("3")).toHaveLength(2);
+    });
+    expect(within(stats).getByText("2")).toBeInTheDocument();
+  });
+
+  it("opens the books page filtered by a popular genre", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, {
+      mocks: [
+        topRatedMock,
+        bookFiltersMock(),
+        searchBooksMock({
+          title: "",
+          genres: ["Fantasy"],
+          limit: 12,
+          offset: 0,
+        }),
+      ],
+    });
+
+    await user.click(await screen.findByRole("link", { name: "Fantasy" }));
 
     expect(await screen.findByText("3 results")).toBeInTheDocument();
   });

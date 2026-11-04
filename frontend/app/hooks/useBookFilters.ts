@@ -27,4 +27,4 @@ function useBookFilters() {
   };
 }
 
-export { useBookFilters };
+export { BOOK_FILTERS, useBookFilters };
