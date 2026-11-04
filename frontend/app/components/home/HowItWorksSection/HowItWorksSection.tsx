@@ -13,7 +13,7 @@ const STEPS = [
     icon: HeartIcon,
     title: "Save your favorites",
     description:
-      "Create an account to keep a list of the books you love, ready whenever you are.",
+      "Create an account to keep a list of the books you like, ready whenever you are.",
   },
   {
     icon: SparklesIcon,

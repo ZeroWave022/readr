@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router";
 import { SearchIcon } from "lucide-react";
 import { authClient } from "~/api/auth";
+import { SurpriseMeButton } from "~/components/home/SurpriseMeButton/SurpriseMeButton";
 import { buttonVariants } from "~/components/ui/Button";
 import {
   InputGroup,
@@ -17,7 +18,13 @@ const COVER_STYLES = [
   "top-10 right-0 rotate-8 motion-safe:delay-1000",
 ];
 
-function HeroSection({ books }: { books: SearchBook[] }) {
+function HeroSection({
+  books,
+  bookCount,
+}: {
+  books: SearchBook[];
+  bookCount: number;
+}) {
   const { data: session, isPending } = authClient.useSession();
   const bookCovers = books.filter((book) => book.coverImgUrl).slice(0, 3);
   const navigate = useNavigate();
@@ -95,6 +102,7 @@ function HeroSection({ books }: { books: SearchBook[] }) {
               Create an account
             </Link>
           )}
+          <SurpriseMeButton bookCount={bookCount} />
         </nav>
       </div>
 
