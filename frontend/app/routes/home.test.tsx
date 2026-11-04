@@ -14,6 +14,7 @@ import { bookFiltersMock, searchBooksMock } from "~/test/mocks";
 import { renderRoutes } from "~/test/renderRoutes";
 import { apiSearchBooks } from "~/test/fixtures/books";
 import { loggedIn, loggedOut } from "~/test/session";
+import { HOME_MIN_RATINGS } from "~/lib/constants";
 
 vi.mock("~/api/auth", () => ({
   authClient: { useSession: vi.fn(() => loggedOut) },
@@ -56,7 +57,7 @@ const recommendationsMock = (genre: string) =>
   searchBooksMock({
     title: "",
     genres: [genre],
-    minRatings: 1000,
+    minRatings: HOME_MIN_RATINGS,
     sortBy: "RATING",
     sortDirection: "DESC",
     limit: 12,
@@ -65,7 +66,7 @@ const recommendationsMock = (genre: string) =>
 
 const topRatedMock = searchBooksMock({
   title: "",
-  minRatings: 1000,
+  minRatings: HOME_MIN_RATINGS,
   sortBy: "RATING",
   sortDirection: "DESC",
   limit: 8,
@@ -91,7 +92,10 @@ describe("HomePage", () => {
     // The details page browses the same top rated list with previous/next.
     expect(
       screen.getByRole("link", { name: "View details for The Blade Itself" }),
-    ).toHaveAttribute("href", "/book/1?sort=rating_desc&minRatings=1000");
+    ).toHaveAttribute(
+      "href",
+      `/book/1?sort=rating_desc&minRatings=${HOME_MIN_RATINGS}`,
+    );
   });
 
   it("searches for books on the books page", async () => {
@@ -204,7 +208,7 @@ describe("HomePage", () => {
       }),
     ).toHaveAttribute(
       "href",
-      "/book/3?genres=Fantasy&sort=rating_desc&minRatings=1000",
+      `/book/3?genres=Fantasy&sort=rating_desc&minRatings=${HOME_MIN_RATINGS}`,
     );
     expect(
       screen.queryByRole("region", { name: "Start your reading list" }),
@@ -261,7 +265,7 @@ describe("HomePage", () => {
     expect(romance).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("link", { name: /More Romance/ })).toHaveAttribute(
       "href",
-      "/books?genres=Romance&sort=rating_desc&minRatings=1000",
+      `/books?genres=Romance&sort=rating_desc&minRatings=${HOME_MIN_RATINGS}`,
     );
   });
 
