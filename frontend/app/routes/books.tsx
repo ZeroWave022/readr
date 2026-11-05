@@ -1,9 +1,11 @@
 import { BookPagination } from "~/components/BookPagination/BookPagination";
-import { useSearchBooks } from "~/hooks/useSearchBooks";
+import { useSearchBooks, type SearchBook } from "~/hooks/useSearchBooks";
 import { SearchBar } from "~/components/books/SearchBar/SearchBar";
 import { BookCard } from "~/components/BookCard/BookCard";
 import { SortSelect } from "~/components/books/SortSelect/SortSelect";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
+import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
+import { useSearchParams } from "react-router";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 export function meta() {
@@ -13,7 +15,26 @@ export function meta() {
   ];
 }
 
+function BookList({
+  books,
+  searchListParams,
+}: {
+  books: SearchBook[];
+  searchListParams?: string;
+}) {
+  return (
+    <ul className="grid grid-cols-4 justify-center gap-4 mx-auto px-10 pb-10 pt-4 max-w-300 max-[1200px]:grid-cols-3 max-[1000px]:grid-cols-2 max-[600px]:grid-cols-1">
+      {books.map((book) => (
+        <li key={book.id}>
+          <BookCard book={book} searchListParams={searchListParams} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function BooksPage() {
+  const [searchParams] = useSearchParams();
   const { query, page, filters, sort } = useBookSearchParams();
 
   const { books, totalCount, loading, error } = useSearchBooks({
@@ -23,6 +44,21 @@ export default function BooksPage() {
     offset: (page - 1) * BOOK_PAGE_LIMIT,
     sort,
   });
+
+  const hasFilters = Object.values(filters).some(
+    (value) => value !== undefined,
+  );
+
+  const { books: suggestions } = useSuggestedBooks({
+    query,
+    filters,
+    enabled: !loading && !error && totalCount === 0,
+  });
+
+  // If we get no results, we set this so the book details page uses the suggestions
+  // and the previous/next buttons work as expected.
+  const suggestionParams = new URLSearchParams(searchParams);
+  suggestionParams.set("origin", "suggestions");
 
   if (loading) {
     return (
@@ -53,12 +89,43 @@ export default function BooksPage() {
   }
 
   if (!books || books.length === 0) {
+    if (suggestions && suggestions.length > 0) {
+      return (
+        <main>
+          <SearchBar resultCount={0} />
+          <section
+            aria-labelledby="suggestions-heading"
+            className="flex flex-col gap-2 pt-10"
+          >
+            <p role="status" className="px-10 text-center text-destructive">
+              No books found for this search
+            </p>
+            <p className="px-10 text-center text-muted-foreground">
+              In the meantime, here are some popular books you might like
+            </p>
+            <h2
+              id="suggestions-heading"
+              className="px-10 text-center text-xl font-bold"
+            >
+              {query && hasFilters
+                ? "Top-rated books matching your filters"
+                : "Top-rated books"}
+            </h2>
+            <BookList
+              books={suggestions}
+              searchListParams={suggestionParams.toString()}
+            />
+          </section>
+        </main>
+      );
+    }
+
     return (
       <main>
         <SearchBar resultCount={0} />
         <p
           role="status"
-          className="grid place-items-center min-h-[50svh] px-10 text-center"
+          className="grid place-items-center min-h-[50svh] px-10 text-center text-destructive"
         >
           No books found for this search
         </p>
@@ -71,13 +138,7 @@ export default function BooksPage() {
       <SearchBar resultCount={totalCount} />
 
       <SortSelect />
-      <ul className="grid grid-cols-4 justify-center gap-4 mx-auto px-10 pb-10 pt-4 max-w-300 max-[1200px]:grid-cols-3 max-[1000px]:grid-cols-2 max-[600px]:grid-cols-1">
-        {books.map((book) => (
-          <li key={book.id}>
-            <BookCard book={book} />
-          </li>
-        ))}
-      </ul>
+      <BookList books={books} />
       <BookPagination totalPages={Math.ceil(totalCount / BOOK_PAGE_LIMIT)} />
     </main>
   );

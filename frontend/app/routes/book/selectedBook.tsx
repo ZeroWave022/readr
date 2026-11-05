@@ -19,6 +19,7 @@ import { useSearchBooks } from "~/hooks/useSearchBooks";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { cn } from "~/lib/utils";
 import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
+import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
 import { BookRating } from "~/components/BookRating/BookRating";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
@@ -37,7 +38,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
     limit: BOOK_PAGE_LIMIT,
     offset: (page - 1) * BOOK_PAGE_LIMIT,
     sort,
-    enabled: origin !== "favorites",
+    enabled: origin !== "favorites" && origin !== "suggestions",
   });
 
   const { books: favoriteBooks } = useFavoriteBooks({
@@ -45,7 +46,18 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
     enabled: origin === "favorites",
   });
 
-  const books = origin === "favorites" ? favoriteBooks : searchBooks;
+  const { books: suggestedBooks } = useSuggestedBooks({
+    query,
+    filters,
+    enabled: origin === "suggestions",
+  });
+
+  const books =
+    origin === "favorites"
+      ? favoriteBooks
+      : origin === "suggestions"
+        ? suggestedBooks
+        : searchBooks;
 
   if (loading) {
     return (
