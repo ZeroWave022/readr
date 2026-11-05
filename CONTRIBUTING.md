@@ -9,6 +9,8 @@ The keywords "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SH
 
 ## Git usage
 
+### Commits
+
 Commits MUST use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 This makes the git history easier to search through and makes the purpose of each commit clearer.
 If you're not sure which commit type fits best, you MUST pick one instead of leaving it completely empty. Trust your gut feeling.
@@ -36,6 +38,12 @@ feat!: enforce stricter search rules
 BREAKING CHANGE: Old search needs to be updated.
 We must adjust it so...
 ```
+
+### Branches
+
+Branch names MUST use a conventional commit type, followed by a short name of the branch content.
+
+Example: `feat/new-book-search`
 
 ## Creating issues
 
@@ -183,11 +191,13 @@ Recommended extensions (in alphabetical order):
 - [Pretty TypeScript Errors](https://marketplace.visualstudio.com/items?itemName=yoavbls.pretty-ts-errors)
 - [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss)
 
-## Before creating a pull request
+## Pull requests
+
+### Checklist beforehand
 
 The app MUST be in a buildable state with no TypeScript and ESLint errors.
 
-Before opening a pull request, these commands MUST report no issues:
+Before opening a pull request, these commands MUST NOT report any issues:
 
 ```sh
 # For the frontend:
@@ -202,6 +212,18 @@ cd ../backend
 pnpm typecheck
 pnpm build
 ```
+
+### Creating a pull request
+
+All pull requests (PRs):
+
+- MUST have a description. Again, it does not need to be extremely detailed, but it MUST explain what has been done
+- MUST be assigned to the main contributor(s) of the commits in the PR
+- MUST be connected to a milestone
+- MUST be connected to an issue
+- SHOULD have a fitting label, but it MAY be skipped in some rare cases
+
+For pull requests which change multiple aspects of the app, it is RECOMMENDED to use lists in order to provide explanations in a compact manner.
 
 ## Working in this repository
 
