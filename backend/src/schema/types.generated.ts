@@ -96,6 +96,7 @@ export type QueryfavoriteGenresArgs = {
 export type QuerysearchBooksArgs = {
   author?: InputMaybe<Scalars['String']['input']>;
   bookFormat?: InputMaybe<Scalars['String']['input']>;
+  fuzzy?: InputMaybe<Scalars['Boolean']['input']>;
   genres?: InputMaybe<Array<Scalars['String']['input']>>;
   language?: InputMaybe<Scalars['String']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -250,7 +251,7 @@ export type QueryResolvers<ContextType = ApolloContext, ParentType extends Resol
   favoriteGenres?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType, RequireFields<QueryfavoriteGenresArgs, 'limit'>>;
   genres?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
   languages?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
-  searchBooks?: Resolver<ResolversTypes['BookSearchResult'], ParentType, ContextType, RequireFields<QuerysearchBooksArgs, 'limit' | 'offset' | 'sortBy' | 'sortDirection'>>;
+  searchBooks?: Resolver<ResolversTypes['BookSearchResult'], ParentType, ContextType, RequireFields<QuerysearchBooksArgs, 'fuzzy' | 'limit' | 'offset' | 'sortBy' | 'sortDirection'>>;
 };
 
 export type SortDirectionResolvers = EnumResolverSignature<{ ASC?: any, DESC?: any }, ResolversTypes['SortDirection']>;
