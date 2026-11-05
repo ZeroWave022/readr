@@ -49,7 +49,7 @@ export default function BooksPage() {
     (value) => value !== undefined,
   );
 
-  const { books: suggestions } = useSuggestedBooks({
+  const { books: suggestions, similarTitles } = useSuggestedBooks({
     query,
     filters,
     enabled: !loading && !error && totalCount === 0,
@@ -101,15 +101,17 @@ export default function BooksPage() {
               No books found for this search
             </p>
             <p className="px-10 text-center text-muted-foreground">
-              In the meantime, here are some popular books you might like
+              In the meantime, here are some books you might like
             </p>
             <h2
               id="suggestions-heading"
               className="px-10 text-center text-xl font-bold"
             >
-              {query && hasFilters
-                ? "Top-rated books matching your filters"
-                : "Top-rated books"}
+              {similarTitles
+                ? "Books with similar titles"
+                : query && hasFilters
+                  ? "Top-rated books matching your filters"
+                  : "Top-rated books"}
             </h2>
             <BookList
               books={suggestions}

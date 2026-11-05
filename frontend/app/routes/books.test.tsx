@@ -82,6 +82,10 @@ describe("BooksPage", () => {
       mocks: [
         searchBooksMock({ title: "zzzz", limit: 12, offset: 0 }, []),
         searchBooksMock(
+          { title: "zzzz", fuzzy: true, limit: 12, offset: 0 },
+          [],
+        ),
+        searchBooksMock(
           {
             title: "",
             minRatings: 10000,
@@ -101,12 +105,42 @@ describe("BooksPage", () => {
     expect(screen.getByText("0 results")).toBeInTheDocument();
   });
 
+  it("suggests books with similar titles when the search has a typo", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=blade+itslef"],
+      mocks: [
+        searchBooksMock({ title: "blade itslef", limit: 12, offset: 0 }, []),
+        searchBooksMock({
+          title: "blade itslef",
+          fuzzy: true,
+          limit: 12,
+          offset: 0,
+        }),
+      ],
+    });
+
+    expect(
+      await screen.findByRole("heading", { name: "Books with similar titles" }),
+    ).toBeInTheDocument();
+    expect(await findBookLinks()).toHaveLength(3);
+  });
+
   it("suggests top-rated books with the same filters when the search has no results", async () => {
     renderRoutes(routes, {
       initialEntries: ["/books?q=zzzz&genres=Fantasy"],
       mocks: [
         searchBooksMock(
           { title: "zzzz", genres: ["Fantasy"], limit: 12, offset: 0 },
+          [],
+        ),
+        searchBooksMock(
+          {
+            title: "zzzz",
+            fuzzy: true,
+            genres: ["Fantasy"],
+            limit: 12,
+            offset: 0,
+          },
           [],
         ),
         searchBooksMock({
@@ -171,6 +205,16 @@ describe("BooksPage", () => {
           { title: "zzzz", minRatings: 50000, limit: 12, offset: 0 },
           [],
         ),
+        searchBooksMock(
+          {
+            title: "zzzz",
+            fuzzy: true,
+            minRatings: 50000,
+            limit: 12,
+            offset: 0,
+          },
+          [],
+        ),
         searchBooksMock({
           title: "",
           minRatings: 50000,
@@ -192,6 +236,10 @@ describe("BooksPage", () => {
       // The suggestions are reused from Apollo's cache on the details page.
       mocks: [
         searchBooksMock({ title: "zzzz", limit: 12, offset: 0 }, []),
+        searchBooksMock(
+          { title: "zzzz", fuzzy: true, limit: 12, offset: 0 },
+          [],
+        ),
         searchBooksMock({
           title: "",
           minRatings: 10000,
