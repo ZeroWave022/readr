@@ -186,7 +186,11 @@ The config below does two things, and only applies to the `project2` folder:
   new name whenever their content changes, so browsers can keep them for a year
   without asking the server again. `index.html` points to the current files, so
   browsers must check it on every visit to get a new version after a deploy.
-  This needs Apache's `headers` module.
+  `no-cache` does not turn caching off: the browser keeps its copy and only asks
+  if it has changed, and gets an empty `304 Not Modified` response if it hasn't.
+  `FileETag None` is needed for that check to work, because Apache's gzip
+  compression changes the ETag so it never matches, and the browser would then
+  download the whole file every time. This needs Apache's `headers` module.
 
 ```sh
 sudo a2enmod headers
@@ -196,6 +200,7 @@ sudo tee /etc/apache2/conf-available/project2.conf > /dev/null <<'CONF'
 
     <Files "index.html">
         Header set Cache-Control "no-cache"
+        FileETag None
     </Files>
 </Directory>
 
@@ -212,8 +217,8 @@ This only needs to be run once (and again if the config changes). To check that
 it works:
 
 ```sh
-# Should show "Cache-Control: no-cache"
-curl -sI http://it2810-37.idi.ntnu.no/project2/ | grep -i cache-control
+# Should show "Cache-Control: no-cache" and no ETag
+curl -sI http://it2810-37.idi.ntnu.no/project2/ | grep -iE "cache-control|etag"
 # Should show "Cache-Control: public, max-age=31536000, immutable"
 curl -sI http://it2810-37.idi.ntnu.no/project2/assets/$(ls /var/www/html/project2/assets | grep -m1 '\.js$') | grep -i cache-control
 ```
