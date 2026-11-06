@@ -28,4 +28,5 @@ dist-ssr
 build/
 
 db-data/
+test-db-data/
 book-data.csv
