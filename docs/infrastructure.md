@@ -96,6 +96,8 @@ The backend is built using the following frameworks and libraries:
   - A small web framework for Node.js. This is the framework that receives the API requests that contain the GraphQL requests
 - [PostgreSQL](https://www.postgresql.org/) (v18)
   - A widely used relational SQL database. Works perfectly for our use case and integrates well with Drizzle ORM
+- [Vitest](https://vitest.dev/) (v5)
+  - The same testing framework as in the frontend. Runs our API tests against a separate test database
 
 ## An Example: The Journey from Start to Finish
 

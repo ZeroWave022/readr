@@ -78,7 +78,12 @@ Shared helpers and fixtures live in `app/test/`:
 - `setup.ts` adds the [jest-dom](https://github.com/testing-library/jest-dom)
   matchers (e.g. `toBeInTheDocument`) and clears the DOM and `sessionStorage`
   after every test.
-- `fixtures/` holds a sample book.
+- `renderRoutes.tsx` renders routes with an in-memory router and Apollo's
+  `MockedProvider`.
+- `mocks.ts` builds GraphQL responses for the mocked API, and `session.ts` holds
+  logged-in and logged-out sessions for the mocked auth client.
+- `fixtures/` holds sample books, both as components use them and as the API
+  returns them.
 
 ### What is tested
 
@@ -87,16 +92,23 @@ markup (like `Header` and `Footer`) is not tested: such tests break on every
 intended change without catching real bugs.
 
 - **Component tests** for `BookCard`, `BookPagination`, `FavoriteButton`,
-  `FilterBooksSection` and `SearchBar`: rendering based on props, user
-  interaction (clicks, typing), keeping search and filters in sync with the
-  URL, and paging.
+  `BookFilters` and `SearchBar`: rendering based on props, user interaction
+  (clicks, typing), keeping search and filters in sync with the URL, paging, and
+  adding and removing favorites.
+- **Page tests** for the home page and the book page: showing results from the
+  API, sending the search, filters, sort and page to the API, empty results,
+  errors, and navigating between the pages.
 - **Snapshot test** for `BookCard`. The rendered HTML is stored in
   `__snapshots__/` next to the test and compared on every run. If a markup
   change is intended, update the snapshot with `pnpm test -u`.
 
 ### Mocking
 
-The page tests (home and selectedBook) were removed when the frontend moved from Open Library to our GraphQL API. Several component tests have not been updated after recent changes and currently fail, for example `FavoriteButton`, which now uses Apollo instead of `localStorage`. We will fix them and rewrite the page tests with Apollo's MockedProvider in #33.
+No requests are sent to the backend in the frontend tests. GraphQL requests go
+to Apollo's `MockedProvider`, which only answers a request with exactly the query
+and variables of a mock, so the tests also check that the pages ask the API for
+the right data. The auth client is replaced with `vi.mock`. The API itself is
+tested in the backend, see the [backend README](../backend/README.md#testing-the-api).
 
 ### Browsers and devices
 
