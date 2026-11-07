@@ -97,22 +97,22 @@ export default function BooksPage() {
             aria-labelledby="suggestions-heading"
             className="flex flex-col gap-2 pt-10"
           >
-            <p role="status" className="px-10 text-center text-destructive">
-              No books found for this search
-            </p>
-            <p className="px-10 text-center text-muted-foreground">
-              In the meantime, here are some books you might like
-            </p>
-            <h2
-              id="suggestions-heading"
-              className="px-10 text-center text-xl font-bold"
-            >
-              {similarTitles
-                ? "Books with similar titles"
-                : query && hasFilters
-                  ? "Top-rated books matching your filters"
-                  : "Top-rated books"}
+            {/* Hidden heading for screen readers */}
+            <h2 id="suggestions-heading" className="sr-only">
+              Suggested books
             </h2>
+            <p
+              role="status"
+              className="px-10 text-center text-muted-foreground"
+            >
+              No books found for this search. However, here are some{" "}
+              {similarTitles
+                ? "books with similar titles"
+                : query && hasFilters
+                  ? "top-rated books matching your filters"
+                  : "top-rated books you might like"}
+              :
+            </p>
             <BookList
               books={suggestions}
               searchListParams={suggestionParams.toString()}

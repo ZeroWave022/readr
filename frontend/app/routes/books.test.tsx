@@ -120,7 +120,12 @@ describe("BooksPage", () => {
     });
 
     expect(
-      await screen.findByRole("heading", { name: "Books with similar titles" }),
+      await screen.findByRole("heading", { name: "Suggested books" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "No books found for this search. However, here are some books with similar titles:",
+      ),
     ).toBeInTheDocument();
     expect(await findBookLinks()).toHaveLength(3);
   });
@@ -156,12 +161,12 @@ describe("BooksPage", () => {
     });
 
     expect(
-      await screen.findByRole("heading", {
-        name: "Top-rated books matching your filters",
-      }),
+      await screen.findByRole("heading", { name: "Suggested books" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("No books found for this search"),
+      screen.getByText(
+        "No books found for this search. However, here are some top-rated books matching your filters:",
+      ),
     ).toBeInTheDocument();
     expect(await findBookLinks()).toHaveLength(3);
   });
@@ -192,7 +197,12 @@ describe("BooksPage", () => {
     });
 
     expect(
-      await screen.findByRole("heading", { name: "Top-rated books" }),
+      await screen.findByRole("heading", { name: "Suggested books" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "No books found for this search. However, here are some top-rated books you might like:",
+      ),
     ).toBeInTheDocument();
     expect(await findBookLinks()).toHaveLength(3);
   });
