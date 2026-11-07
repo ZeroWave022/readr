@@ -22,6 +22,7 @@ exports[`BookCard > matches the snapshot 1`] = `
           <img
             alt="Book cover of The Blade Itself"
             class="size-full object-cover transition-transform duration-200 group-hover:scale-103"
+            loading="lazy"
             src="https://covers.openlibrary.org/b/id/14543422-M.jpg?default=false"
           />
         </picture>
