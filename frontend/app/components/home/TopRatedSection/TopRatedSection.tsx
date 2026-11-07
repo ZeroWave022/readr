@@ -43,7 +43,7 @@ function TopRatedSection({
       {loading || hasBooks ? (
         <ul
           aria-label={loading ? "Loading top rated books" : undefined}
-          className="grid grid-cols-4 gap-4 max-[1200px]:grid-cols-3 max-[1000px]:grid-cols-2 max-[600px]:grid-cols-1"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           {hasBooks
             ? books.map((book) => (

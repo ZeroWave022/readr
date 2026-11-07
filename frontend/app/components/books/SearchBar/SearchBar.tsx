@@ -66,7 +66,7 @@ function SearchBar({ resultCount }: SearchBarProps) {
   const filtersDescription = `${filtersCount} ${filtersCount === 1 ? "filter" : "filters"} active`;
 
   return (
-    <section className="flex items-center justify-center gap-4 mx-auto mt-20 w-full max-[1000px]:mx-10 max-[600px]:mt-10 max-[1000px]:w-[calc(100%-80px)]">
+    <section className="flex items-center justify-center gap-4 mx-auto mt-10 w-full px-10 sm:mt-20">
       <InputGroup className="h-10 max-w-150 bg-card">
         <InputGroupAddon align="inline-start">
           <SearchIcon />
@@ -85,7 +85,7 @@ function SearchBar({ resultCount }: SearchBarProps) {
         />
 
         {resultCount !== undefined && (
-          <InputGroupAddon align="inline-end" className="max-[400px]:hidden">
+          <InputGroupAddon align="inline-end" className="max-sm:hidden">
             <InputGroupText aria-live="polite">
               {resultCount} {resultCount === 1 ? "result" : "results"}
             </InputGroupText>

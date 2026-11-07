@@ -4,7 +4,7 @@ import { buttonVariants } from "~/components/ui/Button";
 function Footer() {
   return (
     <footer className="border-t-2 border-zinc-800 bg-background text-sm text-muted-foreground">
-      <div className="mx-auto flex max-w-300 flex-wrap items-center justify-between gap-x-6 gap-y-8 px-10 py-12 max-[800px]:flex-col max-[800px]:text-center">
+      <div className="mx-auto flex flex-col text-center max-w-300 flex-wrap items-center gap-x-6 gap-y-8 px-10 py-12 md:flex-row md:justify-between md:text-left">
         <p className="flex flex-col gap-1">
           <Link to="/" className="text-2xl text-foreground">
             Readr

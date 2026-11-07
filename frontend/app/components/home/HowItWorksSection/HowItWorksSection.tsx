@@ -32,7 +32,7 @@ function HowItWorksSection() {
         How Readr works
       </h2>
 
-      <ol className="grid grid-cols-3 gap-4 max-[900px]:grid-cols-1">
+      <ol className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {STEPS.map(({ icon: Icon, title, description }) => (
           <li key={title}>
             <Card className="h-full p-6 transition-all duration-200 hover:shadow-xl motion-safe:hover:-translate-y-0.5">

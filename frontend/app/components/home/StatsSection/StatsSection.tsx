@@ -39,7 +39,7 @@ function StatsSection({ bookCount }: StatsSectionProps) {
     >
       <dl
         ref={ref}
-        className="grid grid-cols-3 gap-6 rounded-xl bg-card py-8 ring-1 ring-foreground/10 max-[600px]:grid-cols-1"
+        className="grid grid-cols-1 gap-6 rounded-xl bg-card py-8 ring-1 ring-foreground/10 sm:grid-cols-3"
       >
         <Stat label="Books" value={bookCount} start={inView} />
         <Stat label="Genres" value={genres.length} start={inView} />

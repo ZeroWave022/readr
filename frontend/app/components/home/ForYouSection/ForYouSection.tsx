@@ -11,7 +11,7 @@ import { HOME_MIN_RATINGS } from "~/lib/constants";
 
 const RECOMMENDATION_LIMIT = 4;
 const BOOK_GRID =
-  "grid grid-cols-4 gap-4 max-[1200px]:grid-cols-3 max-[1000px]:grid-cols-2 max-[600px]:grid-cols-1";
+  "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
 
 function ForYouSection() {
   const favorites = useFavoriteBooks({ page: 1 });
