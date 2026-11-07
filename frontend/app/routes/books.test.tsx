@@ -79,13 +79,151 @@ describe("BooksPage", () => {
   it("tells the user when no books match the search", async () => {
     renderRoutes(routes, {
       initialEntries: ["/books?q=zzzz"],
-      mocks: [searchBooksMock({ title: "zzzz", limit: 12, offset: 0 }, [])],
+      mocks: [
+        searchBooksMock({ title: "zzzz", limit: 12, offset: 0 }, []),
+        searchBooksMock(
+          {
+            title: "",
+            minRatings: 10000,
+            sortBy: "RATING",
+            sortDirection: "DESC",
+            limit: 12,
+            offset: 0,
+          },
+          [],
+        ),
+      ],
     });
 
     expect(
       await screen.findByText("No books found for this search"),
     ).toBeInTheDocument();
     expect(screen.getByText("0 results")).toBeInTheDocument();
+  });
+
+  it("suggests top-rated books with the same filters when the search has no results", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=zzzz&genres=Fantasy"],
+      mocks: [
+        searchBooksMock(
+          { title: "zzzz", genres: ["Fantasy"], limit: 12, offset: 0 },
+          [],
+        ),
+        searchBooksMock({
+          title: "",
+          genres: ["Fantasy"],
+          minRatings: 10000,
+          sortBy: "RATING",
+          sortDirection: "DESC",
+          limit: 12,
+          offset: 0,
+        }),
+      ],
+    });
+
+    expect(
+      await screen.findByRole("heading", {
+        name: "Top-rated books matching your filters",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("No books found for this search"),
+    ).toBeInTheDocument();
+    expect(await findBookLinks()).toHaveLength(3);
+  });
+
+  it("suggests top-rated books without filters when the filters have no results", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books?genres=Fantasy&maxPages=1"],
+      mocks: [
+        searchBooksMock(
+          {
+            title: "",
+            genres: ["Fantasy"],
+            maxPages: 1,
+            limit: 12,
+            offset: 0,
+          },
+          [],
+        ),
+        searchBooksMock({
+          title: "",
+          minRatings: 10000,
+          sortBy: "RATING",
+          sortDirection: "DESC",
+          limit: 12,
+          offset: 0,
+        }),
+      ],
+    });
+
+    expect(
+      await screen.findByRole("heading", { name: "Top-rated books" }),
+    ).toBeInTheDocument();
+    expect(await findBookLinks()).toHaveLength(3);
+  });
+
+  it("keeps the user's minimum number of ratings in the suggestions when it is higher", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=zzzz&minRatings=50000"],
+      mocks: [
+        searchBooksMock(
+          { title: "zzzz", minRatings: 50000, limit: 12, offset: 0 },
+          [],
+        ),
+        searchBooksMock({
+          title: "",
+          minRatings: 50000,
+          sortBy: "RATING",
+          sortDirection: "DESC",
+          limit: 12,
+          offset: 0,
+        }),
+      ],
+    });
+
+    expect(await findBookLinks()).toHaveLength(3);
+  });
+
+  it("browses through the suggestions on a suggested book's details page", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=zzzz"],
+      // The suggestions are reused from Apollo's cache on the details page.
+      mocks: [
+        searchBooksMock({ title: "zzzz", limit: 12, offset: 0 }, []),
+        searchBooksMock({
+          title: "",
+          minRatings: 10000,
+          sortBy: "RATING",
+          sortDirection: "DESC",
+          limit: 12,
+          offset: 0,
+        }),
+        bookMock(2, {
+          ...apiBook,
+          id: 2,
+          title: "Before They Are Hanged",
+          description: "The second book in The First Law trilogy.",
+        }),
+      ],
+    });
+
+    await user.click(
+      await screen.findByRole("link", {
+        name: "View details for Before They Are Hanged",
+      }),
+    );
+
+    expect(
+      await screen.findByText("The second book in The First Law trilogy."),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Go to previous book" }),
+    ).not.toHaveAttribute("aria-disabled", "true");
+    expect(
+      screen.getByRole("link", { name: "Go to next book" }),
+    ).not.toHaveAttribute("aria-disabled", "true");
   });
 
   it("shows an error message when the API request fails", async () => {
