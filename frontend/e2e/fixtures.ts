@@ -31,7 +31,7 @@ const test = base.extend<{ user: User }>({
 function bookCards(page: Page) {
   return page
     .getByRole("listitem")
-    .filter({ has: page.getByRole("button", { name: "favorites" }) });
+    .filter({ has: page.getByRole("button", { name: /^Favorite / }) });
 }
 
 async function logIn(page: Page, email: string, password: string) {

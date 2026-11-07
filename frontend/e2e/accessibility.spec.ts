@@ -87,3 +87,17 @@ for (const colorScheme of ["light", "dark"] as const) {
     });
   });
 }
+
+test("skip link moves focus past the header", async ({ page, browserName }) => {
+  test.skip(
+    browserName === "webkit",
+    "WebKit only moves focus to links with Tab when the user turns it on",
+  );
+  await page.goto("./");
+  await page.keyboard.press("Tab");
+  const skipLink = page.getByRole("link", { name: "Skip to main content" });
+  await expect(skipLink).toBeFocused();
+
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#main-content")).toBeFocused();
+});
