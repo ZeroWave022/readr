@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures";
+import { bookCards, expect, test } from "./fixtures";
 
 test("logged out users are asked to log in to save favorites", async ({
   page,
@@ -20,16 +20,14 @@ test("a favorite shows on the profile and can be removed", async ({
   user,
 }) => {
   await page.goto("books?q=potter");
-  const bookLink = page.getByRole("link", { name: "View details for" }).first();
-  const title = (await bookLink.getAttribute("aria-label"))?.replace(
-    "View details for ",
-    "",
-  );
+  const addButton = bookCards(page)
+    .first()
+    .getByRole("button", { name: "to favorites" });
+  const title = (await addButton.getAttribute("aria-label"))
+    ?.replace("Add ", "")
+    .replace(" to favorites", "");
   expect(title).toBeTruthy();
 
-  const addButton = page.getByRole("button", {
-    name: `Add ${title} to favorites`,
-  });
   await addButton.click();
   await expect(
     page.getByRole("button", { name: `Remove ${title} from favorites` }),
@@ -37,9 +35,7 @@ test("a favorite shows on the profile and can be removed", async ({
 
   await page.getByRole("banner").getByRole("link", { name: user.name }).click();
   const favorites = page.getByRole("region", { name: "Favorite books" });
-  await favorites
-    .getByRole("link", { name: `View details for ${title}` })
-    .click();
+  await favorites.getByRole("link", { name: title }).click();
 
   await expect(
     page.getByRole("heading", { name: "Description" }),

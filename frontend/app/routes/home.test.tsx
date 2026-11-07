@@ -87,11 +87,11 @@ describe("HomePage", () => {
     });
 
     expect(
-      await screen.findAllByRole("link", { name: /View details for/ }),
+      await screen.findAllByRole("button", { name: /favorites/ }),
     ).toHaveLength(3);
     // The details page browses the same top rated list with previous/next.
     expect(
-      screen.getByRole("link", { name: "View details for The Blade Itself" }),
+      screen.getByRole("link", { name: /^The Blade Itself/ }),
     ).toHaveAttribute(
       "href",
       `/book/1?sort=rating_desc&minRatings=${HOME_MIN_RATINGS}`,
@@ -199,12 +199,12 @@ describe("HomePage", () => {
       name: "Because you like Fantasy",
     });
     expect(
-      await within(forYou).findAllByRole("link", { name: /View details for/ }),
+      await within(forYou).findAllByRole("button", { name: /favorites/ }),
     ).toHaveLength(2);
     expect(within(forYou).queryByText(savedBook.title)).not.toBeInTheDocument();
     expect(
       within(forYou).getByRole("link", {
-        name: "View details for Good Omens",
+        name: /^Good Omens/,
       }),
     ).toHaveAttribute(
       "href",
@@ -324,7 +324,7 @@ describe("HomePage", () => {
       screen.getByRole("heading", { name: "Because you like Fantasy" }),
     ).toBeInTheDocument();
     expect(
-      within(forYou).getAllByRole("link", { name: /View details for/ }),
+      within(forYou).getAllByRole("button", { name: /favorites/ }),
     ).toHaveLength(2);
   });
 });

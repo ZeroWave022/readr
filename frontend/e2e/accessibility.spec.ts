@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "./fixtures";
+import { bookCards, expect, test } from "./fixtures";
 import type { Locator, Page } from "@playwright/test";
 
 async function expectNoViolations(page: Page, loaded: Locator) {
@@ -26,13 +26,10 @@ for (const colorScheme of ["light", "dark"] as const) {
 
     test("home page", async ({ page }) => {
       await page.goto("./");
-      await expectNoViolations(
-        page,
-        page
-          .getByRole("region", { name: "Top rated" })
-          .getByRole("link", { name: "View details for" })
-          .first(),
-      );
+      await expect(
+        page.getByRole("button", { name: "Surprise me" }),
+      ).toBeEnabled();
+      await expectNoViolations(page, bookCards(page).first());
     });
 
     test("books page with filters open", async ({ page }) => {
@@ -46,10 +43,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 
     test("book page", async ({ page }) => {
       await page.goto("books?q=potter");
-      await page
-        .getByRole("link", { name: "View details for" })
-        .first()
-        .click();
+      await bookCards(page).first().getByRole("link").click();
       await expectNoViolations(
         page,
         page.getByRole("heading", { name: "Description" }),
