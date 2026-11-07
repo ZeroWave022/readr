@@ -16,6 +16,26 @@
 
 - **Responsive layout.** The book grid goes from four columns to one as the screen gets narrower, and the book page stacks vertically on small screens, so the app can be used on phones.
 
+## Automatic testing using Playwright
+
+We use [Playwright](https://playwright.dev/) to perform automatic accessibility checks.
+
+We're glad to share that we pass the automatic Playwright checks for all of the following levels:
+
+- WCAG 2 Level A
+- WCAG 2 Level AA
+- WCAG 2 Level AAA
+  - It is very difficult to test for all requirements in Level AAA automatically. We conform to those requirements that can be checked automatically, such as 7:1 color contrast.
+- WCAG 2.1 Level A
+- WCAG 2.1 Level AA
+- WCAG 2.2 Level AA
+- General best practices
+
+**We do not claim conforming to all of these levels, especially AAA.**
+
+Testing all of the WCAG requirements is difficult, and Playwright only tests for a subset of these.
+We have rectified multiple issues highlighted by Playwright.
+
 ## Limitations/Future work
 
 This section is meant as an overview of potential improvements with regard to accessibility, and also shows that we are aware of the downsides of our implementation. The table has a column for the status at delivery 3, and the same table will be used to show what work has been done from delivery 3 to 4.
