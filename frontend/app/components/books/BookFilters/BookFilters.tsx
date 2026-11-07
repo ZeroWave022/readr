@@ -15,7 +15,8 @@ import {
   ComboboxValue,
   useComboboxAnchor,
 } from "~/components/ui/Combobox";
-import { PagesFilter } from "~/components/home/PagesFilter/PagesFilter";
+import { MinRatingsFilter } from "~/components/books/MinRatingsFilter/MinRatingsFilter";
+import { PagesFilter } from "~/components/books/PagesFilter/PagesFilter";
 
 function BookFilters() {
   const [, setSearchParams] = useSearchParams();
@@ -168,6 +169,9 @@ function BookFilters() {
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
+        </li>
+        <li className="flex flex-col gap-2">
+          <MinRatingsFilter />
         </li>
         <li>
           <PagesFilter />

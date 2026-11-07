@@ -30,6 +30,12 @@ const books = pgTable(
   (t) => [
     index("books_language_idx").on(t.language),
     index("books_book_format_idx").on(t.bookFormat),
+    // Matches the sorting in searchBooks
+    index("books_rating_num_ratings_idx").on(
+      t.rating.desc().nullsLast(),
+      t.numRatings.desc().nullsFirst(),
+      t.id,
+    ),
   ],
 );
 

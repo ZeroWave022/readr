@@ -79,13 +79,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
       {origin === "favorites" ? (
         <PageBreadcrumb
           items={[
-            {
-              label: "Home",
-              to: {
-                pathname: "/",
-                search: paramsWithoutOrigin.toString(),
-              },
-            },
+            { label: "Home", to: "/" },
             {
               label: "Profile",
               to: {
@@ -106,10 +100,11 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
       ) : (
         <PageBreadcrumb
           items={[
+            { label: "Home", to: "/" },
             {
-              label: "Home",
+              label: "Books",
               to: {
-                pathname: "/",
+                pathname: "/books",
                 search: paramsWithoutOrigin.toString(),
               },
             },
@@ -128,7 +123,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
           render={
             <Link
               to={{
-                pathname: origin === "favorites" ? "/profile" : "/",
+                pathname: origin === "favorites" ? "/profile" : "/books",
                 search: paramsWithoutOrigin.toString(),
               }}
             />

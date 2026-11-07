@@ -18,6 +18,9 @@ function Header() {
           <Link to="/" className={buttonVariants({ variant: "ghost" })}>
             Home
           </Link>
+          <Link to="/books" className={buttonVariants({ variant: "ghost" })}>
+            Books
+          </Link>
           {!isPending && session && (
             <Link
               to="/profile"

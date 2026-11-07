@@ -4,6 +4,7 @@ import type {
   SearchBooksQueryVariables,
 } from "~/api/types/graphql.generated";
 import { BOOK } from "~/hooks/useBook";
+import { BOOK_FILTERS } from "~/hooks/useBookFilters";
 import { SEARCH_BOOKS } from "~/hooks/useSearchBooks";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 import { apiSearchBooks } from "~/test/fixtures/books";
@@ -42,4 +43,15 @@ function bookMock(
   };
 }
 
-export { bookMock, defaultSearchVariables, searchBooksMock };
+// The genres, languages and formats used by the filters and the home page.
+function bookFiltersMock(
+  genres = ["Fantasy", "Fiction", "Romance"],
+  languages = ["English", "Norwegian"],
+): MockLink.MockedResponse {
+  return {
+    request: { query: BOOK_FILTERS },
+    result: { data: { genres, languages, bookFormats: ["Paperback"] } },
+  };
+}
+
+export { bookFiltersMock, bookMock, defaultSearchVariables, searchBooksMock };

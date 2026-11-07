@@ -48,6 +48,11 @@ exports[`BookCard > matches the snapshot 1`] = `
         <p>
           2001
         </p>
+        <p
+          class="mt-2 flex items-center gap-1 text-sm text-muted-foreground"
+        >
+          No ratings yet
+        </p>
       </div>
     </a>
     <button
