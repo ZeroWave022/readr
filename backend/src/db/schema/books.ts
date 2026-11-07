@@ -36,6 +36,9 @@ const books = pgTable(
       t.numRatings.desc().nullsFirst(),
       t.id,
     ),
+    // Index for fuzzy title search (using the pg_trgm extension).
+    // Also speeds up the ILIKE '%...%' title search
+    index("books_title_trgm_idx").using("gin", t.title.op("gin_trgm_ops")),
   ],
 );
 

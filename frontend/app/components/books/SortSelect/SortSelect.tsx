@@ -1,6 +1,7 @@
 import { useSearchParams } from "react-router";
 import { BOOK_SORTS, parseBookSort } from "~/api/bookSort";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
+import { cn } from "~/lib/utils";
 import {
   Select,
   SelectContent,
@@ -11,7 +12,7 @@ import {
 
 const DEFAULT_SORT = "default";
 
-function SortSelect() {
+function SortSelect({ className }: { className?: string }) {
   const [, setSearchParams] = useSearchParams();
   const { sort } = useBookSearchParams();
 
@@ -24,7 +25,12 @@ function SortSelect() {
   ];
 
   return (
-    <section className="flex items-center justify-start gap-2 mx-auto max-w-300 px-10 pt-10">
+    <section
+      className={cn(
+        "flex items-center justify-start gap-2 mx-auto w-full max-w-300 px-10 pt-10",
+        className,
+      )}
+    >
       <label htmlFor="sort-select">Sort by</label>
       <Select
         items={items}

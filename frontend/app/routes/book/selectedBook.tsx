@@ -49,6 +49,8 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const { books: suggestedBooks } = useSuggestedBooks({
     query,
     filters,
+    page,
+    sort,
     enabled: origin === "suggestions",
   });
 

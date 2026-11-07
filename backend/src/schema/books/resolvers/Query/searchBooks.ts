@@ -22,7 +22,13 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
 ) => {
   const conditions: SQL[] = [];
 
-  if (args.title) conditions.push(ilike(books.title, `%${args.title}%`));
+  if (args.title && args.fuzzy) {
+    // <% is the word similarity operator using the pg_trgm extension
+    conditions.push(sql`${args.title} <% ${books.title}`);
+  } else if (args.title) {
+    conditions.push(ilike(books.title, `%${args.title}%`));
+  }
+
   if (args.series) conditions.push(ilike(books.series, `%${args.series}%`));
   if (args.author) conditions.push(ilike(books.author, `%${args.author}%`));
   if (args.language) conditions.push(eq(books.language, args.language));
@@ -70,7 +76,13 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
           desc(books.numRatings),
           asc(books.id),
         ]
-      : [asc(books.id)];
+      : args.fuzzy && args.title
+        ? [
+            // Safe from SQL injection. Values are passed as parameters to the query by Drizzle.
+            sql`word_similarity(${args.title}, ${books.title}) desc`,
+            asc(books.id),
+          ]
+        : [asc(books.id)];
 
   const [foundBooks, totalCount] = await Promise.all([
     db
