@@ -4,6 +4,7 @@ import type { Locator, Page } from "@playwright/test";
 
 async function expectNoViolations(page: Page, loaded: Locator) {
   await expect(loaded).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
 
   const results = await new AxeBuilder({ page })
     .withTags([
