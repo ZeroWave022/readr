@@ -58,7 +58,7 @@ function TopRatedSection({
               ))}
         </ul>
       ) : (
-        <p role="status">Could not load the top rated books right now.</p>
+        <p role="alert">Could not load the top rated books right now.</p>
       )}
     </RevealSection>
   );

@@ -339,11 +339,9 @@ describe("BooksPage", () => {
       ],
     });
 
-    expect(
-      await screen.findByText(
-        "Sorry, there was an error loading the books. Please try again later.",
-      ),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Sorry, there was an error loading the books. Please try again later.",
+    );
   });
 
   it("opens a book's details and goes back to the same search", async () => {
