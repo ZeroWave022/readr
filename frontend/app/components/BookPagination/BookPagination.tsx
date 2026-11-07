@@ -45,7 +45,8 @@ function BookPagination({ totalPages }: { totalPages: number }) {
   };
 
   const handlePageChange = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
   };
 
   const renderPageLink = (page: number) => (

@@ -22,7 +22,7 @@ function BookCover({
           src={book.coverImgUrl}
           alt={decorative ? "" : `Book cover of ${book.title}`}
           loading={loading}
-          className="size-full object-cover transition-transform duration-200 group-hover:scale-103"
+          className="size-full object-cover transition-transform duration-200 motion-safe:group-hover:scale-103"
         />
       </picture>
     </figure>
