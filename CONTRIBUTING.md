@@ -47,9 +47,16 @@ Example: `feat/new-book-search`
 
 ## Creating issues
 
-Issue descriptions do not need to be extremely detailed or long, but they MUST have enough explanations to understand the purpose of the issue and how to resolve it.
+All GitHub issues:
 
-Furthermore, issues MUST NOT be empty, i.e., have no description.
+- MUST have a description with enough explanations to understand the purpose of the issue and how to resolve it, but they do not need to be extremely detailed or long
+  - We want to state explicitly that issues MUST NOT be empty, i.e., have no description
+- MUST have a fitting type ("Bug", "Feature" or "Task")
+- MUST be connected to a milestone, if a fitting one is available. Otherwise, this is OPTIONAL
+- MUST be assigned to the person(s) working on the issue as soon as you being work
+  - This helps us avoid duplicate work being done
+- MUST be connected to a pull request as soon as a PR that will resolve this issue is opened
+- SHOULD have a fitting label, but it MAY be skipped in some rare cases
 
 Checklists or TODO lists are RECOMMENDED for large issues that require multiple tasks to be done.
 
@@ -179,7 +186,7 @@ export { FavoriteButton };
 
 ## VS Code Extensions
 
-We have added an [.vscode/extensions.json](./.vscode/extensions.json) to suggest great Visual Studio Code extensions that are useful for contributing to this project.
+We have added an [.vscode/extensions.json](./.vscode/extensions.json) file to suggest great Visual Studio Code extensions that are useful for contributing to this project.
 It's completely OPTIONAL to install these.
 
 Recommended extensions (in alphabetical order):
@@ -219,7 +226,7 @@ All pull requests (PRs):
 
 - MUST have a description. Again, it does not need to be extremely detailed, but it MUST explain what has been done
 - MUST be assigned to the main contributor(s) of the commits in the PR
-- MUST be connected to a milestone
+- MUST be connected to a milestone, if a fitting one is available. Otherwise, this is OPTIONAL
 - MUST be connected to an issue
 - SHOULD have a fitting label, but it MAY be skipped in some rare cases
 
