@@ -49,9 +49,15 @@ export default function BooksPage() {
     (value) => value !== undefined,
   );
 
-  const { books: suggestions, similarTitles } = useSuggestedBooks({
+  const {
+    books: suggestions,
+    totalCount: suggestionCount,
+    similarTitles,
+  } = useSuggestedBooks({
     query,
     filters,
+    page,
+    sort,
     enabled: !loading && !error && totalCount === 0,
   });
 
@@ -95,27 +101,30 @@ export default function BooksPage() {
           <SearchBar resultCount={0} />
           <section
             aria-labelledby="suggestions-heading"
-            className="flex flex-col gap-2 pt-10"
+            className="flex flex-col gap-2 pt-6"
           >
-            {/* Hidden heading for screen readers */}
-            <h2 id="suggestions-heading" className="sr-only">
-              Suggested books
-            </h2>
-            <p
-              role="status"
-              className="px-10 text-center text-muted-foreground"
-            >
-              No books found for this search. However, here are some{" "}
-              {similarTitles
-                ? "books with similar titles"
-                : query && hasFilters
-                  ? "top-rated books matching your filters"
-                  : "top-rated books you might like"}
-              :
-            </p>
+            <header className="px-10 text-center">
+              {/* Hidden heading for screen readers */}
+              <h2 id="suggestions-heading" className="sr-only">
+                Suggested books
+              </h2>
+              <p role="status" className="text-muted-foreground">
+                No books found for this search. However, we found some{" "}
+                {similarTitles
+                  ? "books with similar titles"
+                  : query && hasFilters
+                    ? "top-rated books matching your filters"
+                    : "top-rated books you might like"}
+                .
+              </p>
+              {similarTitles && <SortSelect className="pt-6" />}
+            </header>
             <BookList
               books={suggestions}
               searchListParams={suggestionParams.toString()}
+            />
+            <BookPagination
+              totalPages={Math.ceil(suggestionCount / BOOK_PAGE_LIMIT)}
             />
           </section>
         </main>
@@ -138,7 +147,6 @@ export default function BooksPage() {
   return (
     <main>
       <SearchBar resultCount={totalCount} />
-
       <SortSelect />
       <BookList books={books} />
       <BookPagination totalPages={Math.ceil(totalCount / BOOK_PAGE_LIMIT)} />

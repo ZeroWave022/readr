@@ -130,6 +130,44 @@ describe("BooksPage", () => {
     expect(await findBookLinks()).toHaveLength(3);
   });
 
+  it("pages and sorts the similar titles", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=blade+itslef&sort=rating_desc&page=2"],
+      mocks: [
+        searchBooksMock(
+          {
+            title: "blade itslef",
+            sortBy: "RATING",
+            sortDirection: "DESC",
+            limit: 12,
+            offset: 12,
+          },
+          [],
+        ),
+        searchBooksMock(
+          {
+            title: "blade itslef",
+            fuzzy: true,
+            sortBy: "RATING",
+            sortDirection: "DESC",
+            limit: 12,
+            offset: 12,
+          },
+          undefined,
+          15,
+        ),
+      ],
+    });
+
+    expect(await findBookLinks()).toHaveLength(3);
+    expect(
+      screen.getByRole("combobox", { name: "Sort by" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("navigation", { name: "pagination" }),
+    ).toBeInTheDocument();
+  });
+
   it("suggests top-rated books with the same filters when the search has no results", async () => {
     renderRoutes(routes, {
       initialEntries: ["/books?q=zzzz&genres=Fantasy"],
@@ -169,6 +207,9 @@ describe("BooksPage", () => {
       ),
     ).toBeInTheDocument();
     expect(await findBookLinks()).toHaveLength(3);
+    expect(
+      screen.queryByRole("combobox", { name: "Sort by" }),
+    ).not.toBeInTheDocument();
   });
 
   it("suggests top-rated books without filters when the filters have no results", async () => {
