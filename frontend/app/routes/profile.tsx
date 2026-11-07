@@ -155,7 +155,10 @@ export default function ProfilePage() {
           ) : books.length === 0 ? (
             <p className="text-muted-foreground">
               You have no favorite books yet.{" "}
-              <Link to="/books" className="text-primary underline">
+              <Link
+                to="/books"
+                className="text-primary underline dark:text-blue-300"
+              >
                 Browse books
               </Link>
             </p>
