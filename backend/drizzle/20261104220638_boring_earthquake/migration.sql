@@ -1,0 +1,1 @@
+CREATE INDEX "books_rating_num_ratings_idx" ON "books" ("rating" DESC NULLS LAST,"num_ratings" DESC,"id");

@@ -26,6 +26,8 @@ const FAVORITE_BOOKS: TypedDocumentNode<
         author
         publishDate
         coverImgUrl
+        rating
+        numRatings
       }
     }
     favoriteGenres
@@ -97,7 +99,7 @@ function useFavoriteBooks({
 }
 
 function useFavoriteStatus({ enabled }: { enabled: boolean }) {
-  const { data } = useQuery(FAVORITE_BOOK_IDS, { skip: !enabled });
+  const { data, loading } = useQuery(FAVORITE_BOOK_IDS, { skip: !enabled });
   const favoriteBookIds = data?.favoriteBookIds ?? [];
 
   const options = {
@@ -114,6 +116,8 @@ function useFavoriteStatus({ enabled }: { enabled: boolean }) {
   );
 
   return {
+    favoriteBookIds,
+    loading,
     isFavorite: (bookId: string) => favoriteBookIds.includes(Number(bookId)),
     addFavoriteBook: (bookId: string) =>
       addFavoriteBook({ variables: { bookId: Number(bookId) } }),

@@ -1,0 +1,281 @@
+import { describe, expect, it, vi } from "vitest";
+import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import BooksPage from "~/routes/books";
+import SelectedBookPage from "~/routes/book/selectedBook";
+import { SEARCH_BOOKS } from "~/hooks/useSearchBooks";
+import { apiBook } from "~/test/fixtures/books";
+import { bookMock, searchBooksMock } from "~/test/mocks";
+import { renderRoutes } from "~/test/renderRoutes";
+import { loggedOut } from "~/test/session";
+
+// FavoriteButton on each book card reads the session. Logged out, it sends
+// no GraphQL requests.
+vi.mock("~/api/auth", () => ({
+  authClient: { useSession: vi.fn(() => loggedOut) },
+}));
+
+// Every book card is a link to the book's details page.
+const findBookLinks = () =>
+  screen.findAllByRole("link", { name: /View details for/ });
+
+const routes = [
+  { path: "/books", Component: BooksPage },
+  { path: "/book/:bookId", Component: SelectedBookPage },
+];
+
+describe("BooksPage", () => {
+  it("shows the books and the number of results from the API", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books"],
+      mocks: [searchBooksMock()],
+    });
+
+    expect(await findBookLinks()).toHaveLength(3);
+    expect(screen.getByText("Good Omens")).toBeInTheDocument();
+    expect(
+      screen.getByText("Terry Pratchett, Neil Gaiman"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("3 results")).toBeInTheDocument();
+  });
+
+  // Searching, filtering and sorting happen in the backend on the whole
+  // result set, so the page has to pass all of it on to the API. The mock
+  // only answers a request with exactly these variables.
+  it("sends the search, filters, sort and page from the URL to the API", async () => {
+    renderRoutes(routes, {
+      initialEntries: [
+        "/books?q=blade&genres=Fantasy&genres=Romance&language=English" +
+          "&bookFormat=Paperback&minPages=100&maxPages=500&minRatings=1000" +
+          "&sort=rating_desc&page=2",
+      ],
+      mocks: [
+        searchBooksMock(
+          {
+            title: "blade",
+            genres: ["Fantasy", "Romance"],
+            language: "English",
+            bookFormat: "Paperback",
+            minPages: 100,
+            maxPages: 500,
+            minRatings: 1000,
+            sortBy: "RATING",
+            sortDirection: "DESC",
+            limit: 12,
+            offset: 12,
+          },
+          undefined,
+          15,
+        ),
+      ],
+    });
+
+    expect(await screen.findByText("15 results")).toBeInTheDocument();
+    expect(screen.getByRole("link", { current: "page" })).toHaveTextContent(
+      "2",
+    );
+  });
+
+  it("tells the user when no books match the search", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=zzzz"],
+      mocks: [
+        searchBooksMock({ title: "zzzz", limit: 12, offset: 0 }, []),
+        searchBooksMock(
+          {
+            title: "",
+            minRatings: 10000,
+            sortBy: "RATING",
+            sortDirection: "DESC",
+            limit: 12,
+            offset: 0,
+          },
+          [],
+        ),
+      ],
+    });
+
+    expect(
+      await screen.findByText("No books found for this search"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("0 results")).toBeInTheDocument();
+  });
+
+  it("suggests top-rated books with the same filters when the search has no results", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=zzzz&genres=Fantasy"],
+      mocks: [
+        searchBooksMock(
+          { title: "zzzz", genres: ["Fantasy"], limit: 12, offset: 0 },
+          [],
+        ),
+        searchBooksMock({
+          title: "",
+          genres: ["Fantasy"],
+          minRatings: 10000,
+          sortBy: "RATING",
+          sortDirection: "DESC",
+          limit: 12,
+          offset: 0,
+        }),
+      ],
+    });
+
+    expect(
+      await screen.findByRole("heading", {
+        name: "Top-rated books matching your filters",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("No books found for this search"),
+    ).toBeInTheDocument();
+    expect(await findBookLinks()).toHaveLength(3);
+  });
+
+  it("suggests top-rated books without filters when the filters have no results", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books?genres=Fantasy&maxPages=1"],
+      mocks: [
+        searchBooksMock(
+          {
+            title: "",
+            genres: ["Fantasy"],
+            maxPages: 1,
+            limit: 12,
+            offset: 0,
+          },
+          [],
+        ),
+        searchBooksMock({
+          title: "",
+          minRatings: 10000,
+          sortBy: "RATING",
+          sortDirection: "DESC",
+          limit: 12,
+          offset: 0,
+        }),
+      ],
+    });
+
+    expect(
+      await screen.findByRole("heading", { name: "Top-rated books" }),
+    ).toBeInTheDocument();
+    expect(await findBookLinks()).toHaveLength(3);
+  });
+
+  it("keeps the user's minimum number of ratings in the suggestions when it is higher", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=zzzz&minRatings=50000"],
+      mocks: [
+        searchBooksMock(
+          { title: "zzzz", minRatings: 50000, limit: 12, offset: 0 },
+          [],
+        ),
+        searchBooksMock({
+          title: "",
+          minRatings: 50000,
+          sortBy: "RATING",
+          sortDirection: "DESC",
+          limit: 12,
+          offset: 0,
+        }),
+      ],
+    });
+
+    expect(await findBookLinks()).toHaveLength(3);
+  });
+
+  it("browses through the suggestions on a suggested book's details page", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=zzzz"],
+      // The suggestions are reused from Apollo's cache on the details page.
+      mocks: [
+        searchBooksMock({ title: "zzzz", limit: 12, offset: 0 }, []),
+        searchBooksMock({
+          title: "",
+          minRatings: 10000,
+          sortBy: "RATING",
+          sortDirection: "DESC",
+          limit: 12,
+          offset: 0,
+        }),
+        bookMock(2, {
+          ...apiBook,
+          id: 2,
+          title: "Before They Are Hanged",
+          description: "The second book in The First Law trilogy.",
+        }),
+      ],
+    });
+
+    await user.click(
+      await screen.findByRole("link", {
+        name: "View details for Before They Are Hanged",
+      }),
+    );
+
+    expect(
+      await screen.findByText("The second book in The First Law trilogy."),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Go to previous book" }),
+    ).not.toHaveAttribute("aria-disabled", "true");
+    expect(
+      screen.getByRole("link", { name: "Go to next book" }),
+    ).not.toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("shows an error message when the API request fails", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books"],
+      mocks: [
+        {
+          request: {
+            query: SEARCH_BOOKS,
+            variables: { title: "", limit: 12, offset: 0 },
+          },
+          error: new Error("Network error"),
+        },
+      ],
+    });
+
+    expect(
+      await screen.findByText(
+        "Sorry, there was an error loading the books. Please try again later.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("opens a book's details and goes back to the same search", async () => {
+    const user = userEvent.setup();
+    const variables = { title: "blade", limit: 12, offset: 0 };
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=blade"],
+      // Each request is mocked once: the search results are reused from
+      // Apollo's cache on the details page and when going back.
+      mocks: [searchBooksMock(variables), bookMock(1, apiBook)],
+    });
+
+    await user.click(
+      await screen.findByRole("link", {
+        name: "View details for The Blade Itself",
+      }),
+    );
+
+    expect(await screen.findByText(/Logen Ninefingers/)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: /View details for/ }),
+    ).not.toBeInTheDocument();
+
+    await user.click(
+      // Rendered as a link, but exposed with role="button" by the Button component.
+      screen.getByRole("button", { name: "Go back to search results" }),
+    );
+
+    expect(await findBookLinks()).toHaveLength(3);
+    expect(
+      screen.getByRole("searchbox", { name: "Search for books" }),
+    ).toHaveValue("blade");
+  });
+});

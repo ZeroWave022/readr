@@ -3,4 +3,5 @@ export interface BookFilters {
   language?: string;
   bookFormat?: string;
   pages?: { min?: number; max?: number };
+  minRatings?: number;
 }

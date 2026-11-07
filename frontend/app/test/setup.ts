@@ -2,8 +2,17 @@
 
 // Adds matchers like toBeInTheDocument() and toHaveAttribute() to expect().
 import "@testing-library/jest-dom/vitest";
-import { afterEach } from "vitest";
+import { afterEach, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
+
+// jsdom has no IntersectionObserver
+class IntersectionObserverStub {
+  observe = vi.fn();
+  unobserve = vi.fn();
+  disconnect = vi.fn();
+  takeRecords = vi.fn(() => []);
+}
+vi.stubGlobal("IntersectionObserver", IntersectionObserverStub);
 
 afterEach(() => {
   // Unmount everything rendered by the previous test.

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRoutesStub, Link, useSearchParams } from "react-router";
-import { BookFilters } from "~/components/home/BookFilters/BookFilters";
+import { BookFilters } from "~/components/books/BookFilters/BookFilters";
 
 vi.mock("~/hooks/useBookFilters", () => ({
   useBookFilters: () => ({
@@ -20,6 +20,7 @@ function SearchParamProbe() {
     <>
       <p data-testid="genres">{searchParams.getAll("genres").join(",")}</p>
       <p data-testid="language">{searchParams.get("language")}</p>
+      <p data-testid="minRatings">{searchParams.get("minRatings")}</p>
       <p data-testid="pages">
         {searchParams.get("minPages")}-{searchParams.get("maxPages")}
       </p>
@@ -79,6 +80,20 @@ describe("FilterBooksSection", () => {
 
     await waitFor(() =>
       expect(screen.getByTestId("language")).toHaveTextContent("Spanish"),
+    );
+  });
+
+  it("sets the minimum number of ratings in the URL", async () => {
+    const user = userEvent.setup();
+    render(<Stub initialEntries={["/"]} />);
+
+    await user.click(screen.getByLabelText("Minimum ratings"));
+    await user.click(
+      await screen.findByRole("option", { name: "1,000+ ratings" }),
+    );
+
+    await waitFor(() =>
+      expect(screen.getByTestId("minRatings")).toHaveTextContent("1000"),
     );
   });
 

@@ -6,9 +6,9 @@ import {
   exists,
   gte,
   ilike,
-  isNull,
   lte,
   or,
+  sql,
   type SQL,
 } from "drizzle-orm";
 import { db } from "~/db";
@@ -31,6 +31,8 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
     conditions.push(ilike(books.publisher, `%${args.publisher}%`));
   if (args.minPages != null) conditions.push(gte(books.pages, args.minPages));
   if (args.maxPages != null) conditions.push(lte(books.pages, args.maxPages));
+  if (args.minRatings != null)
+    conditions.push(gte(books.numRatings, args.minRatings));
 
   const genreConditions: SQL[] = [];
 
@@ -59,12 +61,12 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   const orderBy =
     args.sortBy === "RATING"
       ? [
-          // If the book has no rating (isNull returns true), we want it to be sorted last.
-          // Otherwise, the DESC order would put books with no rating first
-          asc(isNull(books.rating)),
+          // Books without a rating are always shown at the end of the list.
+          // Sorting from highest to lowest rating is fast because we have a
+          // database index (books_rating_num_ratings_idx) sorted the same way.
           args.sortDirection === "DESC"
-            ? desc(books.rating)
-            : asc(books.rating),
+            ? sql`${books.rating} desc nulls last`
+            : sql`${books.rating} asc nulls last`,
           desc(books.numRatings),
           asc(books.id),
         ]

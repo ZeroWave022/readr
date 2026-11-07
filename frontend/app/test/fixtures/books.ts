@@ -31,6 +31,8 @@ const apiSearchBooks: ApiSearchBook[] = [
     author: "Joe Abercrombie",
     publishDate: "2006-05-04",
     coverImgUrl: null,
+    rating: 4.15,
+    numRatings: 312505,
   },
   {
     __typename: "Book",
@@ -39,6 +41,8 @@ const apiSearchBooks: ApiSearchBook[] = [
     author: "Joe Abercrombie",
     publishDate: "2007-03-15",
     coverImgUrl: null,
+    rating: 4.27,
+    numRatings: 125020,
   },
   {
     __typename: "Book",
@@ -47,6 +51,8 @@ const apiSearchBooks: ApiSearchBook[] = [
     author: "Terry Pratchett, Neil Gaiman",
     publishDate: "1990",
     coverImgUrl: null,
+    rating: null,
+    numRatings: null,
   },
 ];
 

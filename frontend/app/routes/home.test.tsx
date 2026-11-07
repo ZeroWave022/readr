@@ -1,138 +1,330 @@
 import { describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { useParams } from "react-router";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { authClient } from "~/api/auth";
+import {
+  ADD_FAVORITE_BOOK,
+  FAVORITE_BOOK_IDS,
+  FAVORITE_BOOKS,
+} from "~/hooks/useFavoriteBooks";
 import HomePage from "~/routes/home";
-import SelectedBookPage from "~/routes/book/selectedBook";
-import { SEARCH_BOOKS } from "~/hooks/useSearchBooks";
-import { apiBook } from "~/test/fixtures/books";
-import { bookMock, searchBooksMock } from "~/test/mocks";
+import BooksPage from "~/routes/books";
+import { bookFiltersMock, searchBooksMock } from "~/test/mocks";
 import { renderRoutes } from "~/test/renderRoutes";
-import { loggedOut } from "~/test/session";
+import { apiSearchBooks } from "~/test/fixtures/books";
+import { loggedIn, loggedOut } from "~/test/session";
+import { HOME_MIN_RATINGS } from "~/lib/constants";
 
-// FavoriteButton on each book card reads the session. Logged out, it sends
-// no GraphQL requests.
 vi.mock("~/api/auth", () => ({
   authClient: { useSession: vi.fn(() => loggedOut) },
 }));
 
-// Every book card is a link to the book's details page.
-const findBookLinks = () =>
-  screen.findAllByRole("link", { name: /View details for/ });
+function BookPageStub() {
+  const { bookId } = useParams();
+  return <h1>Book {bookId}</h1>;
+}
 
 const routes = [
   { path: "/", Component: HomePage },
-  { path: "/book/:bookId", Component: SelectedBookPage },
+  { path: "/books", Component: BooksPage },
+  { path: "/book/:bookId", Component: BookPageStub },
 ];
 
-describe("HomePage", () => {
-  it("shows the books and the number of results from the API", async () => {
-    renderRoutes(routes, { mocks: [searchBooksMock()] });
+// The user's saved book and top genres, used for the recommendations.
+const [savedBook] = apiSearchBooks;
+const favoritesMocks = (favoriteGenres: string[], bookIds = [savedBook.id]) => [
+  {
+    request: { query: FAVORITE_BOOKS, variables: { limit: 12, offset: 0 } },
+    result: {
+      data: {
+        favoriteBooks: {
+          __typename: "BookSearchResult",
+          totalCount: 1,
+          books: [savedBook],
+        },
+        favoriteGenres,
+      },
+    },
+  },
+  {
+    request: { query: FAVORITE_BOOK_IDS },
+    result: { data: { favoriteBookIds: bookIds } },
+  },
+];
 
-    expect(await findBookLinks()).toHaveLength(3);
-    expect(screen.getByText("Good Omens")).toBeInTheDocument();
-    expect(
-      screen.getByText("Terry Pratchett, Neil Gaiman"),
-    ).toBeInTheDocument();
-    expect(screen.getByText("3 results")).toBeInTheDocument();
+const recommendationsMock = (genre: string) =>
+  searchBooksMock({
+    title: "",
+    genres: [genre],
+    minRatings: HOME_MIN_RATINGS,
+    sortBy: "RATING",
+    sortDirection: "DESC",
+    limit: 12,
+    offset: 0,
   });
 
-  // Searching, filtering and sorting happen in the backend on the whole
-  // result set, so the page has to pass all of it on to the API. The mock
-  // only answers a request with exactly these variables.
-  it("sends the search, filters, sort and page from the URL to the API", async () => {
+const topRatedMock = searchBooksMock({
+  title: "",
+  minRatings: HOME_MIN_RATINGS,
+  sortBy: "RATING",
+  sortDirection: "DESC",
+  limit: 8,
+  offset: 0,
+});
+
+// The number of books in the whole library, for the stats and "Surprise me".
+const bookCountMock = searchBooksMock(
+  { title: "", limit: 0, offset: 0 },
+  [],
+  apiSearchBooks.length,
+);
+
+describe("HomePage", () => {
+  it("shows the top rated books from the API", async () => {
     renderRoutes(routes, {
-      initialEntries: [
-        "/?q=blade&genres=Fantasy&genres=Romance&language=English" +
-          "&bookFormat=Paperback&minPages=100&maxPages=500" +
-          "&sort=rating_desc&page=2",
-      ],
-      mocks: [
-        searchBooksMock(
-          {
-            title: "blade",
-            genres: ["Fantasy", "Romance"],
-            language: "English",
-            bookFormat: "Paperback",
-            minPages: 100,
-            maxPages: 500,
-            sortBy: "RATING",
-            sortDirection: "DESC",
-            limit: 12,
-            offset: 12,
-          },
-          undefined,
-          15,
-        ),
-      ],
+      mocks: [topRatedMock, bookCountMock, bookFiltersMock()],
     });
 
-    expect(await screen.findByText("15 results")).toBeInTheDocument();
-    expect(screen.getByRole("link", { current: "page" })).toHaveTextContent(
-      "2",
+    expect(
+      await screen.findAllByRole("link", { name: /View details for/ }),
+    ).toHaveLength(3);
+    // The details page browses the same top rated list with previous/next.
+    expect(
+      screen.getByRole("link", { name: "View details for The Blade Itself" }),
+    ).toHaveAttribute(
+      "href",
+      `/book/1?sort=rating_desc&minRatings=${HOME_MIN_RATINGS}`,
     );
   });
 
-  it("tells the user when no books match the search", async () => {
-    renderRoutes(routes, {
-      initialEntries: ["/?q=zzzz"],
-      mocks: [searchBooksMock({ title: "zzzz", limit: 12, offset: 0 }, [])],
-    });
-
-    expect(
-      await screen.findByText("No books found for this search"),
-    ).toBeInTheDocument();
-    expect(screen.getByText("0 results")).toBeInTheDocument();
-  });
-
-  it("shows an error message when the API request fails", async () => {
+  it("searches for books on the books page", async () => {
+    const user = userEvent.setup();
     renderRoutes(routes, {
       mocks: [
-        {
-          request: {
-            query: SEARCH_BOOKS,
-            variables: { title: "", limit: 12, offset: 0 },
-          },
-          error: new Error("Network error"),
-        },
+        topRatedMock,
+        bookCountMock,
+        bookFiltersMock(),
+        searchBooksMock({ title: "blade", limit: 12, offset: 0 }),
       ],
     });
 
+    await user.type(
+      screen.getByRole("searchbox", { name: "Search for books" }),
+      "blade",
+    );
+    await user.click(screen.getByRole("button", { name: "Search" }));
+
+    expect(await screen.findByText("3 results")).toBeInTheDocument();
+  });
+
+  it("shows all books when searching with only whitespace", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, {
+      mocks: [
+        topRatedMock,
+        bookCountMock,
+        bookFiltersMock(),
+        searchBooksMock(),
+      ],
+    });
+
+    await user.type(
+      screen.getByRole("searchbox", { name: "Search for books" }),
+      "   ",
+    );
+    await user.click(screen.getByRole("button", { name: "Search" }));
+
+    expect(await screen.findByText("3 results")).toBeInTheDocument();
+  });
+
+  it("shows how many books, genres and languages there are", async () => {
+    renderRoutes(routes, {
+      mocks: [topRatedMock, bookCountMock, bookFiltersMock()],
+    });
+
+    const stats = screen.getByRole("region", { name: "Library statistics" });
+    // The counts come from two queries, so wait for both: 3 books and 3 genres.
+    await waitFor(() => {
+      expect(within(stats).getAllByText("3")).toHaveLength(2);
+    });
+    expect(within(stats).getByText("2")).toBeInTheDocument();
+  });
+
+  it("opens the books page filtered by a popular genre", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, {
+      mocks: [
+        topRatedMock,
+        bookCountMock,
+        bookFiltersMock(),
+        searchBooksMock({
+          title: "",
+          genres: ["Fantasy"],
+          limit: 12,
+          offset: 0,
+        }),
+      ],
+    });
+
+    await user.click(await screen.findByRole("link", { name: "Fantasy" }));
+
+    expect(await screen.findByText("3 results")).toBeInTheDocument();
+  });
+
+  it("invites logged out users to create an account", async () => {
+    renderRoutes(routes, {
+      mocks: [topRatedMock, bookCountMock, bookFiltersMock()],
+    });
+
     expect(
-      await screen.findByText(
-        "Sorry, there was an error loading the books. Please try again later.",
-      ),
+      await screen.findByRole("region", { name: "Start your reading list" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Because you like/)).not.toBeInTheDocument();
+  });
+
+  it("recommends books from the user's favorite genre that they have not saved", async () => {
+    vi.mocked(authClient.useSession).mockReturnValue(loggedIn);
+    renderRoutes(routes, {
+      mocks: [
+        topRatedMock,
+        bookCountMock,
+        bookFiltersMock(),
+        ...favoritesMocks(["Fantasy"]),
+        recommendationsMock("Fantasy"),
+      ],
+    });
+
+    const forYou = await screen.findByRole("region", {
+      name: "Because you like Fantasy",
+    });
+    expect(
+      await within(forYou).findAllByRole("link", { name: /View details for/ }),
+    ).toHaveLength(2);
+    expect(within(forYou).queryByText(savedBook.title)).not.toBeInTheDocument();
+    expect(
+      within(forYou).getByRole("link", {
+        name: "View details for Good Omens",
+      }),
+    ).toHaveAttribute(
+      "href",
+      `/book/3?genres=Fantasy&sort=rating_desc&minRatings=${HOME_MIN_RATINGS}`,
+    );
+    expect(
+      screen.queryByRole("region", { name: "Start your reading list" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("opens a random book", async () => {
+    vi.spyOn(Math, "random").mockReturnValue(0.5);
+    const user = userEvent.setup();
+    renderRoutes(routes, {
+      mocks: [
+        topRatedMock,
+        bookCountMock,
+        bookFiltersMock(),
+        // 0.5 of 3 books is offset 1, the second book.
+        searchBooksMock({ title: "", limit: 1, offset: 1 }, [
+          apiSearchBooks[1],
+        ]),
+      ],
+    });
+
+    const button = screen.getByRole("button", { name: "Surprise me" });
+    await waitFor(() => {
+      expect(button).toBeEnabled();
+    });
+    await user.click(button);
+
+    expect(
+      await screen.findByRole("heading", { name: "Book 2" }),
     ).toBeInTheDocument();
   });
 
-  it("opens a book's details and goes back to the same search", async () => {
+  it("switches the recommendations between the user's favorite genres", async () => {
+    vi.mocked(authClient.useSession).mockReturnValue(loggedIn);
     const user = userEvent.setup();
-    const variables = { title: "blade", limit: 12, offset: 0 };
     renderRoutes(routes, {
-      initialEntries: ["/?q=blade"],
-      // Each request is mocked once: the search results are reused from
-      // Apollo's cache on the details page and when going back.
-      mocks: [searchBooksMock(variables), bookMock(1, apiBook)],
+      mocks: [
+        topRatedMock,
+        bookCountMock,
+        bookFiltersMock(),
+        ...favoritesMocks(["Fantasy", "Romance"]),
+        recommendationsMock("Fantasy"),
+        recommendationsMock("Romance"),
+      ],
     });
 
+    const romance = await screen.findByRole("tab", { name: "Romance" });
+    expect(romance).toHaveAttribute("aria-selected", "false");
+    await user.click(romance);
+
+    expect(
+      await screen.findByRole("heading", { name: "Because you like Romance" }),
+    ).toBeInTheDocument();
+    expect(romance).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("link", { name: /More Romance/ })).toHaveAttribute(
+      "href",
+      `/books?genres=Romance&sort=rating_desc&minRatings=${HOME_MIN_RATINGS}`,
+    );
+  });
+
+  it("explains the surprise me button in a tooltip", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, {
+      mocks: [topRatedMock, bookCountMock, bookFiltersMock()],
+    });
+
+    const button = screen.getByRole("button", { name: "Surprise me" });
+    // Disabled until the number of books has loaded.
+    await waitFor(() => {
+      expect(button).toBeEnabled();
+    });
+    await user.hover(button);
+
+    expect(
+      await screen.findByText("Open a random book from the library"),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps the recommendations in place when the user saves one of them", async () => {
+    vi.mocked(authClient.useSession).mockReturnValue(loggedIn);
+    const user = userEvent.setup();
+    renderRoutes(routes, {
+      mocks: [
+        topRatedMock,
+        bookCountMock,
+        bookFiltersMock(),
+        ...favoritesMocks(["Fantasy"]),
+        recommendationsMock("Fantasy"),
+        {
+          request: { query: ADD_FAVORITE_BOOK, variables: { bookId: 2 } },
+          result: { data: { addFavoriteBook: { __typename: "Book", id: 2 } } },
+        },
+        // After saving, the user's top genre changes as well.
+        ...favoritesMocks(["Romance"], [savedBook.id, 2]),
+      ],
+    });
+
+    const forYou = await screen.findByRole("region", {
+      name: "Because you like Fantasy",
+    });
     await user.click(
-      await screen.findByRole("link", {
-        name: "View details for The Blade Itself",
+      await within(forYou).findByRole("button", {
+        name: "Add Before They Are Hanged to favorites",
       }),
     );
 
-    expect(await screen.findByText(/Logen Ninefingers/)).toBeInTheDocument();
     expect(
-      screen.queryByRole("link", { name: /View details for/ }),
-    ).not.toBeInTheDocument();
-
-    await user.click(
-      // Rendered as a link, but exposed with role="button" by the Button component.
-      screen.getByRole("button", { name: "Go back to search results" }),
-    );
-
-    expect(await findBookLinks()).toHaveLength(3);
+      await within(forYou).findByRole("button", {
+        name: "Remove Before They Are Hanged from favorites",
+      }),
+    ).toBeInTheDocument();
     expect(
-      screen.getByRole("searchbox", { name: "Search for books" }),
-    ).toHaveValue("blade");
+      screen.getByRole("heading", { name: "Because you like Fantasy" }),
+    ).toBeInTheDocument();
+    expect(
+      within(forYou).getAllByRole("link", { name: /View details for/ }),
+    ).toHaveLength(2);
   });
 });

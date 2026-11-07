@@ -19,6 +19,7 @@ import { useSearchBooks } from "~/hooks/useSearchBooks";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { cn } from "~/lib/utils";
 import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
+import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
 import { BookRating } from "~/components/BookRating/BookRating";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
@@ -37,7 +38,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
     limit: BOOK_PAGE_LIMIT,
     offset: (page - 1) * BOOK_PAGE_LIMIT,
     sort,
-    enabled: origin !== "favorites",
+    enabled: origin !== "favorites" && origin !== "suggestions",
   });
 
   const { books: favoriteBooks } = useFavoriteBooks({
@@ -45,7 +46,18 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
     enabled: origin === "favorites",
   });
 
-  const books = origin === "favorites" ? favoriteBooks : searchBooks;
+  const { books: suggestedBooks } = useSuggestedBooks({
+    query,
+    filters,
+    enabled: origin === "suggestions",
+  });
+
+  const books =
+    origin === "favorites"
+      ? favoriteBooks
+      : origin === "suggestions"
+        ? suggestedBooks
+        : searchBooks;
 
   if (loading) {
     return (
@@ -79,13 +91,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
       {origin === "favorites" ? (
         <PageBreadcrumb
           items={[
-            {
-              label: "Home",
-              to: {
-                pathname: "/",
-                search: paramsWithoutOrigin.toString(),
-              },
-            },
+            { label: "Home", to: "/" },
             {
               label: "Profile",
               to: {
@@ -106,10 +112,11 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
       ) : (
         <PageBreadcrumb
           items={[
+            { label: "Home", to: "/" },
             {
-              label: "Home",
+              label: "Books",
               to: {
-                pathname: "/",
+                pathname: "/books",
                 search: paramsWithoutOrigin.toString(),
               },
             },
@@ -128,7 +135,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
           render={
             <Link
               to={{
-                pathname: origin === "favorites" ? "/profile" : "/",
+                pathname: origin === "favorites" ? "/profile" : "/books",
                 search: paramsWithoutOrigin.toString(),
               }}
             />
@@ -140,7 +147,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
         <section className="grid grid-cols-1 gap-2 lg:grid-cols-[2fr_3fr]">
           <Card className="relative min-h-96 h-full items-center justify-center p-7.5 lg:sticky lg:top-4 lg:self-start [&>figure]:w-76 [&>figure]:max-w-full [&>p]:w-80 [&>p]:max-w-full">
             <FavoriteButton book={book} />
-            <BookCover book={book} />
+            <BookCover book={book} loading="eager" />
             <BookRating rating={book.rating} numRatings={book.numRatings} />
           </Card>
 

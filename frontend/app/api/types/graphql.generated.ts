@@ -28,7 +28,7 @@ export type FavoriteBooksQueryVariables = Exact<{
 }>;
 
 
-export type FavoriteBooksQuery = { favoriteGenres: Array<string>, favoriteBooks: { __typename: 'BookSearchResult', totalCount: number, books: Array<{ __typename: 'Book', id: number, title: string, author: string, publishDate: string | null, coverImgUrl: string | null }> } };
+export type FavoriteBooksQuery = { favoriteGenres: Array<string>, favoriteBooks: { __typename: 'BookSearchResult', totalCount: number, books: Array<{ __typename: 'Book', id: number, title: string, author: string, publishDate: string | null, coverImgUrl: string | null, rating: number | null, numRatings: number | null }> } };
 
 export type FavoriteBookIdsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -56,6 +56,7 @@ export type SearchBooksQueryVariables = Exact<{
   bookFormat?: string | null | undefined;
   minPages?: number | null | undefined;
   maxPages?: number | null | undefined;
+  minRatings?: number | null | undefined;
   sortBy?: BookSortField | null | undefined;
   sortDirection?: SortDirection | null | undefined;
   limit?: number | null | undefined;
@@ -63,4 +64,4 @@ export type SearchBooksQueryVariables = Exact<{
 }>;
 
 
-export type SearchBooksQuery = { searchBooks: { __typename: 'BookSearchResult', totalCount: number, books: Array<{ __typename: 'Book', id: number, title: string, author: string, publishDate: string | null, coverImgUrl: string | null }> } };
+export type SearchBooksQuery = { searchBooks: { __typename: 'BookSearchResult', totalCount: number, books: Array<{ __typename: 'Book', id: number, title: string, author: string, publishDate: string | null, coverImgUrl: string | null, rating: number | null, numRatings: number | null }> } };

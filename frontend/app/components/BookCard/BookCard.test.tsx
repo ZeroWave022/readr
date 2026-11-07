@@ -22,6 +22,16 @@ describe("BookCard", () => {
     expect(screen.getByText("2001")).toBeInTheDocument();
   });
 
+  it("shows the rating and how many ratings it is based on", () => {
+    const ratedBook = { ...book, rating: 4.156, numRatings: 312505 };
+    renderRoutes([
+      { path: "/", Component: () => <BookCard book={ratedBook} /> },
+    ]);
+
+    expect(screen.getByText("4.16")).toBeInTheDocument();
+    expect(screen.getByText(/312,505 ratings/)).toBeInTheDocument();
+  });
+
   it("links to the book's details page, keeping the current search", () => {
     renderRoutes(routes, { initialEntries: ["/?q=fantasy"] });
 
