@@ -115,7 +115,11 @@ function SearchBar({ resultCount }: SearchBarProps) {
             </Badge>
           )}
         </PopoverTrigger>
-        <PopoverContent align="end" className="w-80">
+        <PopoverContent
+          align="end"
+          className="w-80"
+          aria-labelledby="filter-books-heading"
+        >
           <BookFilters />
         </PopoverContent>
       </Popover>
