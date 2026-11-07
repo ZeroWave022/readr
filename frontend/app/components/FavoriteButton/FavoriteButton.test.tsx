@@ -42,7 +42,10 @@ describe("FavoriteButton", () => {
     renderRoutes(routes);
 
     await user.click(
-      screen.getByRole("button", { name: "Add The Blade Itself to favorites" }),
+      screen.getByRole("button", {
+        name: "Favorite The Blade Itself",
+        pressed: false,
+      }),
     );
 
     expect(
@@ -73,12 +76,16 @@ describe("FavoriteButton", () => {
     });
 
     await user.click(
-      screen.getByRole("button", { name: "Add The Blade Itself to favorites" }),
+      screen.getByRole("button", {
+        name: "Favorite The Blade Itself",
+        pressed: false,
+      }),
     );
 
     expect(
       await screen.findByRole("button", {
-        name: "Remove The Blade Itself from favorites",
+        name: "Favorite The Blade Itself",
+        pressed: true,
       }),
     ).toHaveAttribute("aria-pressed", "true");
   });
@@ -100,13 +107,15 @@ describe("FavoriteButton", () => {
     // Shown as a favorite once the user's favorites have loaded.
     await user.click(
       await screen.findByRole("button", {
-        name: "Remove The Blade Itself from favorites",
+        name: "Favorite The Blade Itself",
+        pressed: true,
       }),
     );
 
     expect(
       await screen.findByRole("button", {
-        name: "Add The Blade Itself to favorites",
+        name: "Favorite The Blade Itself",
+        pressed: false,
       }),
     ).toHaveAttribute("aria-pressed", "false");
   });
@@ -125,7 +134,10 @@ describe("FavoriteButton", () => {
     });
 
     await user.click(
-      screen.getByRole("button", { name: "Add The Blade Itself to favorites" }),
+      screen.getByRole("button", {
+        name: "Favorite The Blade Itself",
+        pressed: false,
+      }),
     );
 
     expect(
@@ -134,7 +146,10 @@ describe("FavoriteButton", () => {
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Add The Blade Itself to favorites" }),
+      screen.getByRole("button", {
+        name: "Favorite The Blade Itself",
+        pressed: false,
+      }),
     ).toHaveAttribute("aria-pressed", "false");
   });
 });

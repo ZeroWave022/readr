@@ -17,7 +17,7 @@ vi.mock("~/api/auth", () => ({
 
 // Every book card has a favorite button.
 const findBookCards = () =>
-  screen.findAllByRole("button", { name: /favorites/ });
+  screen.findAllByRole("button", { name: /^Favorite / });
 
 const routes = [
   { path: "/books", Component: BooksPage },

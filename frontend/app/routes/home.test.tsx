@@ -87,7 +87,7 @@ describe("HomePage", () => {
     });
 
     expect(
-      await screen.findAllByRole("button", { name: /favorites/ }),
+      await screen.findAllByRole("button", { name: /^Favorite / }),
     ).toHaveLength(3);
     // The details page browses the same top rated list with previous/next.
     expect(
@@ -199,7 +199,7 @@ describe("HomePage", () => {
       name: "Because you like Fantasy",
     });
     expect(
-      await within(forYou).findAllByRole("button", { name: /favorites/ }),
+      await within(forYou).findAllByRole("button", { name: /^Favorite / }),
     ).toHaveLength(2);
     expect(within(forYou).queryByText(savedBook.title)).not.toBeInTheDocument();
     expect(
@@ -311,20 +311,22 @@ describe("HomePage", () => {
     });
     await user.click(
       await within(forYou).findByRole("button", {
-        name: "Add Before They Are Hanged to favorites",
+        name: "Favorite Before They Are Hanged",
+        pressed: false,
       }),
     );
 
     expect(
       await within(forYou).findByRole("button", {
-        name: "Remove Before They Are Hanged from favorites",
+        name: "Favorite Before They Are Hanged",
+        pressed: true,
       }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "Because you like Fantasy" }),
     ).toBeInTheDocument();
     expect(
-      within(forYou).getAllByRole("button", { name: /favorites/ }),
+      within(forYou).getAllByRole("button", { name: /^Favorite / }),
     ).toHaveLength(2);
   });
 });
