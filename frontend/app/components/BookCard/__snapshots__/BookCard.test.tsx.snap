@@ -8,7 +8,6 @@ exports[`BookCard > matches the snapshot 1`] = `
     data-slot="card"
   >
     <a
-      aria-label="View details for The Blade Itself"
       class="flex h-full flex-col cursor-pointer p-6 rounded-xl"
       data-discover="true"
       href="/book/1"
@@ -20,7 +19,7 @@ exports[`BookCard > matches the snapshot 1`] = `
           class="block h-full overflow-hidden"
         >
           <img
-            alt="Book cover of The Blade Itself"
+            alt=""
             class="size-full object-cover transition-transform duration-200 group-hover:scale-103"
             loading="lazy"
             src="https://covers.openlibrary.org/b/id/14543422-M.jpg?default=false"

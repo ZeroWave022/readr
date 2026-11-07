@@ -1,7 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
-
-const bookLinks = (page: Page) =>
-  page.getByRole("link", { name: "View details for" });
+import { bookCards, expect, test } from "./fixtures";
 
 test("searching updates the URL and the results", async ({ page }) => {
   await page.goto("books");
@@ -11,9 +8,12 @@ test("searching updates the URL and the results", async ({ page }) => {
     .fill("potter");
 
   await expect(page).toHaveURL("books?q=potter");
-  await expect(bookLinks(page).first()).toContainText("potter", {
-    ignoreCase: true,
-  });
+  await expect(bookCards(page).first().getByRole("link")).toContainText(
+    "potter",
+    {
+      ignoreCase: true,
+    },
+  );
 });
 
 test("filtering by genre can be reset", async ({ page }) => {
@@ -44,7 +44,7 @@ test("sorting by rating orders the books", async ({ page }) => {
 
   // Retries because the old, unsorted list can still be shown right after the URL changes.
   await expect(async () => {
-    const ratings = (await bookLinks(page).allInnerTexts()).map((text) =>
+    const ratings = (await bookCards(page).allInnerTexts()).map((text) =>
       Number(/(\d\.\d{2})\s*\(/.exec(text)?.[1]),
     );
     expect(ratings).toHaveLength(12);
@@ -54,7 +54,10 @@ test("sorting by rating orders the books", async ({ page }) => {
 
 test("pagination moves to the next page", async ({ page }) => {
   await page.goto("books");
-  const firstBook = await bookLinks(page).first().getAttribute("aria-label");
+  const firstTitle = await bookCards(page)
+    .first()
+    .getByRole("link")
+    .innerText();
 
   await page.getByRole("link", { name: "Go to next page" }).click();
 
@@ -64,15 +67,15 @@ test("pagination moves to the next page", async ({ page }) => {
       .getByRole("navigation", { name: "pagination" })
       .getByRole("link", { name: "2", exact: true }),
   ).toHaveAttribute("aria-current", "page");
-  await expect(bookLinks(page).first()).not.toHaveAccessibleName(
-    firstBook ?? "",
+  await expect(bookCards(page).first().getByRole("link")).not.toHaveText(
+    firstTitle,
   );
 });
 
 test("a book can be opened, browsed and left again", async ({ page }) => {
   await page.goto("books?q=potter");
 
-  await bookLinks(page).first().click();
+  await bookCards(page).first().getByRole("link").click();
 
   await expect(page).toHaveURL(/\/book\/\d+\?q=potter$/);
   await expect(
@@ -94,7 +97,7 @@ test("a search without matches suggests other books", async ({ page }) => {
   await expect(
     page.getByRole("status").filter({ hasText: "No books found" }),
   ).toBeVisible();
-  await expect(bookLinks(page).first()).toBeVisible();
+  await expect(bookCards(page).first()).toBeVisible();
 });
 
 test("an unknown book shows a not found message", async ({ page }) => {
