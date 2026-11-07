@@ -27,9 +27,11 @@ for (const colorScheme of ["light", "dark"] as const) {
 
     test("home page", async ({ page }) => {
       await page.goto("./");
-      await expect(
-        page.getByRole("button", { name: "Surprise me" }),
-      ).toBeEnabled();
+      // Wait until "Surprise Me" button is ready
+      await expect(page.getByRole("button", { name: "Surprise me" })).toHaveCSS(
+        "opacity",
+        "1",
+      );
       await expectNoViolations(page, bookCards(page).first());
     });
 
