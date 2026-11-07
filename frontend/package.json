@@ -16,7 +16,10 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "e2e:watch": "playwright test --watch",
+    "e2e:ui": "playwright test --ui"
   },
   "dependencies": {
     "@apollo/client": "^4.3.5",
@@ -48,6 +51,7 @@
     "@eslint/js": "^10.0.1",
     "@graphql-codegen/cli": "^7.4.6",
     "@graphql-codegen/typescript-operations": "^6.1.10",
+    "@playwright/test": "^1.65.0",
     "@react-router/dev": "^8.5.0",
     "@rolldown/plugin-babel": "^0.2.4",
     "@testing-library/dom": "^10.4.2",
