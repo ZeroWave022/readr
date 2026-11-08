@@ -127,18 +127,18 @@ for await (const book of parser as AsyncIterable<BookRow>) {
       booksToInsert = [];
       genresToInsert = [];
       inserted += BATCH_SIZE;
+
+      if (inserted % 5000 === 0) {
+        console.clear();
+        console.log(
+          `Inserted ${inserted} (${Math.round((inserted / BOOK_COUNT) * 100)}%) of ${BOOK_COUNT} books...`,
+        );
+      }
     }
   } catch (error) {
     console.error(`Error inserting book with ISBN ${book.isbn}:`, error);
     console.log(`Book data: ${JSON.stringify(book, null, 2)}`);
     process.exit(1);
-  }
-
-  if (inserted % 5000 === 0) {
-    console.clear();
-    console.log(
-      `Inserted ${inserted} (${Math.round((inserted / BOOK_COUNT) * 100)}%) of ${BOOK_COUNT} books...`,
-    );
   }
 }
 
