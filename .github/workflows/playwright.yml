@@ -8,6 +8,10 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: self-hosted
+    # We use different ports than the defaults because they are busy on our VM
+    env:
+      FRONTEND_PORT: 5174
+      BACKEND_PORT: 3002
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -17,7 +17,7 @@ export type ApolloContext = {
   };
 };
 
-const PORT = 3001;
+const PORT = Number(process.env.PORT ?? 3001);
 
 // Server setup mostly based on Apollo Server documentation:
 // https://www.apollographql.com/docs/apollo-server/getting-started

@@ -8,6 +8,12 @@ import { defineConfig, devices } from "@playwright/test";
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 
+// CI sets the FRONTEND_PORT and BACKEND_PORT environment variables
+const backendPort = process.env.BACKEND_PORT ?? "3001";
+const backendUrl = `http://localhost:${backendPort}`;
+const frontendPort = process.env.FRONTEND_PORT ?? "5173";
+const frontendUrl = `http://localhost:${frontendPort}`;
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -26,7 +32,7 @@ export default defineConfig({
   // Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions.
   use: {
     // Base URL to use in actions like `await page.goto('')`.
-    baseURL: "http://localhost:5173/project2/",
+    baseURL: `${frontendUrl}/project2/`,
 
     // Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer
     trace: "on-first-retry",
@@ -73,19 +79,28 @@ export default defineConfig({
     },
   ],
 
-  // The database must already be running (`pnpm db:start` in backend/).
+  // The database must already be running (`pnpm db:start` in backend/)
   webServer: [
     {
       command: "pnpm dev",
       cwd: "../backend",
-      url: "http://localhost:3001/api/auth/ok",
+      url: `${backendUrl}/api/auth/ok`,
       reuseExistingServer: !process.env.CI,
+      env: {
+        PORT: backendPort,
+        BETTER_AUTH_URL: backendUrl,
+        FRONTEND_URL: frontendUrl,
+      },
     },
     {
-      // Tests the production build. Port 5173 is the origin the backend allows.
-      command: "pnpm build && pnpm preview --port 5173 --strictPort",
-      url: "http://localhost:5173/project2/",
+      // Tests the production build
+      command: `pnpm build && pnpm preview --port ${frontendPort} --strictPort`,
+      url: `${frontendUrl}/project2/`,
       reuseExistingServer: !process.env.CI,
+      env: {
+        VITE_API_URL: backendUrl,
+        VITE_APP_URL: frontendUrl,
+      },
     },
   ],
 });
