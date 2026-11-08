@@ -82,10 +82,10 @@ We run tests on the following browsers:
 
 These cover almost all of the browser engines that are in use, i.e. Chromium, Gecko and WebKit.
 We have skipped Microsoft Edge and (branded) Google Chrome because we already test Chromium, which is the browser engine these use.
-
 Mobile Chrome and Mobile Safari are used to test the app on mobile screens.
-In CI, we skip these two browsers, because our VM only has 1 CPU core available, and we do not want the tests to take a very long time.
-However, these browsers are included by default when running the E2E tests locally before pushing to GitHub.
+
+We do not use CI for E2E tests. Our VM only has 1 CPU core available and the tests take a very long time. They also slow down our app, which is running on the same server.
+Instead, we use CI for other tasks, such as linting and formatting.
 
 ## Changes/not implemented yet from our specification
 
