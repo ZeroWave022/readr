@@ -13,6 +13,8 @@
     "typecheck": "tsc",
     "lint": "eslint .",
     "codegen": "graphql-codegen",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "dev": "pnpm codegen && tsx watch src/index.ts",
     "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node24 --packages=external --outfile=dist/index.js",
     "start": "pnpm build && node dist/index.js",
