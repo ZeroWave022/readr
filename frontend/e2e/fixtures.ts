@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { test as base, expect, type Page } from "@playwright/test";
+import { backendUrl, frontendUrl } from "./config";
 
 type User = { name: string; email: string; password: string };
 
@@ -14,11 +15,11 @@ const test = base.extend<{ user: User }>({
 
     // Signing up through page.request stores the session cookie in the browser, so the user is logged in.
     const response = await page.request.post(
-      "http://localhost:3001/api/auth/sign-up/email",
+      `${backendUrl}/api/auth/sign-up/email`,
       {
         data: user,
         // The backend only accepts auth requests from the frontend's origin.
-        headers: { Origin: "http://localhost:5173" },
+        headers: { Origin: frontendUrl },
       },
     );
     expect(response.ok()).toBe(true);

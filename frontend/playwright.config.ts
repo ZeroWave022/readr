@@ -1,4 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
+import {
+  backendPort,
+  backendUrl,
+  frontendPort,
+  frontendUrl,
+} from "./e2e/config";
 
 /**
  * Read environment variables from file.
@@ -7,12 +13,6 @@ import { defineConfig, devices } from "@playwright/test";
 // import dotenv from 'dotenv';
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
-
-// CI sets the FRONTEND_PORT and BACKEND_PORT environment variables
-const backendPort = process.env.BACKEND_PORT ?? "3001";
-const backendUrl = `http://localhost:${backendPort}`;
-const frontendPort = process.env.FRONTEND_PORT ?? "5173";
-const frontendUrl = `http://localhost:${frontendPort}`;
 
 /**
  * See https://playwright.dev/docs/test-configuration.
