@@ -1,10 +1,4 @@
 import { defineConfig, devices } from "@playwright/test";
-import {
-  backendPort,
-  backendUrl,
-  frontendPort,
-  frontendUrl,
-} from "./e2e/config";
 
 /**
  * Read environment variables from file.
@@ -32,7 +26,7 @@ export default defineConfig({
   // Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions.
   use: {
     // Base URL to use in actions like `await page.goto('')`.
-    baseURL: `${frontendUrl}/project2/`,
+    baseURL: "http://localhost:5173/project2/",
 
     // Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer
     trace: "on-first-retry",
@@ -74,23 +68,14 @@ export default defineConfig({
     {
       command: "pnpm dev",
       cwd: "../backend",
-      url: `${backendUrl}/api/auth/ok`,
+      url: "http://localhost:3001/api/auth/ok",
       reuseExistingServer: !process.env.CI,
-      env: {
-        PORT: backendPort,
-        BETTER_AUTH_URL: backendUrl,
-        FRONTEND_URL: frontendUrl,
-      },
     },
     {
-      // Tests the production build
-      command: `pnpm build && pnpm preview --port ${frontendPort} --strictPort`,
-      url: `${frontendUrl}/project2/`,
+      // Tests the production build. Port 5173 is the origin the backend allows.
+      command: "pnpm build && pnpm preview --port 5173 --strictPort",
+      url: "http://localhost:5173/project2/",
       reuseExistingServer: !process.env.CI,
-      env: {
-        VITE_API_URL: backendUrl,
-        VITE_APP_URL: frontendUrl,
-      },
     },
   ],
 });

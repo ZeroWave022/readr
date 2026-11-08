@@ -46,8 +46,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const parser = createReadStream(resolve(__dirname, "book-data.csv")).pipe(
-  // Limit set for runs in CI because we do not need the whole database for testing
-  parse({ columns: true, to: process.env.SEED_BOOK_LIMIT ?? null }),
+  parse({ columns: true }),
 );
 
 let inserted = 0;
