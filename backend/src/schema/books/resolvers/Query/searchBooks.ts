@@ -18,7 +18,6 @@ import type { QueryResolvers } from "~/schema/types.generated";
 export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   _parent,
   args,
-  _ctx,
 ) => {
   const conditions: SQL[] = [];
 
