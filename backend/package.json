@@ -10,10 +10,10 @@
   "description": "",
   "main": "dist/index.js",
   "scripts": {
-    "prestart": "graphql-codegen",
     "typecheck": "tsc",
     "lint": "eslint .",
-    "dev": "pnpm prestart && tsx watch src/index.ts",
+    "codegen": "graphql-codegen",
+    "dev": "pnpm codegen && tsx watch src/index.ts",
     "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node24 --packages=external --outfile=dist/index.js",
     "start": "pnpm build && node dist/index.js",
     "db:init": "initdb -D db-data -U postgres -E UTF8 --auth=trust",
