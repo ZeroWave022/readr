@@ -143,7 +143,9 @@ for await (const book of parser as AsyncIterable<BookRow>) {
 }
 
 // Insert last batch if there are any remaining books to insert
-await insertBatch(booksToInsert, genresToInsert);
+if (booksToInsert.length > 0) {
+  await insertBatch(booksToInsert, genresToInsert);
+}
 
 console.clear();
 console.log("Seeding complete!");
