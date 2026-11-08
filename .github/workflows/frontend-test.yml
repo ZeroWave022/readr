@@ -1,7 +1,6 @@
 name: Frontend Tests
 on:
   pull_request:
-  push:
 jobs:
   test:
     runs-on: self-hosted
