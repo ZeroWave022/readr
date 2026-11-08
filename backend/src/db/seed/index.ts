@@ -11,7 +11,7 @@ import {
   type InsertBook,
 } from "~/db/schema/books";
 
-type BookRow = {
+interface BookRow {
   bookId: string;
   title: string;
   series: string | null;
@@ -37,7 +37,7 @@ type BookRow = {
   bbeScore: number;
   bbeVotes: number;
   price: number;
-};
+}
 
 const BATCH_SIZE = 500;
 const BOOK_COUNT = 52_478;
@@ -98,19 +98,28 @@ for await (const book of parser as AsyncIterable<BookRow>) {
     }
   }
 
+  const seriesTrimmed = book.series?.trim();
+  const descriptionTrimmed = book.description?.trim();
+  const languageTrimmed = book.language?.trim();
+  const bookFormatTrimmed = book.bookFormat?.trim();
+  const editionTrimmed = book.edition?.trim();
+  const publisherTrimmed = book.publisher?.trim();
+  const publishDateTrimmed = book.publishDate?.trim();
+  const coverImgTrimmed = book.coverImg?.trim();
+
   booksToInsert.push({
     isbn: book.isbn,
     title: book.title,
-    series: book.series?.trim() || null,
+    series: seriesTrimmed === "" ? null : seriesTrimmed,
     author: book.author,
-    description: book.description?.trim() || null,
-    language: book.language?.trim() || null,
-    bookFormat: book.bookFormat?.trim() || null,
-    edition: book.edition?.trim() || null,
+    description: descriptionTrimmed === "" ? null : descriptionTrimmed,
+    language: languageTrimmed === "" ? null : languageTrimmed,
+    bookFormat: bookFormatTrimmed === "" ? null : bookFormatTrimmed,
+    edition: editionTrimmed === "" ? null : editionTrimmed,
     pages: book.pages,
-    publisher: book.publisher?.trim() || null,
-    publishDate: book.publishDate?.trim() || null,
-    coverImgUrl: book.coverImg?.trim() || null,
+    publisher: publisherTrimmed === "" ? null : publisherTrimmed,
+    publishDate: publishDateTrimmed === "" ? null : publishDateTrimmed,
+    coverImgUrl: coverImgTrimmed === "" ? null : coverImgTrimmed,
     ...parseRating(book),
   });
 
