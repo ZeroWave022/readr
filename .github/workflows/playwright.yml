@@ -41,7 +41,7 @@ jobs:
         # System dependencies installed once manually so we do not need sudo in CI
         run: pnpm exec playwright install
       - name: Run Playwright tests
-        run: pnpm exec playwright test
+        run: pnpm exec playwright test --project=chromium --project=firefox --project=webkit
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
