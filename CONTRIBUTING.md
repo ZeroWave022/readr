@@ -138,7 +138,7 @@ Icons from [Lucide](https://lucide.dev/) are great, and we use them actively in 
 However, they provide at least two exports for each of their icons, namely the components `Name` and `NameIcon`, e.g. `Sun` and `SunIcon`.
 The component name `Sun` does not make it immediately clear what it is.
 
-Therefore, the code MUST import and use the Lucide icons that use the full name, ending with `Icon`, e.g. `SunIcon`.
+Therefore, code that uses Lucide icons MUST import and use components with their full name, ending with `Icon`, e.g. `SunIcon`.
 
 ## Components
 
