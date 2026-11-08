@@ -37,7 +37,7 @@ function MobileHeaderMenu() {
           </Button>
         }
       />
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className="md:hidden">
         <DropdownMenuItem render={<Link to="/" />}>
           <HomeIcon />
           Home
