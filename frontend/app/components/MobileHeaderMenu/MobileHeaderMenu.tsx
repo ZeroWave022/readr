@@ -5,6 +5,7 @@ import {
   LogOutIcon,
   MenuIcon,
   StarIcon,
+  UserIcon,
 } from "lucide-react";
 import { Link } from "react-router";
 import { authClient } from "~/api/auth";
@@ -59,6 +60,10 @@ function MobileHeaderMenu() {
             <DropdownMenuLabel>
               Signed in as {session.user.name}
             </DropdownMenuLabel>
+            <DropdownMenuItem render={<Link to="/profile" />}>
+              <UserIcon />
+              Profile
+            </DropdownMenuItem>
             <DropdownMenuItem
               variant="destructive"
               onClick={() => {
