@@ -1,0 +1,25 @@
+name: Prettier
+on:
+  pull_request:
+  push:
+jobs:
+  prettier:
+    runs-on: self-hosted
+    strategy:
+      matrix:
+        project: [backend, frontend]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: ${{ matrix.project }}/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Check formatting with Prettier
+        run: pnpm format:check
