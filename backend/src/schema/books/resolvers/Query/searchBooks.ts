@@ -11,6 +11,7 @@ import {
   sql,
   type SQL,
 } from "drizzle-orm";
+import { GraphQLError } from "graphql/error";
 import { db } from "~/db";
 import { bookGenres, books, bookToGenres } from "~/db/schema";
 import type { QueryResolvers } from "~/schema/types.generated";
@@ -20,6 +21,15 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   args,
   _ctx,
 ) => {
+  if (
+    (args.limit != null && args.limit < 0) ||
+    (args.offset != null && args.offset < 0)
+  ) {
+    throw new GraphQLError("Limit and offset cannot be negative.", {
+      extensions: { code: "BAD_USER_INPUT" },
+    });
+  }
+
   const conditions: SQL[] = [];
 
   if (args.title && args.fuzzy) {

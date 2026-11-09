@@ -8,12 +8,13 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "~/components/ui/Pagination";
+import { parsePageNum } from "~/hooks/useBookSearchParams";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
 
 function BookPagination({ totalPages }: { totalPages: number }) {
   const [searchParams] = useSearchParams();
-  const currentPage = parseInt(searchParams.get("page") ?? "1");
+  const currentPage = parsePageNum(searchParams.get("page"));
 
   const isFirstPage = currentPage === 1;
   const isLastPage = currentPage === totalPages;
