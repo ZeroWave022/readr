@@ -25,6 +25,7 @@ type BookSearchResult {
 enum BookSortField {
   ID
   RATING
+  TITLE
 }
 
 type Mutation {

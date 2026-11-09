@@ -36,6 +36,8 @@ const books = pgTable(
       t.numRatings.desc().nullsFirst(),
       t.id,
     ),
+    // Matches the title sorting in searchBooks. Postgres can read it backwards for Z-A
+    index("books_title_id_idx").on(t.title, t.id),
     // Index for fuzzy title search (using the pg_trgm extension).
     // Also speeds up the ILIKE '%...%' title search
     index("books_title_trgm_idx").using("gin", t.title.op("gin_trgm_ops")),

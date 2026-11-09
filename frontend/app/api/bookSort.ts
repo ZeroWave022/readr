@@ -11,6 +11,16 @@ const BOOK_SORTS = {
     sortBy: "RATING",
     sortDirection: "ASC",
   },
+  title_asc: {
+    label: "Title: A-Z",
+    sortBy: "TITLE",
+    sortDirection: "ASC",
+  },
+  title_desc: {
+    label: "Title: Z-A",
+    sortBy: "TITLE",
+    sortDirection: "DESC",
+  },
 } as const;
 
 type BookSortKey = keyof typeof BOOK_SORTS;

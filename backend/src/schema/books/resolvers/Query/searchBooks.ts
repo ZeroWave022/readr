@@ -13,7 +13,38 @@ import {
 } from "drizzle-orm";
 import { db } from "~/db";
 import { bookGenres, books, bookToGenres } from "~/db/schema";
-import type { QueryResolvers } from "~/schema/types.generated";
+import type {
+  BookSortField,
+  QueryResolvers,
+  SortDirection,
+} from "~/schema/types.generated";
+
+const ORDER_BY: Record<BookSortField, Record<SortDirection, SQL[]>> = {
+  ID: {
+    ASC: [asc(books.id)],
+    DESC: [desc(books.id)],
+  },
+  // Books without a rating are always shown at the end of the list.
+  // Sorting from highest to lowest rating is fast because we have a
+  // database index (books_rating_num_ratings_idx) sorted the same way.
+  RATING: {
+    ASC: [
+      sql`${books.rating} asc nulls last`,
+      desc(books.numRatings),
+      asc(books.id),
+    ],
+    DESC: [
+      sql`${books.rating} desc nulls last`,
+      desc(books.numRatings),
+      asc(books.id),
+    ],
+  },
+  // Z-A is the exact reverse of A-Z, so both can use the index books_title_id_idx
+  TITLE: {
+    ASC: [asc(books.title), asc(books.id)],
+    DESC: [desc(books.title), desc(books.id)],
+  },
+};
 
 export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   _parent,
@@ -64,25 +95,17 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   // can be used both for fetching one page and for counting all matches.
   const filter = and(...conditions);
 
-  const orderBy =
-    args.sortBy === "RATING"
-      ? [
-          // Books without a rating are always shown at the end of the list.
-          // Sorting from highest to lowest rating is fast because we have a
-          // database index (books_rating_num_ratings_idx) sorted the same way.
-          args.sortDirection === "DESC"
-            ? sql`${books.rating} desc nulls last`
-            : sql`${books.rating} asc nulls last`,
-          desc(books.numRatings),
-          asc(books.id),
-        ]
-      : args.fuzzy && args.title
-        ? [
-            // Safe from SQL injection. Values are passed as parameters to the query by Drizzle.
-            sql`word_similarity(${args.title}, ${books.title}) desc`,
-            asc(books.id),
-          ]
-        : [asc(books.id)];
+  const sortBy = args.sortBy ?? "ID";
+  let orderBy = ORDER_BY[sortBy][args.sortDirection ?? "ASC"];
+
+  // The default order for a fuzzy search is the most similar titles first
+  if (sortBy === "ID" && args.fuzzy && args.title) {
+    orderBy = [
+      // Safe from SQL injection. Values are passed as parameters to the query by Drizzle.
+      sql`word_similarity(${args.title}, ${books.title}) desc`,
+      asc(books.id),
+    ];
+  }
 
   const [foundBooks, totalCount] = await Promise.all([
     db
