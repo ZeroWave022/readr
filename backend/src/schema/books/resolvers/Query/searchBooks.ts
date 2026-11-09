@@ -18,6 +18,7 @@ import { bookGenres, books, bookToGenres } from "~/db/schema";
 import type { QueryResolvers } from "~/schema/types.generated";
 
 const MAX_GENRES = 15;
+const MAX_TEXT_LENGTH = 200;
 
 export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   _parent,
@@ -30,6 +31,14 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
     throw new GraphQLError(`You may only select up to ${MAX_GENRES} genres.`, {
       extensions: { code: "BAD_USER_INPUT" },
     });
+  }
+
+  const texts = [args.title, args.series, args.author, args.publisher];
+  if (texts.some((text) => text && text.length > MAX_TEXT_LENGTH)) {
+    throw new GraphQLError(
+      `Search text may only be up to ${MAX_TEXT_LENGTH} characters.`,
+      { extensions: { code: "BAD_USER_INPUT" } },
+    );
   }
 
   const conditions: SQL[] = [];
