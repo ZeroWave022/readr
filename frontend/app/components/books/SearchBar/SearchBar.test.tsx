@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SearchBar } from "~/components/books/SearchBar/SearchBar";
+import { toast } from "~/components/ui/Toast";
 import { createRoutesStub, useSearchParams } from "react-router";
 
 // Shows the current "q" param so tests can assert what SearchBar wrote to the URL.
@@ -47,6 +48,25 @@ describe("SearchBar", () => {
     await waitFor(
       () => expect(screen.getByTestId("query")).toHaveTextContent("T"),
       { timeout: 2000 },
+    );
+  });
+
+  it("cuts the query at 200 characters and shows an error", async () => {
+    const addToast = vi.spyOn(toast, "add");
+    const user = userEvent.setup();
+    render(<Stub />);
+
+    const searchbox = screen.getByRole("searchbox", {
+      name: "Search for books",
+    });
+    await user.click(searchbox);
+    await user.paste("a".repeat(250));
+    await user.type(searchbox, "b");
+
+    expect(searchbox).toHaveValue("a".repeat(200));
+    expect(addToast).toHaveBeenCalledTimes(1);
+    expect(addToast).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "error" }),
     );
   });
 
