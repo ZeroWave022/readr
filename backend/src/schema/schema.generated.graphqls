@@ -42,7 +42,7 @@ type Query {
   favoriteBookIds: [Int!]!
 
   """Favorite books of the logged-in user, newest first."""
-  favoriteBooks(limit: Int! = 12, offset: Int = 0): BookSearchResult!
+  favoriteBooks(limit: Int! = 12, offset: Int! = 0): BookSearchResult!
 
   """The logged-in user's most common genres among their favorite books."""
   favoriteGenres(limit: Int! = 3): [String!]!
@@ -55,18 +55,18 @@ type Query {
     """
     Match titles that are similar to the title, for example with typos, ordered by similarity
     """
-    fuzzy: Boolean = false
+    fuzzy: Boolean! = false
     genres: [String!]
     language: String
     limit: Int! = 12
     maxPages: Int
     minPages: Int
     minRatings: Int
-    offset: Int = 0
+    offset: Int! = 0
     publisher: String
     series: String
-    sortBy: BookSortField = ID
-    sortDirection: SortDirection = ASC
+    sortBy: BookSortField! = ID
+    sortDirection: SortDirection! = ASC
     title: String
   ): BookSearchResult!
 }

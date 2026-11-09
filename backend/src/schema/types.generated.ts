@@ -84,7 +84,7 @@ export type QuerybookArgs = {
 
 export type QueryfavoriteBooksArgs = {
   limit?: Scalars['Int']['input'];
-  offset?: InputMaybe<Scalars['Int']['input']>;
+  offset?: Scalars['Int']['input'];
 };
 
 
@@ -96,18 +96,18 @@ export type QueryfavoriteGenresArgs = {
 export type QuerysearchBooksArgs = {
   author?: InputMaybe<Scalars['String']['input']>;
   bookFormat?: InputMaybe<Scalars['String']['input']>;
-  fuzzy?: InputMaybe<Scalars['Boolean']['input']>;
+  fuzzy?: Scalars['Boolean']['input'];
   genres?: InputMaybe<Array<Scalars['String']['input']>>;
   language?: InputMaybe<Scalars['String']['input']>;
   limit?: Scalars['Int']['input'];
   maxPages?: InputMaybe<Scalars['Int']['input']>;
   minPages?: InputMaybe<Scalars['Int']['input']>;
   minRatings?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
+  offset?: Scalars['Int']['input'];
   publisher?: InputMaybe<Scalars['String']['input']>;
   series?: InputMaybe<Scalars['String']['input']>;
-  sortBy?: InputMaybe<BookSortField>;
-  sortDirection?: InputMaybe<SortDirection>;
+  sortBy?: BookSortField;
+  sortDirection?: SortDirection;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
