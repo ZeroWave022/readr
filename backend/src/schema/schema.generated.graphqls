@@ -42,10 +42,10 @@ type Query {
   favoriteBookIds: [Int!]!
 
   """Favorite books of the logged-in user, newest first."""
-  favoriteBooks(limit: Int = 12, offset: Int = 0): BookSearchResult!
+  favoriteBooks(limit: Int! = 12, offset: Int = 0): BookSearchResult!
 
   """The logged-in user's most common genres among their favorite books."""
-  favoriteGenres(limit: Int = 3): [String!]!
+  favoriteGenres(limit: Int! = 3): [String!]!
   genres: [String!]!
   languages: [String!]!
   searchBooks(
@@ -58,7 +58,7 @@ type Query {
     fuzzy: Boolean = false
     genres: [String!]
     language: String
-    limit: Int = 12
+    limit: Int! = 12
     maxPages: Int
     minPages: Int
     minRatings: Int

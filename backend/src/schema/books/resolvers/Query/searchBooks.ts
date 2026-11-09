@@ -12,6 +12,7 @@ import {
   type SQL,
 } from "drizzle-orm";
 import { db } from "~/db";
+import { assertLimit } from "~/schema/assertLimit";
 import { bookGenres, books, bookToGenres } from "~/db/schema";
 import type { QueryResolvers } from "~/schema/types.generated";
 
@@ -20,6 +21,8 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   args,
   _ctx,
 ) => {
+  assertLimit(args.limit);
+
   const conditions: SQL[] = [];
 
   if (args.title && args.fuzzy) {

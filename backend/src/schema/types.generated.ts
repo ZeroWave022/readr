@@ -83,13 +83,13 @@ export type QuerybookArgs = {
 
 
 export type QueryfavoriteBooksArgs = {
-  limit?: InputMaybe<Scalars['Int']['input']>;
+  limit?: Scalars['Int']['input'];
   offset?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
 export type QueryfavoriteGenresArgs = {
-  limit?: InputMaybe<Scalars['Int']['input']>;
+  limit?: Scalars['Int']['input'];
 };
 
 
@@ -99,7 +99,7 @@ export type QuerysearchBooksArgs = {
   fuzzy?: InputMaybe<Scalars['Boolean']['input']>;
   genres?: InputMaybe<Array<Scalars['String']['input']>>;
   language?: InputMaybe<Scalars['String']['input']>;
-  limit?: InputMaybe<Scalars['Int']['input']>;
+  limit?: Scalars['Int']['input'];
   maxPages?: InputMaybe<Scalars['Int']['input']>;
   minPages?: InputMaybe<Scalars['Int']['input']>;
   minRatings?: InputMaybe<Scalars['Int']['input']>;

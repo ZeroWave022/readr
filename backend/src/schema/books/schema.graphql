@@ -46,7 +46,7 @@ extend type Query {
     minPages: Int
     maxPages: Int
     minRatings: Int
-    limit: Int = 12
+    limit: Int! = 12
     offset: Int = 0
     sortBy: BookSortField = ID
     sortDirection: SortDirection = ASC
