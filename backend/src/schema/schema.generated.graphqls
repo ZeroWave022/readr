@@ -24,6 +24,7 @@ type BookSearchResult {
 
 enum BookSortField {
   ID
+  NUM_RATINGS
   RATING
   TITLE
 }

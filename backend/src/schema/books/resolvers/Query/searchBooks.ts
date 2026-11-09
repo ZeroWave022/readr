@@ -44,6 +44,12 @@ const ORDER_BY: Record<BookSortField, Record<SortDirection, SQL[]>> = {
     ASC: [asc(books.title), asc(books.id)],
     DESC: [desc(books.title), desc(books.id)],
   },
+  // Books without ratings (null) count as having no ratings. ASC is the exact reverse
+  // of DESC, so both can use the index books_num_ratings_id_idx
+  NUM_RATINGS: {
+    ASC: [sql`${books.numRatings} asc nulls first`, desc(books.id)],
+    DESC: [sql`${books.numRatings} desc nulls last`, asc(books.id)],
+  },
 };
 
 export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (

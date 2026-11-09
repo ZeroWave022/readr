@@ -21,6 +21,7 @@ enum BookSortField {
   ID
   RATING
   TITLE
+  NUM_RATINGS
 }
 
 enum SortDirection {
