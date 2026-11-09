@@ -50,6 +50,12 @@ const ORDER_BY: Record<BookSortField, Record<SortDirection, SQL[]>> = {
     ASC: [sql`${books.numRatings} asc nulls first`, desc(books.id)],
     DESC: [sql`${books.numRatings} desc nulls last`, asc(books.id)],
   },
+  // Long to short is the exact reverse of short to long, so both can use the
+  // index books_pages_id_idx
+  PAGES: {
+    ASC: [asc(books.pages), asc(books.id)],
+    DESC: [desc(books.pages), desc(books.id)],
+  },
 };
 
 export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (

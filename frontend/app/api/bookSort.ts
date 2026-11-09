@@ -26,6 +26,16 @@ const BOOK_SORTS = {
     sortBy: "TITLE",
     sortDirection: "DESC",
   },
+  pages_asc: {
+    label: "Pages: short to long",
+    sortBy: "PAGES",
+    sortDirection: "ASC",
+  },
+  pages_desc: {
+    label: "Pages: long to short",
+    sortBy: "PAGES",
+    sortDirection: "DESC",
+  },
 } as const;
 
 type BookSortKey = keyof typeof BOOK_SORTS;

@@ -5,6 +5,7 @@ export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' |
 export type BookSortField =
   | 'ID'
   | 'NUM_RATINGS'
+  | 'PAGES'
   | 'RATING'
   | 'TITLE';
 
