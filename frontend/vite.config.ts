@@ -1,5 +1,5 @@
 import { reactRouter } from "@react-router/dev/vite";
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 import tailwindcss from "@tailwindcss/vite";
 
 // https://vite.dev/config/
@@ -19,6 +19,7 @@ export default defineConfig({
   },
   // https://vitest.dev/config/
   test: {
+    exclude: [...configDefaults.exclude, "./e2e/**"],
     // jsdom simulates a browser DOM so React components can render in Node.
     environment: "jsdom",
     // Runs before every test file: adds jest-dom matchers and cleans up between tests.
