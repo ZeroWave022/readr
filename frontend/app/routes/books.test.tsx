@@ -15,9 +15,9 @@ vi.mock("~/api/auth", () => ({
   authClient: { useSession: vi.fn(() => loggedOut) },
 }));
 
-// Every book card is a link to the book's details page.
-const findBookLinks = () =>
-  screen.findAllByRole("link", { name: /View details for/ });
+// Every book card has a favorite button.
+const findBookCards = () =>
+  screen.findAllByRole("button", { name: /^Favorite / });
 
 const routes = [
   { path: "/books", Component: BooksPage },
@@ -31,7 +31,7 @@ describe("BooksPage", () => {
       mocks: [searchBooksMock()],
     });
 
-    expect(await findBookLinks()).toHaveLength(3);
+    expect(await findBookCards()).toHaveLength(3);
     expect(screen.getByText("Good Omens")).toBeInTheDocument();
     expect(
       screen.getByText("Terry Pratchett, Neil Gaiman"),
@@ -127,7 +127,7 @@ describe("BooksPage", () => {
         "No books found for this search. However, we found some books with similar titles.",
       ),
     ).toBeInTheDocument();
-    expect(await findBookLinks()).toHaveLength(3);
+    expect(await findBookCards()).toHaveLength(3);
   });
 
   it("pages and sorts the similar titles", async () => {
@@ -159,7 +159,7 @@ describe("BooksPage", () => {
       ],
     });
 
-    expect(await findBookLinks()).toHaveLength(3);
+    expect(await findBookCards()).toHaveLength(3);
     expect(
       screen.getByRole("combobox", { name: "Sort by" }),
     ).toBeInTheDocument();
@@ -206,7 +206,7 @@ describe("BooksPage", () => {
         "No books found for this search. However, we found some top-rated books matching your filters.",
       ),
     ).toBeInTheDocument();
-    expect(await findBookLinks()).toHaveLength(3);
+    expect(await findBookCards()).toHaveLength(3);
     expect(
       screen.queryByRole("combobox", { name: "Sort by" }),
     ).not.toBeInTheDocument();
@@ -245,7 +245,7 @@ describe("BooksPage", () => {
         "No books found for this search. However, we found some top-rated books you might like.",
       ),
     ).toBeInTheDocument();
-    expect(await findBookLinks()).toHaveLength(3);
+    expect(await findBookCards()).toHaveLength(3);
   });
 
   it("keeps the user's minimum number of ratings in the suggestions when it is higher", async () => {
@@ -277,7 +277,7 @@ describe("BooksPage", () => {
       ],
     });
 
-    expect(await findBookLinks()).toHaveLength(3);
+    expect(await findBookCards()).toHaveLength(3);
   });
 
   it("browses through the suggestions on a suggested book's details page", async () => {
@@ -310,7 +310,7 @@ describe("BooksPage", () => {
 
     await user.click(
       await screen.findByRole("link", {
-        name: "View details for Before They Are Hanged",
+        name: /^Before They Are Hanged/,
       }),
     );
 
@@ -339,11 +339,9 @@ describe("BooksPage", () => {
       ],
     });
 
-    expect(
-      await screen.findByText(
-        "Sorry, there was an error loading the books. Please try again later.",
-      ),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Sorry, there was an error loading the books. Please try again later.",
+    );
   });
 
   it("opens a book's details and goes back to the same search", async () => {
@@ -358,13 +356,13 @@ describe("BooksPage", () => {
 
     await user.click(
       await screen.findByRole("link", {
-        name: "View details for The Blade Itself",
+        name: /^The Blade Itself/,
       }),
     );
 
     expect(await screen.findByText(/Logen Ninefingers/)).toBeInTheDocument();
     expect(
-      screen.queryByRole("link", { name: /View details for/ }),
+      screen.queryByRole("searchbox", { name: "Search for books" }),
     ).not.toBeInTheDocument();
 
     await user.click(
@@ -372,7 +370,7 @@ describe("BooksPage", () => {
       screen.getByRole("button", { name: "Go back to search results" }),
     );
 
-    expect(await findBookLinks()).toHaveLength(3);
+    expect(await findBookCards()).toHaveLength(3);
     expect(
       screen.getByRole("searchbox", { name: "Search for books" }),
     ).toHaveValue("blade");

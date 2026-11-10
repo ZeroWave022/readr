@@ -31,9 +31,8 @@ function BookCard({ book, searchListParams }: BookCardProps) {
           search: nextSearchParams.toString(),
         }}
         className="flex h-full flex-col cursor-pointer p-6 rounded-xl"
-        aria-label={`View details for ${book.title}`}
       >
-        <BookCover book={book} />
+        <BookCover book={book} decorative />
 
         <CardHeader className="mt-4">
           <CardTitle className="font-bold">{book.title}</CardTitle>
