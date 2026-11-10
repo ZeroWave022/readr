@@ -122,6 +122,36 @@ describe("BookReviews", () => {
     );
   });
 
+  it.each(["0", "-1", "abc", "2.5"])(
+    "goes to the first page when the page in the URL is %s",
+    async (reviewPage) => {
+      renderRoutes(routes, {
+        initialEntries: [`/?reviewPage=${reviewPage}`],
+        mocks: [bookReviewsMock([otherUsersReview], { totalCount: 11 })],
+      });
+
+      expect(await screen.findByText("Very cool!")).toBeInTheDocument();
+      expect(screen.getByRole("link", { current: "page" })).toHaveTextContent(
+        "1",
+      );
+    },
+  );
+
+  it("goes to the first page when the page has no reviews", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/?reviewPage=5"],
+      mocks: [
+        bookReviewsMock([], { offset: 40, totalCount: 11 }),
+        bookReviewsMock([otherUsersReview], { totalCount: 11 }),
+      ],
+    });
+
+    expect(await screen.findByText("Very cool!")).toBeInTheDocument();
+    expect(screen.getByRole("link", { current: "page" })).toHaveTextContent(
+      "1",
+    );
+  });
+
   it("requires a rating before posting a review", async () => {
     vi.mocked(authClient.useSession).mockReturnValue(loggedIn);
     const user = userEvent.setup();

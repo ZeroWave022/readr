@@ -17,7 +17,7 @@ import {
   CardTitle,
 } from "~/components/ui/Card";
 import { Skeleton } from "~/components/ui/Skeleton";
-import { REVIEW_PAGE_PARAM, useMyReviews } from "~/hooks/useReviews";
+import { useMyReviews, useReviewPage } from "~/hooks/useReviews";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 export function meta() {
@@ -34,8 +34,12 @@ export default function ProfilePage() {
     page,
   });
 
-  const reviewPage = parseInt(searchParams.get(REVIEW_PAGE_PARAM) ?? "1", 10);
-  const myReviews = useMyReviews({ enabled: !!session, page: reviewPage });
+  const { page: reviewPage, firstPageSearch: firstReviewPageSearch } =
+    useReviewPage();
+  const myReviews = useMyReviews({
+    enabled: !!session,
+    page: reviewPage ?? 1,
+  });
 
   const totalPages = Math.ceil(totalCount / BOOK_PAGE_LIMIT);
 
@@ -183,7 +187,11 @@ export default function ProfilePage() {
           <h2 id="my-reviews-heading" className="text-xl font-medium h-10">
             My reviews
           </h2>
-          {myReviews.error ? (
+          {reviewPage === null ||
+          (reviewPage > 1 && myReviews.reviews?.length === 0) ? (
+            // The page is invalid or has no reviews, e.g. after reviews were deleted
+            <Navigate to={{ search: firstReviewPageSearch }} replace />
+          ) : myReviews.error ? (
             <p>Could not load your reviews. Please try again later.</p>
           ) : !myReviews.reviews ? (
             <Skeleton className="h-24" />

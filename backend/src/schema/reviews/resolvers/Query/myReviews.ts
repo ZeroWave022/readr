@@ -15,6 +15,12 @@ export const myReviews: NonNullable<QueryResolvers["myReviews"]> = async (
     });
   }
 
+  if (args.offset < 0) {
+    throw new GraphQLError("Offset must not be negative.", {
+      extensions: { code: "BAD_USER_INPUT" },
+    });
+  }
+
   const [reviews, totalCount] = await Promise.all([
     db.query.bookReviews.findMany({
       where: { userId: ctx.session.user.id },

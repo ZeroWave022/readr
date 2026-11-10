@@ -107,8 +107,8 @@ export type QuerybookArgs = {
 
 export type QuerybookReviewsArgs = {
   bookId: Scalars['Int']['input'];
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
+  limit?: Scalars['Int']['input'];
+  offset?: Scalars['Int']['input'];
 };
 
 
@@ -129,8 +129,8 @@ export type QuerymyReviewArgs = {
 
 
 export type QuerymyReviewsArgs = {
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
+  limit?: Scalars['Int']['input'];
+  offset?: Scalars['Int']['input'];
 };
 
 

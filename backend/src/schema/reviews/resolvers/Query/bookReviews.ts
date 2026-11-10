@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import { GraphQLError } from "graphql/error";
 import type { QueryResolvers } from "./../../../types.generated";
 import { db } from "~/db";
 import { bookReviews as bookReviewsTable } from "~/db/schema";
@@ -8,6 +9,12 @@ export const bookReviews: NonNullable<QueryResolvers["bookReviews"]> = async (
   args,
   _ctx,
 ) => {
+  if (args.offset < 0) {
+    throw new GraphQLError("Offset must not be negative.", {
+      extensions: { code: "BAD_USER_INPUT" },
+    });
+  }
+
   const [reviews, totalCount] = await Promise.all([
     db.query.bookReviews.findMany({
       where: { bookId: args.bookId },

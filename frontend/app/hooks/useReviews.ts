@@ -102,6 +102,23 @@ const DELETE_REVIEW: TypedDocumentNode<
   }
 `;
 
+/**
+ * Reads the page of reviews from the URL. The page is null if the URL has an
+ * invalid page, like "0" or "abc", so the caller can send the user to the first page
+ */
+function useReviewPage() {
+  const [searchParams] = useSearchParams();
+  const page = Number(searchParams.get(REVIEW_PAGE_PARAM) ?? "1");
+
+  const firstPageParams = new URLSearchParams(searchParams);
+  firstPageParams.delete(REVIEW_PAGE_PARAM);
+
+  return {
+    page: Number.isInteger(page) && page >= 1 ? page : null,
+    firstPageSearch: firstPageParams.toString(),
+  };
+}
+
 function useBookReviews({ bookId, page }: { bookId: string; page: number }) {
   const { data, previousData, error } = useQuery(BOOK_REVIEWS, {
     variables: {
@@ -220,6 +237,7 @@ function useReviewMutations({ bookId }: { bookId: string }) {
 }
 
 export {
+  useReviewPage,
   useBookReviews,
   useMyReview,
   useMyReviews,

@@ -1,14 +1,10 @@
-import { Link, useSearchParams } from "react-router";
+import { Link, Navigate } from "react-router";
 import { authClient } from "~/api/auth";
 import { ReviewForm } from "~/components/selectedBook/ReviewForm/ReviewForm";
 import { ReviewList } from "~/components/ReviewList/ReviewList";
 import { Separator } from "~/components/ui/Separator";
 import { Skeleton } from "~/components/ui/Skeleton";
-import {
-  REVIEW_PAGE_PARAM,
-  useBookReviews,
-  useMyReview,
-} from "~/hooks/useReviews";
+import { useBookReviews, useMyReview, useReviewPage } from "~/hooks/useReviews";
 
 function BookReviews({
   bookId,
@@ -22,9 +18,11 @@ function BookReviews({
     bookId,
     enabled: !!session,
   });
-  const [searchParams] = useSearchParams();
-  const page = parseInt(searchParams.get(REVIEW_PAGE_PARAM) ?? "1", 10);
-  const { reviews, totalCount, error } = useBookReviews({ bookId, page });
+  const { page, firstPageSearch } = useReviewPage();
+  const { reviews, totalCount, error } = useBookReviews({
+    bookId,
+    page: page ?? 1,
+  });
 
   return (
     <section
@@ -60,7 +58,10 @@ function BookReviews({
 
       <Separator />
 
-      {error ? (
+      {page === null || (page > 1 && reviews?.length === 0) ? (
+        // The page is invalid or has no reviews, e.g. after reviews were deleted
+        <Navigate to={{ search: firstPageSearch }} replace />
+      ) : error ? (
         <p>Could not load the reviews. Please try again later.</p>
       ) : !reviews ? (
         <Skeleton className="h-24" />

@@ -25,13 +25,13 @@ extend type Query {
   "Reviews of a book, newest first."
   bookReviews(
     bookId: Int!
-    limit: Int = 10
-    offset: Int = 0
+    limit: Int! = 10
+    offset: Int! = 0
   ): ReviewSearchResult!
   "The logged-in user's review of a book, or null if they have not reviewed it."
   myReview(bookId: Int!): Review
   "Reviews written by the logged-in user, newest first."
-  myReviews(limit: Int = 10, offset: Int = 0): ReviewSearchResult!
+  myReviews(limit: Int! = 10, offset: Int! = 0): ReviewSearchResult!
 }
 
 extend type Mutation {
