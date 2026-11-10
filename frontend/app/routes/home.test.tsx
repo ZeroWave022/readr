@@ -14,7 +14,7 @@ import { bookFiltersMock, searchBooksMock } from "~/test/mocks";
 import { renderRoutes } from "~/test/renderRoutes";
 import { apiSearchBooks } from "~/test/fixtures/books";
 import { loggedIn, loggedOut } from "~/test/session";
-import { HOME_MIN_RATINGS } from "~/lib/constants";
+import { FAVORITE_BOOKS_PAGE_LIMIT, HOME_MIN_RATINGS } from "~/lib/constants";
 
 vi.mock("~/api/auth", () => ({
   authClient: { useSession: vi.fn(() => loggedOut) },
@@ -35,7 +35,10 @@ const routes = [
 const [savedBook] = apiSearchBooks;
 const favoritesMocks = (favoriteGenres: string[], bookIds = [savedBook.id]) => [
   {
-    request: { query: FAVORITE_BOOKS, variables: { limit: 12, offset: 0 } },
+    request: {
+      query: FAVORITE_BOOKS,
+      variables: { limit: FAVORITE_BOOKS_PAGE_LIMIT, offset: 0 },
+    },
     result: {
       data: {
         favoriteBooks: {

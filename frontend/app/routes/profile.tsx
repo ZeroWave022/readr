@@ -18,7 +18,8 @@ import {
 } from "~/components/ui/Card";
 import { Skeleton } from "~/components/ui/Skeleton";
 import { useMyReviews, useReviewPage } from "~/hooks/useReviews";
-import { BOOK_PAGE_LIMIT } from "~/lib/constants";
+import { FAVORITE_BOOKS_PAGE_LIMIT } from "~/lib/constants";
+import { Separator } from "~/components/ui/Separator";
 
 export function meta() {
   return [{ title: "Profile | Readr" }];
@@ -41,7 +42,7 @@ export default function ProfilePage() {
     page: reviewPage ?? 1,
   });
 
-  const totalPages = Math.ceil(totalCount / BOOK_PAGE_LIMIT);
+  const totalPages = Math.ceil(totalCount / FAVORITE_BOOKS_PAGE_LIMIT);
 
   if (isPending) {
     return (
@@ -80,7 +81,7 @@ export default function ProfilePage() {
         ]}
       />
 
-      <section className="mx-auto grid w-full max-w-300 items-start gap-6 px-10 py-10 md:grid-cols-3">
+      <section className="mx-auto grid w-full max-w-300 items-start gap-6 px-10 py-10 md:grid-cols-3 md:gap-y-0">
         <Card className="md:mt-10">
           <CardHeader className="justify-items-center text-center">
             <Avatar className="size-24">
@@ -184,6 +185,7 @@ export default function ProfilePage() {
           aria-labelledby="my-reviews-heading"
           className="flex flex-col md:col-span-2 md:col-start-2"
         >
+          <Separator className="my-4" />
           <h2 id="my-reviews-heading" className="text-xl font-medium h-10">
             My reviews
           </h2>
