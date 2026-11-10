@@ -98,6 +98,16 @@ for await (const book of parser as AsyncIterable<BookRow>) {
     }
   }
 
+  const { rating, numRatings } = parseRating(book);
+
+  // There are no user reviews yet, so the combined rating starts as the dataset rating
+  const ratings = {
+    initialRating: rating,
+    initialNumRatings: numRatings,
+    rating,
+    numRatings,
+  };
+
   booksToInsert.push({
     isbn: book.isbn,
     title: book.title,
@@ -111,7 +121,7 @@ for await (const book of parser as AsyncIterable<BookRow>) {
     publisher: book.publisher?.trim() || null,
     publishDate: book.publishDate?.trim() || null,
     coverImgUrl: book.coverImg?.trim() || null,
-    ...parseRating(book),
+    ...ratings,
   });
 
   if (book.genres == "[]") {

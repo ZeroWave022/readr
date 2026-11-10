@@ -1,0 +1,42 @@
+type Review {
+  id: Int!
+  rating: Int!
+  comment: String
+  "ISO 8601 timestamp"
+  createdAt: String!
+  "ISO 8601 timestamp"
+  updatedAt: String!
+  user: ReviewAuthor!
+  book: Book!
+}
+
+type ReviewAuthor {
+  id: String!
+  name: String!
+  image: String
+}
+
+type ReviewSearchResult {
+  reviews: [Review!]!
+  totalCount: Int!
+}
+
+extend type Query {
+  "Reviews of a book, newest first."
+  bookReviews(
+    bookId: Int!
+    limit: Int = 10
+    offset: Int = 0
+  ): ReviewSearchResult!
+  "The logged-in user's review of a book, or null if they have not reviewed it."
+  myReview(bookId: Int!): Review
+  "Reviews written by the logged-in user, newest first."
+  myReviews(limit: Int = 10, offset: Int = 0): ReviewSearchResult!
+}
+
+extend type Mutation {
+  "Create the logged-in user's review of a book, or update it if it already exists."
+  upsertReview(bookId: Int!, rating: Int!, comment: String): Review!
+  "Delete the logged-in user's review of a book. Returns the book with its updated rating."
+  deleteReview(bookId: Int!): Book!
+}

@@ -24,6 +24,11 @@ const books = pgTable(
     publisher: text("publisher"),
     publishDate: text("publish_date"),
     coverImgUrl: text("cover_img_url"),
+    // Average rating and number of ratings from the book dataset.
+    initialRating: real("initial_rating"),
+    initialNumRatings: integer("initial_num_ratings"),
+    // Combined rating of the dataset ratings and our own reviews.
+    // Stored on the book so sorting by rating can use the index below
     rating: real("rating"),
     numRatings: integer("num_ratings"),
   },
