@@ -142,8 +142,8 @@ Therefore, code that uses Lucide icons MUST import and use components with their
 
 ### SQL Code
 
-[Drizzle ORM](https://orm.drizzle.team/) provides a lot of utilities for writing SQL queries, but for some advances ones, we still write a little bit of raw SQL code.
-This is done using the `sql` function.
+[Drizzle ORM](https://orm.drizzle.team/) provides a lot of utilities for writing SQL queries, but for some advanced ones, we still write a little bit of raw SQL code.
+This is done using the `sql` function so the parameters are parsed in a safe way.
 
 Raw SQL, both in code and SQL migration, MUST be written in UPPERCASE:
 
