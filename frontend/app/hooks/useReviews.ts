@@ -1,4 +1,4 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
+import { gql, type ApolloCache, type TypedDocumentNode } from "@apollo/client";
 import { skipToken, useMutation, useQuery } from "@apollo/client/react";
 import { useSearchParams } from "react-router";
 import type {
@@ -163,6 +163,13 @@ function useMyReviews({ enabled, page }: { enabled: boolean; page: number }) {
 function useReviewMutations({ bookId }: { bookId: string }) {
   const [, setSearchParams] = useSearchParams();
   const options = {
+    // refetchQueries only refetches the page that is shown, so remove every
+    // cached page of reviews. Otherwise other pages could show old reviews
+    update: (cache: ApolloCache) => {
+      cache.evict({ fieldName: "bookReviews" });
+      cache.evict({ fieldName: "myReviews" });
+      cache.gc();
+    },
     refetchQueries: [BOOK_REVIEWS, MY_REVIEW, MY_REVIEWS],
     awaitRefetchQueries: true,
   };
