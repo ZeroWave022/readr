@@ -54,6 +54,8 @@ If you are adding new Shadcn components to the project using the CLI, please mak
 
 ## Testing
 
+### Vitest
+
 Tests are written with [Vitest](https://vitest.dev/) and
 [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/),
 and run in a simulated browser DOM ([jsdom](https://github.com/jsdom/jsdom)).
@@ -97,6 +99,25 @@ intended change without catching real bugs.
 ### Mocking
 
 The page tests (home and selectedBook) were removed when the frontend moved from Open Library to our GraphQL API. Several component tests have not been updated after recent changes and currently fail, for example `FavoriteButton`, which now uses Apollo instead of `localStorage`. We will fix them and rewrite the page tests with Apollo's MockedProvider in #33.
+
+### Playwright (end-to-end tests)
+
+Before running tests for the first time, make sure to install the browsers we will use to test:
+
+```sh
+cd frontend
+pnpm exec playwright install
+```
+
+To run end-to-end (E2E) tests, the database must be running in the background. For further details, see the [backend README](../backend/README.md).
+When it's ready, run the following command:
+
+```sh
+cd frontend
+pnpm e2e
+```
+
+The tests will take a while to complete, because we test against multiple browsers.
 
 ### Browsers and devices
 
