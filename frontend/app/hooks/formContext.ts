@@ -1,4 +1,6 @@
 import { createFormHookContexts } from "@tanstack/react-form";
 
-export const { fieldContext, formContext, useFormContext, useFieldContext } =
+const { fieldContext, formContext, useFormContext, useFieldContext } =
   createFormHookContexts();
+
+export { fieldContext, formContext, useFormContext, useFieldContext };
