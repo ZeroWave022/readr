@@ -1,11 +1,14 @@
-import { expect, test } from "./fixtures";
+import { bookCards, expect, test } from "./fixtures";
 
 test("logged out users are asked to log in to save favorites", async ({
   page,
 }) => {
   await page.goto("books");
 
-  await page.getByRole("button", { name: "to favorites" }).first().click();
+  await page
+    .getByRole("button", { name: /^Favorite / })
+    .first()
+    .click();
 
   const dialog = page.getByRole("alertdialog", {
     name: "Log in to save favorites",
@@ -20,35 +23,32 @@ test("a favorite shows on the profile and can be removed", async ({
   user,
 }) => {
   await page.goto("books?q=potter");
-  const bookLink = page.getByRole("link", { name: "View details for" }).first();
-  const title = (await bookLink.getAttribute("aria-label"))?.replace(
-    "View details for ",
+  const addButton = bookCards(page)
+    .first()
+    .getByRole("button", { name: /^Favorite /, pressed: false });
+  const title = (await addButton.getAttribute("aria-label"))?.replace(
+    "Favorite ",
     "",
   );
   expect(title).toBeTruthy();
 
-  const addButton = page.getByRole("button", {
-    name: `Add ${title} to favorites`,
-  });
   await addButton.click();
   await expect(
-    page.getByRole("button", { name: `Remove ${title} from favorites` }),
-  ).toHaveAttribute("aria-pressed", "true");
+    page.getByRole("button", { name: `Favorite ${title}`, pressed: true }),
+  ).toBeVisible();
 
   await page.getByRole("banner").getByRole("link", { name: user.name }).click();
   const favorites = page.getByRole("region", { name: "Favorite books" });
-  await favorites
-    .getByRole("link", { name: `View details for ${title}` })
-    .click();
+  await favorites.getByRole("link", { name: title }).click();
 
   await expect(
     page.getByRole("heading", { name: "Description" }),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: `Remove ${title} from favorites` })
+    .getByRole("button", { name: `Favorite ${title}`, pressed: true })
     .click();
   await expect(
-    page.getByRole("button", { name: `Add ${title} to favorites` }),
+    page.getByRole("button", { name: `Favorite ${title}`, pressed: false }),
   ).toBeVisible();
 
   await page.goto("profile");
@@ -60,9 +60,12 @@ test("favorites give recommendations on the home page", async ({
   user: _user,
 }) => {
   await page.goto("books?q=potter");
-  await page.getByRole("button", { name: "to favorites" }).first().click();
+  await page
+    .getByRole("button", { name: /^Favorite / })
+    .first()
+    .click();
   await expect(
-    page.getByRole("button", { name: "from favorites" }).first(),
+    page.getByRole("button", { name: /^Favorite /, pressed: true }).first(),
   ).toBeVisible();
 
   await page.goto("./");

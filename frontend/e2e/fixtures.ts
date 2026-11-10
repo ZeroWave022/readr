@@ -27,6 +27,13 @@ const test = base.extend<{ user: User }>({
   },
 });
 
+// A book card is a list item with a favorite button. Its link is named by the book title.
+function bookCards(page: Page) {
+  return page
+    .getByRole("listitem")
+    .filter({ has: page.getByRole("button", { name: /^Favorite / }) });
+}
+
 async function logIn(page: Page, email: string, password: string) {
   await page.goto("login");
   // Scoped to main because the header also has a "Log in" link.
@@ -36,4 +43,4 @@ async function logIn(page: Page, email: string, password: string) {
   await form.getByRole("button", { name: "Log in", exact: true }).click();
 }
 
-export { test, logIn, expect };
+export { test, bookCards, logIn, expect };
