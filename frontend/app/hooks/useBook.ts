@@ -4,7 +4,6 @@ import type {
   BookQuery,
   BookQueryVariables,
 } from "~/api/types/graphql.generated";
-import { yearFromPublishDate } from "~/api/yearFromPublishDate";
 
 const BOOK: TypedDocumentNode<BookQuery, BookQueryVariables> = gql`
   query Book($id: Int!) {
@@ -14,7 +13,7 @@ const BOOK: TypedDocumentNode<BookQuery, BookQueryVariables> = gql`
       title
       author
       language
-      publishDate
+      publishYear
       coverImgUrl
       description
       rating
@@ -44,13 +43,12 @@ function useBook({ id }: { id: string }) {
     };
   }
 
-  const { id: bookId, author, publishDate, ...rest } = book;
+  const { id: bookId, author, ...rest } = book;
 
   return {
     book: {
       id: String(bookId),
       authors: author.split(", "),
-      publishedYear: yearFromPublishDate(publishDate),
       ...rest,
     },
     loading,

@@ -41,7 +41,7 @@ function BookCard({ book, searchListParams }: BookCardProps) {
 
         <CardContent className="mt-2">
           <p>{book.authors.join(", ")}</p>
-          <p>{book.publishedYear ?? "Unknown"}</p>
+          <p>{book.publishYear ?? "Unknown"}</p>
           <p className="mt-2 flex items-center gap-1 text-sm text-muted-foreground">
             {book.rating == null ? (
               "No ratings yet"

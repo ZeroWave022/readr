@@ -6,6 +6,7 @@ export type BookSortField =
   | 'ID'
   | 'NUM_RATINGS'
   | 'PAGES'
+  | 'PUBLISH_YEAR'
   | 'RATING'
   | 'TITLE';
 
@@ -18,7 +19,7 @@ export type BookQueryVariables = Exact<{
 }>;
 
 
-export type BookQuery = { book: { __typename: 'Book', id: number, isbn: string, title: string, author: string, language: string | null, publishDate: string | null, coverImgUrl: string | null, description: string | null, rating: number | null, numRatings: number | null } | null };
+export type BookQuery = { book: { __typename: 'Book', id: number, isbn: string, title: string, author: string, language: string | null, publishYear: number | null, coverImgUrl: string | null, description: string | null, rating: number | null, numRatings: number | null } | null };
 
 export type BookFiltersQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -31,7 +32,7 @@ export type FavoriteBooksQueryVariables = Exact<{
 }>;
 
 
-export type FavoriteBooksQuery = { favoriteGenres: Array<string>, favoriteBooks: { __typename: 'BookSearchResult', totalCount: number, books: Array<{ __typename: 'Book', id: number, title: string, author: string, publishDate: string | null, coverImgUrl: string | null, rating: number | null, numRatings: number | null }> } };
+export type FavoriteBooksQuery = { favoriteGenres: Array<string>, favoriteBooks: { __typename: 'BookSearchResult', totalCount: number, books: Array<{ __typename: 'Book', id: number, title: string, author: string, publishYear: number | null, coverImgUrl: string | null, rating: number | null, numRatings: number | null }> } };
 
 export type FavoriteBookIdsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -68,4 +69,4 @@ export type SearchBooksQueryVariables = Exact<{
 }>;
 
 
-export type SearchBooksQuery = { searchBooks: { __typename: 'BookSearchResult', totalCount: number, books: Array<{ __typename: 'Book', id: number, title: string, author: string, publishDate: string | null, coverImgUrl: string | null, rating: number | null, numRatings: number | null }> } };
+export type SearchBooksQuery = { searchBooks: { __typename: 'BookSearchResult', totalCount: number, books: Array<{ __typename: 'Book', id: number, title: string, author: string, publishYear: number | null, coverImgUrl: string | null, rating: number | null, numRatings: number | null }> } };

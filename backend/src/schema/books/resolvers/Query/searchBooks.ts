@@ -56,6 +56,13 @@ const ORDER_BY: Record<BookSortField, Record<SortDirection, SQL[]>> = {
     ASC: [asc(books.pages), asc(books.id)],
     DESC: [desc(books.pages), desc(books.id)],
   },
+  // Books without a year are always shown at the end of the list. Only newest
+  // first can use the index books_publish_year_id_idx. Reading it backwards
+  // places books without a year first, so oldest first can't use it
+  PUBLISH_YEAR: {
+    ASC: [sql`${books.publishYear} asc nulls last`, asc(books.id)],
+    DESC: [sql`${books.publishYear} desc nulls last`, asc(books.id)],
+  },
 };
 
 export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (

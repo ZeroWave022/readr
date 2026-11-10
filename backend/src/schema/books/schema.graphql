@@ -11,6 +11,7 @@ type Book {
   pages: Int!
   publisher: String
   publishDate: String
+  publishYear: Int
   coverImgUrl: String
   genres: [String!]!
   rating: Float
@@ -23,6 +24,7 @@ enum BookSortField {
   TITLE
   NUM_RATINGS
   PAGES
+  PUBLISH_YEAR
 }
 
 enum SortDirection {

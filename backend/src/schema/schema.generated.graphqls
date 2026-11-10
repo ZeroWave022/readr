@@ -11,6 +11,7 @@ type Book {
   numRatings: Int
   pages: Int!
   publishDate: String
+  publishYear: Int
   publisher: String
   rating: Float
   series: String
@@ -26,6 +27,7 @@ enum BookSortField {
   ID
   NUM_RATINGS
   PAGES
+  PUBLISH_YEAR
   RATING
   TITLE
 }

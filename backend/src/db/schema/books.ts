@@ -23,6 +23,8 @@ const books = pgTable(
     pages: integer("pages").notNull(),
     publisher: text("publisher"),
     publishDate: text("publish_date"),
+    // Parsed from publishDate (once), which is free text, so books can be sorted by it
+    publishYear: integer("publish_year"),
     coverImgUrl: text("cover_img_url"),
     rating: real("rating"),
     numRatings: integer("num_ratings"),
@@ -42,6 +44,11 @@ const books = pgTable(
     index("books_num_ratings_id_idx").on(t.numRatings.desc().nullsLast(), t.id),
     // Matches the pages sorting in searchBooks
     index("books_pages_id_idx").on(t.pages, t.id),
+    // Matches the newest first sorting in searchBooks
+    index("books_publish_year_id_idx").on(
+      t.publishYear.desc().nullsLast(),
+      t.id,
+    ),
     // Index for fuzzy title search (using the pg_trgm extension).
     // Also speeds up the ILIKE '%...%' title search
     index("books_title_trgm_idx").using("gin", t.title.op("gin_trgm_ops")),

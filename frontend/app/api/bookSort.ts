@@ -26,6 +26,16 @@ const BOOK_SORTS = {
     sortBy: "TITLE",
     sortDirection: "DESC",
   },
+  publish_year_desc: {
+    label: "Publish date: newest first",
+    sortBy: "PUBLISH_YEAR",
+    sortDirection: "DESC",
+  },
+  publish_year_asc: {
+    label: "Publish date: oldest first",
+    sortBy: "PUBLISH_YEAR",
+    sortDirection: "ASC",
+  },
   pages_asc: {
     label: "Pages: short to long",
     sortBy: "PAGES",

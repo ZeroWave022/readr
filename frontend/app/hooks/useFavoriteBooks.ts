@@ -10,7 +10,6 @@ import type {
   RemoveFavoriteBookMutation,
   RemoveFavoriteBookMutationVariables,
 } from "~/api/types/graphql.generated";
-import { yearFromPublishDate } from "~/api/yearFromPublishDate";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 const FAVORITE_BOOKS: TypedDocumentNode<
@@ -24,7 +23,7 @@ const FAVORITE_BOOKS: TypedDocumentNode<
         id
         title
         author
-        publishDate
+        publishYear
         coverImgUrl
         rating
         numRatings
@@ -79,12 +78,11 @@ function useFavoriteBooks({
 
   const books = data?.favoriteBooks.books.map((book) => {
     // Extract only the fields we modify, keep the rest in ...rest
-    const { id, author, publishDate, ...rest } = book;
+    const { id, author, ...rest } = book;
 
     return {
       id: String(id),
       authors: author.split(", "),
-      publishedYear: yearFromPublishDate(publishDate),
       ...rest,
     };
   });

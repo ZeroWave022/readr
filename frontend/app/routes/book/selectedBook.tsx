@@ -162,7 +162,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
               </CardHeader>
               <CardContent className="px-0 text-md">
                 <p>{book.authors.join(", ")}</p>
-                <p>Published: {book.publishedYear ?? "Unknown"}</p>
+                <p>Published: {book.publishYear ?? "Unknown"}</p>
                 <p>Language: {book.language ?? "Unknown"}</p>
                 <Separator className="my-4" />
                 <h2 className="text-lg font-bold leading-normal">
