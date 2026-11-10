@@ -7,7 +7,7 @@ import { SignUpBanner } from "~/components/home/SignUpBanner/SignUpBanner";
 import { StatsSection } from "~/components/home/StatsSection/StatsSection";
 import { TopRatedSection } from "~/components/home/TopRatedSection/TopRatedSection";
 import { useSearchBooks } from "~/hooks/useSearchBooks";
-import { HOME_MIN_RATINGS } from "~/lib/constants";
+import { MIN_RATINGS } from "~/lib/constants";
 
 const TOP_RATED_LIMIT = 8;
 
@@ -22,7 +22,7 @@ export default function HomePage() {
   const { data: session, isPending } = authClient.useSession();
 
   const { books, loading } = useSearchBooks({
-    filters: { minRatings: HOME_MIN_RATINGS },
+    filters: { minRatings: MIN_RATINGS },
     title: "",
     limit: TOP_RATED_LIMIT,
     offset: 0,

@@ -1,6 +1,7 @@
 import { useSearchParams } from "react-router";
 import { BOOK_SORTS, parseBookSort } from "~/api/bookSort";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
+import { MIN_RATINGS } from "~/lib/constants";
 import { cn } from "~/lib/utils";
 import {
   Select,
@@ -14,7 +15,7 @@ const DEFAULT_SORT = "default";
 
 function SortSelect({ className }: { className?: string }) {
   const [, setSearchParams] = useSearchParams();
-  const { sort } = useBookSearchParams();
+  const { sort, filters } = useBookSearchParams();
 
   const items = [
     { value: DEFAULT_SORT, label: "Default order" },
@@ -42,6 +43,11 @@ function SortSelect({ className }: { className?: string }) {
               searchParams.set("sort", newSort);
             } else {
               searchParams.delete("sort");
+            }
+            // Only show books with MIN_RATINGS or more by default,
+            // but if the user has already set another minRatings filter, don't overwrite it
+            if (newSort === "rating_desc" && filters.minRatings === undefined) {
+              searchParams.set("minRatings", String(MIN_RATINGS));
             }
             searchParams.delete("page");
             return searchParams;
