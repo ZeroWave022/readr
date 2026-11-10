@@ -1,10 +1,14 @@
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { authClient } from "~/api/auth";
 import { ReviewForm } from "~/components/selectedBook/ReviewForm/ReviewForm";
 import { ReviewList } from "~/components/ReviewList/ReviewList";
 import { Separator } from "~/components/ui/Separator";
 import { Skeleton } from "~/components/ui/Skeleton";
-import { useBookReviews, useMyReview } from "~/hooks/useReviews";
+import {
+  REVIEW_PAGE_PARAM,
+  useBookReviews,
+  useMyReview,
+} from "~/hooks/useReviews";
 
 function BookReviews({
   bookId,
@@ -18,9 +22,9 @@ function BookReviews({
     bookId,
     enabled: !!session,
   });
-  const { reviews, totalCount, loading, error, showMore } = useBookReviews({
-    bookId,
-  });
+  const [searchParams] = useSearchParams();
+  const page = parseInt(searchParams.get(REVIEW_PAGE_PARAM) ?? "1", 10);
+  const { reviews, totalCount, error } = useBookReviews({ bookId, page });
 
   return (
     <section
@@ -66,8 +70,7 @@ function BookReviews({
         <ReviewList
           reviews={reviews}
           totalCount={totalCount}
-          loading={loading}
-          onShowMore={showMore}
+          headingId="book-reviews-heading"
         />
       )}
     </section>

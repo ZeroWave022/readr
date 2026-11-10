@@ -1,7 +1,7 @@
 import { Link } from "react-router";
+import { BookPagination } from "~/components/BookPagination/BookPagination";
 import { StarRating } from "~/components/StarRating/StarRating";
-import { Button } from "~/components/ui/Button";
-import { Spinner } from "~/components/ui/Spinner";
+import { REVIEW_PAGE_LIMIT, REVIEW_PAGE_PARAM } from "~/hooks/useReviews";
 
 interface ReviewListItem {
   id: number;
@@ -15,16 +15,13 @@ interface ReviewListItem {
 interface ReviewListProps {
   reviews: ReviewListItem[];
   totalCount: number;
-  loading: boolean;
-  onShowMore: () => void;
+  // Id of the list's heading, which we scroll to when changing page
+  headingId: string;
 }
 
-function ReviewList({
-  reviews,
-  totalCount,
-  loading,
-  onShowMore,
-}: ReviewListProps) {
+function ReviewList({ reviews, totalCount, headingId }: ReviewListProps) {
+  const totalPages = Math.ceil(totalCount / REVIEW_PAGE_LIMIT);
+
   return (
     <div className="flex flex-col gap-4">
       <ul className="flex flex-col divide-y">
@@ -62,17 +59,12 @@ function ReviewList({
           </li>
         ))}
       </ul>
-      {reviews.length < totalCount && (
-        <Button
-          type="button"
-          variant="outline"
-          className="w-fit self-center"
-          onClick={onShowMore}
-          disabled={loading}
-        >
-          {loading && <Spinner aria-hidden="true" />}
-          Show more reviews
-        </Button>
+      {totalPages > 1 && (
+        <BookPagination
+          totalPages={totalPages}
+          searchParam={REVIEW_PAGE_PARAM}
+          scrollTargetId={headingId}
+        />
       )}
     </div>
   );

@@ -1,6 +1,6 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { skipToken, useMutation, useQuery } from "@apollo/client/react";
-import { useState } from "react";
+import { useSearchParams } from "react-router";
 import type {
   BookReviewsQuery,
   BookReviewsQueryVariables,
@@ -14,8 +14,11 @@ import type {
   UpsertReviewMutationVariables,
 } from "~/api/types/graphql.generated";
 
-// Number of reviews loaded at a time
+// Number of reviews shown on a page
 const REVIEW_PAGE_LIMIT = 10;
+
+// Separate from "page", since the profile page also paginates favorite books
+const REVIEW_PAGE_PARAM = "reviewPage";
 
 const BOOK_REVIEWS: TypedDocumentNode<
   BookReviewsQuery,
@@ -99,31 +102,22 @@ const DELETE_REVIEW: TypedDocumentNode<
   }
 `;
 
-// Loads more reviews when the user clicks "Show more", instead of using pages.
-function useReviewLimit() {
-  const [limit, setLimit] = useState(REVIEW_PAGE_LIMIT);
-
-  return {
-    limit,
-    showMore: () => setLimit((current) => current + REVIEW_PAGE_LIMIT),
-  };
-}
-
-function useBookReviews({ bookId }: { bookId: string }) {
-  const { limit, showMore } = useReviewLimit();
-  const { data, previousData, loading, error } = useQuery(BOOK_REVIEWS, {
-    variables: { bookId: Number(bookId), limit, offset: 0 },
+function useBookReviews({ bookId, page }: { bookId: string; page: number }) {
+  const { data, previousData, error } = useQuery(BOOK_REVIEWS, {
+    variables: {
+      bookId: Number(bookId),
+      limit: REVIEW_PAGE_LIMIT,
+      offset: (page - 1) * REVIEW_PAGE_LIMIT,
+    },
   });
 
-  // Keep showing the current reviews while more are loading
+  // Keep showing the current page while the next one is loading
   const result = (data ?? previousData)?.bookReviews;
 
   return {
     reviews: result?.reviews,
     totalCount: result?.totalCount ?? 0,
-    loading,
     error,
-    showMore,
   };
 }
 
@@ -142,13 +136,15 @@ function useMyReview({
   return { review: data?.myReview ?? null, loading };
 }
 
-function useMyReviews({ enabled }: { enabled: boolean }) {
-  const { limit, showMore } = useReviewLimit();
-  const { data, previousData, loading, error } = useQuery(
+function useMyReviews({ enabled, page }: { enabled: boolean; page: number }) {
+  const { data, previousData, error } = useQuery(
     MY_REVIEWS,
     enabled
       ? {
-          variables: { limit, offset: 0 },
+          variables: {
+            limit: REVIEW_PAGE_LIMIT,
+            offset: (page - 1) * REVIEW_PAGE_LIMIT,
+          },
           // Reviews could be written on other pages, so refetch when the user visits their profile page.
           fetchPolicy: "cache-and-network",
         }
@@ -160,13 +156,12 @@ function useMyReviews({ enabled }: { enabled: boolean }) {
   return {
     reviews: result?.reviews,
     totalCount: result?.totalCount ?? 0,
-    loading,
     error,
-    showMore,
   };
 }
 
 function useReviewMutations({ bookId }: { bookId: string }) {
+  const [, setSearchParams] = useSearchParams();
   const options = {
     refetchQueries: [BOOK_REVIEWS, MY_REVIEW, MY_REVIEWS],
     awaitRefetchQueries: true,
@@ -180,10 +175,33 @@ function useReviewMutations({ bookId }: { bookId: string }) {
     options,
   );
 
+  // The newest reviews are on the first page, so go there to show the user's changes
+  const goToFirstPage = () =>
+    setSearchParams(
+      (params) => {
+        params.delete(REVIEW_PAGE_PARAM);
+        return params;
+      },
+      { preventScrollReset: true },
+    );
+
   return {
-    upsertReview: ({ rating, comment }: { rating: number; comment: string }) =>
-      upsertReview({ variables: { bookId: Number(bookId), rating, comment } }),
-    deleteReview: () => deleteReview({ variables: { bookId: Number(bookId) } }),
+    upsertReview: async ({
+      rating,
+      comment,
+    }: {
+      rating: number;
+      comment: string;
+    }) => {
+      await upsertReview({
+        variables: { bookId: Number(bookId), rating, comment },
+      });
+      goToFirstPage();
+    },
+    deleteReview: async () => {
+      await deleteReview({ variables: { bookId: Number(bookId) } });
+      goToFirstPage();
+    },
     saving: upserting || deleting,
   };
 }
@@ -199,4 +217,5 @@ export {
   UPSERT_REVIEW,
   DELETE_REVIEW,
   REVIEW_PAGE_LIMIT,
+  REVIEW_PAGE_PARAM,
 };

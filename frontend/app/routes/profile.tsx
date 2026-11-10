@@ -17,7 +17,7 @@ import {
   CardTitle,
 } from "~/components/ui/Card";
 import { Skeleton } from "~/components/ui/Skeleton";
-import { useMyReviews } from "~/hooks/useReviews";
+import { REVIEW_PAGE_PARAM, useMyReviews } from "~/hooks/useReviews";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 export function meta() {
@@ -34,7 +34,8 @@ export default function ProfilePage() {
     page,
   });
 
-  const myReviews = useMyReviews({ enabled: !!session });
+  const reviewPage = parseInt(searchParams.get(REVIEW_PAGE_PARAM) ?? "1", 10);
+  const myReviews = useMyReviews({ enabled: !!session, page: reviewPage });
 
   const totalPages = Math.ceil(totalCount / BOOK_PAGE_LIMIT);
 
@@ -194,8 +195,7 @@ export default function ProfilePage() {
             <ReviewList
               reviews={myReviews.reviews}
               totalCount={myReviews.totalCount}
-              loading={myReviews.loading}
-              onShowMore={myReviews.showMore}
+              headingId="my-reviews-heading"
             />
           )}
         </section>

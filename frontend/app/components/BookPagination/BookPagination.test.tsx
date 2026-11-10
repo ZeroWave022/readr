@@ -12,6 +12,14 @@ const Stub = createRoutesStub([
   },
 ]);
 
+// jsdom has no matchMedia, which is used to check for reduced motion
+function prefersReducedMotion(reduce: boolean) {
+  vi.stubGlobal(
+    "matchMedia",
+    vi.fn(() => ({ matches: reduce })),
+  );
+}
+
 const currentPage = () =>
   screen.getByRole("link", { current: "page" }).textContent;
 
@@ -37,6 +45,7 @@ describe("BookPagination", () => {
   it("moves to the next or previous page and scrolls to the top", async () => {
     // jsdom cannot scroll; replace window.scrollTo so it does not warn.
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(vi.fn());
+    prefersReducedMotion(false);
     const user = userEvent.setup();
     render(<Stub initialEntries={["/?page=3"]} />);
 
@@ -47,6 +56,18 @@ describe("BookPagination", () => {
     await waitFor(() => expect(currentPage()).toBe("3"));
 
     expect(scrollTo).toHaveBeenCalledTimes(2);
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+  });
+
+  it("scrolls without animation when the user prefers reduced motion", async () => {
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(vi.fn());
+    prefersReducedMotion(true);
+    const user = userEvent.setup();
+    render(<Stub initialEntries={["/?page=3"]} />);
+
+    await user.click(screen.getByRole("link", { name: "Go to next page" }));
+
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "instant" });
   });
 
   it("keeps the search and filters when changing page", () => {
@@ -55,5 +76,22 @@ describe("BookPagination", () => {
     expect(
       screen.getByRole("link", { name: "Go to next page" }),
     ).toHaveAttribute("href", "/?q=blade&genres=Fantasy&page=3");
+  });
+
+  it("can use another search param, so a page can have more than one list", () => {
+    const ReviewsStub = createRoutesStub([
+      {
+        path: "/",
+        Component: () => (
+          <BookPagination totalPages={5} searchParam="reviewPage" />
+        ),
+      },
+    ]);
+    render(<ReviewsStub initialEntries={["/?page=4&reviewPage=2"]} />);
+
+    expect(currentPage()).toBe("2");
+    expect(
+      screen.getByRole("link", { name: "Go to next page" }),
+    ).toHaveAttribute("href", "/?page=4&reviewPage=3");
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { MockLink } from "@apollo/client/testing";
 import { authClient } from "~/api/auth";
@@ -37,17 +37,18 @@ const otherUsersReview = {
 // The reviews are refetched after posting a review, so the mocks can be used more than once
 function bookReviewsMock(
   reviews = [otherUsersReview],
+  { offset = 0, totalCount = reviews.length } = {},
 ): MockLink.MockedResponse {
   return {
     request: {
       query: BOOK_REVIEWS,
-      variables: { bookId: 1, limit: 10, offset: 0 },
+      variables: { bookId: 1, limit: 10, offset },
     },
     result: {
       data: {
         bookReviews: {
           __typename: "ReviewSearchResult",
-          totalCount: reviews.length,
+          totalCount,
           reviews,
         },
       },
@@ -75,6 +76,22 @@ function myReviewMock(
   };
 }
 
+const upsertReviewMock: MockLink.MockedResponse = {
+  request: {
+    query: UPSERT_REVIEW,
+    variables: { bookId: 1, rating: 4, comment: "Loved it." },
+  },
+  result: {
+    data: {
+      upsertReview: {
+        __typename: "Review",
+        id: 2,
+        book: { __typename: "Book", id: 1, rating: 4.15, numRatings: 312506 },
+      },
+    },
+  },
+};
+
 describe("BookReviews", () => {
   it("shows the book's reviews and asks a logged out user to log in", async () => {
     renderRoutes(routes, { mocks: [bookReviewsMock()] });
@@ -89,6 +106,20 @@ describe("BookReviews", () => {
     expect(
       screen.queryByRole("radiogroup", { name: "Your rating" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("shows the page of reviews from the URL", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/?reviewPage=2"],
+      mocks: [
+        bookReviewsMock([otherUsersReview], { offset: 10, totalCount: 11 }),
+      ],
+    });
+
+    expect(await screen.findByText("Very cool!")).toBeInTheDocument();
+    expect(screen.getByRole("link", { current: "page" })).toHaveTextContent(
+      "2",
+    );
   });
 
   it("requires a rating before posting a review", async () => {
@@ -107,30 +138,7 @@ describe("BookReviews", () => {
     vi.mocked(authClient.useSession).mockReturnValue(loggedIn);
     const user = userEvent.setup();
     renderRoutes(routes, {
-      mocks: [
-        bookReviewsMock(),
-        myReviewMock(null),
-        {
-          request: {
-            query: UPSERT_REVIEW,
-            variables: { bookId: 1, rating: 4, comment: "Loved it." },
-          },
-          result: {
-            data: {
-              upsertReview: {
-                __typename: "Review",
-                id: 2,
-                book: {
-                  __typename: "Book",
-                  id: 1,
-                  rating: 4.15,
-                  numRatings: 312506,
-                },
-              },
-            },
-          },
-        },
-      ],
+      mocks: [bookReviewsMock(), myReviewMock(null), upsertReviewMock],
     });
 
     await user.click(await screen.findByRole("radio", { name: "4 stars" }));
@@ -145,6 +153,33 @@ describe("BookReviews", () => {
     expect(
       await screen.findByText("Your review has been posted."),
     ).toBeInTheDocument();
+  });
+
+  it("goes back to the first page of reviews after posting", async () => {
+    vi.mocked(authClient.useSession).mockReturnValue(loggedIn);
+    const user = userEvent.setup();
+    renderRoutes(routes, {
+      initialEntries: ["/?reviewPage=2"],
+      mocks: [
+        bookReviewsMock([otherUsersReview], { offset: 10, totalCount: 11 }),
+        bookReviewsMock([otherUsersReview], { totalCount: 11 }),
+        myReviewMock(null),
+        upsertReviewMock,
+      ],
+    });
+
+    await user.click(await screen.findByRole("radio", { name: "4 stars" }));
+    await user.type(
+      screen.getByRole("textbox", { name: "Comment (optional)" }),
+      "Loved it.",
+    );
+    await user.click(screen.getByRole("button", { name: "Post review" }));
+
+    await waitFor(() =>
+      expect(screen.getByRole("link", { current: "page" })).toHaveTextContent(
+        "1",
+      ),
+    );
   });
 
   it("fills in the form with the user's existing review", async () => {
