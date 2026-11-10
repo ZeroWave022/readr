@@ -151,7 +151,9 @@ export default function ProfilePage() {
               ))}
             </ul>
           ) : error || !books ? (
-            <p role="alert">Could not load your favorite books. Please try again later.</p>
+            <p role="alert">
+              Could not load your favorite books. Please try again later.
+            </p>
           ) : books.length === 0 ? (
             <p className="text-muted-foreground">
               You have no favorite books yet.{" "}
