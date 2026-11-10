@@ -155,30 +155,78 @@ describe("BookReviews", () => {
     ).toBeInTheDocument();
   });
 
-  it("goes back to the first page of reviews after posting", async () => {
+  it("goes back to an updated first page of reviews after posting", async () => {
     vi.mocked(authClient.useSession).mockReturnValue(loggedIn);
+    // jsdom cannot scroll, and the page links scroll to the reviews heading
+    Element.prototype.scrollIntoView = vi.fn();
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn(() => ({ matches: false })),
+    );
+    const usersReview = {
+      ...otherUsersReview,
+      id: 2,
+      comment: "Loved it.",
+      user: { ...otherUsersReview.user, id: "user-1", name: "John" },
+    };
     const user = userEvent.setup();
     renderRoutes(routes, {
-      initialEntries: ["/?reviewPage=2"],
       mocks: [
+        // Only used once, so the first page must be fetched again after posting
+        {
+          ...bookReviewsMock([otherUsersReview], { totalCount: 11 }),
+          maxUsageCount: 1,
+        },
         bookReviewsMock([otherUsersReview], { offset: 10, totalCount: 11 }),
-        bookReviewsMock([otherUsersReview], { totalCount: 11 }),
+        bookReviewsMock([usersReview], { totalCount: 12 }),
         myReviewMock(null),
         upsertReviewMock,
       ],
     });
 
-    await user.click(await screen.findByRole("radio", { name: "4 stars" }));
+    await user.click(await screen.findByRole("link", { name: "2" }));
+    await waitFor(() =>
+      expect(screen.getByRole("link", { current: "page" })).toHaveTextContent(
+        "2",
+      ),
+    );
+
+    await user.click(screen.getByRole("radio", { name: "4 stars" }));
     await user.type(
       screen.getByRole("textbox", { name: "Comment (optional)" }),
       "Loved it.",
     );
     await user.click(screen.getByRole("button", { name: "Post review" }));
 
-    await waitFor(() =>
-      expect(screen.getByRole("link", { current: "page" })).toHaveTextContent(
-        "1",
-      ),
+    expect(await screen.findByText("John")).toBeInTheDocument();
+    expect(screen.getByRole("link", { current: "page" })).toHaveTextContent(
+      "1",
+    );
+  });
+
+  it("stays on the current page of reviews after updating", async () => {
+    vi.mocked(authClient.useSession).mockReturnValue(loggedIn);
+    const user = userEvent.setup();
+    renderRoutes(routes, {
+      initialEntries: ["/?reviewPage=2"],
+      mocks: [
+        bookReviewsMock([otherUsersReview], { offset: 10, totalCount: 11 }),
+        myReviewMock({ rating: 3, comment: "It was okay." }),
+        upsertReviewMock,
+      ],
+    });
+
+    await user.click(await screen.findByRole("radio", { name: "4 stars" }));
+    const comment = screen.getByRole("textbox", { name: "Comment (optional)" });
+    await user.clear(comment);
+    await user.type(comment, "Loved it.");
+    await user.click(screen.getByRole("button", { name: "Update review" }));
+
+    expect(
+      await screen.findByText("Your review has been updated."),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { current: "page" })).toHaveTextContent(
+      "2",
     );
   });
 

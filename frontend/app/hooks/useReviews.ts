@@ -182,7 +182,9 @@ function useReviewMutations({ bookId }: { bookId: string }) {
     options,
   );
 
-  // The newest reviews are on the first page, so go there to show the user's changes
+  // Posting or deleting a review moves reviews between pages, so go back to
+  // the first page, where a new review is shown. Updating a review does not
+  // move it, so then the user stays on the current page
   const goToFirstPage = () =>
     setSearchParams(
       (params) => {
@@ -196,14 +198,18 @@ function useReviewMutations({ bookId }: { bookId: string }) {
     upsertReview: async ({
       rating,
       comment,
+      isNew,
     }: {
       rating: number;
       comment: string;
+      isNew: boolean;
     }) => {
       await upsertReview({
         variables: { bookId: Number(bookId), rating, comment },
       });
-      goToFirstPage();
+      if (isNew) {
+        goToFirstPage();
+      }
     },
     deleteReview: async () => {
       await deleteReview({ variables: { bookId: Number(bookId) } });

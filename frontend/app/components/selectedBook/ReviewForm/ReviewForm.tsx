@@ -60,6 +60,7 @@ function ReviewForm({ bookId, bookTitle, review }: ReviewFormProps) {
         await upsertReview({
           rating: Number(value.rating),
           comment: value.comment.trim(),
+          isNew: !review,
         });
       } catch {
         setServerError("Could not save your review. Please try again.");
