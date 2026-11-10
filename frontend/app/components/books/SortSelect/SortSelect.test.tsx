@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRoutesStub, useSearchParams } from "react-router";
 import { SortSelect } from "~/components/books/SortSelect/SortSelect";
+import { toast } from "~/components/ui/Toast";
 
 // Shows the current params so tests can assert what was written to the URL.
 function SearchParamProbe() {
@@ -35,6 +36,7 @@ async function selectSort(name: string) {
 
 describe("SortSelect", () => {
   it("sets a minimum number of ratings when sorting by highest rating", async () => {
+    const addToast = vi.spyOn(toast, "add");
     render(<Stub initialEntries={["/"]} />);
 
     await selectSort("Rating: high to low");
@@ -43,20 +45,26 @@ describe("SortSelect", () => {
       expect(screen.getByTestId("sort")).toHaveTextContent("rating_desc"),
     );
     expect(screen.getByTestId("minRatings")).toHaveTextContent("10000");
+    expect(addToast).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "info" }),
+    );
   });
 
-  it("keeps a higher minimum number of ratings", async () => {
-    render(<Stub initialEntries={["/?minRatings=100000"]} />);
+  it("keeps a minimum number of ratings the user has chosen", async () => {
+    const addToast = vi.spyOn(toast, "add");
+    render(<Stub initialEntries={["/?minRatings=100"]} />);
 
     await selectSort("Rating: high to low");
 
     await waitFor(() =>
       expect(screen.getByTestId("sort")).toHaveTextContent("rating_desc"),
     );
-    expect(screen.getByTestId("minRatings")).toHaveTextContent("100000");
+    expect(screen.getByTestId("minRatings")).toHaveTextContent("100");
+    expect(addToast).not.toHaveBeenCalled();
   });
 
   it("does not set a minimum number of ratings for other sorts", async () => {
+    const addToast = vi.spyOn(toast, "add");
     render(<Stub initialEntries={["/"]} />);
 
     await selectSort("Title: A-Z");
@@ -65,5 +73,6 @@ describe("SortSelect", () => {
       expect(screen.getByTestId("sort")).toHaveTextContent("title_asc"),
     );
     expect(screen.getByTestId("minRatings")).toBeEmptyDOMElement();
+    expect(addToast).not.toHaveBeenCalled();
   });
 });

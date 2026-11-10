@@ -2,6 +2,7 @@ import { useSearchParams } from "react-router";
 import { BOOK_SORTS, parseBookSort } from "~/api/bookSort";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { MIN_RATINGS } from "~/lib/constants";
+import { toast } from "~/components/ui/Toast";
 import { cn } from "~/lib/utils";
 import {
   Select,
@@ -38,20 +39,30 @@ function SortSelect({ className }: { className?: string }) {
         value={sort ?? DEFAULT_SORT}
         onValueChange={(value) => {
           const newSort = parseBookSort(value);
+          // Only show books with MIN_RATINGS or more by default,
+          // but if the user has already set another minRatings filter, don't overwrite it
+          const setMinRatings =
+            newSort === "rating_desc" && filters.minRatings === undefined;
+
           setSearchParams((searchParams) => {
             if (newSort) {
               searchParams.set("sort", newSort);
             } else {
               searchParams.delete("sort");
             }
-            // Only show books with MIN_RATINGS or more by default,
-            // but if the user has already set another minRatings filter, don't overwrite it
-            if (newSort === "rating_desc" && filters.minRatings === undefined) {
+            if (setMinRatings) {
               searchParams.set("minRatings", String(MIN_RATINGS));
             }
             searchParams.delete("page");
             return searchParams;
           });
+
+          if (setMinRatings) {
+            toast.add({
+              description: `Showing books with ${MIN_RATINGS.toLocaleString("en")}+ ratings. You can change this anytime in the filters.`,
+              type: "info",
+            });
+          }
         }}
       >
         <SelectTrigger id="sort-select" className="bg-white w-52">
