@@ -61,6 +61,14 @@ export default function ProfilePage() {
     return <Navigate to="/profile" replace />;
   }
 
+  if (
+    reviewPage === null ||
+    (reviewPage > 1 && myReviews.reviews?.length === 0)
+  ) {
+    // The page is invalid or has no reviews, e.g. after reviews were deleted
+    return <Navigate to={{ search: firstReviewPageSearch }} replace />;
+  }
+
   const { user } = session;
 
   const nameParts = user.name.split(" ");
@@ -189,11 +197,7 @@ export default function ProfilePage() {
           <h2 id="my-reviews-heading" className="text-xl font-medium h-10">
             My reviews
           </h2>
-          {reviewPage === null ||
-          (reviewPage > 1 && myReviews.reviews?.length === 0) ? (
-            // The page is invalid or has no reviews, e.g. after reviews were deleted
-            <Navigate to={{ search: firstReviewPageSearch }} replace />
-          ) : myReviews.error ? (
+          {myReviews.error ? (
             <p>Could not load your reviews. Please try again later.</p>
           ) : !myReviews.reviews ? (
             <Skeleton className="h-24" />
