@@ -20,7 +20,7 @@ import type {
 } from "~/schema/types.generated";
 
 const MOST_RATINGS_FIRST = [
-  sql`${books.numRatings} desc nulls last`,
+  sql`${books.numRatings} DESC NULLS LAST`,
   asc(books.id),
 ];
 
@@ -40,12 +40,12 @@ const ORDER_BY: Record<BookSortField, Record<SortDirection, SQL[]>> = {
   // database index (books_rating_num_ratings_idx) sorted the same way.
   RATING: {
     ASC: [
-      sql`${books.rating} asc nulls last`,
+      sql`${books.rating} ASC NULLS LAST`,
       desc(books.numRatings),
       asc(books.id),
     ],
     DESC: [
-      sql`${books.rating} desc nulls last`,
+      sql`${books.rating} DESC NULLS LAST`,
       desc(books.numRatings),
       asc(books.id),
     ],
@@ -58,7 +58,7 @@ const ORDER_BY: Record<BookSortField, Record<SortDirection, SQL[]>> = {
   // Books without ratings (null) count as having no ratings. ASC is the exact reverse
   // of DESC, so both can use the index books_num_ratings_id_idx
   NUM_RATINGS: {
-    ASC: [sql`${books.numRatings} asc nulls first`, desc(books.id)],
+    ASC: [sql`${books.numRatings} ASC NULLS FIRST`, desc(books.id)],
     DESC: MOST_RATINGS_FIRST,
   },
   // Long to short is the exact reverse of short to long, so both can use the
@@ -71,8 +71,8 @@ const ORDER_BY: Record<BookSortField, Record<SortDirection, SQL[]>> = {
   // uses the index books_publish_year_id_idx and oldest first uses
   // books_publish_year_asc_id_idx
   PUBLISH_YEAR: {
-    ASC: [sql`${books.publishYear} asc nulls last`, asc(books.id)],
-    DESC: [sql`${books.publishYear} desc nulls last`, asc(books.id)],
+    ASC: [sql`${books.publishYear} ASC NULLS LAST`, asc(books.id)],
+    DESC: [sql`${books.publishYear} DESC NULLS LAST`, asc(books.id)],
   },
 };
 
@@ -132,7 +132,7 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   if (sortBy === "RELEVANCE" && args.fuzzy && args.title) {
     orderBy = [
       // Safe from SQL injection. Values are passed as parameters to the query by Drizzle.
-      sql`word_similarity(${args.title}, ${books.title}) desc`,
+      sql`word_similarity(${args.title}, ${books.title}) DESC`,
       asc(books.id),
     ];
   }
