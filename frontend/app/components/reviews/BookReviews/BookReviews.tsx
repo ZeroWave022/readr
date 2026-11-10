@@ -33,7 +33,10 @@ function BookReviews({
       <div className="max-w-2xl">
         {!session ? (
           <p className="text-muted-foreground">
-            <Link to="/login" className="text-primary underline">
+            <Link
+              to="/login"
+              className="text-primary underline dark:text-blue-300"
+            >
               Log in
             </Link>{" "}
             to write a review.
