@@ -49,6 +49,46 @@ export type RemoveFavoriteBookMutationVariables = Exact<{
 
 export type RemoveFavoriteBookMutation = { removeFavoriteBook: boolean };
 
+export type BookReviewsQueryVariables = Exact<{
+  bookId: number;
+  limit?: number | null | undefined;
+  offset?: number | null | undefined;
+}>;
+
+
+export type BookReviewsQuery = { bookReviews: { __typename: 'ReviewSearchResult', totalCount: number, reviews: Array<{ __typename: 'Review', id: number, rating: number, comment: string | null, createdAt: string, user: { __typename: 'ReviewAuthor', id: string, name: string } }> } };
+
+export type MyReviewQueryVariables = Exact<{
+  bookId: number;
+}>;
+
+
+export type MyReviewQuery = { myReview: { __typename: 'Review', id: number, rating: number, comment: string | null, updatedAt: string } | null };
+
+export type MyReviewsQueryVariables = Exact<{
+  limit?: number | null | undefined;
+  offset?: number | null | undefined;
+}>;
+
+
+export type MyReviewsQuery = { myReviews: { __typename: 'ReviewSearchResult', totalCount: number, reviews: Array<{ __typename: 'Review', id: number, rating: number, comment: string | null, createdAt: string, book: { __typename: 'Book', id: number, title: string } }> } };
+
+export type UpsertReviewMutationVariables = Exact<{
+  bookId: number;
+  rating: number;
+  comment?: string | null | undefined;
+}>;
+
+
+export type UpsertReviewMutation = { upsertReview: { __typename: 'Review', id: number, book: { __typename: 'Book', id: number, rating: number | null, numRatings: number | null } } };
+
+export type DeleteReviewMutationVariables = Exact<{
+  bookId: number;
+}>;
+
+
+export type DeleteReviewMutation = { deleteReview: { __typename: 'Book', id: number, rating: number | null, numRatings: number | null } };
+
 export type SearchBooksQueryVariables = Exact<{
   title?: string | null | undefined;
   fuzzy?: boolean | null | undefined;

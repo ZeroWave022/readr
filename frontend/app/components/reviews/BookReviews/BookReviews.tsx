@@ -1,0 +1,74 @@
+import { Link } from "react-router";
+import { authClient } from "~/api/auth";
+import { ReviewForm } from "~/components/reviews/ReviewForm/ReviewForm";
+import { ReviewList } from "~/components/reviews/ReviewList/ReviewList";
+import { Separator } from "~/components/ui/Separator";
+import { Skeleton } from "~/components/ui/Skeleton";
+import { useBookReviews, useMyReview } from "~/hooks/useReviews";
+
+function BookReviews({
+  bookId,
+  bookTitle,
+}: {
+  bookId: string;
+  bookTitle: string;
+}) {
+  const { data: session } = authClient.useSession();
+  const { review: myReview, loading: myReviewLoading } = useMyReview({
+    bookId,
+    enabled: !!session,
+  });
+  const { reviews, totalCount, loading, error, showMore } = useBookReviews({
+    bookId,
+  });
+
+  return (
+    <section
+      aria-labelledby="book-reviews-heading"
+      className="mt-8 flex flex-col gap-4"
+    >
+      <h2 id="book-reviews-heading" className="text-xl font-bold">
+        Reviews
+      </h2>
+      <div className="max-w-2xl">
+        {!session ? (
+          <p className="text-muted-foreground">
+            <Link to="/login" className="text-primary underline">
+              Log in
+            </Link>{" "}
+            to write a review.
+          </p>
+        ) : myReviewLoading ? (
+          <Skeleton className="h-56" />
+        ) : (
+          <ReviewForm
+            // Reset the form when the user's review changes, e.g. after deleting it
+            key={myReview ? `${myReview.id}-${myReview.updatedAt}` : "new"}
+            bookId={bookId}
+            bookTitle={bookTitle}
+            review={myReview}
+          />
+        )}
+      </div>
+
+      <Separator />
+
+      {error ? (
+        <p>Could not load the reviews. Please try again later.</p>
+      ) : !reviews ? (
+        <Skeleton className="h-24" />
+      ) : reviews.length === 0 ? (
+        <p className="text-muted-foreground">No reviews yet.</p>
+      ) : (
+        <ReviewList
+          reviews={reviews}
+          totalCount={totalCount}
+          loading={loading}
+          onShowMore={showMore}
+        />
+      )}
+    </section>
+  );
+}
+
+export { BookReviews };

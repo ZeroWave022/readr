@@ -156,10 +156,11 @@ export type Review = {
   __typename?: 'Review';
   book: Book;
   comment?: Maybe<Scalars['String']['output']>;
-  /** ISO 8601 timestamps */
+  /** ISO 8601 timestamp */
   createdAt: Scalars['String']['output'];
   id: Scalars['Int']['output'];
   rating: Scalars['Int']['output'];
+  /** ISO 8601 timestamp */
   updatedAt: Scalars['String']['output'];
   user: ReviewAuthor;
 };

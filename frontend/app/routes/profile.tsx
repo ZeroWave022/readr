@@ -4,6 +4,7 @@ import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
 import { BookCard } from "~/components/BookCard/BookCard";
 import { BookPagination } from "~/components/BookPagination/BookPagination";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
+import { ReviewList } from "~/components/reviews/ReviewList/ReviewList";
 import { Avatar, AvatarFallback } from "~/components/ui/Avatar";
 import { Badge } from "~/components/ui/Badge";
 import { buttonVariants } from "~/components/ui/Button";
@@ -16,6 +17,7 @@ import {
   CardTitle,
 } from "~/components/ui/Card";
 import { Skeleton } from "~/components/ui/Skeleton";
+import { useMyReviews } from "~/hooks/useReviews";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 export function meta() {
@@ -31,6 +33,8 @@ export default function ProfilePage() {
     enabled: !!session,
     page,
   });
+
+  const myReviews = useMyReviews({ enabled: !!session });
 
   const totalPages = Math.ceil(totalCount / BOOK_PAGE_LIMIT);
 
@@ -169,6 +173,31 @@ export default function ProfilePage() {
             </ul>
           )}
           {totalPages > 1 && <BookPagination totalPages={totalPages} />}
+        </section>
+
+        <section
+          aria-labelledby="my-reviews-heading"
+          className="flex flex-col md:col-span-2 md:col-start-2"
+        >
+          <h2 id="my-reviews-heading" className="text-xl font-medium h-10">
+            My reviews
+          </h2>
+          {myReviews.error ? (
+            <p>Could not load your reviews. Please try again later.</p>
+          ) : !myReviews.reviews ? (
+            <Skeleton className="h-24" />
+          ) : myReviews.reviews.length === 0 ? (
+            <p className="text-muted-foreground">
+              You have not reviewed any books yet.
+            </p>
+          ) : (
+            <ReviewList
+              reviews={myReviews.reviews}
+              totalCount={myReviews.totalCount}
+              loading={myReviews.loading}
+              onShowMore={myReviews.showMore}
+            />
+          )}
         </section>
       </section>
     </main>

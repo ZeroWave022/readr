@@ -7,4 +7,12 @@ const BOOK_PAGE_LIMIT = 12;
 // The minimum number of ratings of books on the home page.
 const HOME_MIN_RATINGS = 10_000;
 
-export { MIN_PASSWORD_LENGTH, BOOK_PAGE_LIMIT, HOME_MIN_RATINGS };
+// Make sure this matches MAX_COMMENT_LENGTH in backend/src/schema/reviews/resolvers/Mutation/upsertReview.ts
+const MAX_REVIEW_COMMENT_LENGTH = 2000;
+
+export {
+  MIN_PASSWORD_LENGTH,
+  BOOK_PAGE_LIMIT,
+  HOME_MIN_RATINGS,
+  MAX_REVIEW_COMMENT_LENGTH,
+};

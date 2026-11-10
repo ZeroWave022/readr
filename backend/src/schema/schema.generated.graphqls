@@ -96,10 +96,12 @@ type Review {
   book: Book!
   comment: String
 
-  """ISO 8601 timestamps"""
+  """ISO 8601 timestamp"""
   createdAt: String!
   id: Int!
   rating: Int!
+
+  """ISO 8601 timestamp"""
   updatedAt: String!
   user: ReviewAuthor!
 }
