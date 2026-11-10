@@ -124,7 +124,7 @@ describe("BooksPage", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "No books found for this search. However, here are some books with similar titles:",
+        "No books found for this search. However, we found some books with similar titles.",
       ),
     ).toBeInTheDocument();
     expect(await findBookCards()).toHaveLength(3);
@@ -203,7 +203,7 @@ describe("BooksPage", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "No books found for this search. However, here are some top-rated books matching your filters:",
+        "No books found for this search. However, we found some top-rated books matching your filters.",
       ),
     ).toBeInTheDocument();
     expect(await findBookCards()).toHaveLength(3);
@@ -242,7 +242,7 @@ describe("BooksPage", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "No books found for this search. However, here are some top-rated books you might like:",
+        "No books found for this search. However, we found some top-rated books you might like.",
       ),
     ).toBeInTheDocument();
     expect(await findBookCards()).toHaveLength(3);
