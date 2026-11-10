@@ -1,4 +1,11 @@
 import { useSearchParams } from "react-router";
+import { InfoIcon } from "lucide-react";
+import { Button } from "~/components/ui/Button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "~/components/ui/Popover";
 import { BOOK_SORTS, parseBookSort } from "~/api/bookSort";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { MIN_RATINGS } from "~/lib/constants";
@@ -12,14 +19,14 @@ import {
   SelectValue,
 } from "~/components/ui/Select";
 
-const DEFAULT_SORT = "default";
+const DEFAULT_SORT = "relevance";
 
 function SortSelect({ className }: { className?: string }) {
   const [, setSearchParams] = useSearchParams();
   const { sort, filters } = useBookSearchParams();
 
   const items = [
-    { value: DEFAULT_SORT, label: "Default order" },
+    { value: DEFAULT_SORT, label: "Relevance" },
     ...Object.entries(BOOK_SORTS).map(([key, { label }]) => ({
       value: key,
       label,
@@ -76,6 +83,30 @@ function SortSelect({ className }: { className?: string }) {
           ))}
         </SelectContent>
       </Select>
+      {/* Undefined sort is the default sorting (relevance) */}
+      {sort === undefined && (
+        <Popover>
+          <PopoverTrigger
+            render={
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label="What does relevance mean?"
+              />
+            }
+          >
+            <InfoIcon aria-hidden="true" />
+          </PopoverTrigger>
+          <PopoverContent>
+            <p>
+              Relevance shows the books with the most ratings first. When we
+              show books with similar titles to your search, the closest match
+              comes first.
+            </p>
+          </PopoverContent>
+        </Popover>
+      )}
     </section>
   );
 }

@@ -29,6 +29,7 @@ enum BookSortField {
   PAGES
   PUBLISH_YEAR
   RATING
+  RELEVANCE
   TITLE
 }
 
@@ -70,7 +71,7 @@ type Query {
     offset: Int = 0
     publisher: String
     series: String
-    sortBy: BookSortField = ID
+    sortBy: BookSortField = RELEVANCE
     sortDirection: SortDirection = ASC
     title: String
   ): BookSearchResult!

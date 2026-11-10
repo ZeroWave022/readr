@@ -8,6 +8,7 @@ export type BookSortField =
   | 'PAGES'
   | 'PUBLISH_YEAR'
   | 'RATING'
+  | 'RELEVANCE'
   | 'TITLE';
 
 export type SortDirection =

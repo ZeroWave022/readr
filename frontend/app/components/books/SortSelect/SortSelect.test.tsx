@@ -35,6 +35,25 @@ async function selectSort(name: string) {
 }
 
 describe("SortSelect", () => {
+  it("uses relevance when the URL has no sort", () => {
+    render(<Stub initialEntries={["/"]} />);
+
+    expect(screen.getByLabelText("Sort by")).toHaveTextContent("Relevance");
+  });
+
+  it("explains relevance", async () => {
+    const user = userEvent.setup();
+    render(<Stub initialEntries={["/"]} />);
+
+    await user.click(
+      screen.getByRole("button", { name: "What does relevance mean?" }),
+    );
+
+    expect(
+      await screen.findByText(/the books with the most ratings first/),
+    ).toBeInTheDocument();
+  });
+
   it("sets a minimum number of ratings when sorting by highest rating", async () => {
     const addToast = vi.spyOn(toast, "add");
     render(<Stub initialEntries={["/"]} />);

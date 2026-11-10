@@ -1,11 +1,6 @@
 // The sorting options users can choose between. The key is what we store in the
 // URL (?sort=rating_desc), and the other fields are what we send to the API.
 const BOOK_SORTS = {
-  num_ratings_desc: {
-    label: "Most ratings",
-    sortBy: "NUM_RATINGS",
-    sortDirection: "DESC",
-  },
   rating_desc: {
     label: "Rating: high to low",
     sortBy: "RATING",

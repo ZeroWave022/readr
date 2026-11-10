@@ -19,7 +19,18 @@ import type {
   SortDirection,
 } from "~/schema/types.generated";
 
+const MOST_RATINGS_FIRST = [
+  sql`${books.numRatings} desc nulls last`,
+  asc(books.id),
+];
+
 const ORDER_BY: Record<BookSortField, Record<SortDirection, SQL[]>> = {
+  // The default order. Relevance has no direction. A fuzzy title search is
+  // sorted by similarity instead, see below
+  RELEVANCE: {
+    ASC: MOST_RATINGS_FIRST,
+    DESC: MOST_RATINGS_FIRST,
+  },
   ID: {
     ASC: [asc(books.id)],
     DESC: [desc(books.id)],
@@ -48,7 +59,7 @@ const ORDER_BY: Record<BookSortField, Record<SortDirection, SQL[]>> = {
   // of DESC, so both can use the index books_num_ratings_id_idx
   NUM_RATINGS: {
     ASC: [sql`${books.numRatings} asc nulls first`, desc(books.id)],
-    DESC: [sql`${books.numRatings} desc nulls last`, asc(books.id)],
+    DESC: MOST_RATINGS_FIRST,
   },
   // Long to short is the exact reverse of short to long, so both can use the
   // index books_pages_id_idx
@@ -114,11 +125,11 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   // can be used both for fetching one page and for counting all matches.
   const filter = and(...conditions);
 
-  const sortBy = args.sortBy ?? "ID";
+  const sortBy = args.sortBy ?? "RELEVANCE";
   let orderBy = ORDER_BY[sortBy][args.sortDirection ?? "ASC"];
 
-  // The default order for a fuzzy search is the most similar titles first
-  if (sortBy === "ID" && args.fuzzy && args.title) {
+  // The most relevant books for a fuzzy search are the most similar titles
+  if (sortBy === "RELEVANCE" && args.fuzzy && args.title) {
     orderBy = [
       // Safe from SQL injection. Values are passed as parameters to the query by Drizzle.
       sql`word_similarity(${args.title}, ${books.title}) desc`,

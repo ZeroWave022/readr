@@ -19,6 +19,7 @@ type Book {
 }
 
 enum BookSortField {
+  RELEVANCE
   ID
   RATING
   TITLE
@@ -53,7 +54,7 @@ extend type Query {
     minRatings: Int
     limit: Int = 12
     offset: Int = 0
-    sortBy: BookSortField = ID
+    sortBy: BookSortField = RELEVANCE
     sortDirection: SortDirection = ASC
   ): BookSearchResult!
 }
