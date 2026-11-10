@@ -1,5 +1,6 @@
 ALTER TABLE "books" ADD COLUMN "publish_year" integer;--> statement-breakpoint
 CREATE INDEX "books_publish_year_id_idx" ON "books" ("publish_year" DESC NULLS LAST,"id");--> statement-breakpoint
+CREATE INDEX "books_publish_year_asc_id_idx" ON "books" ("publish_year","id");--> statement-breakpoint
 
 -- Add publish_year to books that already exist. Same rules as parsePublishYear in the seed script
 UPDATE "books" SET "publish_year" = CASE

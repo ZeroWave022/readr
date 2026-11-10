@@ -49,6 +49,11 @@ const books = pgTable(
       t.publishYear.desc().nullsLast(),
       t.id,
     ),
+    // Oldest first needs its own index, since it also keeps books without a year last
+    index("books_publish_year_asc_id_idx").on(
+      t.publishYear.asc().nullsLast(),
+      t.id,
+    ),
     // Index for fuzzy title search (using the pg_trgm extension).
     // Also speeds up the ILIKE '%...%' title search
     index("books_title_trgm_idx").using("gin", t.title.op("gin_trgm_ops")),
