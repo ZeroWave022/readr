@@ -3,7 +3,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { MockLink } from "@apollo/client/testing";
 import { authClient } from "~/api/auth";
-import { BookReviews } from "~/components/reviews/BookReviews/BookReviews";
+import { BookReviews } from "~/components/selectedBook/BookReviews/BookReviews";
 import { Toaster } from "~/components/ui/Toast";
 import { BOOK_REVIEWS, MY_REVIEW, UPSERT_REVIEW } from "~/hooks/useReviews";
 import { renderRoutes } from "~/test/renderRoutes";

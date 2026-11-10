@@ -4,7 +4,7 @@ import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
 import { BookCard } from "~/components/BookCard/BookCard";
 import { BookPagination } from "~/components/BookPagination/BookPagination";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
-import { ReviewList } from "~/components/reviews/ReviewList/ReviewList";
+import { ReviewList } from "~/components/ReviewList/ReviewList";
 import { Avatar, AvatarFallback } from "~/components/ui/Avatar";
 import { Badge } from "~/components/ui/Badge";
 import { buttonVariants } from "~/components/ui/Button";

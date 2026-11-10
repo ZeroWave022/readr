@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { authClient } from "~/api/auth";
-import { ReviewForm } from "~/components/reviews/ReviewForm/ReviewForm";
-import { ReviewList } from "~/components/reviews/ReviewList/ReviewList";
+import { ReviewForm } from "~/components/selectedBook/ReviewForm/ReviewForm";
+import { ReviewList } from "~/components/ReviewList/ReviewList";
 import { Separator } from "~/components/ui/Separator";
 import { Skeleton } from "~/components/ui/Skeleton";
 import { useBookReviews, useMyReview } from "~/hooks/useReviews";

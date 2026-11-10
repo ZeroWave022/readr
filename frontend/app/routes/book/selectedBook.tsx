@@ -21,7 +21,7 @@ import { cn } from "~/lib/utils";
 import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
 import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
 import { BookRating } from "~/components/BookRating/BookRating";
-import { BookReviews } from "~/components/reviews/BookReviews/BookReviews";
+import { BookReviews } from "~/components/selectedBook/BookReviews/BookReviews";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
