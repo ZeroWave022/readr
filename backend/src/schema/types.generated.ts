@@ -112,8 +112,8 @@ export type QuerysearchBooksArgs = {
   offset?: InputMaybe<Scalars['Int']['input']>;
   publisher?: InputMaybe<Scalars['String']['input']>;
   series?: InputMaybe<Scalars['String']['input']>;
-  sortBy?: InputMaybe<BookSortField>;
-  sortDirection?: InputMaybe<SortDirection>;
+  sortBy?: BookSortField;
+  sortDirection?: SortDirection;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 

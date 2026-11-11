@@ -54,8 +54,8 @@ extend type Query {
     minRatings: Int
     limit: Int = 12
     offset: Int = 0
-    sortBy: BookSortField = RELEVANCE
-    sortDirection: SortDirection = ASC
+    sortBy: BookSortField! = RELEVANCE
+    sortDirection: SortDirection! = ASC
   ): BookSearchResult!
 }
 
