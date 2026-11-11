@@ -111,7 +111,7 @@ export default function BooksPage() {
               <p role="status" className="text-muted-foreground">
                 No books found for this search. However, we found some{" "}
                 {similarTitles
-                  ? "books with similar titles"
+                  ? "books with similar titles or authors"
                   : query && hasFilters
                     ? "top-rated books matching your filters"
                     : "top-rated books you might like"}

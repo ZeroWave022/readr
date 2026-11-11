@@ -77,7 +77,7 @@ function SearchBar({ resultCount }: SearchBarProps) {
           type="search"
           name="search"
           aria-label="Search for books"
-          placeholder="Search books..."
+          placeholder="Search by title or author..."
           value={inputField}
           onChange={(e) => {
             newQueryFromInputRef.current = true;

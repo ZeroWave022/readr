@@ -7,7 +7,7 @@ const STEPS = [
     icon: SearchIcon,
     title: "Search and filter",
     description:
-      "Find books by title, then narrow them down by genre, language, format and length.",
+      "Find books by title or author, then narrow them down by genre, language, format and length.",
   },
   {
     icon: HeartIcon,
