@@ -6,6 +6,7 @@ import {
   fetchBookAndLock,
   updateBookRating,
 } from "~/schema/reviews/bookRating";
+import { emptyToNull } from "~/utils/emptyToNull";
 
 const MAX_COMMENT_LENGTH = 2000;
 
@@ -25,7 +26,7 @@ export const upsertReview: NonNullable<
   }
 
   // An empty comment should be stored as NULL, so avoid empty strings
-  const comment = args.comment?.trim() || null;
+  const comment = emptyToNull(args.comment);
 
   if (comment && comment.length > MAX_COMMENT_LENGTH) {
     throw new GraphQLError(

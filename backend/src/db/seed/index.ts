@@ -10,6 +10,7 @@ import {
   bookToGenres,
   type InsertBook,
 } from "~/db/schema/books";
+import { emptyToNull } from "~/utils/emptyToNull";
 
 interface BookRow {
   bookId: string;
@@ -53,13 +54,6 @@ let inserted = 0;
 let booksToInsert: InsertBook[] = [];
 let genresToInsert: string[][] = [];
 const genreIds = new Map<string, number>();
-
-// Empty or missing text in the dataset is stored as null.
-function emptyToNull(value: string | null | undefined) {
-  const trimmed = value?.trim();
-  if (!trimmed) return null;
-  return trimmed;
-}
 
 async function insertBatch(batch: InsertBook[], batchGenres: string[][]) {
   const insertedBooks = await db
