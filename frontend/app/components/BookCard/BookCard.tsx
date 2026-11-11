@@ -14,12 +14,13 @@ interface BookCardProps {
 function BookCard({ book, searchListParams }: BookCardProps) {
   const [searchParams] = useSearchParams();
   const location = useLocation();
+  const isProfilePage = location.pathname === "/profile";
 
   const nextSearchParams = new URLSearchParams(
     searchListParams ?? searchParams,
   );
 
-  if (location.pathname === "/profile") {
+  if (isProfilePage) {
     nextSearchParams.set("origin", "favorites");
   }
 
@@ -61,7 +62,8 @@ function BookCard({ book, searchListParams }: BookCardProps) {
                 <span className="font-medium text-foreground">
                   {book.rating.toFixed(2)}
                 </span>
-                ({(book.numRatings ?? 0).toLocaleString("en")} ratings)
+                ({(book.numRatings ?? 0).toLocaleString("en")}
+                {!isProfilePage && " ratings"})
               </>
             )}
           </p>
