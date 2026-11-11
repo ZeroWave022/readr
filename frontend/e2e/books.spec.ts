@@ -16,6 +16,26 @@ test("searching updates the URL and the results", async ({ page }) => {
   );
 });
 
+test("searching finds books by author", async ({ page }) => {
+  await page.goto("books");
+
+  await page
+    .getByRole("searchbox", { name: "Search for books" })
+    .fill("tolkien");
+
+  await expect(page).toHaveURL("books?q=tolkien");
+  await expect(bookCards(page).first()).toContainText("Tolkien");
+});
+
+test("an author with a typo gives suggestions", async ({ page }) => {
+  await page.goto("books?q=tolkin");
+
+  await expect(
+    page.getByText("we found some books with similar titles or authors"),
+  ).toBeVisible();
+  await expect(bookCards(page).first()).toContainText("Tolkien");
+});
+
 test("filtering by genre can be reset", async ({ page }) => {
   await page.goto("books");
 
