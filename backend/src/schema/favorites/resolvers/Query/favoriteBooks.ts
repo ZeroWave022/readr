@@ -16,10 +16,7 @@ export const favoriteBooks: NonNullable<
     );
   }
 
-  if (
-    (arg.limit != null && arg.limit < 0) ||
-    (arg.offset != null && arg.offset < 0)
-  ) {
+  if (arg.limit < 0 || arg.offset < 0) {
     throw new GraphQLError("Limit and offset cannot be negative.", {
       extensions: { code: "BAD_USER_INPUT" },
     });

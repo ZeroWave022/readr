@@ -20,10 +20,7 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   _parent,
   args,
 ) => {
-  if (
-    (args.limit != null && args.limit < 0) ||
-    (args.offset != null && args.offset < 0)
-  ) {
+  if (args.limit < 0 || args.offset < 0) {
     throw new GraphQLError("Limit and offset cannot be negative.", {
       extensions: { code: "BAD_USER_INPUT" },
     });
