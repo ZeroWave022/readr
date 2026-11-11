@@ -3,11 +3,7 @@ import type { QueryResolvers } from "~/schema/types.generated";
 import { db } from "~/db";
 import { bookGenres, bookToGenres } from "~/db/schema";
 
-export const genres: NonNullable<QueryResolvers["genres"]> = async (
-  _parent,
-  _args,
-  _ctx,
-) => {
+export const genres: NonNullable<QueryResolvers["genres"]> = async () => {
   // Order by each genre's book count, and then alphabetically
   const rows = await db
     .select({ genre: bookGenres.genre })

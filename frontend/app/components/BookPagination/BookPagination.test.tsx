@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { BookPagination } from "~/components/BookPagination/BookPagination";
@@ -15,7 +15,19 @@ const Stub = createRoutesStub([
 const currentPage = () =>
   screen.getByRole("link", { current: "page" }).textContent;
 
+function prefersReducedMotion(reduce: boolean) {
+  vi.stubGlobal(
+    "matchMedia",
+    vi.fn(() => ({ matches: reduce })),
+  );
+}
+
 describe("BookPagination", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
   it("disables Previous on the first page and Next on the last page", () => {
     const { unmount } = render(<Stub />);
 
@@ -35,6 +47,7 @@ describe("BookPagination", () => {
   });
 
   it("moves to the next or previous page and scrolls to the top", async () => {
+    prefersReducedMotion(false);
     // jsdom cannot scroll; replace window.scrollTo so it does not warn.
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(vi.fn());
     const user = userEvent.setup();
@@ -47,6 +60,18 @@ describe("BookPagination", () => {
     await waitFor(() => expect(currentPage()).toBe("3"));
 
     expect(scrollTo).toHaveBeenCalledTimes(2);
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+  });
+
+  it("scrolls to the top without animation when the user prefers reduced motion", async () => {
+    prefersReducedMotion(true);
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(vi.fn());
+    const user = userEvent.setup();
+    render(<Stub initialEntries={["/?page=3"]} />);
+
+    await user.click(screen.getByRole("link", { name: "Go to next page" }));
+
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "instant" });
   });
 
   it("keeps the search and filters when changing page", () => {

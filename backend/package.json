@@ -5,14 +5,17 @@
   "type": "module",
   "engines": {
     "node": ">=24.6.0",
-    "pnpm": ">=12.4.2"
+    "pnpm": ">=12.8.1"
   },
   "description": "",
   "main": "dist/index.js",
   "scripts": {
-    "prestart": "graphql-codegen",
     "typecheck": "tsc",
-    "dev": "pnpm prestart && tsx watch src/index.ts",
+    "lint": "eslint .",
+    "codegen": "graphql-codegen",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "dev": "pnpm codegen && tsx watch src/index.ts",
     "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node24 --packages=external --outfile=dist/index.js",
     "start": "pnpm build && node dist/index.js",
     "db:init": "initdb -D db-data -U postgres -E UTF8 --auth=trust",
@@ -43,29 +46,33 @@
   "dependencies": {
     "@apollo/server": "^5.5.1",
     "@as-integrations/express5": "^1.1.2",
-    "@better-auth/drizzle-adapter": "^1.7.12",
+    "@better-auth/drizzle-adapter": "^1.7.18",
     "@graphql-tools/merge": "^9.2.8",
-    "better-auth": "^1.7.12",
+    "better-auth": "^1.7.18",
     "cors": "^2.8.6",
     "csv-parse": "^7.0.3",
     "dataloader": "^2.2.3",
     "dotenv": "^18.0.9",
     "drizzle-orm": "1.0.0-rc.4",
     "express": "^5.3.0",
-    "graphql": "^17.0.2",
+    "graphql": "^17.1.0",
     "pg": "^8.23.1"
   },
   "devDependencies": {
     "@eddeee888/gcg-typescript-resolver-files": "^0.19.0",
+    "@eslint/js": "^10.0.1",
     "@graphql-codegen/cli": "^7.4.6",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
-    "@types/node": "^26.6.5",
+    "@types/node": "^26.6.6",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "1.0.0-rc.4",
     "esbuild": "0.28.2",
+    "eslint": "^10.14.0",
+    "globals": "^17.14.0",
     "prettier": "3.9.9",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.1"
   }
 }

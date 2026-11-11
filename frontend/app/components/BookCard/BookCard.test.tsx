@@ -36,7 +36,7 @@ describe("BookCard", () => {
     renderRoutes(routes, { initialEntries: ["/?q=fantasy"] });
 
     expect(
-      screen.getByRole("link", { name: "View details for The Blade Itself" }),
+      screen.getByRole("link", { name: /^The Blade Itself/ }),
     ).toHaveAttribute("href", `/book/${book.id}?q=fantasy`);
   });
 

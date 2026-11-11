@@ -67,6 +67,7 @@ function SearchBar({ resultCount }: SearchBarProps) {
 
   return (
     <section className="flex items-center justify-center gap-4 mx-auto mt-10 w-full px-10 sm:mt-20">
+      <h1 className="sr-only">Browse books</h1>
       <InputGroup className="h-10 max-w-150 bg-card">
         <InputGroupAddon align="inline-start">
           <SearchIcon />
@@ -115,7 +116,11 @@ function SearchBar({ resultCount }: SearchBarProps) {
             </Badge>
           )}
         </PopoverTrigger>
-        <PopoverContent align="end" className="w-80">
+        <PopoverContent
+          align="end"
+          className="w-80"
+          aria-labelledby="filter-books-heading"
+        >
           <BookFilters />
         </PopoverContent>
       </Popover>

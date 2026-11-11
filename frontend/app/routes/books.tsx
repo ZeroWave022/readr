@@ -85,7 +85,7 @@ export default function BooksPage() {
       <main>
         <SearchBar />
         <p
-          role="status"
+          role="alert"
           className="grid place-items-center min-h-[50svh] px-10 text-center"
         >
           Sorry, there was an error loading the books. Please try again later.

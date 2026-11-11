@@ -1,0 +1,103 @@
+import AxeBuilder from "@axe-core/playwright";
+import { bookCards, expect, test } from "./fixtures";
+import type { Locator, Page } from "@playwright/test";
+
+async function expectNoViolations(page: Page, loaded: Locator) {
+  await expect(loaded).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+
+  const results = await new AxeBuilder({ page })
+    .withTags([
+      "wcag2a",
+      "wcag2aa",
+      "wcag2aaa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa",
+      "best-practice",
+    ])
+    .analyze();
+
+  expect(results.violations).toEqual([]);
+}
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test.describe(`${colorScheme} mode`, () => {
+    // The theme follows the system setting until the user picks one.
+    test.use({ colorScheme });
+
+    test("home page", async ({ page }) => {
+      await page.goto("./");
+      // Wait until "Surprise Me" button is ready
+      await expect(page.getByRole("button", { name: "Surprise me" })).toHaveCSS(
+        "opacity",
+        "1",
+      );
+      await expectNoViolations(page, bookCards(page).first());
+    });
+
+    test("books page with filters open", async ({ page }) => {
+      await page.goto("books");
+      await page.getByRole("button", { name: "Filter books" }).click();
+      await expectNoViolations(
+        page,
+        page.getByRole("heading", { name: "Filter Books" }),
+      );
+    });
+
+    test("book page", async ({ page }) => {
+      await page.goto("books?q=potter");
+      await bookCards(page).first().getByRole("link").click();
+      await expectNoViolations(
+        page,
+        page.getByRole("heading", { name: "Description" }),
+      );
+    });
+
+    test("login page", async ({ page }) => {
+      await page.goto("login");
+      await expectNoViolations(
+        page,
+        page.getByRole("heading", { name: "Log in" }),
+      );
+    });
+
+    test("signup page", async ({ page }) => {
+      await page.goto("signup");
+      await expectNoViolations(
+        page,
+        page.getByRole("heading", { name: "Sign up" }),
+      );
+    });
+
+    test("profile page", async ({ page, user }) => {
+      await page.goto("profile");
+      await expectNoViolations(
+        page,
+        page.getByRole("heading", { level: 1, name: user.name }),
+      );
+    });
+
+    test("settings page", async ({ page, user: _user }) => {
+      await page.goto("settings");
+      await expectNoViolations(
+        page,
+        page.getByRole("heading", { level: 1, name: "Settings" }),
+      );
+    });
+  });
+}
+
+test("skip link moves focus past the header", async ({ page, browserName }) => {
+  test.skip(
+    browserName === "webkit",
+    "WebKit only moves focus to links with Tab when the user turns it on",
+  );
+  await page.goto("./");
+  await page.keyboard.press("Tab");
+  const skipLink = page.getByRole("link", { name: "Skip to main content" });
+  await expect(skipLink).toBeFocused();
+
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#main-content")).toBeFocused();
+});

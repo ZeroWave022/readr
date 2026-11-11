@@ -12,7 +12,7 @@ function Header() {
     <header className="flex items-center justify-between border-b-2 border-zinc-800 not-dark:bg-white px-10 py-3.75">
       <section className="flex items-center gap-10">
         <Link to="/">
-          <h1 className="m-0 text-2xl">Readr</h1>
+          <span className="text-2xl">Readr</span>
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
