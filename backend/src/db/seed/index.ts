@@ -118,7 +118,7 @@ for await (const book of parser as AsyncIterable<BookRow>) {
     pages: book.pages,
     publisher: emptyToNull(book.publisher),
     publishDate: emptyToNull(book.publishDate),
-    publishYear: parsePublishYear(book.publishDate?.trim() || null),
+    publishYear: parsePublishYear(emptyToNull(book.publishDate)),
     coverImgUrl: emptyToNull(book.coverImg),
     ...parseRating(book),
   });

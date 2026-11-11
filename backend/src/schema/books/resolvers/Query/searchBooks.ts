@@ -125,8 +125,8 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   // can be used both for fetching one page and for counting all matches.
   const filter = and(...conditions);
 
-  const sortBy = args.sortBy ?? "RELEVANCE";
-  let orderBy = ORDER_BY[sortBy][args.sortDirection ?? "ASC"];
+  const sortBy = args.sortBy;
+  let orderBy = ORDER_BY[sortBy][args.sortDirection];
 
   // The most relevant books for a fuzzy search are the most similar titles
   if (sortBy === "RELEVANCE" && args.fuzzy && args.title) {
