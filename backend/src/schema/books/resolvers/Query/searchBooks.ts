@@ -13,7 +13,7 @@ import {
 } from "drizzle-orm";
 import { GraphQLError } from "graphql/error";
 import { db } from "~/db";
-import { assertLimit, assertOffset } from "~/schema/assertLimit";
+import { assertLimit, assertOffset } from "~/schema/pagination";
 import { bookGenres, books, bookToGenres } from "~/db/schema";
 import type { QueryResolvers } from "~/schema/types.generated";
 

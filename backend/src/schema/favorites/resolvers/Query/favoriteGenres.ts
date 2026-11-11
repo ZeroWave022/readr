@@ -2,7 +2,7 @@ import { GraphQLError } from "graphql/error";
 import { asc, count, desc, eq } from "drizzle-orm";
 import type { QueryResolvers } from "~/schema/types.generated";
 import { db } from "~/db";
-import { assertLimit } from "~/schema/assertLimit";
+import { assertLimit } from "~/schema/pagination";
 import { bookGenres, bookToGenres, favoriteBooks } from "~/db/schema";
 
 export const favoriteGenres: NonNullable<
