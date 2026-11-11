@@ -39,7 +39,7 @@ export default function BooksPage() {
 
   const { books, totalCount, loading, error } = useSearchBooks({
     filters,
-    title: query,
+    query,
     limit: BOOK_PAGE_LIMIT,
     offset: (page - 1) * BOOK_PAGE_LIMIT,
     sort,

@@ -25,7 +25,7 @@ const MOST_RATINGS_FIRST = [
 ];
 
 const ORDER_BY: Record<BookSortField, Record<SortDirection, SQL[]>> = {
-  // The default order. Relevance has no direction. A fuzzy title search is
+  // The default order. Relevance has no direction. A fuzzy search is
   // sorted by similarity instead, see below
   RELEVANCE: {
     ASC: MOST_RATINGS_FIRST,
@@ -82,11 +82,18 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
 ) => {
   const conditions: SQL[] = [];
 
-  if (args.title && args.fuzzy) {
-    // <% is the word similarity operator using the pg_trgm extension
-    conditions.push(sql`${args.title} <% ${books.title}`);
-  } else if (args.title) {
-    conditions.push(ilike(books.title, `%${args.title}%`));
+  // <% is the word similarity operator using the pg_trgm extension
+  if (args.query) {
+    const queryFilter = args.fuzzy
+      ? or(
+          sql`${args.query} <% ${books.title}`,
+          sql`${args.query} <% ${books.author}`,
+        )
+      : or(
+          ilike(books.title, `%${args.query}%`),
+          ilike(books.author, `%${args.query}%`),
+        );
+    if (queryFilter) conditions.push(queryFilter);
   }
 
   if (args.series) conditions.push(ilike(books.series, `%${args.series}%`));
@@ -128,11 +135,12 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   const sortBy = args.sortBy;
   let orderBy = ORDER_BY[sortBy][args.sortDirection];
 
-  // The most relevant books for a fuzzy search are the most similar titles
-  if (sortBy === "RELEVANCE" && args.fuzzy && args.title) {
+  // The most relevant books for a fuzzy search are the most similar titles and
+  // authors. A book counts by its best match
+  if (sortBy === "RELEVANCE" && args.fuzzy && args.query) {
     orderBy = [
       // Safe from SQL injection. Values are passed as parameters to the query by Drizzle.
-      sql`word_similarity(${args.title}, ${books.title}) DESC`,
+      sql`GREATEST(word_similarity(${args.query}, ${books.title}), word_similarity(${args.query}, ${books.author})) DESC`,
       asc(books.id),
     ];
   }

@@ -55,7 +55,7 @@ const favoritesMocks = (favoriteGenres: string[], bookIds = [savedBook.id]) => [
 
 const recommendationsMock = (genre: string) =>
   searchBooksMock({
-    title: "",
+    query: "",
     genres: [genre],
     minRatings: MIN_RATINGS,
     sortBy: "RATING",
@@ -65,7 +65,7 @@ const recommendationsMock = (genre: string) =>
   });
 
 const topRatedMock = searchBooksMock({
-  title: "",
+  query: "",
   minRatings: MIN_RATINGS,
   sortBy: "RATING",
   sortDirection: "DESC",
@@ -75,7 +75,7 @@ const topRatedMock = searchBooksMock({
 
 // The number of books in the whole library, for the stats and "Surprise me".
 const bookCountMock = searchBooksMock(
-  { title: "", limit: 0, offset: 0 },
+  { query: "", limit: 0, offset: 0 },
   [],
   apiSearchBooks.length,
 );
@@ -105,7 +105,7 @@ describe("HomePage", () => {
         topRatedMock,
         bookCountMock,
         bookFiltersMock(),
-        searchBooksMock({ title: "blade", limit: 12, offset: 0 }),
+        searchBooksMock({ query: "blade", limit: 12, offset: 0 }),
       ],
     });
 
@@ -159,7 +159,7 @@ describe("HomePage", () => {
         bookCountMock,
         bookFiltersMock(),
         searchBooksMock({
-          title: "",
+          query: "",
           genres: ["Fantasy"],
           limit: 12,
           offset: 0,
@@ -224,7 +224,7 @@ describe("HomePage", () => {
         bookCountMock,
         bookFiltersMock(),
         // 0.5 of 3 books is offset 1, the second book.
-        searchBooksMock({ title: "", limit: 1, offset: 1 }, [
+        searchBooksMock({ query: "", limit: 1, offset: 1 }, [
           apiSearchBooks[1],
         ]),
       ],

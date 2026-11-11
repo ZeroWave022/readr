@@ -23,7 +23,7 @@ export default function HomePage() {
 
   const { books, loading } = useSearchBooks({
     filters: { minRatings: MIN_RATINGS },
-    title: "",
+    query: "",
     limit: TOP_RATED_LIMIT,
     offset: 0,
     sort: "rating_desc",
@@ -32,7 +32,7 @@ export default function HomePage() {
   // Only the number of books in the whole library, for the stats and "Surprise me"
   const { totalCount: bookCount } = useSearchBooks({
     filters: {},
-    title: "",
+    query: "",
     limit: 0,
     offset: 0,
   });

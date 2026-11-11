@@ -55,7 +55,7 @@ export type RemoveFavoriteBookMutationVariables = Exact<{
 export type RemoveFavoriteBookMutation = { removeFavoriteBook: boolean };
 
 export type SearchBooksQueryVariables = Exact<{
-  title?: string | null | undefined;
+  query?: string | null | undefined;
   fuzzy?: boolean | null | undefined;
   genres?: Array<string> | string | null | undefined;
   language?: string | null | undefined;
