@@ -31,6 +31,8 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   const origin = searchParams.get("origin");
   const { book, loading, error } = useBook({ id: params.bookId });
+  
+  const pageTitle = book ? `${book.title} | Readr` : "Book details | Readr";
 
   const { books: searchBooks } = useSearchBooks({
     filters,
@@ -64,6 +66,8 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
   if (loading) {
     return (
       <main className="flex flex-col items-center justify-center h-full">
+        {/* Uses <title> instead of meta() to allow the document title to be defined dynamically in the route. */}
+        <title>{pageTitle}</title>
         <h1>Loading Book Details</h1>
         <p>The requested book details are currently being loaded.</p>
       </main>
@@ -73,6 +77,8 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
   if (error || !book || !books) {
     return (
       <main className="flex flex-col items-center justify-center h-full">
+        {/* Uses <title> instead of meta() to allow the document title to be defined dynamically in the route. */}
+        <title>{pageTitle}</title>
         <h1>Book Not Found</h1>
         <p>The requested book could not be found.</p>
       </main>
@@ -90,6 +96,8 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   return (
     <main>
+      {/* Uses <title> instead of meta() to allow the document title to be defined dynamically in the route. */}
+      <title>{pageTitle}</title>
       {origin === "favorites" ? (
         <PageBreadcrumb
           items={[
