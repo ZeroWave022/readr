@@ -92,4 +92,3 @@ Instead, we use CI for other tasks, such as linting and formatting.
 - **Filters:** We filter on genres, language, book format and number of pages. The specification also mentioned author, publisher, place and person, which we have not implemented yet.
 - **Login:** Instead of Google login, we support email/password and GitHub and Discord login. Google was rejected since it required https connection, which we do not provide.
 - **Reviews:** Reviews with a star rating are planned for the next delivery.
-- **Search:** The specification mentioned search on both title and author. We currently search on titles only, and searching by author is planned for the next delivery.
