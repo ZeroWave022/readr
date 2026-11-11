@@ -76,6 +76,10 @@ const relations = defineRelations(
   }),
 );
 
-const db = drizzle(process.env.DATABASE_URL!, { relations });
+if (!process.env.DATABASE_URL) {
+  throw new Error("DATABASE_URL is not defined");
+}
+
+const db = drizzle(process.env.DATABASE_URL, { relations });
 
 export { db };

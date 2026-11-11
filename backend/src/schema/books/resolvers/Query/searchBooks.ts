@@ -19,7 +19,6 @@ import type { QueryResolvers } from "~/schema/types.generated";
 export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   _parent,
   args,
-  _ctx,
 ) => {
   if (
     (args.limit != null && args.limit < 0) ||
@@ -67,7 +66,8 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   }
 
   if (genreConditions.length > 0) {
-    conditions.push(or(...genreConditions) as SQL);
+    const genreFilter = or(...genreConditions);
+    if (genreFilter) conditions.push(genreFilter);
   }
 
   // Here we build the filter once with Drizzle's SQL builder, so the same filter

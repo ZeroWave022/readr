@@ -34,7 +34,7 @@ function GenresSection() {
           ))}
         </ul>
       ) : error || genres.length === 0 ? (
-        <p role="status">Could not load the genres right now.</p>
+        <p role="alert">Could not load the genres right now.</p>
       ) : (
         <ul className="flex flex-wrap gap-3">
           {genres.slice(0, GENRE_LIMIT).map((genre) => (

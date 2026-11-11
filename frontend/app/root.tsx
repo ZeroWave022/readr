@@ -13,7 +13,9 @@ import { MainLoading } from "~/components/MainLoading/MainLoading";
 import type { Route } from "./+types/root";
 import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
 import { ApolloProvider } from "@apollo/client/react";
+import { buttonVariants } from "~/components/ui/Button";
 import { Toaster } from "~/components/ui/Toast";
+import { cn } from "~/lib/utils";
 import { TooltipProvider } from "~/components/ui/Tooltip";
 import { ThemeProvider, ThemeScript } from "~/lib/themeProvider";
 
@@ -67,8 +69,24 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <ThemeProvider>
           <ApolloProvider client={apolloClient}>
             <TooltipProvider>
+              <a
+                href="#main-content"
+                className={cn(
+                  buttonVariants(),
+                  "sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50",
+                )}
+              >
+                Skip to main content
+              </a>
               <Header />
-              {children}
+              {/* One target for the skip link, since each route uses its own <main> */}
+              <div
+                id="main-content"
+                tabIndex={-1}
+                className="flex flex-1 flex-col outline-none"
+              >
+                {children}
+              </div>
               <Footer />
               <ScrollRestoration />
               <Scripts />
