@@ -71,7 +71,7 @@ function useSearchBooks({
   sort?: BookSortKey;
   enabled?: boolean;
 }) {
-  const { data, loading, error } = useQuery(
+  const { data, previousData, loading, error } = useQuery(
     SEARCH_BOOKS,
     enabled
       ? {
@@ -93,7 +93,11 @@ function useSearchBooks({
       : skipToken,
   );
 
-  const books = data?.searchBooks.books.map((book) => {
+  // While new results load, keep the previous ones, so the page doesn't
+  // flash a loading state on every change. A skipped query has no results
+  const result = data ?? (enabled ? previousData : undefined);
+
+  const books = result?.searchBooks.books.map((book) => {
     // Extract only the fields we modify, keep the rest in ...rest
     const { id, author, publishDate, ...rest } = book;
 
@@ -107,7 +111,7 @@ function useSearchBooks({
 
   return {
     books,
-    totalCount: data?.searchBooks.totalCount ?? 0,
+    totalCount: result?.searchBooks.totalCount ?? 0,
     loading,
     error,
   };
