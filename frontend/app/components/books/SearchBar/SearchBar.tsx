@@ -11,13 +11,19 @@ import {
 import { Button } from "~/components/ui/Button";
 import { Badge } from "~/components/ui/Badge";
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "~/components/ui/Popover";
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+  DrawerDescription,
+  DrawerFooter,
+} from "~/components/ui/Drawer";
 import { useSearchParams } from "react-router";
 import { useDebounce } from "~/hooks/useDebounce";
-import { useBookSearchParams } from "~/hooks/useBookSearchParams";
+import { FILTER_KEYS, useBookSearchParams } from "~/hooks/useBookSearchParams";
+import { useIsMobile } from "~/hooks/useIsMobile";
 
 const SEARCH_DEBOUNCE_MS = 500;
 
@@ -32,6 +38,8 @@ function SearchBar({ resultCount }: SearchBarProps) {
   const [inputField, setInputField] = useState(query);
   const debouncedQuery = useDebounce(inputField, SEARCH_DEBOUNCE_MS);
   const newQueryFromInputRef = useRef(false);
+
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     if (debouncedQuery !== inputField || debouncedQuery === query) {
@@ -62,6 +70,18 @@ function SearchBar({ resultCount }: SearchBarProps) {
   const filtersCount = Object.values(filters).filter(
     (value) => value !== undefined,
   ).length;
+
+  const clearFilters = () => {
+    setSearchParams((searchParams) => {
+      FILTER_KEYS.forEach((key) => searchParams.delete(key));
+
+      // Reset the page to 1 when clearing filters.
+      // A missing "page" search param means page 1
+      searchParams.delete("page");
+
+      return searchParams;
+    });
+  };
 
   const filtersDescription = `${filtersCount} ${filtersCount === 1 ? "filter" : "filters"} active`;
 
@@ -94,8 +114,11 @@ function SearchBar({ resultCount }: SearchBarProps) {
         )}
       </InputGroup>
 
-      <Popover>
-        <PopoverTrigger
+      <Drawer
+        showSwipeHandle={isMobile}
+        swipeDirection={isMobile ? "down" : "right"}
+      >
+        <DrawerTrigger
           render={
             <Button
               type="button"
@@ -115,15 +138,50 @@ function SearchBar({ resultCount }: SearchBarProps) {
               {filtersCount}
             </Badge>
           )}
-        </PopoverTrigger>
-        <PopoverContent
-          align="end"
-          className="w-80"
-          aria-labelledby="filter-books-heading"
-        >
-          <BookFilters />
-        </PopoverContent>
-      </Popover>
+        </DrawerTrigger>
+
+        <DrawerContent>
+          <DrawerHeader className="flex-row items-center justify-between">
+            <DrawerTitle className="font-bold">Filter books</DrawerTitle>
+            <Button
+              type="button"
+              variant="link"
+              onClick={clearFilters}
+              disabled={filtersCount === 0}
+              className="text-foreground hover:text-foreground/85"
+            >
+              Reset
+            </Button>
+          </DrawerHeader>
+
+          <section className="flex-1 overflow-y-auto p-4">
+            <BookFilters />
+          </section>
+
+          <DrawerFooter>
+            <DrawerDescription aria-live="polite">
+              {filtersDescription}
+            </DrawerDescription>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={clearFilters}
+              disabled={filtersCount === 0}
+            >
+              Reset filters
+            </Button>
+            <DrawerClose
+              render={
+                <Button type="button">
+                  {resultCount !== undefined
+                    ? `Show ${resultCount} ${resultCount === 1 ? "result" : "results"}`
+                    : "Show results"}
+                </Button>
+              }
+            />
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
     </section>
   );
 }
