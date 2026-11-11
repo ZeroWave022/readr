@@ -19,9 +19,9 @@ import { useSearchParams } from "react-router";
 import { useDebounce } from "~/hooks/useDebounce";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { toast } from "~/components/ui/Toast";
+import { MAX_QUERY_LENGTH } from "~/lib/constants";
 
 const SEARCH_DEBOUNCE_MS = 500;
-const MAX_QUERY_LENGTH = 200;
 
 interface SearchBarProps {
   resultCount?: number;

@@ -18,8 +18,7 @@ import {
 import { MinRatingsFilter } from "~/components/books/MinRatingsFilter/MinRatingsFilter";
 import { PagesFilter } from "~/components/books/PagesFilter/PagesFilter";
 import { toast } from "~/components/ui/Toast";
-
-const MAX_GENRES = 15;
+import { MAX_GENRES } from "~/lib/constants";
 
 function BookFilters() {
   const [, setSearchParams] = useSearchParams();
