@@ -146,15 +146,15 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
           Go back
         </Button>
 
-        <section className="grid grid-cols-1 gap-2 lg:grid-cols-[2fr_3fr]">
+        <section className="grid grid-cols-1 gap-2 lg:items-stretch lg:grid-cols-[2fr_3fr]">
           <Card className="relative min-h-96 items-center justify-center p-7.5 lg:sticky lg:top-4 lg:h-160 lg:self-start [&>figure]:w-76 [&>figure]:max-w-full [&>p]:w-80 [&>p]:max-w-full">
             <FavoriteButton book={book} />
             <BookCover book={book} loading="eager" />
             <BookRating rating={book.rating} numRatings={book.numRatings} />
           </Card>
 
-          <section className="flex flex-col gap-2">
-            <Card className="p-7.5">
+          <section className="flex flex-col gap-2 lg:self-stretch">
+            <Card className="p-7.5 lg:flex-1">
               <CardHeader className="px-0">
                 <CardTitle>
                   <h1 className="text-2xl font-bold">{book.title}</h1>
