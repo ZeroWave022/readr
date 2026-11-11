@@ -1,28 +1,73 @@
+import { useId, type ReactNode } from "react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "~/components/ui/Accordion";
+import { Badge } from "~/components/ui/Badge";
 import { Button } from "~/components/ui/Button";
 import { useSearchParams } from "react-router";
 import { FILTER_KEYS, useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { useBookFilters } from "~/hooks/useBookFilters";
-import {
-  Combobox,
-  ComboboxChip,
-  ComboboxChips,
-  ComboboxChipsInput,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-  ComboboxValue,
-  useComboboxAnchor,
-} from "~/components/ui/Combobox";
 import { MinRatingsFilter } from "~/components/books/MinRatingsFilter/MinRatingsFilter";
 import { PagesFilter } from "~/components/books/PagesFilter/PagesFilter";
+import { GenreFilter } from "~/components/books/GenreFilter/GenreFilter";
+import { RadioFilter } from "~/components/books/RadioFilter/RadioFilter";
+
+interface FilterSectionProps {
+  value: string;
+  title: string;
+  activeCount: number;
+  children: ReactNode;
+}
+
+// One filter in the Accordion. The badge shows how many of its options are selected
+function FilterSection({
+  value,
+  title,
+  activeCount,
+  children,
+}: FilterSectionProps) {
+  return (
+    <AccordionItem value={value}>
+      <AccordionTrigger>
+        <span className="flex items-center gap-2">
+          {title}
+          {activeCount > 0 && (
+            <Badge>
+              {activeCount}
+              <span className="sr-only"> selected</span>
+            </Badge>
+          )}
+        </span>
+      </AccordionTrigger>
+      <AccordionContent className="flex flex-col gap-2 px-1">
+        {children}
+      </AccordionContent>
+    </AccordionItem>
+  );
+}
 
 function BookFilters() {
   const [, setSearchParams] = useSearchParams();
   const { filters } = useBookSearchParams();
-  const { genres, languages, bookFormats } = useBookFilters();
-  const genresAnchor = useComboboxAnchor();
+  const { languages, bookFormats } = useBookFilters();
+
+  // The filters can be rendered twice (sidebar on desktop, sheet on mobile),
+  // so we need a unique id
+  const headingId = useId();
+
+  const genresCount = filters.genres?.length ?? 0;
+
+  // Genres start open, and so do the other filters that are in use
+  const initSections = [
+    "genres",
+    ...(filters.language ? ["language"] : []),
+    ...(filters.bookFormat ? ["bookFormat"] : []),
+    ...(filters.minRatings === undefined ? [] : ["minRatings"]),
+    ...(filters.pages ? ["pages"] : []),
+  ];
 
   const hasActiveFilters = Object.values(filters).some(Boolean);
 
@@ -39,9 +84,9 @@ function BookFilters() {
   };
 
   return (
-    <section className="flex flex-col gap-4">
+    <section aria-labelledby={headingId} className="flex flex-col gap-4">
       <header className="flex items-center justify-between">
-        <h2 id="filter-books-heading" className="text-lg font-bold">
+        <h2 id={headingId} className="text-lg font-bold">
           Filter Books
         </h2>
         <Button
@@ -55,130 +100,49 @@ function BookFilters() {
         </Button>
       </header>
 
-      <ul className="flex flex-col gap-4">
-        <li className="flex flex-col gap-2">
-          <label htmlFor="genres" className="flex items-center gap-2">
-            Genres
-          </label>
-          <Combobox
-            multiple
-            items={genres}
-            value={filters.genres ?? []}
-            onValueChange={(selected) => {
-              setSearchParams((searchParams) => {
-                searchParams.delete("genres");
-                selected.forEach((genre) =>
-                  searchParams.append("genres", genre),
-                );
-                searchParams.delete("page");
-                return searchParams;
-              });
-            }}
-          >
-            <ComboboxChips ref={genresAnchor}>
-              <ComboboxValue>
-                {(filters.genres ?? []).map((genre) => (
-                  <ComboboxChip key={genre}>{genre}</ComboboxChip>
-                ))}
-              </ComboboxValue>
-              <ComboboxChipsInput
-                id="genres"
-                placeholder={
-                  filters.genres?.length ? undefined : "Search genres..."
-                }
-              />
-            </ComboboxChips>
-            <ComboboxContent anchor={genresAnchor}>
-              <ComboboxEmpty>No genres found.</ComboboxEmpty>
-              <ComboboxList>
-                {(genre: string) => (
-                  <ComboboxItem key={genre} value={genre}>
-                    {genre}
-                  </ComboboxItem>
-                )}
-              </ComboboxList>
-            </ComboboxContent>
-          </Combobox>
-        </li>
-        <li className="flex flex-col gap-2">
-          <label htmlFor="language" className="flex items-center gap-2">
-            Language
-          </label>
-          <Combobox
-            items={languages}
-            value={filters.language ?? null}
-            onValueChange={(language: string | null) => {
-              setSearchParams((searchParams) => {
-                if (language) {
-                  searchParams.set("language", language);
-                } else {
-                  searchParams.delete("language");
-                }
-                searchParams.delete("page");
-                return searchParams;
-              });
-            }}
-          >
-            <ComboboxInput
-              id="language"
-              placeholder="Search languages..."
-              showClear
-            />
-            <ComboboxContent>
-              <ComboboxEmpty>No languages found.</ComboboxEmpty>
-              <ComboboxList>
-                {(language: string) => (
-                  <ComboboxItem key={language} value={language}>
-                    {language}
-                  </ComboboxItem>
-                )}
-              </ComboboxList>
-            </ComboboxContent>
-          </Combobox>
-        </li>
-        <li className="flex flex-col gap-2">
-          <label htmlFor="bookFormat" className="flex items-center gap-2">
-            Book format
-          </label>
-          <Combobox
-            items={bookFormats}
-            value={filters.bookFormat ?? null}
-            onValueChange={(bookFormat: string | null) => {
-              setSearchParams((searchParams) => {
-                if (bookFormat) {
-                  searchParams.set("bookFormat", bookFormat);
-                } else {
-                  searchParams.delete("bookFormat");
-                }
-                searchParams.delete("page");
-                return searchParams;
-              });
-            }}
-          >
-            <ComboboxInput
-              id="bookFormat"
-              placeholder="Search book formats..."
-              showClear
-            />
-            <ComboboxContent>
-              <ComboboxEmpty>No book formats found.</ComboboxEmpty>
-              <ComboboxList>
-                {(bookFormat: string) => (
-                  <ComboboxItem key={bookFormat} value={bookFormat}>
-                    {bookFormat}
-                  </ComboboxItem>
-                )}
-              </ComboboxList>
-            </ComboboxContent>
-          </Combobox>
-        </li>
-        <li className="flex flex-col gap-2">
+      <Accordion multiple defaultValue={initSections}>
+        <FilterSection value="genres" title="Genres" activeCount={genresCount}>
+          <GenreFilter />
+        </FilterSection>
+        <FilterSection
+          value="language"
+          title="Language"
+          activeCount={filters.language ? 1 : 0}
+        >
+          <RadioFilter
+            legend="Language"
+            param="language"
+            options={languages}
+            pluralName="languages"
+          />
+        </FilterSection>
+        <FilterSection
+          value="bookFormat"
+          title="Book format"
+          activeCount={filters.bookFormat ? 1 : 0}
+        >
+          <RadioFilter
+            legend="Book format"
+            param="bookFormat"
+            options={bookFormats}
+            pluralName="book formats"
+          />
+        </FilterSection>
+        <FilterSection
+          value="minRatings"
+          title="Minimum ratings"
+          activeCount={filters.minRatings === undefined ? 0 : 1}
+        >
           <MinRatingsFilter />
-        </li>
-        <li>
+        </FilterSection>
+        <FilterSection
+          value="pages"
+          title="Book length (pages)"
+          activeCount={filters.pages ? 1 : 0}
+        >
           <PagesFilter />
-        </li>
-      </ul>
+        </FilterSection>
+      </Accordion>
     </section>
   );
 }

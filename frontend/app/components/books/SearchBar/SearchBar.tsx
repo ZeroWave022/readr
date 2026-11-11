@@ -11,10 +11,13 @@ import {
 import { Button } from "~/components/ui/Button";
 import { Badge } from "~/components/ui/Badge";
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "~/components/ui/Popover";
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetFooter,
+  SheetTitle,
+  SheetTrigger,
+} from "~/components/ui/Sheet";
 import { useSearchParams } from "react-router";
 import { useDebounce } from "~/hooks/useDebounce";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
@@ -94,14 +97,16 @@ function SearchBar({ resultCount }: SearchBarProps) {
         )}
       </InputGroup>
 
-      <Popover>
-        <PopoverTrigger
+      {/* On large screens, the filters are shown in a sidebar instead.
+          This is the trigger to open the mobile menu. */}
+      <Sheet>
+        <SheetTrigger
           render={
             <Button
               type="button"
               variant="outline"
               size="icon-xl"
-              className="relative bg-card"
+              className="relative bg-card lg:hidden"
               aria-label="Filter books"
             />
           }
@@ -115,15 +120,24 @@ function SearchBar({ resultCount }: SearchBarProps) {
               {filtersCount}
             </Badge>
           )}
-        </PopoverTrigger>
-        <PopoverContent
-          align="end"
-          className="w-80"
-          aria-labelledby="filter-books-heading"
-        >
-          <BookFilters />
-        </PopoverContent>
-      </Popover>
+        </SheetTrigger>
+        <SheetContent side="left" className="gap-0">
+          {/* Names the sheet for screen readers. The filters show their own heading */}
+          <SheetTitle className="sr-only">Filter books</SheetTitle>
+          {/* Only the filters scroll, so the "Show books" button below is always visible.
+              The top padding leaves room for the close (X) button */}
+          <div className="flex-1 overflow-y-auto p-4 pt-12">
+            <BookFilters />
+          </div>
+          <SheetFooter className="border-t">
+            <SheetClose render={<Button type="button" />}>
+              {resultCount === undefined
+                ? "Show books"
+                : `Show ${resultCount.toLocaleString("en")} ${resultCount === 1 ? "book" : "books"}`}
+            </SheetClose>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
     </section>
   );
 }
