@@ -44,7 +44,9 @@ exports[`BookCard > matches the snapshot 1`] = `
         <p>
           Joe Abercrombie
         </p>
-        <p>
+        <p
+          class="text-muted-foreground"
+        >
           2001
         </p>
         <p
