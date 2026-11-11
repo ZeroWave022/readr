@@ -1,5 +1,12 @@
 import { randomUUID } from "node:crypto";
-import { expect, logIn, test } from "./fixtures";
+import {
+  expect,
+  expectLoggedInAs,
+  expectLoggedOut,
+  logIn,
+  logOut,
+  test,
+} from "./fixtures";
 
 test("a new user can sign up", async ({ page }) => {
   await page.goto("signup");
@@ -11,9 +18,7 @@ test("a new user can sign up", async ({ page }) => {
   await page.getByRole("button", { name: "Sign up", exact: true }).click();
 
   await expect(page).toHaveURL("./");
-  await expect(
-    page.getByRole("banner").getByRole("link", { name: "Someone" }),
-  ).toBeVisible();
+  await expectLoggedInAs(page, "Someone");
 });
 
 test("signing up with a used email shows an error", async ({ page, user }) => {
@@ -33,15 +38,14 @@ test("signing up with a used email shows an error", async ({ page, user }) => {
 
 test("a user can log out and log in again", async ({ page, user }) => {
   await page.goto("./");
-  const header = page.getByRole("banner");
 
-  await header.getByRole("button", { name: "Log out" }).click();
-  await expect(header.getByRole("link", { name: "Log in" })).toBeVisible();
+  await logOut(page);
+  await expectLoggedOut(page);
 
   await logIn(page, user.email, user.password);
 
   await expect(page).toHaveURL("./");
-  await expect(header.getByRole("link", { name: user.name })).toBeVisible();
+  await expectLoggedInAs(page, user.name);
 });
 
 test("logging in with a wrong password shows an error", async ({

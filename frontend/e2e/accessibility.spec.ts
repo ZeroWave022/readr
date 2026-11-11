@@ -7,6 +7,10 @@ async function expectNoViolations(page: Page, loaded: Locator) {
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
 
   const results = await new AxeBuilder({ page })
+    // Open dialogs and menus add hidden elements that keep keyboard focus inside them.
+    // Axe reports these as errors, but they are needed so keyboard navigation works correctly,
+    // so we exclude them.
+    .exclude("[data-base-ui-focus-guard]")
     .withTags([
       "wcag2a",
       "wcag2aa",
@@ -28,11 +32,10 @@ for (const colorScheme of ["light", "dark"] as const) {
 
     test("home page", async ({ page }) => {
       await page.goto("./");
-      // Wait until "Surprise Me" button is ready
-      await expect(page.getByRole("button", { name: "Surprise me" })).toHaveCSS(
-        "opacity",
-        "1",
-      );
+      // Wait until the "Surprise me" button is ready
+      await expect(
+        page.getByRole("button", { name: "Surprise me" }),
+      ).toBeEnabled();
       await expectNoViolations(page, bookCards(page).first());
     });
 

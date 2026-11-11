@@ -1,4 +1,4 @@
-import { expect, logIn, test } from "./fixtures";
+import { expect, expectLoggedInAs, logIn, test } from "./fixtures";
 
 test("profile changes show on the profile page", async ({ page, user }) => {
   await page.goto("settings");
@@ -29,9 +29,7 @@ test("a changed password works for the next log in", async ({ page, user }) => {
   await page.context().clearCookies();
   await logIn(page, user.email, "new-password");
 
-  await expect(
-    page.getByRole("banner").getByRole("link", { name: user.name }),
-  ).toBeVisible();
+  await expectLoggedInAs(page, user.name);
 });
 
 test("a wrong current password is rejected", async ({ page, user }) => {
