@@ -10,11 +10,12 @@ type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
  * the same book are handled one at a time and the combined rating stays correct.
  */
 async function fetchBookAndLock(tx: Transaction, bookId: number) {
-  const [book] = await tx
+  const rows = await tx
     .select()
     .from(books)
     .where(eq(books.id, bookId))
     .for("update");
+  const book = rows.at(0);
 
   if (!book) {
     throw new GraphQLError("Book not found.", {

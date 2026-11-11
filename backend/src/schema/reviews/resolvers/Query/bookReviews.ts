@@ -7,7 +7,6 @@ import { bookReviews as bookReviewsTable } from "~/db/schema";
 export const bookReviews: NonNullable<QueryResolvers["bookReviews"]> = async (
   _parent,
   args,
-  _ctx,
 ) => {
   if (args.offset < 0) {
     throw new GraphQLError("Offset must not be negative.", {
