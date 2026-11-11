@@ -35,7 +35,7 @@ function Header() {
 
       <MobileHeaderMenu />
 
-      <div className="hidden md:flex items-center gap-4">
+      <div className="hidden md:flex items-center gap-2">
         <DarkModeToggle variant="button" />
         {!isPending && session ? (
           <>
