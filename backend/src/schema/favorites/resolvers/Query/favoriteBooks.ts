@@ -2,7 +2,7 @@ import { GraphQLError } from "graphql/error";
 import { eq } from "drizzle-orm";
 import type { QueryResolvers } from "~/schema/types.generated";
 import { db } from "~/db";
-import { assertLimit } from "~/schema/assertLimit";
+import { assertLimit, assertOffset } from "~/schema/assertLimit";
 import { favoriteBooks as favoriteBooksTable } from "~/db/schema";
 
 export const favoriteBooks: NonNullable<
@@ -18,6 +18,7 @@ export const favoriteBooks: NonNullable<
   }
 
   assertLimit(arg.limit);
+  assertOffset(arg.offset);
 
   const [foundBooks, totalCount] = await Promise.all([
     db.query.favoriteBooks.findMany({

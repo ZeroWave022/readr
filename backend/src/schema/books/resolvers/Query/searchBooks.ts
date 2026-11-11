@@ -13,7 +13,7 @@ import {
 } from "drizzle-orm";
 import { GraphQLError } from "graphql/error";
 import { db } from "~/db";
-import { assertLimit } from "~/schema/assertLimit";
+import { assertLimit, assertOffset } from "~/schema/assertLimit";
 import { bookGenres, books, bookToGenres } from "~/db/schema";
 import type { QueryResolvers } from "~/schema/types.generated";
 
@@ -25,6 +25,7 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   args,
 ) => {
   assertLimit(args.limit);
+  assertOffset(args.offset);
 
   if (args.genres && args.genres.length > MAX_GENRES) {
     throw new GraphQLError(`You may only select up to ${MAX_GENRES} genres.`, {

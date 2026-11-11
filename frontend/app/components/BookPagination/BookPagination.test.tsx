@@ -81,4 +81,16 @@ describe("BookPagination", () => {
       screen.getByRole("link", { name: "Go to next page" }),
     ).toHaveAttribute("href", "/?q=blade&genres=Fantasy&page=3");
   });
+
+  it.each(["abc", "0", "-2", "1.5"])(
+    "treats page=%s as the first page",
+    (page) => {
+      render(<Stub initialEntries={[`/?page=${page}`]} />);
+
+      expect(currentPage()).toBe("1");
+      expect(
+        screen.getByRole("link", { name: "Go to previous page" }),
+      ).toHaveAttribute("aria-disabled", "true");
+    },
+  );
 });

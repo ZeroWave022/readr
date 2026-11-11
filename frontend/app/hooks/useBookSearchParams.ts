@@ -8,6 +8,11 @@ function parseCount(value: string | null) {
   return value && Number.isInteger(count) && count >= 0 ? count : undefined;
 }
 
+function parsePageNum(value: string | null) {
+  const page = Number(value);
+  return Number.isInteger(page) && page >= 1 ? page : 1;
+}
+
 const FILTER_KEYS = [
   "genres",
   "language",
@@ -21,7 +26,7 @@ function useBookSearchParams() {
   const [searchParams] = useSearchParams();
 
   const query = searchParams.get("q") ?? "";
-  const page = parseInt(searchParams.get("page") ?? "1", 10);
+  const page = parsePageNum(searchParams.get("page"));
   const sort = parseBookSort(searchParams.get("sort"));
 
   // Only update filters when searchParams change to avoid unnecessary re-renders
@@ -44,4 +49,4 @@ function useBookSearchParams() {
   return { query, page, filters, sort };
 }
 
-export { FILTER_KEYS, useBookSearchParams };
+export { FILTER_KEYS, parsePageNum, useBookSearchParams };
