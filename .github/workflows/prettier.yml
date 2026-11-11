@@ -1,6 +1,8 @@
 name: Prettier
 on:
   pull_request:
+  push:
+    branches: [main]
 jobs:
   prettier:
     runs-on: self-hosted
