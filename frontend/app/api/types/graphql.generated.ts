@@ -23,8 +23,8 @@ export type BookFiltersQueryVariables = Exact<{ [key: string]: never; }>;
 export type BookFiltersQuery = { genres: Array<string>, languages: Array<string>, bookFormats: Array<string> };
 
 export type FavoriteBooksQueryVariables = Exact<{
-  limit?: number | null | undefined;
-  offset?: number | null | undefined;
+  limit: number;
+  offset: number;
 }>;
 
 
@@ -51,17 +51,17 @@ export type RemoveFavoriteBookMutation = { removeFavoriteBook: boolean };
 
 export type SearchBooksQueryVariables = Exact<{
   title?: string | null | undefined;
-  fuzzy?: boolean | null | undefined;
+  fuzzy?: boolean;
   genres?: Array<string> | string | null | undefined;
   language?: string | null | undefined;
   bookFormat?: string | null | undefined;
   minPages?: number | null | undefined;
   maxPages?: number | null | undefined;
   minRatings?: number | null | undefined;
-  sortBy?: BookSortField | null | undefined;
-  sortDirection?: SortDirection | null | undefined;
-  limit?: number | null | undefined;
-  offset?: number | null | undefined;
+  sortBy?: BookSortField;
+  sortDirection?: SortDirection;
+  limit: number;
+  offset: number;
 }>;
 
 
