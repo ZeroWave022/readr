@@ -31,7 +31,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   const origin = searchParams.get("origin");
   const { book, loading, error } = useBook({ id: params.bookId });
-  
+
   const pageTitle = book ? `${book.title} | Readr` : "Book details | Readr";
 
   const { books: searchBooks } = useSearchBooks({

@@ -36,9 +36,7 @@ function BookList({
 
 function BooksBreadcrumb() {
   return (
-    <PageBreadcrumb
-      items={[{ label: "Home", to: "/" }, { label: "Books" }]}
-    />
+    <PageBreadcrumb items={[{ label: "Home", to: "/" }, { label: "Books" }]} />
   );
 }
 
