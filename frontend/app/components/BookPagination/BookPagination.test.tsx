@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { BookPagination } from "~/components/BookPagination/BookPagination";
@@ -24,6 +24,11 @@ const currentPage = () =>
   screen.getByRole("link", { current: "page" }).textContent;
 
 describe("BookPagination", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
   it("disables Previous on the first page and Next on the last page", () => {
     const { unmount } = render(<Stub />);
 
@@ -43,6 +48,7 @@ describe("BookPagination", () => {
   });
 
   it("moves to the next or previous page and scrolls to the top", async () => {
+    prefersReducedMotion(false);
     // jsdom cannot scroll; replace window.scrollTo so it does not warn.
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(vi.fn());
     prefersReducedMotion(false);

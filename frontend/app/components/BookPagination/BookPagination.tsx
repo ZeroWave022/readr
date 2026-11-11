@@ -56,15 +56,8 @@ function BookPagination({
   };
 
   const handlePageChange = () => {
-    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "instant"
-      : "smooth";
-
-    if (scrollTargetId) {
-      document.getElementById(scrollTargetId)?.scrollIntoView({ behavior });
-    } else {
-      window.scrollTo({ top: 0, behavior });
-    }
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
   };
 
   // Stop the router from scrolling to the top, so we can scroll to the target instead

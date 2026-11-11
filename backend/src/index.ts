@@ -10,12 +10,12 @@ import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 import { auth } from "~/auth";
 import { createBookGenresLoader } from "~/schema/loaders";
 
-export type ApolloContext = {
+export interface ApolloContext {
   session: Awaited<ReturnType<typeof auth.api.getSession>>;
   loaders: {
     bookGenres: ReturnType<typeof createBookGenresLoader>;
   };
-};
+}
 
 const PORT = 3001;
 
@@ -37,7 +37,7 @@ await server.start();
 
 app.all(
   "/api/auth/{*any}",
-  cors<cors.CorsRequest>({
+  cors({
     origin: process.env.FRONTEND_URL ?? "http://localhost:5173",
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
@@ -47,7 +47,7 @@ app.all(
 
 app.use(
   "/",
-  cors<cors.CorsRequest>({
+  cors({
     origin: process.env.FRONTEND_URL ?? "http://localhost:5173",
     credentials: true,
   }),

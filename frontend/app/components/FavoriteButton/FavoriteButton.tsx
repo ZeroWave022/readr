@@ -62,13 +62,11 @@ function FavoriteButton({ book }: FavoriteButtonProps) {
           favorite && "text-primary",
         )}
         onClick={() => void toggleFavorite()}
+        // Keeps keyboard focus on the button while saving
+        focusableWhenDisabled
         disabled={saving}
-        aria-label={
-          // Toggle the accessibility label based on the current state for screen readers
-          favorite
-            ? `Remove ${book.title} from favorites`
-            : `Add ${book.title} to favorites`
-        }
+        // The label stays the same, aria-pressed tells whether it is a favorite
+        aria-label={`Favorite ${book.title}`}
         aria-pressed={favorite}
       >
         <HeartIcon

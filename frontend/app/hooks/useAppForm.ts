@@ -5,7 +5,7 @@ import { TextareaField } from "~/components/forms/TextareaField/TextareaField";
 import { TextField } from "~/components/forms/TextField/TextField";
 import { fieldContext, formContext } from "~/hooks/formContext";
 
-export const { useAppForm } = createFormHook({
+const { useAppForm } = createFormHook({
   fieldContext,
   formContext,
   fieldComponents: {
@@ -17,3 +17,5 @@ export const { useAppForm } = createFormHook({
     SubmitButton,
   },
 });
+
+export { useAppForm };
