@@ -49,12 +49,12 @@ export default function SettingsPage() {
         <h1 className="text-2xl font-medium">Settings</h1>
         <Link
           to="/profile"
-          className="flex items-center text-sm text-blue-600 hover:underline dark:text-blue-400"
+          className="flex items-center text-sm text-primary hover:underline dark:text-blue-300"
         >
           <ArrowLeftIcon className="mr-1 inline h-4 w-4" />
           Back to profile
         </Link>
-        <p className="text-sm text-gray-600 dark:text-gray-400">
+        <p className="text-sm text-muted-foreground">
           Update your profile information and change your password.
         </p>
         <ProfileForm name={session.user.name} bio={session.user.bio ?? ""} />

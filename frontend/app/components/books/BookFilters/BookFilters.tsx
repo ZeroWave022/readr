@@ -44,7 +44,9 @@ function BookFilters() {
   return (
     <section className="flex flex-col gap-4">
       <header className="flex items-center justify-between">
-        <h2 className="text-lg font-bold">Filter Books</h2>
+        <h2 id="filter-books-heading" className="text-lg font-bold">
+          Filter Books
+        </h2>
         <Button
           type="button"
           variant="link"
