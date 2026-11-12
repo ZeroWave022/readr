@@ -8,7 +8,7 @@ import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { ReviewList } from "~/components/ReviewList/ReviewList";
 import { Avatar, AvatarFallback } from "~/components/ui/Avatar";
 import { Badge } from "~/components/ui/Badge";
-import { buttonVariants } from "~/components/ui/Button";
+import { Button, buttonVariants } from "~/components/ui/Button";
 import {
   Card,
   CardContent,
@@ -131,7 +131,7 @@ export default function ProfilePage() {
               </section>
             )}
           </CardContent>
-          <CardFooter>
+          <CardFooter className="flex flex-col gap-2">
             <Link
               to="/settings"
               className={buttonVariants({
@@ -141,6 +141,18 @@ export default function ProfilePage() {
             >
               Edit profile
             </Link>
+            <Button
+              variant="outline"
+              className="w-full border-destructive/50 text-destructive"
+              onClick={() => {
+                void (async () => {
+                  await authClient.signOut();
+                  location.reload();
+                })();
+              }}
+            >
+              Log out
+            </Button>
           </CardFooter>
         </Card>
 

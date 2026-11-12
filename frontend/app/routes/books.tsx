@@ -3,6 +3,7 @@ import { useSearchBooks, type SearchBook } from "~/hooks/useSearchBooks";
 import { SearchBar } from "~/components/books/SearchBar/SearchBar";
 import { BookCard } from "~/components/BookCard/BookCard";
 import { SortSelect } from "~/components/books/SortSelect/SortSelect";
+import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
 import { useSearchParams } from "react-router";
@@ -30,6 +31,12 @@ function BookList({
         </li>
       ))}
     </ul>
+  );
+}
+
+function BooksBreadcrumb() {
+  return (
+    <PageBreadcrumb items={[{ label: "Home", to: "/" }, { label: "Books" }]} />
   );
 }
 
@@ -69,6 +76,7 @@ export default function BooksPage() {
   if (loading) {
     return (
       <main>
+        <BooksBreadcrumb />
         <SearchBar />
         <p
           role="status"
@@ -83,6 +91,7 @@ export default function BooksPage() {
   if (error) {
     return (
       <main>
+        <BooksBreadcrumb />
         <SearchBar />
         <p
           role="alert"
@@ -98,6 +107,7 @@ export default function BooksPage() {
     if (suggestions && suggestions.length > 0) {
       return (
         <main>
+          <BooksBreadcrumb />
           <SearchBar resultCount={0} />
           <section
             aria-labelledby="suggestions-heading"
@@ -133,6 +143,7 @@ export default function BooksPage() {
 
     return (
       <main>
+        <BooksBreadcrumb />
         <SearchBar resultCount={0} />
         <p
           role="status"
@@ -146,6 +157,7 @@ export default function BooksPage() {
 
   return (
     <main>
+      <BooksBreadcrumb />
       <SearchBar resultCount={totalCount} />
       <SortSelect />
       <BookList books={books} />
