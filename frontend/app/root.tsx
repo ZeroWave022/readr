@@ -128,6 +128,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
         alignItems: "center",
       }}
     >
+      <title>{`${message === "404" ? "Page not found" : "Error"} | Readr`}</title>
       <h1>{message}</h1>
       <p>{details}</p>
       {stack && (
