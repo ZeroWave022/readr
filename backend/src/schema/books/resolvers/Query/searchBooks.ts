@@ -94,7 +94,7 @@ export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
     });
   }
 
-  const texts = [args.title, args.series, args.author, args.publisher];
+  const texts = [args.query, args.series, args.author, args.publisher];
   if (texts.some((text) => text && text.length > MAX_TEXT_LENGTH)) {
     throw new GraphQLError(
       `Search text may only be up to ${MAX_TEXT_LENGTH} characters.`,
