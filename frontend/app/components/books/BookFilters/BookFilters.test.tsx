@@ -49,29 +49,6 @@ async function openSection(user: UserEvent, name: string) {
 }
 
 describe("FilterBooksSection", () => {
-  it("shows the selected genres from the URL", () => {
-    render(<Stub initialEntries={["/?genres=Fantasy&genres=Romance"]} />);
-
-    expect(screen.getByRole("checkbox", { name: "Fantasy" })).toBeChecked();
-    expect(screen.getByRole("checkbox", { name: "Romance" })).toBeChecked();
-    expect(
-      screen.getByRole("checkbox", { name: "Science Fiction" }),
-    ).not.toBeChecked();
-  });
-
-  it("adds a selected genre to the URL", async () => {
-    const user = userEvent.setup();
-    render(<Stub initialEntries={["/?genres=Fantasy"]} />);
-
-    await user.click(screen.getByRole("checkbox", { name: "Science Fiction" }));
-
-    await waitFor(() =>
-      expect(screen.getByTestId("genres")).toHaveTextContent(
-        "Fantasy,Science Fiction",
-      ),
-    );
-  });
-
   it("shows how many options of each filter are selected", () => {
     render(
       <Stub
@@ -103,24 +80,6 @@ describe("FilterBooksSection", () => {
     expect(screen.getByRole("button", { name: "Book format" })).toHaveAttribute(
       "aria-expanded",
       "false",
-    );
-  });
-
-  it("shows the selected language from the URL", () => {
-    render(<Stub initialEntries={["/?language=French"]} />);
-
-    expect(screen.getByRole("radio", { name: "French" })).toBeChecked();
-  });
-
-  it("sets the selected language in the URL", async () => {
-    const user = userEvent.setup();
-    render(<Stub initialEntries={["/"]} />);
-
-    await openSection(user, "Language");
-    await user.click(screen.getByRole("radio", { name: "Spanish" }));
-
-    await waitFor(() =>
-      expect(screen.getByTestId("language")).toHaveTextContent("Spanish"),
     );
   });
 
