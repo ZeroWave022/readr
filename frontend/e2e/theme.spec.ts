@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, pickTheme, test } from "./fixtures";
 
 test("dark mode is kept after a reload", async ({ page }) => {
   await page.goto("./");
@@ -6,8 +6,7 @@ test("dark mode is kept after a reload", async ({ page }) => {
     page.getByRole("heading", { name: "Discover books worth reading" }),
   ).toBeVisible();
 
-  await page.getByRole("button", { name: "Toggle theme" }).click();
-  await page.getByRole("menuitem", { name: "Dark" }).click();
+  await pickTheme(page, "Dark");
   await expect(page.locator("html")).toHaveClass("dark");
 
   await page.reload();

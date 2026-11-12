@@ -15,12 +15,13 @@ interface BookCardProps {
 function BookCard({ book, searchListParams }: BookCardProps) {
   const [searchParams] = useSearchParams();
   const location = useLocation();
+  const isProfilePage = location.pathname === "/profile";
 
   const nextSearchParams = new URLSearchParams(
     searchListParams ?? searchParams,
   );
 
-  if (location.pathname === "/profile") {
+  if (isProfilePage) {
     nextSearchParams.set("origin", "favorites");
   }
 
@@ -41,8 +42,18 @@ function BookCard({ book, searchListParams }: BookCardProps) {
 
         <CardContent className="mt-2">
           <p>{book.authors.join(", ")}</p>
-          <p>{book.publishedYear ?? "Unknown"}</p>
-          <p className="mt-2 flex items-center gap-1 text-sm text-muted-foreground">
+          <p className="text-muted-foreground">
+            {book.publishYear ?? "Year unknown"}
+          </p>
+          <p
+            className="mt-2 flex items-center gap-1 text-sm text-muted-foreground"
+            role={book.rating != null ? "group" : undefined}
+            aria-label={
+              book.rating != null
+                ? `Rating ${book.rating.toFixed(2)} out of 5 based on ${(book.numRatings ?? 0).toLocaleString("en")} ratings`
+                : undefined
+            }
+          >
             {book.rating == null ? (
               "No ratings yet"
             ) : (
@@ -54,7 +65,8 @@ function BookCard({ book, searchListParams }: BookCardProps) {
                 <span className="font-medium text-foreground">
                   {book.rating.toFixed(2)}
                 </span>
-                ({(book.numRatings ?? 0).toLocaleString("en")} ratings)
+                ({(book.numRatings ?? 0).toLocaleString("en")}
+                {!isProfilePage && " ratings"})
               </>
             )}
           </p>

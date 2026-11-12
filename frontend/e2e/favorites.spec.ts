@@ -1,4 +1,4 @@
-import { bookCards, expect, test } from "./fixtures";
+import { bookCards, expect, goToProfile, test } from "./fixtures";
 
 test("logged out users are asked to log in to save favorites", async ({
   page,
@@ -37,7 +37,7 @@ test("a favorite shows on the profile and can be removed", async ({
     page.getByRole("button", { name: `Favorite ${title}`, pressed: true }),
   ).toBeVisible();
 
-  await page.getByRole("banner").getByRole("link", { name: user.name }).click();
+  await goToProfile(page, user.name);
   const favorites = page.getByRole("region", { name: "Favorite books" });
   await favorites.getByRole("link", { name: title }).click();
 

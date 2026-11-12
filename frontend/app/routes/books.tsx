@@ -3,6 +3,7 @@ import { useSearchBooks, type SearchBook } from "~/hooks/useSearchBooks";
 import { SearchBar } from "~/components/books/SearchBar/SearchBar";
 import { BookCard, BookCardSkeleton } from "~/components/BookCard/BookCard";
 import { SortSelect } from "~/components/books/SortSelect/SortSelect";
+import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
 import { useSearchParams } from "react-router";
@@ -39,6 +40,12 @@ function BookList({
         </li>
       ))}
     </ul>
+  );
+}
+
+function BooksBreadcrumb() {
+  return (
+    <PageBreadcrumb items={[{ label: "Home", to: "/" }, { label: "Books" }]} />
   );
 }
 
@@ -79,6 +86,7 @@ function BooksLayout({
         <BookFilters />
       </aside>
       <div className="flex-1 min-w-0">
+        <BooksBreadcrumb />
         <SearchBar resultCount={resultCount} />
         {children}
       </div>

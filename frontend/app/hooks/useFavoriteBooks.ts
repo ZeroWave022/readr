@@ -1,5 +1,5 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
-import { useMutation, useQuery } from "@apollo/client/react";
+import { skipToken, useMutation, useQuery } from "@apollo/client/react";
 import type {
   AddFavoriteBookMutation,
   AddFavoriteBookMutationVariables,
@@ -10,21 +10,20 @@ import type {
   RemoveFavoriteBookMutation,
   RemoveFavoriteBookMutationVariables,
 } from "~/api/types/graphql.generated";
-import { yearFromPublishDate } from "~/api/yearFromPublishDate";
-import { BOOK_PAGE_LIMIT } from "~/lib/constants";
+import { FAVORITE_BOOKS_PAGE_LIMIT } from "~/lib/constants";
 
 const FAVORITE_BOOKS: TypedDocumentNode<
   FavoriteBooksQuery,
   FavoriteBooksQueryVariables
 > = gql`
-  query FavoriteBooks($limit: Int, $offset: Int) {
+  query FavoriteBooks($limit: Int!, $offset: Int!) {
     favoriteBooks(limit: $limit, offset: $offset) {
       totalCount
       books {
         id
         title
         author
-        publishDate
+        publishYear
         coverImgUrl
         rating
         numRatings
@@ -70,21 +69,27 @@ function useFavoriteBooks({
   enabled?: boolean;
   page: number;
 }) {
-  const { data, loading, error } = useQuery(FAVORITE_BOOKS, {
-    variables: { limit: BOOK_PAGE_LIMIT, offset: (page - 1) * BOOK_PAGE_LIMIT },
-    skip: !enabled,
-    // Favorites could be added on other pages, so we want to refetch our favorites when the user visits their profile page.
-    fetchPolicy: "cache-and-network",
-  });
+  const { data, loading, error } = useQuery(
+    FAVORITE_BOOKS,
+    enabled
+      ? {
+          variables: {
+            limit: FAVORITE_BOOKS_PAGE_LIMIT,
+            offset: (page - 1) * FAVORITE_BOOKS_PAGE_LIMIT,
+          },
+          // Favorites could be added on other pages, so we want to refetch our favorites when the user visits their profile page.
+          fetchPolicy: "cache-and-network",
+        }
+      : skipToken,
+  );
 
   const books = data?.favoriteBooks.books.map((book) => {
     // Extract only the fields we modify, keep the rest in ...rest
-    const { id, author, publishDate, ...rest } = book;
+    const { id, author, ...rest } = book;
 
     return {
       id: String(id),
       authors: author.split(", "),
-      publishedYear: yearFromPublishDate(publishDate),
       ...rest,
     };
   });

@@ -6,7 +6,6 @@ import {
   AccordionTrigger,
 } from "~/components/ui/Accordion";
 import { Badge } from "~/components/ui/Badge";
-import { Button } from "~/components/ui/Button";
 import { useSearchParams } from "react-router";
 import { FILTER_KEYS, useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { useBookFilters } from "~/hooks/useBookFilters";
@@ -14,6 +13,7 @@ import { MinRatingsFilter } from "~/components/books/MinRatingsFilter/MinRatings
 import { PagesFilter } from "~/components/books/PagesFilter/PagesFilter";
 import { GenreFilter } from "~/components/books/GenreFilter/GenreFilter";
 import { RadioFilter } from "~/components/books/RadioFilter/RadioFilter";
+import { Button } from "~/components/ui/Button";
 
 interface FilterSectionProps {
   value: string;

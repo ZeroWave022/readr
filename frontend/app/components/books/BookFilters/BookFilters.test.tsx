@@ -3,6 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { createRoutesStub, Link, useSearchParams } from "react-router";
 import { BookFilters } from "~/components/books/BookFilters/BookFilters";
+import { toast } from "~/components/ui/Toast";
 
 vi.mock("~/hooks/useBookFilters", () => ({
   useBookFilters: () => ({
@@ -69,6 +70,23 @@ describe("FilterBooksSection", () => {
       expect(screen.getByTestId("genres")).toHaveTextContent(
         "Fantasy,Science Fiction",
       ),
+    );
+  });
+
+  it("shows an error and keeps the genres when selecting more than 15", async () => {
+    const addToast = vi.spyOn(toast, "add");
+    const user = userEvent.setup();
+    const fifteenGenres = Array.from({ length: 15 }, (_, i) => `Genre${i}`);
+    const query = fifteenGenres.map((genre) => `genres=${genre}`).join("&");
+    render(<Stub initialEntries={[`/?${query}`]} />);
+
+    await user.click(screen.getByRole("checkbox", { name: "Science Fiction" }));
+
+    expect(addToast).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "error" }),
+    );
+    expect(screen.getByTestId("genres")).toHaveTextContent(
+      fifteenGenres.join(","),
     );
   });
 

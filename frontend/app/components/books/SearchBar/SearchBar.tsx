@@ -21,6 +21,8 @@ import {
 import { useSearchParams } from "react-router";
 import { useDebounce } from "~/hooks/useDebounce";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
+import { MAX_QUERY_LENGTH } from "~/lib/constants";
+import { toast } from "~/components/ui/Toast";
 
 const SEARCH_DEBOUNCE_MS = 500;
 
@@ -35,6 +37,7 @@ function SearchBar({ resultCount }: SearchBarProps) {
   const [inputField, setInputField] = useState(query);
   const debouncedQuery = useDebounce(inputField, SEARCH_DEBOUNCE_MS);
   const newQueryFromInputRef = useRef(false);
+  const tooLongToastOpenRef = useRef(false);
 
   useEffect(() => {
     if (debouncedQuery !== inputField || debouncedQuery === query) {
@@ -69,7 +72,7 @@ function SearchBar({ resultCount }: SearchBarProps) {
   const filtersDescription = `${filtersCount} ${filtersCount === 1 ? "filter" : "filters"} active`;
 
   return (
-    <section className="flex items-center justify-center gap-4 mx-auto mt-10 w-full px-10 sm:mt-20">
+    <section className="flex items-center justify-center gap-4 mx-auto mt-10 w-full px-10">
       <h1 className="sr-only">Browse books</h1>
       <InputGroup className="h-10 max-w-150 bg-card">
         <InputGroupAddon align="inline-start">
@@ -83,8 +86,21 @@ function SearchBar({ resultCount }: SearchBarProps) {
           placeholder="Search books..."
           value={inputField}
           onChange={(e) => {
+            if (
+              e.target.value.length > MAX_QUERY_LENGTH &&
+              !tooLongToastOpenRef.current
+            ) {
+              tooLongToastOpenRef.current = true;
+              toast.add({
+                description: `Search can be at most ${MAX_QUERY_LENGTH} characters.`,
+                type: "error",
+                onClose: () => {
+                  tooLongToastOpenRef.current = false;
+                },
+              });
+            }
             newQueryFromInputRef.current = true;
-            setInputField(e.target.value);
+            setInputField(e.target.value.slice(0, MAX_QUERY_LENGTH));
           }}
         />
 

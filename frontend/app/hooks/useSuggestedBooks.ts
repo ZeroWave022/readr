@@ -1,9 +1,7 @@
 import type { BookFilters } from "~/api/types";
 import type { BookSortKey } from "~/api/bookSort";
 import { useSearchBooks } from "~/hooks/useSearchBooks";
-import { BOOK_PAGE_LIMIT } from "~/lib/constants";
-
-const MIN_SUGGESTION_RATINGS = 10_000;
+import { BOOK_PAGE_LIMIT, MIN_RATINGS } from "~/lib/constants";
 
 /**
  * Suggested books when a search has no results.
@@ -45,7 +43,7 @@ function useSuggestedBooks({
   const topRated = useSearchBooks({
     filters: {
       ...keptFilters,
-      minRatings: Math.max(keptFilters.minRatings ?? 0, MIN_SUGGESTION_RATINGS),
+      minRatings: Math.max(keptFilters.minRatings ?? 0, MIN_RATINGS),
     },
     title: "",
     limit: BOOK_PAGE_LIMIT,

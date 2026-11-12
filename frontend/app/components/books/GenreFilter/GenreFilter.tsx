@@ -10,8 +10,10 @@ import {
   FieldSet,
 } from "~/components/ui/Field";
 import { Input } from "~/components/ui/Input";
+import { toast } from "~/components/ui/Toast";
 import { useBookFilters } from "~/hooks/useBookFilters";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
+import { MAX_GENRES } from "~/lib/constants";
 
 const TOP_GENRES_COUNT = 8;
 
@@ -40,6 +42,14 @@ function GenreFilter() {
     : [...selected.filter((genre) => !topGenres.includes(genre)), ...topGenres];
 
   function toggleGenre(genre: string, checked: boolean) {
+    if (checked && selected.length >= MAX_GENRES) {
+      toast.add({
+        description: `You can select up to ${MAX_GENRES} genres.`,
+        type: "error",
+      });
+      return;
+    }
+
     setSearchParams((searchParams) => {
       const newGenres = checked
         ? [...selected, genre]

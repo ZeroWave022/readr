@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import BooksPage from "~/routes/books";
 import SelectedBookPage from "~/routes/book/selectedBook";
@@ -128,9 +128,12 @@ describe("BooksPage", () => {
     });
 
     expect(await screen.findByText("15 results")).toBeInTheDocument();
-    expect(screen.getByRole("link", { current: "page" })).toHaveTextContent(
-      "2",
-    );
+    expect(
+      within(screen.getByRole("navigation", { name: "pagination" })).getByRole(
+        "link",
+        { current: "page" },
+      ),
+    ).toHaveTextContent("2");
   });
 
   it("tells the user when no books match the search", async () => {
