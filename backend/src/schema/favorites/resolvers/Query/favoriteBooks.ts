@@ -2,6 +2,7 @@ import { GraphQLError } from "graphql/error";
 import { eq } from "drizzle-orm";
 import type { QueryResolvers } from "~/schema/types.generated";
 import { db } from "~/db";
+import { assertLimit, assertOffset } from "~/schema/pagination";
 import { favoriteBooks as favoriteBooksTable } from "~/db/schema";
 
 export const favoriteBooks: NonNullable<
@@ -16,11 +17,8 @@ export const favoriteBooks: NonNullable<
     );
   }
 
-  if (arg.limit < 0 || arg.offset < 0) {
-    throw new GraphQLError("Limit and offset cannot be negative.", {
-      extensions: { code: "BAD_USER_INPUT" },
-    });
-  }
+  assertLimit(arg.limit);
+  assertOffset(arg.offset);
 
   const [foundBooks, totalCount] = await Promise.all([
     db.query.favoriteBooks.findMany({

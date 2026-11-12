@@ -14,17 +14,17 @@ const SEARCH_BOOKS: TypedDocumentNode<
 > = gql`
   query SearchBooks(
     $title: String
-    $fuzzy: Boolean
+    $fuzzy: Boolean! = false
     $genres: [String!]
     $language: String
     $bookFormat: String
     $minPages: Int
     $maxPages: Int
     $minRatings: Int
-    $sortBy: BookSortField
-    $sortDirection: SortDirection
-    $limit: Int
-    $offset: Int
+    $sortBy: BookSortField! = ID
+    $sortDirection: SortDirection! = ASC
+    $limit: Int!
+    $offset: Int!
   ) {
     searchBooks(
       title: $title
