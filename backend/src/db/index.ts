@@ -5,6 +5,7 @@ import {
   account,
   bookGenres,
   books,
+  bookReviews,
   bookToGenres,
   favoriteBooks,
   session,
@@ -23,6 +24,7 @@ const relations = defineRelations(
     books,
     bookGenres,
     bookToGenres,
+    bookReviews,
   },
   (r) => ({
     // Auth
@@ -38,6 +40,10 @@ const relations = defineRelations(
       favoriteBooks: r.many.favoriteBooks({
         from: r.user.id,
         to: r.favoriteBooks.userId,
+      }),
+      bookReviews: r.many.bookReviews({
+        from: r.user.id,
+        to: r.bookReviews.userId,
       }),
     },
     session: {
@@ -58,6 +64,10 @@ const relations = defineRelations(
         from: r.books.id.through(r.bookToGenres.bookId),
         to: r.bookGenres.id.through(r.bookToGenres.genreId),
       }),
+      reviews: r.many.bookReviews({
+        from: r.books.id,
+        to: r.bookReviews.bookId,
+      }),
     },
     bookGenres: {
       books: r.many.books(),
@@ -70,6 +80,17 @@ const relations = defineRelations(
       }),
       book: r.one.books({
         from: r.favoriteBooks.bookId,
+        to: r.books.id,
+      }),
+    },
+    // Reviews
+    bookReviews: {
+      user: r.one.user({
+        from: r.bookReviews.userId,
+        to: r.user.id,
+      }),
+      book: r.one.books({
+        from: r.bookReviews.bookId,
         to: r.books.id,
       }),
     },

@@ -69,7 +69,7 @@ function ComboboxInput({
       <InputGroupAddon align="inline-end">
         {showTrigger && (
           <InputGroupButton
-            size="icon-xs"
+            size="icon-sm"
             variant="ghost"
             render={<ComboboxTrigger aria-label="Show options" />}
             data-slot="input-group-button"

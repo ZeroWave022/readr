@@ -43,7 +43,7 @@ extend type Query {
     "Match books where either the title or the author contains the query"
     query: String
     "Match titles and authors that are similar to the query, for example with typos, ordered by similarity"
-    fuzzy: Boolean = false
+    fuzzy: Boolean! = false
     series: String
     author: String
     language: String
@@ -53,8 +53,8 @@ extend type Query {
     minPages: Int
     maxPages: Int
     minRatings: Int
-    limit: Int = 12
-    offset: Int = 0
+    limit: Int! = 12
+    offset: Int! = 0
     sortBy: BookSortField! = RELEVANCE
     sortDirection: SortDirection! = ASC
   ): BookSearchResult!

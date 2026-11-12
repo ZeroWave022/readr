@@ -11,6 +11,7 @@ import {
   bookToGenres,
   type InsertBook,
 } from "~/db/schema/books";
+import { emptyToNull } from "~/utils/emptyToNull";
 
 interface BookRow {
   bookId: string;
@@ -54,13 +55,6 @@ let inserted = 0;
 let booksToInsert: InsertBook[] = [];
 let genresToInsert: string[][] = [];
 const genreIds = new Map<string, number>();
-
-// Empty or missing text in the dataset is stored as null.
-function emptyToNull(value: string | null | undefined) {
-  const trimmed = value?.trim();
-  if (!trimmed) return null;
-  return trimmed;
-}
 
 async function insertBatch(batch: InsertBook[], batchGenres: string[][]) {
   const insertedBooks = await db
@@ -106,6 +100,16 @@ for await (const book of parser as AsyncIterable<BookRow>) {
     }
   }
 
+  const { rating, numRatings } = parseRating(book);
+
+  // There are no user reviews yet, so the combined rating starts as the dataset rating
+  const ratings = {
+    initialRating: rating,
+    initialNumRatings: numRatings,
+    rating,
+    numRatings,
+  };
+
   booksToInsert.push({
     isbn: book.isbn,
     title: book.title,
@@ -120,7 +124,7 @@ for await (const book of parser as AsyncIterable<BookRow>) {
     publishDate: emptyToNull(book.publishDate),
     publishYear: parsePublishYear(emptyToNull(book.publishDate)),
     coverImgUrl: emptyToNull(book.coverImg),
-    ...parseRating(book),
+    ...ratings,
   });
 
   if (book.genres == "[]") {

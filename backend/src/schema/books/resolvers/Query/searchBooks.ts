@@ -11,7 +11,9 @@ import {
   sql,
   type SQL,
 } from "drizzle-orm";
+import { GraphQLError } from "graphql/error";
 import { db } from "~/db";
+import { assertLimit, assertOffset } from "~/schema/pagination";
 import { bookGenres, books, bookToGenres } from "~/db/schema";
 import type {
   BookSortField,
@@ -76,10 +78,30 @@ const ORDER_BY: Record<BookSortField, Record<SortDirection, SQL[]>> = {
   },
 };
 
+const MAX_GENRES = 15;
+const MAX_TEXT_LENGTH = 200;
+
 export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   _parent,
   args,
 ) => {
+  assertLimit(args.limit);
+  assertOffset(args.offset);
+
+  if (args.genres && args.genres.length > MAX_GENRES) {
+    throw new GraphQLError(`You may only select up to ${MAX_GENRES} genres.`, {
+      extensions: { code: "BAD_USER_INPUT" },
+    });
+  }
+
+  const texts = [args.title, args.series, args.author, args.publisher];
+  if (texts.some((text) => text && text.length > MAX_TEXT_LENGTH)) {
+    throw new GraphQLError(
+      `Search text may only be up to ${MAX_TEXT_LENGTH} characters.`,
+      { extensions: { code: "BAD_USER_INPUT" } },
+    );
+  }
+
   const conditions: SQL[] = [];
 
   // <% is the word similarity operator using the pg_trgm extension

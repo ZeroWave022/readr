@@ -35,12 +35,25 @@ enum BookSortField {
 
 type Mutation {
   addFavoriteBook(bookId: Int!): Book!
+
+  """
+  Delete the logged-in user's review of a book. Returns the book with its updated rating.
+  """
+  deleteReview(bookId: Int!): Book!
   removeFavoriteBook(bookId: Int!): Boolean!
+
+  """
+  Create the logged-in user's review of a book, or update it if it already exists.
+  """
+  upsertReview(bookId: Int!, comment: String, rating: Int!): Review!
 }
 
 type Query {
   book(id: Int!): Book
   bookFormats: [String!]!
+
+  """Reviews of a book, newest first."""
+  bookReviews(bookId: Int!, limit: Int! = 10, offset: Int! = 0): ReviewSearchResult!
 
   """
   ID of every book the logged-in user that has been added to their favorites.
@@ -48,12 +61,20 @@ type Query {
   favoriteBookIds: [Int!]!
 
   """Favorite books of the logged-in user, newest first."""
-  favoriteBooks(limit: Int = 12, offset: Int = 0): BookSearchResult!
+  favoriteBooks(limit: Int! = 12, offset: Int! = 0): BookSearchResult!
 
   """The logged-in user's most common genres among their favorite books."""
-  favoriteGenres(limit: Int = 3): [String!]!
+  favoriteGenres(limit: Int! = 3): [String!]!
   genres: [String!]!
   languages: [String!]!
+
+  """
+  The logged-in user's review of a book, or null if they have not reviewed it.
+  """
+  myReview(bookId: Int!): Review
+
+  """Reviews written by the logged-in user, newest first."""
+  myReviews(limit: Int! = 10, offset: Int! = 0): ReviewSearchResult!
   searchBooks(
     author: String
     bookFormat: String
@@ -61,14 +82,14 @@ type Query {
     """
     Match titles and authors that are similar to the query, for example with typos, ordered by similarity
     """
-    fuzzy: Boolean = false
+    fuzzy: Boolean! = false
     genres: [String!]
     language: String
-    limit: Int = 12
+    limit: Int! = 12
     maxPages: Int
     minPages: Int
     minRatings: Int
-    offset: Int = 0
+    offset: Int! = 0
     publisher: String
 
     """Match books where either the title or the author contains the query"""
@@ -77,6 +98,31 @@ type Query {
     sortBy: BookSortField! = RELEVANCE
     sortDirection: SortDirection! = ASC
   ): BookSearchResult!
+}
+
+type Review {
+  book: Book!
+  comment: String
+
+  """ISO 8601 timestamp"""
+  createdAt: String!
+  id: Int!
+  rating: Int!
+
+  """ISO 8601 timestamp"""
+  updatedAt: String!
+  user: ReviewAuthor!
+}
+
+type ReviewAuthor {
+  id: String!
+  image: String
+  name: String!
+}
+
+type ReviewSearchResult {
+  reviews: [Review!]!
+  totalCount: Int!
 }
 
 enum SortDirection {

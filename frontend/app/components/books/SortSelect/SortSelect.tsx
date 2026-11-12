@@ -68,6 +68,7 @@ function SortSelect({ className }: { className?: string }) {
             toast.add({
               description: `Showing books with ${MIN_RATINGS.toLocaleString("en")}+ ratings. You can change this anytime in the filters.`,
               type: "info",
+              timeout: 10000,
             });
           }
         }}
