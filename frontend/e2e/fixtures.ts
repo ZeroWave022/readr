@@ -82,6 +82,8 @@ async function goToProfile(page: Page, name: string) {
 }
 
 async function logOut(page: Page) {
+  // Logging out reloads the page
+  const reloaded = page.waitForEvent("load");
   if (await openMobileMenu(page)) {
     await page.getByRole("menuitem", { name: "Log out" }).click();
   } else {
@@ -90,6 +92,11 @@ async function logOut(page: Page) {
       .getByRole("button", { name: "Log out" })
       .click();
   }
+  await reloaded;
+  // The reloaded page shows a loading screen (MainLoading) until the code for its route has
+  // loaded. Wait for the route, because navigating away while it is still loading makes
+  // React Router reload the page again, which cancels the navigation in Firefox and WebKit
+  await expect(page.getByRole("main")).not.toContainText("Loading...");
 }
 
 async function pickTheme(page: Page, theme: "Light" | "Dark" | "System") {

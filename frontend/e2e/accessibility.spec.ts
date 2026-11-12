@@ -6,6 +6,19 @@ async function expectNoViolations(page: Page, loaded: Locator) {
   await expect(loaded).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
 
+  // Wait for fade-ins (e.g. a popover opening or a button becoming enabled) to finish,
+  // otherwise Axe can measure half-transparent colors. Skips endless animations like spinners
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter(
+          (animation) => animation.effect?.getTiming().iterations !== Infinity,
+        )
+        .map((animation) => animation.finished.catch(() => undefined)),
+    ),
+  );
+
   const results = await new AxeBuilder({ page })
     // Open dialogs and menus add hidden elements that keep keyboard focus inside them.
     // Axe reports these as errors, but they are needed so keyboard navigation works correctly,
