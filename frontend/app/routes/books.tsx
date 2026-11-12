@@ -100,7 +100,7 @@ export default function BooksPage() {
 
   const { books, totalCount, loading, error } = useSearchBooks({
     filters,
-    title: query,
+    query,
     limit: BOOK_PAGE_LIMIT,
     offset: (page - 1) * BOOK_PAGE_LIMIT,
     sort,
@@ -171,7 +171,7 @@ export default function BooksPage() {
               <p role="status" className="text-muted-foreground">
                 No books found for this search. However, we found some{" "}
                 {similarTitles
-                  ? "books with similar titles"
+                  ? "books with similar titles or authors"
                   : query && hasFilters
                     ? "top-rated books matching your filters"
                     : "top-rated books you might like"}

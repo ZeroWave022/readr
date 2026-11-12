@@ -6,11 +6,11 @@ import { BOOK_PAGE_LIMIT, MIN_RATINGS } from "~/lib/constants";
 /**
  * Suggested books when a search has no results.
  *
- * The suggested books are books with a similar title to the search query.
+ * The suggested books are books with a title or author similar to the search query.
  * If none are found, we use top-rated books instead.
  * For top-rated books, we remove the filters if there is no search query,
  * since that means the filters are the reason there are no results.
- * The sort only applies to similar titles, top-rated books are always sorted by rating.
+ * The sort only applies to similar books, top-rated books are always sorted by rating.
  */
 function useSuggestedBooks({
   query,
@@ -29,7 +29,7 @@ function useSuggestedBooks({
 
   const similar = useSearchBooks({
     filters,
-    title: query,
+    query,
     fuzzy: true,
     limit: BOOK_PAGE_LIMIT,
     offset,
@@ -45,7 +45,7 @@ function useSuggestedBooks({
       ...keptFilters,
       minRatings: Math.max(keptFilters.minRatings ?? 0, MIN_RATINGS),
     },
-    title: "",
+    query: "",
     limit: BOOK_PAGE_LIMIT,
     offset,
     sort: "rating_desc",

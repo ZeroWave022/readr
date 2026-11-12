@@ -109,7 +109,7 @@ describe("BooksPage", () => {
       mocks: [
         searchBooksMock(
           {
-            title: "blade",
+            query: "blade",
             genres: ["Fantasy", "Romance"],
             language: "English",
             bookFormat: "Paperback",
@@ -140,14 +140,14 @@ describe("BooksPage", () => {
     renderRoutes(routes, {
       initialEntries: ["/books?q=zzzz"],
       mocks: [
-        searchBooksMock({ title: "zzzz", limit: 12, offset: 0 }, []),
+        searchBooksMock({ query: "zzzz", limit: 12, offset: 0 }, []),
         searchBooksMock(
-          { title: "zzzz", fuzzy: true, limit: 12, offset: 0 },
+          { query: "zzzz", fuzzy: true, limit: 12, offset: 0 },
           [],
         ),
         searchBooksMock(
           {
-            title: "",
+            query: "",
             minRatings: 10000,
             sortBy: "RATING",
             sortDirection: "DESC",
@@ -169,9 +169,9 @@ describe("BooksPage", () => {
     renderRoutes(routes, {
       initialEntries: ["/books?q=blade+itslef"],
       mocks: [
-        searchBooksMock({ title: "blade itslef", limit: 12, offset: 0 }, []),
+        searchBooksMock({ query: "blade itslef", limit: 12, offset: 0 }, []),
         searchBooksMock({
-          title: "blade itslef",
+          query: "blade itslef",
           fuzzy: true,
           limit: 12,
           offset: 0,
@@ -184,7 +184,7 @@ describe("BooksPage", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "No books found for this search. However, we found some books with similar titles.",
+        "No books found for this search. However, we found some books with similar titles or authors.",
       ),
     ).toBeInTheDocument();
     expect(await findBookCards()).toHaveLength(3);
@@ -196,7 +196,7 @@ describe("BooksPage", () => {
       mocks: [
         searchBooksMock(
           {
-            title: "blade itslef",
+            query: "blade itslef",
             sortBy: "RATING",
             sortDirection: "DESC",
             limit: 12,
@@ -206,7 +206,7 @@ describe("BooksPage", () => {
         ),
         searchBooksMock(
           {
-            title: "blade itslef",
+            query: "blade itslef",
             fuzzy: true,
             sortBy: "RATING",
             sortDirection: "DESC",
@@ -233,12 +233,12 @@ describe("BooksPage", () => {
       initialEntries: ["/books?q=zzzz&genres=Fantasy"],
       mocks: [
         searchBooksMock(
-          { title: "zzzz", genres: ["Fantasy"], limit: 12, offset: 0 },
+          { query: "zzzz", genres: ["Fantasy"], limit: 12, offset: 0 },
           [],
         ),
         searchBooksMock(
           {
-            title: "zzzz",
+            query: "zzzz",
             fuzzy: true,
             genres: ["Fantasy"],
             limit: 12,
@@ -247,7 +247,7 @@ describe("BooksPage", () => {
           [],
         ),
         searchBooksMock({
-          title: "",
+          query: "",
           genres: ["Fantasy"],
           minRatings: 10000,
           sortBy: "RATING",
@@ -278,7 +278,7 @@ describe("BooksPage", () => {
       mocks: [
         searchBooksMock(
           {
-            title: "",
+            query: "",
             genres: ["Fantasy"],
             maxPages: 1,
             limit: 12,
@@ -287,7 +287,7 @@ describe("BooksPage", () => {
           [],
         ),
         searchBooksMock({
-          title: "",
+          query: "",
           minRatings: 10000,
           sortBy: "RATING",
           sortDirection: "DESC",
@@ -313,12 +313,12 @@ describe("BooksPage", () => {
       initialEntries: ["/books?q=zzzz&minRatings=50000"],
       mocks: [
         searchBooksMock(
-          { title: "zzzz", minRatings: 50000, limit: 12, offset: 0 },
+          { query: "zzzz", minRatings: 50000, limit: 12, offset: 0 },
           [],
         ),
         searchBooksMock(
           {
-            title: "zzzz",
+            query: "zzzz",
             fuzzy: true,
             minRatings: 50000,
             limit: 12,
@@ -327,7 +327,7 @@ describe("BooksPage", () => {
           [],
         ),
         searchBooksMock({
-          title: "",
+          query: "",
           minRatings: 50000,
           sortBy: "RATING",
           sortDirection: "DESC",
@@ -346,13 +346,13 @@ describe("BooksPage", () => {
       initialEntries: ["/books?q=zzzz"],
       // The suggestions are reused from Apollo's cache on the details page.
       mocks: [
-        searchBooksMock({ title: "zzzz", limit: 12, offset: 0 }, []),
+        searchBooksMock({ query: "zzzz", limit: 12, offset: 0 }, []),
         searchBooksMock(
-          { title: "zzzz", fuzzy: true, limit: 12, offset: 0 },
+          { query: "zzzz", fuzzy: true, limit: 12, offset: 0 },
           [],
         ),
         searchBooksMock({
-          title: "",
+          query: "",
           minRatings: 10000,
           sortBy: "RATING",
           sortDirection: "DESC",
@@ -392,7 +392,7 @@ describe("BooksPage", () => {
         {
           request: {
             query: SEARCH_BOOKS,
-            variables: { title: "", limit: 12, offset: 0 },
+            variables: { query: "", limit: 12, offset: 0 },
           },
           error: new Error("Network error"),
         },
@@ -406,7 +406,7 @@ describe("BooksPage", () => {
 
   it("opens a book's details and goes back to the same search", async () => {
     const user = userEvent.setup();
-    const variables = { title: "blade", limit: 12, offset: 0 };
+    const variables = { query: "blade", limit: 12, offset: 0 };
     renderRoutes(routes, {
       initialEntries: ["/books?q=blade"],
       // Each request is mocked once: the search results are reused from

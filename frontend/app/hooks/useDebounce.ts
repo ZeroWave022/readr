@@ -10,6 +10,8 @@ function useDebounce<T>(value: T, delay: number): T {
       setDebouncedValue(value);
     }, delay);
 
+    // Whenever useEffect is called again,
+    // this cleanup function will be called to clear the previous timeout.
     return () => {
       window.clearTimeout(timeoutId);
     };

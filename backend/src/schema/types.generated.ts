@@ -152,10 +152,10 @@ export type QuerysearchBooksArgs = {
   minRatings?: InputMaybe<Scalars['Int']['input']>;
   offset?: Scalars['Int']['input'];
   publisher?: InputMaybe<Scalars['String']['input']>;
+  query?: InputMaybe<Scalars['String']['input']>;
   series?: InputMaybe<Scalars['String']['input']>;
   sortBy?: BookSortField;
   sortDirection?: SortDirection;
-  title?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type Review = {

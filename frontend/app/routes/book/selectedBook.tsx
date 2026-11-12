@@ -37,7 +37,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   const { books: searchBooks } = useSearchBooks({
     filters,
-    title: query,
+    query,
     limit: BOOK_PAGE_LIMIT,
     offset: (page - 1) * BOOK_PAGE_LIMIT,
     sort,
