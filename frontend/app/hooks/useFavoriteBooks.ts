@@ -10,7 +10,7 @@ import type {
   RemoveFavoriteBookMutation,
   RemoveFavoriteBookMutationVariables,
 } from "~/api/types/graphql.generated";
-import { BOOK_PAGE_LIMIT } from "~/lib/constants";
+import { FAVORITE_BOOKS_PAGE_LIMIT } from "~/lib/constants";
 
 const FAVORITE_BOOKS: TypedDocumentNode<
   FavoriteBooksQuery,
@@ -74,8 +74,8 @@ function useFavoriteBooks({
     enabled
       ? {
           variables: {
-            limit: BOOK_PAGE_LIMIT,
-            offset: (page - 1) * BOOK_PAGE_LIMIT,
+            limit: FAVORITE_BOOKS_PAGE_LIMIT,
+            offset: (page - 1) * FAVORITE_BOOKS_PAGE_LIMIT,
           },
           // Favorites could be added on other pages, so we want to refetch our favorites when the user visits their profile page.
           fetchPolicy: "cache-and-network",

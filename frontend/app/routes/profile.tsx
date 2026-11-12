@@ -5,6 +5,7 @@ import { parsePageNum } from "~/hooks/useBookSearchParams";
 import { BookCard } from "~/components/BookCard/BookCard";
 import { BookPagination } from "~/components/BookPagination/BookPagination";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
+import { ReviewList } from "~/components/ReviewList/ReviewList";
 import { Avatar, AvatarFallback } from "~/components/ui/Avatar";
 import { Badge } from "~/components/ui/Badge";
 import { buttonVariants } from "~/components/ui/Button";
@@ -17,7 +18,9 @@ import {
   CardTitle,
 } from "~/components/ui/Card";
 import { Skeleton } from "~/components/ui/Skeleton";
-import { BOOK_PAGE_LIMIT } from "~/lib/constants";
+import { useMyReviews, useReviewPage } from "~/hooks/useReviews";
+import { FAVORITE_BOOKS_PAGE_LIMIT } from "~/lib/constants";
+import { Separator } from "~/components/ui/Separator";
 
 export function meta() {
   return [{ title: "Profile | Readr" }];
@@ -33,7 +36,14 @@ export default function ProfilePage() {
     page,
   });
 
-  const totalPages = Math.ceil(totalCount / BOOK_PAGE_LIMIT);
+  const { page: reviewPage, firstPageSearch: firstReviewPageSearch } =
+    useReviewPage();
+  const myReviews = useMyReviews({
+    enabled: !!session,
+    page: reviewPage ?? 1,
+  });
+
+  const totalPages = Math.ceil(totalCount / FAVORITE_BOOKS_PAGE_LIMIT);
 
   if (isPending) {
     return (
@@ -50,6 +60,14 @@ export default function ProfilePage() {
 
   if ((!books || books.length === 0) && !loading && page > 1) {
     return <Navigate to="/profile" replace />;
+  }
+
+  if (
+    reviewPage === null ||
+    (reviewPage > 1 && myReviews.reviews?.length === 0)
+  ) {
+    // The page is invalid or has no reviews, e.g. after reviews were deleted
+    return <Navigate to={{ search: firstReviewPageSearch }} replace />;
   }
 
   const { user } = session;
@@ -72,7 +90,7 @@ export default function ProfilePage() {
         ]}
       />
 
-      <section className="mx-auto grid w-full max-w-300 items-start gap-6 px-10 py-10 md:grid-cols-3">
+      <section className="mx-auto grid w-full max-w-300 items-start gap-6 px-10 py-10 md:grid-cols-3 md:gap-y-0">
         <Card className="md:mt-10">
           <CardHeader className="justify-items-center text-center">
             <Avatar className="size-24">
@@ -175,6 +193,31 @@ export default function ProfilePage() {
             </ul>
           )}
           {totalPages > 1 && <BookPagination totalPages={totalPages} />}
+        </section>
+
+        <section
+          aria-labelledby="my-reviews-heading"
+          className="flex flex-col md:col-span-2 md:col-start-2"
+        >
+          <Separator className="my-4" />
+          <h2 id="my-reviews-heading" className="text-xl font-medium h-10">
+            My reviews
+          </h2>
+          {myReviews.error ? (
+            <p>Could not load your reviews. Please try again later.</p>
+          ) : !myReviews.reviews ? (
+            <Skeleton className="h-24" />
+          ) : myReviews.reviews.length === 0 ? (
+            <p className="text-muted-foreground">
+              You have not reviewed any books yet.
+            </p>
+          ) : (
+            <ReviewList
+              reviews={myReviews.reviews}
+              totalCount={myReviews.totalCount}
+              headingId="my-reviews-heading"
+            />
+          )}
         </section>
       </section>
     </main>
