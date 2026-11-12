@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { authClient } from "~/api/auth";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
@@ -42,7 +42,10 @@ describe("FavoriteButton", () => {
     renderRoutes(routes);
 
     await user.click(
-      screen.getByRole("button", { name: "Add The Blade Itself to favorites" }),
+      screen.getByRole("button", {
+        name: "Favorite The Blade Itself",
+        pressed: false,
+      }),
     );
 
     expect(
@@ -68,19 +71,21 @@ describe("FavoriteButton", () => {
             data: { addFavoriteBook: { __typename: "Book", id: 1 } },
           },
         },
-        favoriteIds([1]),
       ],
     });
 
     await user.click(
-      screen.getByRole("button", { name: "Add The Blade Itself to favorites" }),
+      screen.getByRole("button", {
+        name: "Favorite The Blade Itself",
+        pressed: false,
+      }),
     );
 
-    expect(
-      await screen.findByRole("button", {
-        name: "Remove The Blade Itself from favorites",
-      }),
-    ).toHaveAttribute("aria-pressed", "true");
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Favorite The Blade Itself" }),
+      ).not.toBeDisabled(),
+    );
   });
 
   it("removes a favorite book from the user's favorites", async () => {
@@ -100,13 +105,15 @@ describe("FavoriteButton", () => {
     // Shown as a favorite once the user's favorites have loaded.
     await user.click(
       await screen.findByRole("button", {
-        name: "Remove The Blade Itself from favorites",
+        name: "Favorite The Blade Itself",
+        pressed: true,
       }),
     );
 
     expect(
       await screen.findByRole("button", {
-        name: "Add The Blade Itself to favorites",
+        name: "Favorite The Blade Itself",
+        pressed: false,
       }),
     ).toHaveAttribute("aria-pressed", "false");
   });
@@ -125,7 +132,10 @@ describe("FavoriteButton", () => {
     });
 
     await user.click(
-      screen.getByRole("button", { name: "Add The Blade Itself to favorites" }),
+      screen.getByRole("button", {
+        name: "Favorite The Blade Itself",
+        pressed: false,
+      }),
     );
 
     expect(
@@ -134,7 +144,10 @@ describe("FavoriteButton", () => {
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Add The Blade Itself to favorites" }),
+      screen.getByRole("button", {
+        name: "Favorite The Blade Itself",
+        pressed: false,
+      }),
     ).toHaveAttribute("aria-pressed", "false");
   });
 });

@@ -51,7 +51,7 @@ These are used in both the frontend and backend:
   - Code formatting tool that makes all members adhere to shared code formatting
 - [GraphQL Codegen](https://the-guild.dev/graphql/codegen) (v7)
   - This is a great utility that generates useful TypeScript types for our GraphQL queries and their response formats
-- [TypeScript](https://www.typescriptlang.org/) (v6 for the frontend, v7 for the backend)
+- [TypeScript](https://www.typescriptlang.org/) (v6)
   - The strongly-typed programming language, building upon JavaScript, allowing more predictable code and extensive tooling in IDEs and other tools
 
 ## Frontend

@@ -15,7 +15,7 @@ const bookWithCover: Book = {
   rating: null,
   numRatings: null,
   authors: ["Joe Abercrombie"],
-  publishedYear: 2001,
+  publishYear: 2001,
   coverImgUrl:
     "https://covers.openlibrary.org/b/id/14543422-M.jpg?default=false",
 };
@@ -29,24 +29,30 @@ const apiSearchBooks: ApiSearchBook[] = [
     id: 1,
     title: "The Blade Itself",
     author: "Joe Abercrombie",
-    publishDate: "2006-05-04",
+    publishYear: 2006,
     coverImgUrl: null,
+    rating: 4.15,
+    numRatings: 312505,
   },
   {
     __typename: "Book",
     id: 2,
     title: "Before They Are Hanged",
     author: "Joe Abercrombie",
-    publishDate: "2007-03-15",
+    publishYear: 2007,
     coverImgUrl: null,
+    rating: 4.27,
+    numRatings: 125020,
   },
   {
     __typename: "Book",
     id: 3,
     title: "Good Omens",
     author: "Terry Pratchett, Neil Gaiman",
-    publishDate: "1990",
+    publishYear: 1990,
     coverImgUrl: null,
+    rating: null,
+    numRatings: null,
   },
 ];
 
@@ -58,7 +64,7 @@ const apiBook: NonNullable<BookQuery["book"]> = {
   title: "The Blade Itself",
   author: "Joe Abercrombie",
   language: "English",
-  publishDate: "2006-05-04",
+  publishYear: 2006,
   coverImgUrl: null,
   description:
     "Logen Ninefingers, infamous barbarian, has finally run out of luck.",

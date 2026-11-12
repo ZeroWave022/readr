@@ -1,10 +1,15 @@
-import { BookPagination } from "~/components/BookPagination/BookPagination";
+import { authClient } from "~/api/auth";
+import { ForYouSection } from "~/components/home/ForYouSection/ForYouSection";
+import { GenresSection } from "~/components/home/GenresSection/GenresSection";
+import { HeroSection } from "~/components/home/HeroSection/HeroSection";
+import { HowItWorksSection } from "~/components/home/HowItWorksSection/HowItWorksSection";
+import { SignUpBanner } from "~/components/home/SignUpBanner/SignUpBanner";
+import { StatsSection } from "~/components/home/StatsSection/StatsSection";
+import { TopRatedSection } from "~/components/home/TopRatedSection/TopRatedSection";
 import { useSearchBooks } from "~/hooks/useSearchBooks";
-import { SearchBar } from "~/components/home/SearchBar/SearchBar";
-import { BookCard } from "~/components/BookCard/BookCard";
-import { SortSelect } from "~/components/home/SortSelect/SortSelect";
-import { useBookSearchParams } from "~/hooks/useBookSearchParams";
-import { BOOK_PAGE_LIMIT } from "~/lib/constants";
+import { MIN_RATINGS } from "~/lib/constants";
+
+const TOP_RATED_LIMIT = 8;
 
 export function meta() {
   return [
@@ -14,71 +19,33 @@ export function meta() {
 }
 
 export default function HomePage() {
-  const { query, page, filters, sort } = useBookSearchParams();
+  const { data: session, isPending } = authClient.useSession();
 
-  const { books, totalCount, loading, error } = useSearchBooks({
-    filters,
-    title: query,
-    limit: BOOK_PAGE_LIMIT,
-    offset: (page - 1) * BOOK_PAGE_LIMIT,
-    sort,
+  const { books, loading } = useSearchBooks({
+    filters: { minRatings: MIN_RATINGS },
+    query: "",
+    limit: TOP_RATED_LIMIT,
+    offset: 0,
+    sort: "rating_desc",
   });
 
-  if (loading) {
-    return (
-      <main>
-        <SearchBar />
-        <p
-          role="status"
-          className="grid place-items-center min-h-[50svh] px-10 text-center"
-        >
-          Loading books...
-        </p>
-      </main>
-    );
-  }
-
-  if (error) {
-    return (
-      <main>
-        <SearchBar />
-        <p
-          role="status"
-          className="grid place-items-center min-h-[50svh] px-10 text-center"
-        >
-          Sorry, there was an error loading the books. Please try again later.
-        </p>
-      </main>
-    );
-  }
-
-  if (!books || books.length === 0) {
-    return (
-      <main>
-        <SearchBar resultCount={0} />
-        <p
-          role="status"
-          className="grid place-items-center min-h-[50svh] px-10 text-center"
-        >
-          No books found for this search
-        </p>
-      </main>
-    );
-  }
+  // Only the number of books in the whole library, for the stats and "Surprise me"
+  const { totalCount: bookCount } = useSearchBooks({
+    filters: {},
+    query: "",
+    limit: 0,
+    offset: 0,
+  });
 
   return (
-    <main>
-      <SearchBar resultCount={totalCount} />
-
-      <SortSelect />
-      <ul className="grid grid-cols-4 justify-center gap-4 mx-auto px-10 pb-10 pt-4 max-w-300 max-[1200px]:grid-cols-3 max-[1000px]:grid-cols-2 max-[600px]:grid-cols-1">
-        {books.map((book) => (
-          <li key={book.id}>
-            <BookCard book={book} />
-          </li>
-        ))}
-      </ul>
-      <BookPagination totalPages={Math.ceil(totalCount / BOOK_PAGE_LIMIT)} />
+    <main className="pb-10">
+      <HeroSection books={books ?? []} bookCount={bookCount} />
+      <StatsSection bookCount={bookCount} />
+      {session && <ForYouSection />}
+      <TopRatedSection books={books} loading={loading} />
+      <GenresSection />
+      <HowItWorksSection />
+      {!isPending && !session && <SignUpBanner />}
     </main>
   );
 }

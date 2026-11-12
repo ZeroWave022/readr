@@ -4,14 +4,16 @@ import { fileURLToPath } from "node:url";
 import { parse } from "csv-parse";
 import { db } from "~/db";
 import { parseRating } from "~/db/seed/parseRatings";
+import { parsePublishYear } from "~/db/seed/parsePublishYear";
 import {
   bookGenres,
   books,
   bookToGenres,
   type InsertBook,
 } from "~/db/schema/books";
+import { emptyToNull } from "~/utils/emptyToNull";
 
-type BookRow = {
+interface BookRow {
   bookId: string;
   title: string;
   series: string | null;
@@ -37,7 +39,7 @@ type BookRow = {
   bbeScore: number;
   bbeVotes: number;
   price: number;
-};
+}
 
 const BATCH_SIZE = 500;
 const BOOK_COUNT = 52_478;
@@ -98,20 +100,31 @@ for await (const book of parser as AsyncIterable<BookRow>) {
     }
   }
 
+  const { rating, numRatings } = parseRating(book);
+
+  // There are no user reviews yet, so the combined rating starts as the dataset rating
+  const ratings = {
+    initialRating: rating,
+    initialNumRatings: numRatings,
+    rating,
+    numRatings,
+  };
+
   booksToInsert.push({
     isbn: book.isbn,
     title: book.title,
-    series: book.series?.trim() || null,
+    series: emptyToNull(book.series),
     author: book.author,
-    description: book.description?.trim() || null,
-    language: book.language?.trim() || null,
-    bookFormat: book.bookFormat?.trim() || null,
-    edition: book.edition?.trim() || null,
+    description: emptyToNull(book.description),
+    language: emptyToNull(book.language),
+    bookFormat: emptyToNull(book.bookFormat),
+    edition: emptyToNull(book.edition),
     pages: book.pages,
-    publisher: book.publisher?.trim() || null,
-    publishDate: book.publishDate?.trim() || null,
-    coverImgUrl: book.coverImg?.trim() || null,
-    ...parseRating(book),
+    publisher: emptyToNull(book.publisher),
+    publishDate: emptyToNull(book.publishDate),
+    publishYear: parsePublishYear(emptyToNull(book.publishDate)),
+    coverImgUrl: emptyToNull(book.coverImg),
+    ...ratings,
   });
 
   if (book.genres == "[]") {
@@ -126,23 +139,25 @@ for await (const book of parser as AsyncIterable<BookRow>) {
       booksToInsert = [];
       genresToInsert = [];
       inserted += BATCH_SIZE;
+
+      if (inserted % 5000 === 0) {
+        console.clear();
+        console.log(
+          `Inserted ${inserted} (${Math.round((inserted / BOOK_COUNT) * 100)}%) of ${BOOK_COUNT} books...`,
+        );
+      }
     }
   } catch (error) {
     console.error(`Error inserting book with ISBN ${book.isbn}:`, error);
     console.log(`Book data: ${JSON.stringify(book, null, 2)}`);
     process.exit(1);
   }
-
-  if (inserted % 5000 === 0) {
-    console.clear();
-    console.log(
-      `Inserted ${inserted} (${Math.round((inserted / BOOK_COUNT) * 100)}%) of ${BOOK_COUNT} books...`,
-    );
-  }
 }
 
 // Insert last batch if there are any remaining books to insert
-await insertBatch(booksToInsert, genresToInsert);
+if (booksToInsert.length > 0) {
+  await insertBatch(booksToInsert, genresToInsert);
+}
 
 console.clear();
 console.log("Seeding complete!");

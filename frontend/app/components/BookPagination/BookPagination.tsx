@@ -8,12 +8,24 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "~/components/ui/Pagination";
+import { parsePageNum } from "~/hooks/useBookSearchParams";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
 
-function BookPagination({ totalPages }: { totalPages: number }) {
+interface BookPaginationProps {
+  totalPages: number;
+  searchParam?: string;
+  // id of the element to scroll to when changing page. Scrolls to the top of the page by default
+  scrollTargetId?: string;
+}
+
+function BookPagination({
+  totalPages,
+  searchParam = "page",
+  scrollTargetId,
+}: BookPaginationProps) {
   const [searchParams] = useSearchParams();
-  const currentPage = parseInt(searchParams.get("page") ?? "1");
+  const currentPage = parsePageNum(searchParams.get(searchParam));
 
   const isFirstPage = currentPage === 1;
   const isLastPage = currentPage === totalPages;
@@ -40,19 +52,24 @@ function BookPagination({ totalPages }: { totalPages: number }) {
   // Copy the current search params and update only the page parameter
   const getPageLink = (page: number) => {
     const params = new URLSearchParams(searchParams);
-    params.set("page", getValidPage(page).toString());
+    params.set(searchParam, getValidPage(page).toString());
     return { search: params.toString() };
   };
 
   const handlePageChange = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
   };
+
+  // Stop the router from scrolling to the top, so we can scroll to the target instead
+  const preventScrollReset = scrollTargetId !== undefined;
 
   const renderPageLink = (page: number) => (
     <PaginationItem key={page}>
       <PaginationLink
         to={getPageLink(page)}
         onClick={handlePageChange}
+        preventScrollReset={preventScrollReset}
         isActive={page === currentPage}
         className="min-w-8 w-auto px-3"
       >
@@ -68,6 +85,7 @@ function BookPagination({ totalPages }: { totalPages: number }) {
           <PaginationPrevious
             to={getPageLink(currentPage - 1)}
             onClick={handlePageChange}
+            preventScrollReset={preventScrollReset}
             aria-disabled={isFirstPage}
             tabIndex={isFirstPage ? -1 : undefined} // -1 means the link is skipped when tabbing
             className={isFirstPage ? DISABLED_STYLE : undefined}
@@ -96,6 +114,7 @@ function BookPagination({ totalPages }: { totalPages: number }) {
           <PaginationNext
             to={getPageLink(currentPage + 1)}
             onClick={handlePageChange}
+            preventScrollReset={preventScrollReset}
             aria-disabled={isLastPage}
             tabIndex={isLastPage ? -1 : undefined} // -1 means the link is skipped when tabbing
             className={isLastPage ? DISABLED_STYLE : undefined}

@@ -54,6 +54,8 @@ If you are adding new Shadcn components to the project using the CLI, please mak
 
 ## Testing
 
+### Vitest
+
 Tests are written with [Vitest](https://vitest.dev/) and
 [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/),
 and run in a simulated browser DOM ([jsdom](https://github.com/jsdom/jsdom)).
@@ -109,6 +111,25 @@ to Apollo's `MockedProvider`, which only answers a request with exactly the quer
 and variables of a mock, so the tests also check that the pages ask the API for
 the right data. The auth client is replaced with `vi.mock`. The API itself is
 tested in the backend, see the [backend README](../backend/README.md#testing-the-api).
+
+### Playwright (end-to-end tests)
+
+Before running tests for the first time, make sure to install the browsers we will use to test:
+
+```sh
+cd frontend
+pnpm exec playwright install
+```
+
+To run end-to-end (E2E) tests, the database must be running in the background. For further details, see the [backend README](../backend/README.md).
+When it's ready, run the following command:
+
+```sh
+cd frontend
+pnpm e2e
+```
+
+The tests will take a while to complete, because we test against multiple browsers.
 
 ### Browsers and devices
 

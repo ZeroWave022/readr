@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { authClient } from "~/api/auth";
+import { MobileHeaderMenu } from "~/components/MobileHeaderMenu/MobileHeaderMenu";
 import { Button, buttonVariants } from "~/components/ui/Button";
 import { DarkModeToggle } from "~/components/ui/DarkModeToggle";
 import { cn } from "~/lib/utils";
@@ -11,12 +12,15 @@ function Header() {
     <header className="flex items-center justify-between border-b-2 border-zinc-800 not-dark:bg-white px-10 py-3.75">
       <section className="flex items-center gap-10">
         <Link to="/">
-          <h1 className="m-0 text-2xl">Readr</h1>
+          <span className="text-2xl">Readr</span>
         </Link>
 
-        <nav aria-label="Main">
+        <nav aria-label="Main" className="hidden md:block">
           <Link to="/" className={buttonVariants({ variant: "ghost" })}>
             Home
+          </Link>
+          <Link to="/books" className={buttonVariants({ variant: "ghost" })}>
+            Books
           </Link>
           {!isPending && session && (
             <Link
@@ -29,8 +33,10 @@ function Header() {
         </nav>
       </section>
 
-      <div className="flex items-center gap-4">
-        <DarkModeToggle />
+      <MobileHeaderMenu />
+
+      <div className="hidden md:flex items-center gap-2">
+        <DarkModeToggle variant="button" />
         {!isPending && session ? (
           <>
             <Link

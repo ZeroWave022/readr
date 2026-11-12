@@ -13,7 +13,9 @@ import { MainLoading } from "~/components/MainLoading/MainLoading";
 import type { Route } from "./+types/root";
 import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
 import { ApolloProvider } from "@apollo/client/react";
+import { buttonVariants } from "~/components/ui/Button";
 import { Toaster } from "~/components/ui/Toast";
+import { cn } from "~/lib/utils";
 import { TooltipProvider } from "~/components/ui/Tooltip";
 import { ThemeProvider, ThemeScript } from "~/lib/themeProvider";
 
@@ -37,7 +39,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Readr</title>
         <link
           rel="apple-touch-icon"
           sizes="180x180"
@@ -59,12 +60,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
           rel="manifest"
           href={`${import.meta.env.BASE_URL}favicon/site.webmanifest`}
         />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-          rel="stylesheet"
-        />
         <ThemeScript />
         <Meta />
         <Links />
@@ -73,8 +68,24 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <ThemeProvider>
           <ApolloProvider client={apolloClient}>
             <TooltipProvider>
+              <a
+                href="#main-content"
+                className={cn(
+                  buttonVariants(),
+                  "sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50",
+                )}
+              >
+                Skip to main content
+              </a>
               <Header />
-              {children}
+              {/* One target for the skip link, since each route uses its own <main> */}
+              <div
+                id="main-content"
+                tabIndex={-1}
+                className="flex flex-1 flex-col outline-none"
+              >
+                {children}
+              </div>
               <Footer />
               <ScrollRestoration />
               <Scripts />
@@ -117,6 +128,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
         alignItems: "center",
       }}
     >
+      <title>{`${message === "404" ? "Page not found" : "Error"} | Readr`}</title>
       <h1>{message}</h1>
       <p>{details}</p>
       {stack && (

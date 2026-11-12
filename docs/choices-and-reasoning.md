@@ -46,7 +46,7 @@ better-auth stores users and sessions in our own PostgreSQL database through its
 
 ## The URL holds the search state
 
-The search text, filters, sorting and page number are stored in the URL (`?q=…&genres=…&sort=…&page=…`) instead of in component state. This means a search can be shared as a link, survives a page reload, and the browser's back button works as expected. Together with Apollo Client's cache for data from the server, this covers our need for state management without a separate global store.
+The search text, filters, sorting and page number are stored in the URL (`?q=...&genres=...&sort=...&page=...`) instead of in component state. This means a search can be shared as a link, survives a page reload, and the browser's back button works as expected. Together with Apollo Client's cache for data from the server, this covers our need for state management without a separate global store.
 
 ## Pagination with page numbers
 
@@ -68,9 +68,27 @@ When several genres are selected, we show books that belong to at least one of t
 
 Base UI provides accessible components (keyboard navigation, focus handling and ARIA attributes), and shadcn/ui gives us styled versions whose code lives in our repository, so we can adjust them to our needs. We use Tailwind CSS for styling, which replaced our CSS module files.
 
+## Playwright E2E testing
+
+We use [Playwright](https://playwright.dev/) to run end-to-end (E2E) tests.
+
+We run tests on the following browsers:
+
+- Chromium
+- Firefox (Gecko)
+- Safari (WebKit)
+- Mobile Chrome
+- Mobile Safari
+
+These cover almost all of the browser engines that are in use, i.e. Chromium, Gecko and WebKit.
+We have skipped Microsoft Edge and (branded) Google Chrome because we already test Chromium, which is the browser engine these use.
+Mobile Chrome and Mobile Safari are used to test the app on mobile screens.
+
+We do not use CI for E2E tests. Our VM only has 1 CPU core available and the tests take a very long time. They also slow down our app, which is running on the same server.
+Instead, we use CI for other tasks, such as linting and formatting.
+
 ## Changes/not implemented yet from our specification
 
 - **Filters:** We filter on genres, language, book format and number of pages. The specification also mentioned author, publisher, place and person, which we have not implemented yet.
 - **Login:** Instead of Google login, we support email/password and GitHub and Discord login. Google was rejected since it required https connection, which we do not provide.
 - **Reviews:** Reviews with a star rating are planned for the next delivery.
-- **Search:** The specification mentioned search on both title and author. We currently search on titles only, and searching by author is planned for the next delivery.

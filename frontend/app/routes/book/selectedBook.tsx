@@ -19,7 +19,9 @@ import { useSearchBooks } from "~/hooks/useSearchBooks";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { cn } from "~/lib/utils";
 import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
+import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
 import { BookRating } from "~/components/BookRating/BookRating";
+import { BookReviews } from "~/components/selectedBook/BookReviews/BookReviews";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
@@ -31,13 +33,15 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const origin = searchParams.get("origin");
   const { book, loading, error } = useBook({ id: params.bookId });
 
+  const pageTitle = book ? `${book.title} | Readr` : "Book details | Readr";
+
   const { books: searchBooks } = useSearchBooks({
     filters,
-    title: query,
+    query,
     limit: BOOK_PAGE_LIMIT,
     offset: (page - 1) * BOOK_PAGE_LIMIT,
     sort,
-    enabled: origin !== "favorites",
+    enabled: origin !== "favorites" && origin !== "suggestions",
   });
 
   const { books: favoriteBooks } = useFavoriteBooks({
@@ -45,11 +49,26 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
     enabled: origin === "favorites",
   });
 
-  const books = origin === "favorites" ? favoriteBooks : searchBooks;
+  const { books: suggestedBooks } = useSuggestedBooks({
+    query,
+    filters,
+    page,
+    sort,
+    enabled: origin === "suggestions",
+  });
+
+  const books =
+    origin === "favorites"
+      ? favoriteBooks
+      : origin === "suggestions"
+        ? suggestedBooks
+        : searchBooks;
 
   if (loading) {
     return (
       <main className="flex flex-col items-center justify-center h-full">
+        {/* Uses <title> instead of meta() to allow the document title to be defined dynamically in the route. */}
+        <title>{pageTitle}</title>
         <h1>Loading Book Details</h1>
         <p>The requested book details are currently being loaded.</p>
       </main>
@@ -59,6 +78,8 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
   if (error || !book || !books) {
     return (
       <main className="flex flex-col items-center justify-center h-full">
+        {/* Uses <title> instead of meta() to allow the document title to be defined dynamically in the route. */}
+        <title>{pageTitle}</title>
         <h1>Book Not Found</h1>
         <p>The requested book could not be found.</p>
       </main>
@@ -76,16 +97,12 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   return (
     <main>
+      {/* Uses <title> instead of meta() to allow the document title to be defined dynamically in the route. */}
+      <title>{pageTitle}</title>
       {origin === "favorites" ? (
         <PageBreadcrumb
           items={[
-            {
-              label: "Home",
-              to: {
-                pathname: "/",
-                search: paramsWithoutOrigin.toString(),
-              },
-            },
+            { label: "Home", to: "/" },
             {
               label: "Profile",
               to: {
@@ -106,10 +123,11 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
       ) : (
         <PageBreadcrumb
           items={[
+            { label: "Home", to: "/" },
             {
-              label: "Home",
+              label: "Books",
               to: {
-                pathname: "/",
+                pathname: "/books",
                 search: paramsWithoutOrigin.toString(),
               },
             },
@@ -128,7 +146,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
           render={
             <Link
               to={{
-                pathname: origin === "favorites" ? "/profile" : "/",
+                pathname: origin === "favorites" ? "/profile" : "/books",
                 search: paramsWithoutOrigin.toString(),
               }}
             />
@@ -137,23 +155,23 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
           Go back
         </Button>
 
-        <section className="grid grid-cols-1 gap-2 min-[901px]:grid-cols-[2fr_3fr]">
-          <Card className="relative min-h-96 h-full items-center justify-center p-7.5 min-[901px]:sticky min-[901px]:top-4 min-[901px]:self-start max-[1000px]:min-[901px]:p-3.75 [&>figure]:w-76 [&>figure]:max-w-full [&>p]:w-80 [&>p]:max-w-full">
+        <section className="grid grid-cols-1 gap-2 lg:items-stretch lg:grid-cols-[2fr_3fr]">
+          <Card className="relative min-h-96 items-center justify-center p-7.5 lg:sticky lg:top-4 lg:h-160 lg:self-start [&>figure]:w-76 [&>figure]:max-w-full [&>p]:w-80 [&>p]:max-w-full">
             <FavoriteButton book={book} />
-            <BookCover book={book} />
+            <BookCover book={book} loading="eager" />
             <BookRating rating={book.rating} numRatings={book.numRatings} />
           </Card>
 
-          <section className="flex flex-col gap-2">
-            <Card className="p-7.5">
+          <section className="flex flex-col gap-2 lg:self-stretch">
+            <Card className="p-7.5 lg:flex-1">
               <CardHeader className="px-0">
-                <CardTitle className="text-2xl font-bold">
-                  {book.title}
+                <CardTitle>
+                  <h1 className="text-2xl font-bold">{book.title}</h1>
                 </CardTitle>
               </CardHeader>
               <CardContent className="px-0 text-md">
                 <p>{book.authors.join(", ")}</p>
-                <p>Published: {book.publishedYear ?? "Unknown"}</p>
+                <p>Published: {book.publishYear ?? "Unknown"}</p>
                 <p>Language: {book.language ?? "Unknown"}</p>
                 <Separator className="my-4" />
                 <h2 className="text-lg font-bold leading-normal">
@@ -175,6 +193,8 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
             </Card>
           </section>
         </section>
+
+        <BookReviews key={book.id} bookId={book.id} bookTitle={book.title} />
 
         <Pagination aria-label="Browse books" className="mt-8">
           <PaginationContent className="gap-8">

@@ -11,6 +11,7 @@ type Book {
   pages: Int!
   publisher: String
   publishDate: String
+  publishYear: Int
   coverImgUrl: String
   genres: [String!]!
   rating: Float
@@ -18,8 +19,13 @@ type Book {
 }
 
 enum BookSortField {
+  RELEVANCE
   ID
   RATING
+  TITLE
+  NUM_RATINGS
+  PAGES
+  PUBLISH_YEAR
 }
 
 enum SortDirection {
@@ -34,7 +40,10 @@ extend type Query {
   bookFormats: [String!]!
 
   searchBooks(
-    title: String
+    "Match books where either the title or the author contains the query"
+    query: String
+    "Match titles and authors that are similar to the query, for example with typos, ordered by similarity"
+    fuzzy: Boolean! = false
     series: String
     author: String
     language: String
@@ -43,10 +52,11 @@ extend type Query {
     genres: [String!]
     minPages: Int
     maxPages: Int
-    limit: Int = 12
-    offset: Int = 0
-    sortBy: BookSortField = ID
-    sortDirection: SortDirection = ASC
+    minRatings: Int
+    limit: Int! = 12
+    offset: Int! = 0
+    sortBy: BookSortField! = RELEVANCE
+    sortDirection: SortDirection! = ASC
   ): BookSearchResult!
 }
 

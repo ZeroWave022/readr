@@ -6,31 +6,34 @@ import type {
   SearchBooksQuery,
   SearchBooksQueryVariables,
 } from "~/api/types/graphql.generated";
-import { yearFromPublishDate } from "~/api/yearFromPublishDate";
 
 const SEARCH_BOOKS: TypedDocumentNode<
   SearchBooksQuery,
   SearchBooksQueryVariables
 > = gql`
   query SearchBooks(
-    $title: String
+    $query: String
+    $fuzzy: Boolean! = false
     $genres: [String!]
     $language: String
     $bookFormat: String
     $minPages: Int
     $maxPages: Int
-    $sortBy: BookSortField
-    $sortDirection: SortDirection
-    $limit: Int
-    $offset: Int
+    $minRatings: Int
+    $sortBy: BookSortField! = ID
+    $sortDirection: SortDirection! = ASC
+    $limit: Int!
+    $offset: Int!
   ) {
     searchBooks(
-      title: $title
+      query: $query
+      fuzzy: $fuzzy
       genres: $genres
       language: $language
       bookFormat: $bookFormat
       minPages: $minPages
       maxPages: $maxPages
+      minRatings: $minRatings
       sortBy: $sortBy
       sortDirection: $sortDirection
       limit: $limit
@@ -41,8 +44,10 @@ const SEARCH_BOOKS: TypedDocumentNode<
         id
         title
         author
-        publishDate
+        publishYear
         coverImgUrl
+        rating
+        numRatings
       }
     }
   }
@@ -50,14 +55,16 @@ const SEARCH_BOOKS: TypedDocumentNode<
 
 function useSearchBooks({
   filters,
-  title,
+  query,
+  fuzzy,
   limit,
   offset,
   sort,
   enabled = true,
 }: {
   filters: BookFilters;
-  title: string;
+  query: string;
+  fuzzy?: boolean;
   limit: number;
   offset: number;
   sort?: BookSortKey;
@@ -68,12 +75,14 @@ function useSearchBooks({
     enabled
       ? {
           variables: {
-            title,
+            query,
+            fuzzy,
             genres: filters.genres,
             language: filters.language,
             bookFormat: filters.bookFormat,
             minPages: filters.pages?.min,
             maxPages: filters.pages?.max,
+            minRatings: filters.minRatings,
             sortBy: sort && BOOK_SORTS[sort].sortBy,
             sortDirection: sort && BOOK_SORTS[sort].sortDirection,
             limit,
@@ -85,12 +94,11 @@ function useSearchBooks({
 
   const books = data?.searchBooks.books.map((book) => {
     // Extract only the fields we modify, keep the rest in ...rest
-    const { id, author, publishDate, ...rest } = book;
+    const { id, author, ...rest } = book;
 
     return {
       id: String(id),
       authors: author.split(", "),
-      publishedYear: yearFromPublishDate(publishDate),
       ...rest,
     };
   });

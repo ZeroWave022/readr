@@ -1,3 +1,4 @@
+import { StarIcon } from "lucide-react";
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
@@ -6,15 +7,20 @@ import type { SearchBook } from "~/hooks/useSearchBooks";
 
 interface BookCardProps {
   book: SearchBook;
+  // Overwrite the search params for the book details page, for example when coming from the homepage.
+  searchListParams?: string;
 }
 
-function BookCard({ book }: BookCardProps) {
+function BookCard({ book, searchListParams }: BookCardProps) {
   const [searchParams] = useSearchParams();
   const location = useLocation();
+  const isProfilePage = location.pathname === "/profile";
 
-  const nextSearchParams = new URLSearchParams(searchParams);
+  const nextSearchParams = new URLSearchParams(
+    searchListParams ?? searchParams,
+  );
 
-  if (location.pathname === "/profile") {
+  if (isProfilePage) {
     nextSearchParams.set("origin", "favorites");
   }
 
@@ -26,9 +32,8 @@ function BookCard({ book }: BookCardProps) {
           search: nextSearchParams.toString(),
         }}
         className="flex h-full flex-col cursor-pointer p-6 rounded-xl"
-        aria-label={`View details for ${book.title}`}
       >
-        <BookCover book={book} />
+        <BookCover book={book} decorative />
 
         <CardHeader className="mt-4">
           <CardTitle className="font-bold">{book.title}</CardTitle>
@@ -36,7 +41,34 @@ function BookCard({ book }: BookCardProps) {
 
         <CardContent className="mt-2">
           <p>{book.authors.join(", ")}</p>
-          <p>{book.publishedYear ?? "Unknown"}</p>
+          <p className="text-muted-foreground">
+            {book.publishYear ?? "Year unknown"}
+          </p>
+          <p
+            className="mt-2 flex items-center gap-1 text-sm text-muted-foreground"
+            role={book.rating != null ? "group" : undefined}
+            aria-label={
+              book.rating != null
+                ? `Rating ${book.rating.toFixed(2)} out of 5 based on ${(book.numRatings ?? 0).toLocaleString("en")} ratings`
+                : undefined
+            }
+          >
+            {book.rating == null ? (
+              "No ratings yet"
+            ) : (
+              <>
+                <StarIcon
+                  aria-hidden="true"
+                  className="size-4 fill-amber-400 text-amber-400"
+                />
+                <span className="font-medium text-foreground">
+                  {book.rating.toFixed(2)}
+                </span>
+                ({(book.numRatings ?? 0).toLocaleString("en")}
+                {!isProfilePage && " ratings"})
+              </>
+            )}
+          </p>
         </CardContent>
       </Link>
 
