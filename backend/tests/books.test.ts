@@ -1,3 +1,4 @@
+import assert from "node:assert";
 import { describe, expect, it } from "vitest";
 import { execute } from "./server";
 
@@ -5,7 +6,7 @@ import { execute } from "./server";
 
 const SEARCH_BOOKS = `
   query SearchBooks(
-    $title: String
+    $query: String
     $genres: [String!]
     $language: String
     $bookFormat: String
@@ -17,7 +18,7 @@ const SEARCH_BOOKS = `
     $offset: Int
   ) {
     searchBooks(
-      title: $title
+      query: $query
       genres: $genres
       language: $language
       bookFormat: $bookFormat
@@ -43,37 +44,45 @@ interface SearchBooksData {
 async function searchBooks(variables: Record<string, unknown> = {}) {
   const result = await execute<SearchBooksData>(SEARCH_BOOKS, variables);
   expect(result.errors).toBeUndefined();
-  const { totalCount, books } = result.data!.searchBooks;
+  assert(result.data);
+  const { totalCount, books } = result.data.searchBooks;
   return { totalCount, titles: books.map((book) => book.title) };
 }
 
 describe("searchBooks", () => {
-  it("returns all books in id order when nothing is selected", async () => {
+  it("returns all books, most ratings first, by default", async () => {
     expect(await searchBooks()).toEqual({
       totalCount: 7,
       titles: [
-        "The Blade Itself",
-        "Before They Are Hanged",
         "The Hobbit",
         "Pride and Prejudice",
         "Dune",
+        "The Blade Itself",
         "Le Petit Prince",
+        "Before They Are Hanged",
         "An Unrated Book",
       ],
     });
   });
 
   it("matches a word in the title, ignoring case", async () => {
-    expect((await searchBooks({ title: "hobbit" })).titles).toEqual([
+    expect((await searchBooks({ query: "hobbit" })).titles).toEqual([
       "The Hobbit",
     ]);
-    expect((await searchBooks({ title: "BLADE" })).titles).toEqual([
+    expect((await searchBooks({ query: "BLADE" })).titles).toEqual([
       "The Blade Itself",
     ]);
   });
 
+  it("matches the author, ignoring case", async () => {
+    expect((await searchBooks({ query: "abercrombie" })).titles).toEqual([
+      "The Blade Itself",
+      "Before They Are Hanged",
+    ]);
+  });
+
   it("returns no books when nothing matches", async () => {
-    expect(await searchBooks({ title: "no such book" })).toEqual({
+    expect(await searchBooks({ query: "no such book" })).toEqual({
       totalCount: 0,
       titles: [],
     });
@@ -81,7 +90,12 @@ describe("searchBooks", () => {
 
   it("returns books in any of the selected genres", async () => {
     expect(
-      (await searchBooks({ genres: ["Romance", "Science Fiction"] })).titles,
+      (
+        await searchBooks({
+          genres: ["Romance", "Science Fiction"],
+          sortBy: "ID",
+        })
+      ).titles,
     ).toEqual(["Pride and Prejudice", "Dune"]);
   });
 
@@ -91,6 +105,7 @@ describe("searchBooks", () => {
       bookFormat: "Paperback",
       minPages: 250,
       maxPages: 520,
+      sortBy: "ID",
     });
 
     expect(result.titles).toEqual([
@@ -105,11 +120,13 @@ describe("searchBooks", () => {
       genres: ["Fantasy"],
       limit: 2,
       offset: 0,
+      sortBy: "ID",
     });
     const secondPage = await searchBooks({
       genres: ["Fantasy"],
       limit: 2,
       offset: 2,
+      sortBy: "ID",
     });
 
     expect(firstPage).toEqual({
@@ -177,7 +194,8 @@ describe("book", () => {
     }>(BOOK, { id: 3 });
 
     expect(result.errors).toBeUndefined();
-    const { genres, ...book } = result.data!.book;
+    assert(result.data);
+    const { genres, ...book } = result.data.book;
     expect(book).toEqual({
       title: "The Hobbit",
       author: "J.R.R. Tolkien",

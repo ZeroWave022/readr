@@ -32,7 +32,10 @@ function run(command: string, args: string[]) {
 // function stops the server and deletes its folder after the tests.
 export async function setup(project: TestProject) {
   // The test database from vitest.config.ts
-  const databaseUrl = project.config.env.DATABASE_URL as string;
+  const databaseUrl = project.config.env.DATABASE_URL;
+  if (!databaseUrl) {
+    throw new Error("DATABASE_URL must be set in vitest.config.ts.");
+  }
   const url = new URL(databaseUrl);
   const databaseName = url.pathname.slice(1);
 

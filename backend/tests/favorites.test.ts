@@ -1,3 +1,4 @@
+import assert from "node:assert";
 import { beforeEach, describe, expect, it } from "vitest";
 import { db } from "~/db";
 import { favoriteBooks } from "~/db/schema";
@@ -28,7 +29,8 @@ async function favoriteBookIds(as: { userId: string }) {
     as,
   );
   expect(result.errors).toBeUndefined();
-  return result.data!.favoriteBookIds.toSorted();
+  assert(result.data);
+  return result.data.favoriteBookIds.toSorted();
 }
 
 describe("favorites", () => {

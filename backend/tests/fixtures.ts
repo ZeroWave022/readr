@@ -1,3 +1,4 @@
+import assert from "node:assert";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { bookGenres, books, bookToGenres, user } from "~/db/schema";
 
@@ -88,16 +89,6 @@ const testUsers = [
 ];
 
 async function seedTestData(db: NodePgDatabase) {
-  const insertedBooks = await db
-    .insert(books)
-    .values(
-      testBooks.map(({ genres: _genres, ...book }, i) => ({
-        ...book,
-        isbn: `978000000000${i}`,
-      })),
-    )
-    .returning({ id: books.id });
-
   const genreNames = [...new Set(testBooks.flatMap((book) => book.genres))];
   const insertedGenres = await db
     .insert(bookGenres)
@@ -105,14 +96,22 @@ async function seedTestData(db: NodePgDatabase) {
     .returning();
   const genreIds = new Map(insertedGenres.map((g) => [g.genre, g.id]));
 
-  await db.insert(bookToGenres).values(
-    testBooks.flatMap((book, i) =>
-      book.genres.map((genre) => ({
-        bookId: insertedBooks[i].id,
-        genreId: genreIds.get(genre)!,
-      })),
-    ),
-  );
+  // Insert the books one at a time, so each book's genres can be linked to its
+  // id.
+  const genreLinks: (typeof bookToGenres.$inferInsert)[] = [];
+  for (const [i, { genres, ...book }] of testBooks.entries()) {
+    const [{ id: bookId }] = await db
+      .insert(books)
+      .values({ ...book, isbn: `978000000000${i}` })
+      .returning({ id: books.id });
+
+    for (const genre of genres) {
+      const genreId = genreIds.get(genre);
+      assert(genreId !== undefined, `Unknown genre "${genre}"`);
+      genreLinks.push({ bookId, genreId });
+    }
+  }
+  await db.insert(bookToGenres).values(genreLinks);
 
   await db.insert(user).values(testUsers);
 }
