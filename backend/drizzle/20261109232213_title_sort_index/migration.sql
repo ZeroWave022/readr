@@ -1,0 +1,1 @@
+CREATE INDEX "books_title_id_idx" ON "books" ("title","id");
