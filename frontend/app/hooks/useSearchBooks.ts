@@ -6,7 +6,6 @@ import type {
   SearchBooksQuery,
   SearchBooksQueryVariables,
 } from "~/api/types/graphql.generated";
-import { yearFromPublishDate } from "~/api/yearFromPublishDate";
 
 const SEARCH_BOOKS: TypedDocumentNode<
   SearchBooksQuery,
@@ -14,17 +13,17 @@ const SEARCH_BOOKS: TypedDocumentNode<
 > = gql`
   query SearchBooks(
     $title: String
-    $fuzzy: Boolean
+    $fuzzy: Boolean! = false
     $genres: [String!]
     $language: String
     $bookFormat: String
     $minPages: Int
     $maxPages: Int
     $minRatings: Int
-    $sortBy: BookSortField
-    $sortDirection: SortDirection
-    $limit: Int
-    $offset: Int
+    $sortBy: BookSortField! = ID
+    $sortDirection: SortDirection! = ASC
+    $limit: Int!
+    $offset: Int!
   ) {
     searchBooks(
       title: $title
@@ -45,7 +44,7 @@ const SEARCH_BOOKS: TypedDocumentNode<
         id
         title
         author
-        publishDate
+        publishYear
         coverImgUrl
         rating
         numRatings
@@ -95,12 +94,11 @@ function useSearchBooks({
 
   const books = data?.searchBooks.books.map((book) => {
     // Extract only the fields we modify, keep the rest in ...rest
-    const { id, author, publishDate, ...rest } = book;
+    const { id, author, ...rest } = book;
 
     return {
       id: String(id),
       authors: author.split(", "),
-      publishedYear: yearFromPublishDate(publishDate),
       ...rest,
     };
   });

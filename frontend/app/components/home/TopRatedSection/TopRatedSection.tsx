@@ -4,10 +4,10 @@ import { BookCard } from "~/components/BookCard/BookCard";
 import { RevealSection } from "~/components/home/RevealSection/RevealSection";
 import { Skeleton } from "~/components/ui/Skeleton";
 import type { SearchBook } from "~/hooks/useSearchBooks";
-import { HOME_MIN_RATINGS } from "~/lib/constants";
+import { MIN_RATINGS } from "~/lib/constants";
 
 // The same books on the books page, for "See all" and for browsing from a book.
-const TOP_RATED_SEARCH = `?sort=rating_desc&minRatings=${HOME_MIN_RATINGS}`;
+const TOP_RATED_SEARCH = `?sort=rating_desc&minRatings=${MIN_RATINGS}`;
 
 function TopRatedSection({
   books,

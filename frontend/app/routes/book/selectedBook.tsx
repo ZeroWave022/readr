@@ -21,6 +21,7 @@ import { cn } from "~/lib/utils";
 import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
 import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
 import { BookRating } from "~/components/BookRating/BookRating";
+import { BookReviews } from "~/components/selectedBook/BookReviews/BookReviews";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
@@ -162,7 +163,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
               </CardHeader>
               <CardContent className="px-0 text-md">
                 <p>{book.authors.join(", ")}</p>
-                <p>Published: {book.publishedYear ?? "Unknown"}</p>
+                <p>Published: {book.publishYear ?? "Unknown"}</p>
                 <p>Language: {book.language ?? "Unknown"}</p>
                 <Separator className="my-4" />
                 <h2 className="text-lg font-bold leading-normal">
@@ -184,6 +185,8 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
             </Card>
           </section>
         </section>
+
+        <BookReviews key={book.id} bookId={book.id} bookTitle={book.title} />
 
         <Pagination aria-label="Browse books" className="mt-8">
           <PaginationContent className="gap-8">
