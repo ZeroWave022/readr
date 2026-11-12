@@ -40,7 +40,7 @@ function ForYouSection() {
       genres: genre ? [genre] : undefined,
       minRatings: MIN_RATINGS,
     },
-    title: "",
+    query: "",
     // Fetch extra, since books the user has already saved are left out.
     limit: RECOMMENDATION_LIMIT * 3,
     offset: 0,

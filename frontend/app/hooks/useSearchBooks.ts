@@ -12,7 +12,7 @@ const SEARCH_BOOKS: TypedDocumentNode<
   SearchBooksQueryVariables
 > = gql`
   query SearchBooks(
-    $title: String
+    $query: String
     $fuzzy: Boolean! = false
     $genres: [String!]
     $language: String
@@ -26,7 +26,7 @@ const SEARCH_BOOKS: TypedDocumentNode<
     $offset: Int!
   ) {
     searchBooks(
-      title: $title
+      query: $query
       fuzzy: $fuzzy
       genres: $genres
       language: $language
@@ -55,7 +55,7 @@ const SEARCH_BOOKS: TypedDocumentNode<
 
 function useSearchBooks({
   filters,
-  title,
+  query,
   fuzzy,
   limit,
   offset,
@@ -63,7 +63,7 @@ function useSearchBooks({
   enabled = true,
 }: {
   filters: BookFilters;
-  title: string;
+  query: string;
   fuzzy?: boolean;
   limit: number;
   offset: number;
@@ -75,7 +75,7 @@ function useSearchBooks({
     enabled
       ? {
           variables: {
-            title,
+            query,
             fuzzy,
             genres: filters.genres,
             language: filters.language,

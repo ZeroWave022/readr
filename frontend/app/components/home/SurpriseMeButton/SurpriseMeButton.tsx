@@ -23,7 +23,7 @@ function SurpriseMeButton({ bookCount }: SurpriseMeButtonProps) {
     try {
       const { data } = await fetchBook({
         variables: {
-          title: "",
+          query: "",
           limit: 1,
           offset: Math.floor(Math.random() * bookCount),
         },

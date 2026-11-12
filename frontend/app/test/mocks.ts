@@ -11,7 +11,7 @@ import { apiSearchBooks } from "~/test/fixtures/books";
 
 // The variables the pages send for "/" (no search, filters, sort or page).
 const defaultSearchVariables: SearchBooksQueryVariables = {
-  title: "",
+  query: "",
   limit: BOOK_PAGE_LIMIT,
   offset: 0,
 };

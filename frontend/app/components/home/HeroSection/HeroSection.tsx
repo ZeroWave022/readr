@@ -76,7 +76,7 @@ function HeroSection({
                     type="search"
                     name={field.name}
                     aria-label="Search for books"
-                    placeholder="Search books..."
+                    placeholder="Search by title or author..."
                     value={field.state.value}
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}

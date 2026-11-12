@@ -95,7 +95,7 @@ export type DeleteReviewMutationVariables = Exact<{
 export type DeleteReviewMutation = { deleteReview: { __typename: 'Book', id: number, rating: number | null, numRatings: number | null } };
 
 export type SearchBooksQueryVariables = Exact<{
-  title?: string | null | undefined;
+  query?: string | null | undefined;
   fuzzy?: boolean;
   genres?: Array<string> | string | null | undefined;
   language?: string | null | undefined;
