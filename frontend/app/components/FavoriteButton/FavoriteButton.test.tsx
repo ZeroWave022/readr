@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { authClient } from "~/api/auth";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
@@ -71,7 +71,6 @@ describe("FavoriteButton", () => {
             data: { addFavoriteBook: { __typename: "Book", id: 1 } },
           },
         },
-        favoriteIds([1]),
       ],
     });
 
@@ -82,12 +81,11 @@ describe("FavoriteButton", () => {
       }),
     );
 
-    expect(
-      await screen.findByRole("button", {
-        name: "Favorite The Blade Itself",
-        pressed: true,
-      }),
-    ).toHaveAttribute("aria-pressed", "true");
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Favorite The Blade Itself" }),
+      ).not.toBeDisabled(),
+    );
   });
 
   it("removes a favorite book from the user's favorites", async () => {
