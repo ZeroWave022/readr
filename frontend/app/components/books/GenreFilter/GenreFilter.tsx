@@ -90,7 +90,7 @@ function GenreFilter() {
       <Button
         type="button"
         variant="link"
-        className="self-start px-0"
+        className="self-start px-0 dark:text-blue-300 dark:hover:text-blue-400"
         aria-expanded={showAll}
         onClick={() => {
           setShowAll(!showAll);

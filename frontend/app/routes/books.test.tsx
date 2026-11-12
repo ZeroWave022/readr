@@ -1,11 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import BooksPage from "~/routes/books";
 import SelectedBookPage from "~/routes/book/selectedBook";
 import { SEARCH_BOOKS } from "~/hooks/useSearchBooks";
-import { apiBook } from "~/test/fixtures/books";
-import { bookMock, searchBooksMock } from "~/test/mocks";
+import { apiBook, apiSearchBooks } from "~/test/fixtures/books";
+import {
+  bookFiltersMock,
+  bookMock,
+  defaultSearchVariables,
+  searchBooksMock,
+} from "~/test/mocks";
 import { renderRoutes } from "~/test/renderRoutes";
 import { loggedOut } from "~/test/session";
 
@@ -37,6 +42,32 @@ describe("BooksPage", () => {
       screen.getByText("Terry Pratchett, Neil Gaiman"),
     ).toBeInTheDocument();
     expect(screen.getByText("3 results")).toBeInTheDocument();
+  });
+
+  it("keeps showing the previous books while new results load", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, {
+      initialEntries: ["/books"],
+      mocks: [
+        searchBooksMock(),
+        bookFiltersMock(),
+        {
+          ...searchBooksMock(
+            { ...defaultSearchVariables, genres: ["Romance"] },
+            [apiSearchBooks[2]],
+          ),
+          delay: 100,
+        },
+      ],
+    });
+    expect(await findBookCards()).toHaveLength(3);
+
+    await user.click(await screen.findByRole("checkbox", { name: "Romance" }));
+
+    // No loading state that would flash on a fast connection
+    expect(screen.queryByText("Loading books...")).not.toBeInTheDocument();
+    expect(await findBookCards()).toHaveLength(3);
+    await waitFor(async () => expect(await findBookCards()).toHaveLength(1));
   });
 
   // Searching, filtering and sorting happen in the backend on the whole

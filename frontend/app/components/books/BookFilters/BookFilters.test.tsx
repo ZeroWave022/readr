@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { createRoutesStub, Link, useSearchParams } from "react-router";
 import { BookFilters } from "~/components/books/BookFilters/BookFilters";
 
@@ -8,6 +8,7 @@ vi.mock("~/hooks/useBookFilters", () => ({
   useBookFilters: () => ({
     genres: ["Fantasy", "Romance", "Science Fiction"],
     languages: ["English", "French", "Spanish"],
+    bookFormats: ["Paperback", "Hardcover"],
     loading: false,
     error: undefined,
   }),
@@ -41,22 +42,28 @@ const Stub = createRoutesStub([
   },
 ]);
 
+// Each filter is in an accordion section that has to be opened first,
+// unless the filter is already in use.
+async function openSection(user: UserEvent, name: string) {
+  await user.click(screen.getByRole("button", { name }));
+}
+
 describe("FilterBooksSection", () => {
   it("shows the selected genres from the URL", () => {
     render(<Stub initialEntries={["/?genres=Fantasy&genres=Romance"]} />);
 
-    expect(screen.getByText("Fantasy")).toBeInTheDocument();
-    expect(screen.getByText("Romance")).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Fantasy" })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: "Romance" })).toBeChecked();
+    expect(
+      screen.getByRole("checkbox", { name: "Science Fiction" }),
+    ).not.toBeChecked();
   });
 
   it("adds a selected genre to the URL", async () => {
     const user = userEvent.setup();
     render(<Stub initialEntries={["/?genres=Fantasy"]} />);
 
-    await user.type(screen.getByLabelText("Genres"), "Sci");
-    await user.click(
-      await screen.findByRole("option", { name: "Science Fiction" }),
-    );
+    await user.click(screen.getByRole("checkbox", { name: "Science Fiction" }));
 
     await waitFor(() =>
       expect(screen.getByTestId("genres")).toHaveTextContent(
@@ -65,18 +72,52 @@ describe("FilterBooksSection", () => {
     );
   });
 
+  it("shows how many options of each filter are selected", () => {
+    render(
+      <Stub
+        initialEntries={["/?genres=Fantasy&genres=Romance&language=French"]}
+      />,
+    );
+
+    expect(
+      screen.getByRole("button", { name: "Genres 2 selected" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Language 1 selected" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Book format" }),
+    ).toBeInTheDocument();
+  });
+
+  it("opens the genres and the filters that are in use", () => {
+    render(<Stub initialEntries={["/?language=French"]} />);
+
+    expect(screen.getByRole("button", { name: "Genres" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    expect(
+      screen.getByRole("button", { name: "Language 1 selected" }),
+    ).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "Book format" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+  });
+
   it("shows the selected language from the URL", () => {
     render(<Stub initialEntries={["/?language=French"]} />);
 
-    expect(screen.getByLabelText("Language")).toHaveValue("French");
+    expect(screen.getByRole("radio", { name: "French" })).toBeChecked();
   });
 
   it("sets the selected language in the URL", async () => {
     const user = userEvent.setup();
     render(<Stub initialEntries={["/"]} />);
 
-    await user.type(screen.getByLabelText("Language"), "Spa");
-    await user.click(await screen.findByRole("option", { name: "Spanish" }));
+    await openSection(user, "Language");
+    await user.click(screen.getByRole("radio", { name: "Spanish" }));
 
     await waitFor(() =>
       expect(screen.getByTestId("language")).toHaveTextContent("Spanish"),
@@ -87,14 +128,40 @@ describe("FilterBooksSection", () => {
     const user = userEvent.setup();
     render(<Stub initialEntries={["/"]} />);
 
-    await user.click(screen.getByLabelText("Minimum ratings"));
-    await user.click(
-      await screen.findByRole("option", { name: "1,000+ ratings" }),
-    );
+    await openSection(user, "Minimum ratings");
+    await user.click(screen.getByRole("radio", { name: "1,000+ ratings" }));
 
     await waitFor(() =>
       expect(screen.getByTestId("minRatings")).toHaveTextContent("1000"),
     );
+  });
+
+  it("removes the minimum number of ratings when choosing any", async () => {
+    const user = userEvent.setup();
+    render(<Stub initialEntries={["/?minRatings=1000"]} />);
+
+    await user.click(screen.getByRole("radio", { name: "Any" }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId("minRatings")).toBeEmptyDOMElement(),
+    );
+  });
+
+  it("removes all filters on reset", async () => {
+    const user = userEvent.setup();
+    render(
+      <Stub
+        initialEntries={["/?genres=Fantasy&language=French&minRatings=1000"]}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Reset" }));
+
+    await waitFor(() => {
+      expect(screen.getByTestId("genres")).toBeEmptyDOMElement();
+      expect(screen.getByTestId("language")).toBeEmptyDOMElement();
+      expect(screen.getByTestId("minRatings")).toBeEmptyDOMElement();
+    });
   });
 
   it("shows the page range from the URL", () => {
@@ -104,8 +171,10 @@ describe("FilterBooksSection", () => {
     expect(screen.getByLabelText("Maximum pages")).toHaveValue(500);
   });
 
-  it("defaults the page range to 0 and the slider end", () => {
+  it("defaults the page range to 0 and the slider end", async () => {
+    const user = userEvent.setup();
     render(<Stub initialEntries={["/"]} />);
+    await openSection(user, "Book length (pages)");
 
     expect(screen.getByLabelText("Minimum pages")).toHaveValue(0);
     expect(screen.getByLabelText("Maximum pages")).toHaveValue(2000);
@@ -114,6 +183,7 @@ describe("FilterBooksSection", () => {
   it("writes a typed max to the URL on Enter", async () => {
     const user = userEvent.setup();
     render(<Stub initialEntries={["/"]} />);
+    await openSection(user, "Book length (pages)");
 
     const maxInput = screen.getByLabelText("Maximum pages");
     await user.clear(maxInput);
@@ -141,6 +211,7 @@ describe("FilterBooksSection", () => {
   it("keeps focus when tabbing from min to max", async () => {
     const user = userEvent.setup();
     render(<Stub initialEntries={["/"]} />);
+    await openSection(user, "Book length (pages)");
 
     await user.type(screen.getByLabelText("Minimum pages"), "{Backspace}100");
     await user.tab();
@@ -194,6 +265,7 @@ describe("FilterBooksSection", () => {
   it("follows the URL again after a committed edit", async () => {
     const user = userEvent.setup();
     render(<Stub initialEntries={["/"]} />);
+    await openSection(user, "Book length (pages)");
 
     await user.type(
       screen.getByLabelText("Minimum pages"),

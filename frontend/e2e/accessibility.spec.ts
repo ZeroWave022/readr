@@ -1,10 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
-import { bookCards, expect, test } from "./fixtures";
+import { bookCards, expect, openFilters, test } from "./fixtures";
 import type { Locator, Page } from "@playwright/test";
 
 async function expectNoViolations(page: Page, loaded: Locator) {
   await expect(loaded).toBeVisible();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  // A modal, like the filter sheet on small screens, hides the rest of the page
+  // from screen readers, so hidden headings are counted too
+  await expect(
+    page.getByRole("heading", { level: 1, includeHidden: true }),
+  ).toHaveCount(1);
 
   const results = await new AxeBuilder({ page })
     .withTags([
@@ -38,10 +42,12 @@ for (const colorScheme of ["light", "dark"] as const) {
 
     test("books page with filters open", async ({ page }) => {
       await page.goto("books");
-      await page.getByRole("button", { name: "Filter books" }).click();
+      const filters = await openFilters(page);
+      // The sheet fades in, and contrast can't be measured until it's done
+      await expect(filters).toHaveCSS("opacity", "1");
       await expectNoViolations(
         page,
-        page.getByRole("heading", { name: "Filter Books" }),
+        filters.getByRole("heading", { name: "Filter Books", exact: true }),
       );
     });
 

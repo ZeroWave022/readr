@@ -33,11 +33,12 @@ function FilterSection({
     <AccordionItem value={value}>
       <AccordionTrigger>
         <span className="flex items-center gap-2">
-          {title}
+          {/* The space keeps screen readers from reading "Genres2 selected" */}
+          {title}{" "}
           {activeCount > 0 && (
             <Badge>
-              {activeCount}
-              <span className="sr-only"> selected</span>
+              <span aria-hidden="true">{activeCount}</span>
+              <span className="sr-only">{`${activeCount} selected`}</span>
             </Badge>
           )}
         </span>
