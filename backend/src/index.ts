@@ -9,6 +9,7 @@ import { resolvers } from "~/schema/resolvers.generated";
 import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 import { auth } from "~/auth";
 import { createBookGenresLoader } from "~/schema/loaders";
+import { maxAliasesRule } from "~/schema/requestLimits";
 
 export interface ApolloContext {
   session: Awaited<ReturnType<typeof auth.api.getSession>>;
@@ -31,6 +32,7 @@ const server = new ApolloServer<ApolloContext>({
   typeDefs,
   resolvers,
   plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],
+  validationRules: [maxAliasesRule],
 });
 
 await server.start();

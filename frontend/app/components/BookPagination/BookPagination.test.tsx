@@ -84,6 +84,18 @@ describe("BookPagination", () => {
     ).toHaveAttribute("href", "/?q=blade&genres=Fantasy&page=3");
   });
 
+  it.each(["abc", "0", "-2", "1.5"])(
+    "treats page=%s as the first page",
+    (page) => {
+      render(<Stub initialEntries={[`/?page=${page}`]} />);
+
+      expect(currentPage()).toBe("1");
+      expect(
+        screen.getByRole("link", { name: "Go to previous page" }),
+      ).toHaveAttribute("aria-disabled", "true");
+    },
+  );
+
   it("can use another search param, so a page can have more than one list", () => {
     const ReviewsStub = createRoutesStub([
       {
