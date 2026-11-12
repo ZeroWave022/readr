@@ -43,4 +43,80 @@ async function logIn(page: Page, email: string, password: string) {
   await form.getByRole("button", { name: "Log in", exact: true }).click();
 }
 
-export { test, bookCards, logIn, expect };
+// Below Tailwind's md breakpoint the header shows a menu button instead of its links and buttons.
+// Opens that menu on narrow screens and returns true, or returns false on wide screens.
+async function openMobileMenu(page: Page) {
+  if (page.viewportSize()!.width >= 768) return false;
+  await page.getByRole("button", { name: "Open menu" }).click();
+  return true;
+}
+
+async function expectLoggedInAs(page: Page, name: string) {
+  if (await openMobileMenu(page)) {
+    await expect(page.getByText(`Signed in as ${name}`)).toBeVisible();
+    await page.keyboard.press("Escape");
+  } else {
+    await expect(
+      page.getByRole("banner").getByRole("link", { name }),
+    ).toBeVisible();
+  }
+}
+
+async function expectLoggedOut(page: Page) {
+  if (await openMobileMenu(page)) {
+    await expect(page.getByRole("menuitem", { name: "Log in" })).toBeVisible();
+    await page.keyboard.press("Escape");
+  } else {
+    await expect(
+      page.getByRole("banner").getByRole("link", { name: "Log in" }),
+    ).toBeVisible();
+  }
+}
+
+async function goToProfile(page: Page, name: string) {
+  if (await openMobileMenu(page)) {
+    await page.getByRole("menuitem", { name: "Profile" }).click();
+  } else {
+    await page.getByRole("banner").getByRole("link", { name }).click();
+  }
+}
+
+async function logOut(page: Page) {
+  // Logging out reloads the page
+  const reloaded = page.waitForEvent("load");
+  if (await openMobileMenu(page)) {
+    await page.getByRole("menuitem", { name: "Log out" }).click();
+  } else {
+    await page
+      .getByRole("banner")
+      .getByRole("button", { name: "Log out" })
+      .click();
+  }
+  await reloaded;
+  // The reloaded page shows a loading screen (MainLoading) until the code for its route has
+  // loaded. Wait for the route, because navigating away while it is still loading makes
+  // React Router reload the page again, which cancels the navigation in Firefox and WebKit
+  await expect(page.getByRole("main")).not.toContainText("Loading...");
+}
+
+async function pickTheme(page: Page, theme: "Light" | "Dark" | "System") {
+  if (await openMobileMenu(page)) {
+    await page.getByRole("menuitem", { name: "Theme" }).click();
+  } else {
+    await page.getByRole("button", { name: "Toggle theme" }).click();
+  }
+  await page.getByRole("menuitem", { name: theme }).click();
+}
+
+export {
+  test,
+  bookCards,
+  logIn,
+  openMobileMenu,
+  expectLoggedInAs,
+  expectLoggedOut,
+  goToProfile,
+  logOut,
+  pickTheme,
+  expect,
+};
