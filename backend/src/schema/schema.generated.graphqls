@@ -11,6 +11,7 @@ type Book {
   numRatings: Int
   pages: Int!
   publishDate: String
+  publishYear: Int
   publisher: String
   rating: Float
   series: String
@@ -24,7 +25,12 @@ type BookSearchResult {
 
 enum BookSortField {
   ID
+  NUM_RATINGS
+  PAGES
+  PUBLISH_YEAR
   RATING
+  RELEVANCE
+  TITLE
 }
 
 type Mutation {
@@ -65,7 +71,7 @@ type Query {
     offset: Int! = 0
     publisher: String
     series: String
-    sortBy: BookSortField! = ID
+    sortBy: BookSortField! = RELEVANCE
     sortDirection: SortDirection! = ASC
     title: String
   ): BookSearchResult!

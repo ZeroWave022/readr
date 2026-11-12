@@ -14,7 +14,7 @@ import { bookFiltersMock, searchBooksMock } from "~/test/mocks";
 import { renderRoutes } from "~/test/renderRoutes";
 import { apiSearchBooks } from "~/test/fixtures/books";
 import { loggedIn, loggedOut } from "~/test/session";
-import { HOME_MIN_RATINGS } from "~/lib/constants";
+import { MIN_RATINGS } from "~/lib/constants";
 
 vi.mock("~/api/auth", () => ({
   authClient: { useSession: vi.fn(() => loggedOut) },
@@ -57,7 +57,7 @@ const recommendationsMock = (genre: string) =>
   searchBooksMock({
     title: "",
     genres: [genre],
-    minRatings: HOME_MIN_RATINGS,
+    minRatings: MIN_RATINGS,
     sortBy: "RATING",
     sortDirection: "DESC",
     limit: 12,
@@ -66,7 +66,7 @@ const recommendationsMock = (genre: string) =>
 
 const topRatedMock = searchBooksMock({
   title: "",
-  minRatings: HOME_MIN_RATINGS,
+  minRatings: MIN_RATINGS,
   sortBy: "RATING",
   sortDirection: "DESC",
   limit: 8,
@@ -94,7 +94,7 @@ describe("HomePage", () => {
       screen.getByRole("link", { name: /^The Blade Itself/ }),
     ).toHaveAttribute(
       "href",
-      `/book/1?sort=rating_desc&minRatings=${HOME_MIN_RATINGS}`,
+      `/book/1?sort=rating_desc&minRatings=${MIN_RATINGS}`,
     );
   });
 
@@ -208,7 +208,7 @@ describe("HomePage", () => {
       }),
     ).toHaveAttribute(
       "href",
-      `/book/3?genres=Fantasy&sort=rating_desc&minRatings=${HOME_MIN_RATINGS}`,
+      `/book/3?genres=Fantasy&sort=rating_desc&minRatings=${MIN_RATINGS}`,
     );
     expect(
       screen.queryByRole("region", { name: "Start your reading list" }),
@@ -265,7 +265,7 @@ describe("HomePage", () => {
     expect(romance).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("link", { name: /More Romance/ })).toHaveAttribute(
       "href",
-      `/books?genres=Romance&sort=rating_desc&minRatings=${HOME_MIN_RATINGS}`,
+      `/books?genres=Romance&sort=rating_desc&minRatings=${MIN_RATINGS}`,
     );
   });
 

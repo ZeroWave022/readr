@@ -29,6 +29,7 @@ export type Book = {
   numRatings?: Maybe<Scalars['Int']['output']>;
   pages: Scalars['Int']['output'];
   publishDate?: Maybe<Scalars['String']['output']>;
+  publishYear?: Maybe<Scalars['Int']['output']>;
   publisher?: Maybe<Scalars['String']['output']>;
   rating?: Maybe<Scalars['Float']['output']>;
   series?: Maybe<Scalars['String']['output']>;
@@ -43,7 +44,12 @@ export type BookSearchResult = {
 
 export type BookSortField =
   | 'ID'
-  | 'RATING';
+  | 'NUM_RATINGS'
+  | 'PAGES'
+  | 'PUBLISH_YEAR'
+  | 'RATING'
+  | 'RELEVANCE'
+  | 'TITLE';
 
 export type Mutation = {
   __typename?: 'Mutation';
@@ -193,7 +199,7 @@ export type ResolversTypes = {
   Int: ResolverTypeWrapper<Scalars['Int']['output']>;
   Float: ResolverTypeWrapper<Scalars['Float']['output']>;
   BookSearchResult: ResolverTypeWrapper<Omit<BookSearchResult, 'books'> & { books: Array<ResolversTypes['Book']> }>;
-  BookSortField: ResolverTypeWrapper<'ID' | 'RATING'>;
+  BookSortField: ResolverTypeWrapper<'RELEVANCE' | 'ID' | 'RATING' | 'TITLE' | 'NUM_RATINGS' | 'PAGES' | 'PUBLISH_YEAR'>;
   Mutation: ResolverTypeWrapper<Record<PropertyKey, never>>;
   Boolean: ResolverTypeWrapper<Scalars['Boolean']['output']>;
   Query: ResolverTypeWrapper<Record<PropertyKey, never>>;
@@ -225,6 +231,7 @@ export type BookResolvers<ContextType = ApolloContext, ParentType extends Resolv
   numRatings?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
   pages?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   publishDate?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  publishYear?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
   publisher?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   rating?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType>;
   series?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
@@ -236,7 +243,7 @@ export type BookSearchResultResolvers<ContextType = ApolloContext, ParentType ex
   totalCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
 };
 
-export type BookSortFieldResolvers = EnumResolverSignature<{ ID?: any, RATING?: any }, ResolversTypes['BookSortField']>;
+export type BookSortFieldResolvers = EnumResolverSignature<{ ID?: any, NUM_RATINGS?: any, PAGES?: any, PUBLISH_YEAR?: any, RATING?: any, RELEVANCE?: any, TITLE?: any }, ResolversTypes['BookSortField']>;
 
 export type MutationResolvers<ContextType = ApolloContext, ParentType extends ResolversParentTypes['Mutation'] = ResolversParentTypes['Mutation']> = {
   addFavoriteBook?: Resolver<ResolversTypes['Book'], ParentType, ContextType, RequireFields<MutationaddFavoriteBookArgs, 'bookId'>>;

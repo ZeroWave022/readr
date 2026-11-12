@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { parse } from "csv-parse";
 import { db } from "~/db";
 import { parseRating } from "~/db/seed/parseRatings";
+import { parsePublishYear } from "~/db/seed/parsePublishYear";
 import {
   bookGenres,
   books,
@@ -117,6 +118,7 @@ for await (const book of parser as AsyncIterable<BookRow>) {
     pages: book.pages,
     publisher: emptyToNull(book.publisher),
     publishDate: emptyToNull(book.publishDate),
+    publishYear: parsePublishYear(emptyToNull(book.publishDate)),
     coverImgUrl: emptyToNull(book.coverImg),
     ...parseRating(book),
   });

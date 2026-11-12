@@ -4,8 +4,9 @@ const MIN_PASSWORD_LENGTH = 8;
 // Default number of books shown on a page
 const BOOK_PAGE_LIMIT = 12;
 
-// The minimum number of ratings of books on the home page.
-const HOME_MIN_RATINGS = 10_000;
+// The minimum number of ratings for a book to not be considered obscure.
+// Used for top-rated books and when sorting by highest rating
+const MIN_RATINGS = 10_000;
 
 // Make sure these match the limits in backend/src/schema/books/resolvers/Query/searchBooks.ts
 const MAX_QUERY_LENGTH = 200;
@@ -17,7 +18,7 @@ const MAX_PAGE = Math.floor((2 ** 31 - 1) / BOOK_PAGE_LIMIT);
 export {
   MIN_PASSWORD_LENGTH,
   BOOK_PAGE_LIMIT,
-  HOME_MIN_RATINGS,
+  MIN_RATINGS,
   MAX_QUERY_LENGTH,
   MAX_GENRES,
   MAX_PAGE,

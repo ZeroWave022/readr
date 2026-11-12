@@ -23,6 +23,8 @@ const books = pgTable(
     pages: integer("pages").notNull(),
     publisher: text("publisher"),
     publishDate: text("publish_date"),
+    // Parsed from publishDate (once), which is free text, so books can be sorted by it
+    publishYear: integer("publish_year"),
     coverImgUrl: text("cover_img_url"),
     rating: real("rating"),
     numRatings: integer("num_ratings"),
@@ -34,6 +36,22 @@ const books = pgTable(
     index("books_rating_num_ratings_idx").on(
       t.rating.desc().nullsLast(),
       t.numRatings.desc().nullsFirst(),
+      t.id,
+    ),
+    // Matches the title sorting in searchBooks. Postgres can read it backwards for Z-A
+    index("books_title_id_idx").on(t.title, t.id),
+    // Matches the number of ratings sorting in searchBooks
+    index("books_num_ratings_id_idx").on(t.numRatings.desc().nullsLast(), t.id),
+    // Matches the pages sorting in searchBooks
+    index("books_pages_id_idx").on(t.pages, t.id),
+    // Matches the newest first sorting in searchBooks
+    index("books_publish_year_id_idx").on(
+      t.publishYear.desc().nullsLast(),
+      t.id,
+    ),
+    // Oldest first needs its own index, since it also keeps books without a year last
+    index("books_publish_year_asc_id_idx").on(
+      t.publishYear.asc().nullsLast(),
       t.id,
     ),
     // Index for fuzzy title search (using the pg_trgm extension).
