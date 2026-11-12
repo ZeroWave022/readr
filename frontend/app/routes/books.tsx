@@ -96,7 +96,8 @@ function BooksLayout({
 
 export default function BooksPage() {
   const [searchParams] = useSearchParams();
-  const { query, page, filters, sort } = useBookSearchParams();
+  const { query, page, filters, sort, activeFiltersCount } =
+    useBookSearchParams();
 
   const { books, totalCount, loading, error } = useSearchBooks({
     filters,
@@ -109,10 +110,6 @@ export default function BooksPage() {
   // A fast response swaps the books right away, without flashing a loading
   // state first
   const slowLoading = useDataIsDelayed(loading, SLOW_LOADING_MS);
-
-  const hasFilters = Object.values(filters).some(
-    (value) => value !== undefined,
-  );
 
   const {
     books: suggestions,
@@ -172,7 +169,7 @@ export default function BooksPage() {
                 No books found for this search. However, we found some{" "}
                 {similarTitles
                   ? "books with similar titles or authors"
-                  : query && hasFilters
+                  : query && activeFiltersCount > 0
                     ? "top-rated books matching your filters"
                     : "top-rated books you might like"}
                 .

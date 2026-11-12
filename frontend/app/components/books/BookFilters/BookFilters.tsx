@@ -52,7 +52,7 @@ function FilterSection({
 
 function BookFilters() {
   const [, setSearchParams] = useSearchParams();
-  const { filters } = useBookSearchParams();
+  const { filters, activeFiltersCount } = useBookSearchParams();
   const { languages, bookFormats } = useBookFilters();
 
   // The filters can be rendered twice (sidebar on desktop, sheet on mobile),
@@ -69,8 +69,6 @@ function BookFilters() {
     ...(filters.minRatings === undefined ? [] : ["minRatings"]),
     ...(filters.pages ? ["pages"] : []),
   ];
-
-  const hasActiveFilters = Object.values(filters).some(Boolean);
 
   const clearFilters = () => {
     setSearchParams((searchParams) => {
@@ -94,7 +92,7 @@ function BookFilters() {
           type="button"
           variant="link"
           onClick={clearFilters}
-          disabled={!hasActiveFilters}
+          disabled={activeFiltersCount === 0}
           className="text-foreground hover:text-foreground/85"
         >
           Reset

@@ -31,7 +31,7 @@ interface SearchBarProps {
 }
 
 function SearchBar({ resultCount }: SearchBarProps) {
-  const { query, filters } = useBookSearchParams();
+  const { query, activeFiltersCount } = useBookSearchParams();
   const [, setSearchParams] = useSearchParams();
 
   const [inputField, setInputField] = useState(query);
@@ -74,12 +74,7 @@ function SearchBar({ resultCount }: SearchBarProps) {
     newQueryFromInputRef.current = false;
   }, [debouncedQuery, inputField, query, setSearchParams]);
 
-  // The count of filters currently applied, so we can show a badge on the filter button.
-  const filtersCount = Object.values(filters).filter(
-    (value) => value !== undefined,
-  ).length;
-
-  const filtersDescription = `${filtersCount} ${filtersCount === 1 ? "filter" : "filters"} active`;
+  const filtersDescription = `${activeFiltersCount} ${activeFiltersCount === 1 ? "filter" : "filters"} active`;
 
   return (
     <section className="flex items-center justify-center gap-4 mx-auto mt-10 w-full px-10">
@@ -138,12 +133,12 @@ function SearchBar({ resultCount }: SearchBarProps) {
           }
         >
           <FilterIcon />
-          {filtersCount > 0 && (
+          {activeFiltersCount > 0 && (
             <Badge
               className="absolute -right-2 -bottom-2 rounded-full"
               aria-label={filtersDescription}
             >
-              {filtersCount}
+              {activeFiltersCount}
             </Badge>
           )}
         </SheetTrigger>
