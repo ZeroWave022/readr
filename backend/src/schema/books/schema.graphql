@@ -11,6 +11,7 @@ type Book {
   pages: Int!
   publisher: String
   publishDate: String
+  publishYear: Int
   coverImgUrl: String
   genres: [String!]!
   rating: Float
@@ -18,8 +19,13 @@ type Book {
 }
 
 enum BookSortField {
+  RELEVANCE
   ID
   RATING
+  TITLE
+  NUM_RATINGS
+  PAGES
+  PUBLISH_YEAR
 }
 
 enum SortDirection {
@@ -48,7 +54,7 @@ extend type Query {
     minRatings: Int
     limit: Int! = 12
     offset: Int! = 0
-    sortBy: BookSortField! = ID
+    sortBy: BookSortField! = RELEVANCE
     sortDirection: SortDirection! = ASC
   ): BookSearchResult!
 }

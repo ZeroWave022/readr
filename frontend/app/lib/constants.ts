@@ -7,8 +7,9 @@ const BOOK_PAGE_LIMIT = 12;
 // Default number of favorite books shown on a page
 const FAVORITE_BOOKS_PAGE_LIMIT = 3;
 
-// The minimum number of ratings of books on the home page.
-const HOME_MIN_RATINGS = 10_000;
+// The minimum number of ratings for a book to not be considered obscure.
+// Used for top-rated books and when sorting by highest rating
+const MIN_RATINGS = 10_000;
 
 // Make sure these match the limits in backend/src/schema/books/resolvers/Query/searchBooks.ts
 const MAX_QUERY_LENGTH = 200;
@@ -24,7 +25,7 @@ export {
   MIN_PASSWORD_LENGTH,
   BOOK_PAGE_LIMIT,
   FAVORITE_BOOKS_PAGE_LIMIT,
-  HOME_MIN_RATINGS,
+  MIN_RATINGS,
   MAX_REVIEW_COMMENT_LENGTH,
   MAX_QUERY_LENGTH,
   MAX_GENRES,
