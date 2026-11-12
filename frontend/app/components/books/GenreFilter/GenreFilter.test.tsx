@@ -3,6 +3,8 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRoutesStub, useSearchParams } from "react-router";
 import { GenreFilter } from "~/components/books/GenreFilter/GenreFilter";
+import { toast } from "~/components/ui/Toast";
+import { MAX_GENRES } from "~/lib/constants";
 
 // Sorted by book count, like the API returns them
 const GENRES = [
@@ -80,6 +82,36 @@ describe("GenreFilter", () => {
 
     await waitFor(() =>
       expect(screen.getByTestId("genres")).toBeEmptyDOMElement(),
+    );
+  });
+
+  it("shows an error and keeps the genres when selecting too many", async () => {
+    const addToast = vi.spyOn(toast, "add");
+    const user = userEvent.setup();
+    const maxGenres = Array.from({ length: MAX_GENRES }, (_, i) => `Genre${i}`);
+    const query = maxGenres.map((genre) => `genres=${genre}`).join("&");
+    render(<Stub initialEntries={[`/?${query}`]} />);
+
+    await user.click(screen.getByRole("checkbox", { name: "Fiction" }));
+
+    expect(addToast).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "error" }),
+    );
+    expect(screen.getByTestId("genres")).toHaveTextContent(maxGenres.join(","));
+  });
+
+  it("can uncheck a genre when the maximum is selected", async () => {
+    const user = userEvent.setup();
+    const maxGenres = Array.from({ length: MAX_GENRES }, (_, i) => `Genre${i}`);
+    const query = maxGenres.map((genre) => `genres=${genre}`).join("&");
+    render(<Stub initialEntries={[`/?${query}`]} />);
+
+    await user.click(screen.getByRole("checkbox", { name: "Genre0" }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId("genres")).toHaveTextContent(
+        maxGenres.slice(1).join(","),
+      ),
     );
   });
 
