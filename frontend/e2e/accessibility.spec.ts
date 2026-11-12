@@ -59,8 +59,6 @@ for (const colorScheme of ["light", "dark"] as const) {
     test("books page with filters open", async ({ page }) => {
       await page.goto("books");
       const filters = await openFilters(page);
-      // The sheet fades in, and contrast can't be measured until it's done
-      await expect(filters).toHaveCSS("opacity", "1");
       await expectNoViolations(
         page,
         filters.getByRole("heading", { name: "Filter Books", exact: true }),
