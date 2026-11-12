@@ -70,6 +70,32 @@ describe("BooksPage", () => {
     await waitFor(async () => expect(await findBookCards()).toHaveLength(1));
   });
 
+  it("shows a loading state when new results take a while", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, {
+      initialEntries: ["/books"],
+      mocks: [
+        searchBooksMock(),
+        bookFiltersMock(),
+        {
+          ...searchBooksMock(
+            { ...defaultSearchVariables, genres: ["Romance"] },
+            [apiSearchBooks[2]],
+          ),
+          delay: 1000,
+        },
+      ],
+    });
+    expect(await findBookCards()).toHaveLength(3);
+
+    await user.click(await screen.findByRole("checkbox", { name: "Romance" }));
+
+    expect(await screen.findByText("Loading books...")).toBeInTheDocument();
+    await waitFor(async () => expect(await findBookCards()).toHaveLength(1), {
+      timeout: 2000,
+    });
+  });
+
   // Searching, filtering and sorting happen in the backend on the whole
   // result set, so the page has to pass all of it on to the API. The mock
   // only answers a request with exactly these variables.

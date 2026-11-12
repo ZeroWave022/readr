@@ -6,9 +6,13 @@ import { SortSelect } from "~/components/books/SortSelect/SortSelect";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
 import { useSearchParams } from "react-router";
+import { useDataIsDelayed } from "~/hooks/useDataIsDelayed";
 import type { ReactNode } from "react";
 import { BookFilters } from "~/components/books/BookFilters/BookFilters";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
+
+// Loading that takes longer than this shows skeletons instead of the previous books
+const SLOW_LOADING_MS = 300;
 
 export function meta() {
   return [
@@ -94,6 +98,10 @@ export default function BooksPage() {
     sort,
   });
 
+  // A fast response swaps the books right away, without flashing a loading
+  // state first
+  const slowLoading = useDataIsDelayed(loading, SLOW_LOADING_MS);
+
   const hasFilters = Object.values(filters).some(
     (value) => value !== undefined,
   );
@@ -115,9 +123,9 @@ export default function BooksPage() {
   const suggestionParams = new URLSearchParams(searchParams);
   suggestionParams.set("origin", "suggestions");
 
-  // Only the first load shows skeletons. Later loads keep showing the
-  // previous books until the new ones arrive
-  if (loading && !books) {
+  // Later loads keep showing the previous books until the new ones arrive,
+  // unless it takes a while
+  if ((loading && !books) || slowLoading) {
     return (
       <BooksLayout>
         <SortSelect />
