@@ -17,6 +17,8 @@ import {
 } from "~/components/ui/Combobox";
 import { MinRatingsFilter } from "~/components/books/MinRatingsFilter/MinRatingsFilter";
 import { PagesFilter } from "~/components/books/PagesFilter/PagesFilter";
+import { toast } from "~/components/ui/Toast";
+import { MAX_GENRES } from "~/lib/constants";
 
 function BookFilters() {
   const [, setSearchParams] = useSearchParams();
@@ -65,6 +67,13 @@ function BookFilters() {
             items={genres}
             value={filters.genres ?? []}
             onValueChange={(selected) => {
+              if (selected.length > MAX_GENRES) {
+                toast.add({
+                  description: `You can select up to ${MAX_GENRES} genres.`,
+                  type: "error",
+                });
+                return;
+              }
               setSearchParams((searchParams) => {
                 searchParams.delete("genres");
                 selected.forEach((genre) =>

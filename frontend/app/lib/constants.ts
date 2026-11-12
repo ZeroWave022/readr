@@ -8,4 +8,18 @@ const BOOK_PAGE_LIMIT = 12;
 // Used for top-rated books and when sorting by highest rating
 const MIN_RATINGS = 10_000;
 
-export { MIN_PASSWORD_LENGTH, BOOK_PAGE_LIMIT, MIN_RATINGS };
+// Make sure these match the limits in backend/src/schema/books/resolvers/Query/searchBooks.ts
+const MAX_QUERY_LENGTH = 200;
+const MAX_GENRES = 15;
+
+// GraphQL Int is 32-bit, so the offset (page - 1) * BOOK_PAGE_LIMIT must stay below 2^31.
+const MAX_PAGE = Math.floor((2 ** 31 - 1) / BOOK_PAGE_LIMIT);
+
+export {
+  MIN_PASSWORD_LENGTH,
+  BOOK_PAGE_LIMIT,
+  MIN_RATINGS,
+  MAX_QUERY_LENGTH,
+  MAX_GENRES,
+  MAX_PAGE,
+};
