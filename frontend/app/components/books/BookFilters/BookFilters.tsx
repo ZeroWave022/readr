@@ -31,7 +31,7 @@ function FilterSection({
 }: FilterSectionProps) {
   return (
     <AccordionItem value={value}>
-      <AccordionTrigger>
+      <AccordionTrigger className="items-center">
         <span className="flex items-center gap-2">
           {/* The space keeps screen readers from reading "Genres2 selected" */}
           {title}{" "}
