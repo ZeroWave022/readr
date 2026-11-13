@@ -78,9 +78,15 @@ Test files live next to the code they test (`*.test.ts` / `*.test.tsx`).
 Shared helpers and fixtures live in `app/test/`:
 
 - `setup.ts` adds the [jest-dom](https://github.com/testing-library/jest-dom)
-  matchers (e.g. `toBeInTheDocument`) and clears the DOM and `sessionStorage`
-  after every test.
-- `fixtures/` holds a sample book.
+  matchers (e.g. `toBeInTheDocument`), replaces browser APIs that jsdom does
+  not have (`IntersectionObserver` and `matchMedia`), and clears the DOM and
+  `sessionStorage` after every test.
+- `renderRoutes.tsx` renders routes inside an in-memory router and a mocked
+  Apollo Client.
+- `mocks.ts` builds the mocked GraphQL responses that several tests share.
+- `session.ts` holds what `authClient.useSession()` returns for a logged-in
+  and a logged-out user.
+- `fixtures/` holds sample books.
 
 ### What is tested
 
@@ -89,16 +95,24 @@ markup (like `Header` and `Footer`) is not tested: such tests break on every
 intended change without catching real bugs.
 
 - **Component tests** for `BookCard`, `BookPagination`, `FavoriteButton`,
-  `FilterBooksSection` and `SearchBar`: rendering based on props, user
-  interaction (clicks, typing), keeping search and filters in sync with the
-  URL, and paging.
+  `BookFilters`, `SearchBar`, `SortSelect` and `BookReviews`: rendering based
+  on props, user interaction (clicks, typing), keeping search, filters and
+  sorting in sync with the URL, paging, and saving favorites and reviews.
+- **Page tests** for the home page, the books page and the book page
+  (`app/routes/`): the whole page is rendered with mocked API responses, for
+  example searching, the suggestions when a search has no results, and
+  browsing from one book to the next.
+- **Hook tests** for `useBookSearchParams` and `useCountUp`.
 - **Snapshot test** for `BookCard`. The rendered HTML is stored in
   `__snapshots__/` next to the test and compared on every run. If a markup
   change is intended, update the snapshot with `pnpm test -u`.
 
 ### Mocking
 
-The page tests (home and selectedBook) were removed when the frontend moved from Open Library to our GraphQL API. Several component tests have not been updated after recent changes and currently fail, for example `FavoriteButton`, which now uses Apollo instead of `localStorage`. We will fix them and rewrite the page tests with Apollo's MockedProvider in #33.
+The tests never send real requests. We mock two things:
+
+- **The GraphQL API.** Components that use the API are rendered inside Apollo's `MockedProvider` (through `renderRoutes`), with a list of mocked responses. A request only gets a response if both its query and its variables match a mock, so the tests also check that the components ask the API for the right data.
+- **The session.** The tests mock `~/api/auth` with `vi.mock`, so `authClient.useSession()` returns the logged-in or logged-out user from `app/test/session.ts`, and no requests are sent to the auth server.
 
 ### Playwright (end-to-end tests)
 
@@ -117,18 +131,25 @@ cd frontend
 pnpm e2e
 ```
 
-The tests will take a while to complete, because we test against multiple browsers.
+The tests will take a while to complete, because we test against multiple browsers and run one test at a time (see [project choices and reasoning](../docs/choices-and-reasoning.md#playwright-e2e-testing)).
+
+The E2E tests cover signing up, logging in and out, searching, filtering, sorting and paging, favorites, profile settings, the home page, dark mode and using the app with only the keyboard. They also run automatic accessibility checks with [axe](https://github.com/dequelabs/axe-core) on every page, in both light and dark mode.
 
 ### Browsers and devices
 
-The application is checked manually in the browsers and screen sizes below.
-The grid should show 4/3/2/1 columns as the viewport gets narrower, and the
-details view should stack vertically below 900px.
+The current version is checked in Chromium, Firefox and WebKit, and on the
+screen sizes of two phones (Pixel 5 and iPhone 12), by the Playwright tests
+above.
+
+Before we had these tests, the application was checked manually in the
+browsers and screen sizes below: the grid should show 4/3/2/1 columns as the
+viewport gets narrower, and the details view should stack vertically on
+narrow screens.
 
 > [!NOTE]
-> These checks were done in September, before the move to our GraphQL API and
-> before login, the profile page and the filters were added. They will be
-> repeated for the current version.
+> These manual checks were done in September, before the move to our GraphQL
+> API and before login, the profile page and the filters were added. The table
+> has not been updated since.
 
 | Browser / device                        | Viewport                      | Result                                                                                            | Date       |
 | --------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------- | ---------- |
