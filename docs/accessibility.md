@@ -4,6 +4,8 @@
 
 - **Semantic HTML.** The page language is set (`<html lang="en">`), the main navigation is a `<nav>` with a label, and related form controls are grouped. For example, the page count filter uses a `<fieldset>` with a `<legend>`. This gives screen readers a structure to navigate by.
 
+- **`<div>` and `<span>` only where no semantic element fits.** When an element describes the content, we use it: every page has a `<main>` and its own headings, lists of books and reviews are `<ul>` lists, each review is an `<article>` with a `<time>` for its date, and actions are buttons or links. A `<div>` or `<span>` tells a screen reader nothing about what it contains, so we only use them where that is fine. A `<div>` groups elements for layout, and a `<span>` gives a part of a text its own styling, like the colored words in the heading on the home page, or holds text that is only meant for screen readers, like "Rated" and "out of 5" next to the stars.
+
 - **Accessible components.** Our UI components are built on Base UI (through shadcn/ui), which handles keyboard navigation, focus and ARIA attributes for components like dialogs, comboboxes, selects and sliders. Buttons and inputs show a visible focus ring when they are reached with the keyboard.
 
 - **Forms.** Every field has a label connected to its input, invalid fields are marked with `aria-invalid`, and help text (such as the minimum password length) is connected with `aria-describedby`. Error messages are shown with `role="alert"`, so screen readers read them out as they appear. We also set `autoComplete` on the fields, so browsers and password managers can fill them in, and the error messages tell the user what went wrong, for example that the email is already in use.
