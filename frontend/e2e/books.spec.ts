@@ -62,7 +62,7 @@ test("sorting by rating orders the books", async ({ page }) => {
   await page.getByRole("combobox", { name: "Sort by" }).click();
   await page.getByRole("option", { name: "Rating: high to low" }).click();
 
-  await expect(page).toHaveURL("books?sort=rating_desc");
+  await expect(page).toHaveURL("books?sort=rating_desc&minRatings=10000");
 
   // Retries because the old, unsorted list can still be shown right after the URL changes.
   await expect(async () => {
