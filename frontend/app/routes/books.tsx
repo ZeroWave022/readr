@@ -81,7 +81,7 @@ function BooksLayout({
     <main className="flex gap-2 w-full mx-auto max-w-360 lg:px-10">
       <aside
         aria-label="Book filters"
-        className="hidden sticky top-6 self-start shrink-0 w-72 max-h-[calc(100svh-3rem)] mt-40 p-4 overflow-y-auto rounded-xl border bg-card lg:block"
+        className="hidden sticky top-6 self-start shrink-0 w-72 max-h-[calc(100svh-3rem)] mt-40 mb-13 p-4 overflow-y-auto rounded-xl border bg-card lg:block"
       >
         <BookFilters />
       </aside>
