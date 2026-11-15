@@ -50,8 +50,7 @@ function HeroSection({
       {/* The div wrapper groups the hero text, search form, and navigation for layout purposes. */}
       <div className="flex flex-col gap-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700">
         <h1 id="hero-heading" className="text-5xl tracking-tight">
-          Discover books{" "}
-          {/* <span> used strictly for inline text styling */}
+          Discover books {/* <span> used strictly for inline text styling */}
           <span className="text-primary dark:text-blue-300">worth reading</span>
         </h1>
         <p className="text-lg text-muted-foreground">
