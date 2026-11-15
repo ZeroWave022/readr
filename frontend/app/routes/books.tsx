@@ -85,6 +85,7 @@ function BooksLayout({
       >
         <BookFilters />
       </aside>
+      {/* The div wrapper groups the breadcrumb, search bar, and page content into a single layout column. */}
       <div className="flex-1 min-w-0">
         <BooksBreadcrumb />
         <SearchBar resultCount={resultCount} />

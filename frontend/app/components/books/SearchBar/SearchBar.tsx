@@ -145,8 +145,9 @@ function SearchBar({ resultCount }: SearchBarProps) {
         <SheetContent side="left" className="gap-0">
           {/* Names the sheet for screen readers. The filters show their own heading */}
           <SheetTitle className="sr-only">Filter books</SheetTitle>
-          {/* Only the filters scroll, so the "Show books" button below is always visible.
-              The top padding leaves room for the close (X) button */}
+          {/* The div wrapper provides an independently scrolling area for the filters, 
+              so the "Show books" button below is always visible while scrolling. 
+              The top padding leaves room for the close (X) button. */}
           <div className="flex-1 overflow-y-auto p-4 pt-12">
             <BookFilters />
           </div>
