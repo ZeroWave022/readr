@@ -1,4 +1,4 @@
-import { useState, type ComponentProps } from "react";
+import { useId, useState, type ComponentProps } from "react";
 import { useSearchParams } from "react-router";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { Input } from "~/components/ui/Input";
@@ -15,6 +15,10 @@ interface PagesDraft {
 function PagesFilter() {
   const [, setSearchParams] = useSearchParams();
   const { filters } = useBookSearchParams();
+
+  // The filters can be rendered twice (sidebar on desktop, sheet on mobile),
+  // so we need a unique id
+  const labelId = useId();
 
   const [draft, setDraft] = useState<PagesDraft | null>(null);
 
@@ -58,12 +62,12 @@ function PagesFilter() {
   }
 
   return (
-    <fieldset className="flex flex-col gap-4">
-      <legend id="pages-label" className="mb-2">
+    <fieldset className="flex flex-col gap-4 px-2 pt-2">
+      <legend id={labelId} className="sr-only">
         Book length (pages)
       </legend>
       <Slider
-        aria-labelledby="pages-label"
+        aria-labelledby={labelId}
         min={0}
         max={PAGES_LIMIT}
         value={[currentMin, currentMax]}

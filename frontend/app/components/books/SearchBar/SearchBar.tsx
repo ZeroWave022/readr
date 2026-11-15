@@ -11,21 +11,18 @@ import {
 import { Button } from "~/components/ui/Button";
 import { Badge } from "~/components/ui/Badge";
 import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-  DrawerDescription,
-  DrawerFooter,
-} from "~/components/ui/Drawer";
-import { toast } from "~/components/ui/Toast";
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetFooter,
+  SheetTitle,
+  SheetTrigger,
+} from "~/components/ui/Sheet";
 import { useSearchParams } from "react-router";
 import { useDebounce } from "~/hooks/useDebounce";
-import { FILTER_KEYS, useBookSearchParams } from "~/hooks/useBookSearchParams";
-import { useIsMobile } from "~/hooks/useIsMobile";
+import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { MAX_QUERY_LENGTH } from "~/lib/constants";
+import { toast } from "~/components/ui/Toast";
 
 const SEARCH_DEBOUNCE_MS = 500;
 
@@ -34,7 +31,7 @@ interface SearchBarProps {
 }
 
 function SearchBar({ resultCount }: SearchBarProps) {
-  const { query, filters } = useBookSearchParams();
+  const { query, activeFiltersCount } = useBookSearchParams();
   const [, setSearchParams] = useSearchParams();
 
   const [inputField, setInputField] = useState(query);
@@ -50,8 +47,6 @@ function SearchBar({ resultCount }: SearchBarProps) {
   // Is the toast that says the query is too long currently open?
   // We don't want to stack multiple toasts on top of each other.
   const tooLongToastOpenRef = useRef(false);
-
-  const isMobile = useIsMobile();
 
   useEffect(() => {
     if (debouncedQuery !== inputField || debouncedQuery === query) {
@@ -79,24 +74,7 @@ function SearchBar({ resultCount }: SearchBarProps) {
     newQueryFromInputRef.current = false;
   }, [debouncedQuery, inputField, query, setSearchParams]);
 
-  // The count of filters currently applied, so we can show a badge on the filter button.
-  const filtersCount = Object.values(filters).filter(
-    (value) => value !== undefined,
-  ).length;
-
-  const clearFilters = () => {
-    setSearchParams((searchParams) => {
-      FILTER_KEYS.forEach((key) => searchParams.delete(key));
-
-      // Reset the page to 1 when clearing filters.
-      // A missing "page" search param means page 1
-      searchParams.delete("page");
-
-      return searchParams;
-    });
-  };
-
-  const filtersDescription = `${filtersCount} ${filtersCount === 1 ? "filter" : "filters"} active`;
+  const filtersDescription = `${activeFiltersCount} ${activeFiltersCount === 1 ? "filter" : "filters"} active`;
 
   return (
     <section className="flex items-center justify-center gap-4 mx-auto mt-10 w-full px-10">
@@ -140,74 +118,47 @@ function SearchBar({ resultCount }: SearchBarProps) {
         )}
       </InputGroup>
 
-      <Drawer
-        showSwipeHandle={isMobile}
-        swipeDirection={isMobile ? "down" : "right"}
-      >
-        <DrawerTrigger
+      {/* On large screens, the filters are shown in a sidebar instead.
+          This is the trigger to open the mobile menu. */}
+      <Sheet>
+        <SheetTrigger
           render={
             <Button
               type="button"
               variant="outline"
               size="icon-xl"
-              className="relative bg-card"
+              className="relative bg-card lg:hidden"
               aria-label="Filter books"
             />
           }
         >
           <FilterIcon />
-          {filtersCount > 0 && (
+          {activeFiltersCount > 0 && (
             <Badge
               className="absolute -right-2 -bottom-2 rounded-full"
               aria-label={filtersDescription}
             >
-              {filtersCount}
+              {activeFiltersCount}
             </Badge>
           )}
-        </DrawerTrigger>
-
-        <DrawerContent>
-          <DrawerHeader className="flex-row items-center justify-between">
-            <DrawerTitle className="font-bold">Filter books</DrawerTitle>
-            <Button
-              type="button"
-              variant="link"
-              onClick={clearFilters}
-              disabled={filtersCount === 0}
-              className="text-foreground hover:text-foreground/85"
-            >
-              Reset
-            </Button>
-          </DrawerHeader>
-
-          <section className="flex-1 overflow-y-auto p-4">
+        </SheetTrigger>
+        <SheetContent side="left" className="gap-0">
+          {/* Names the sheet for screen readers. The filters show their own heading */}
+          <SheetTitle className="sr-only">Filter books</SheetTitle>
+          {/* Only the filters scroll, so the "Show books" button below is always visible.
+              The top padding leaves room for the close (X) button */}
+          <div className="flex-1 overflow-y-auto p-4 pt-12">
             <BookFilters />
-          </section>
-
-          <DrawerFooter>
-            <DrawerDescription aria-live="polite">
-              {filtersDescription}
-            </DrawerDescription>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={clearFilters}
-              disabled={filtersCount === 0}
-            >
-              Reset filters
-            </Button>
-            <DrawerClose
-              render={
-                <Button type="button">
-                  {resultCount !== undefined
-                    ? `Show ${resultCount} ${resultCount === 1 ? "result" : "results"}`
-                    : "Show results"}
-                </Button>
-              }
-            />
-          </DrawerFooter>
-        </DrawerContent>
-      </Drawer>
+          </div>
+          <SheetFooter className="border-t">
+            <SheetClose render={<Button type="button" />}>
+              {resultCount === undefined
+                ? "Show books"
+                : `Show ${resultCount.toLocaleString("en")} ${resultCount === 1 ? "book" : "books"}`}
+            </SheetClose>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
     </section>
   );
 }

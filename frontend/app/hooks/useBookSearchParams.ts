@@ -48,7 +48,12 @@ function useBookSearchParams() {
     };
   }, [searchParams]);
 
-  return { query, page, filters, sort };
+  // Every place that shows or depends on active filters uses this, so they agree
+  const activeFiltersCount = Object.values(filters).filter(
+    (value) => value !== undefined,
+  ).length;
+
+  return { query, page, filters, sort, activeFiltersCount };
 }
 
 export { FILTER_KEYS, parsePageNum, useBookSearchParams };
