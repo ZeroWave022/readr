@@ -40,4 +40,12 @@ describe("useBookSearchParams", () => {
 
     expect(result.current.filters.genres).toEqual(genres.slice(0, MAX_GENRES));
   });
+
+  it("counts each filter in use once, including a minimum of 0 ratings", () => {
+    const { result } = renderWithUrl(
+      "/?genres=Fantasy&genres=Romance&minRatings=0&q=dune",
+    );
+
+    expect(result.current.activeFiltersCount).toBe(2);
+  });
 });

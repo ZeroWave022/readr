@@ -2,7 +2,7 @@ import { Link, Navigate, useSearchParams } from "react-router";
 import { authClient } from "~/api/auth";
 import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
 import { parsePageNum } from "~/hooks/useBookSearchParams";
-import { BookCard } from "~/components/BookCard/BookCard";
+import { BookCard, BookCardSkeleton } from "~/components/BookCard/BookCard";
 import { BookPagination } from "~/components/BookPagination/BookPagination";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { ReviewList } from "~/components/ReviewList/ReviewList";
@@ -168,16 +168,9 @@ export default function ProfilePage() {
               aria-hidden="true"
               className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 pb-10"
             >
-              {/* Mirrors BookCard's layout so the grid doesn't jump when books load */}
               {Array.from({ length: 3 }, (_, i) => (
-                <li
-                  key={i}
-                  className="flex flex-col rounded-md border-2 border-transparent bg-card p-6"
-                >
-                  <Skeleton className="mx-6 my-3 aspect-2/3" />
-                  <Skeleton className="mt-4 mb-2 h-6 w-3/4" />
-                  <Skeleton className="mb-1 h-5 w-1/2" />
-                  <Skeleton className="h-5 w-1/4" />
+                <li key={i}>
+                  <BookCardSkeleton />
                 </li>
               ))}
             </ul>

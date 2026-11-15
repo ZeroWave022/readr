@@ -1,4 +1,4 @@
-import { bookCards, expect, test } from "./fixtures";
+import { bookCards, expect, openFilters, test } from "./fixtures";
 
 test("searching updates the URL and the results", async ({ page }) => {
   await page.goto("books");
@@ -39,19 +39,21 @@ test("an author with a typo gives suggestions", async ({ page }) => {
 test("filtering by genre can be reset", async ({ page }) => {
   await page.goto("books");
 
-  await page.getByRole("button", { name: "Filter books" }).click();
-  await page.getByRole("combobox", { name: "Genres" }).click();
-  await page.getByRole("option").first().click();
-  // Closes the genre list, which covers the rest of the filters.
-  await page.keyboard.press("Escape");
+  const filters = await openFilters(page);
+  const firstGenre = filters.getByRole("checkbox").first();
+  // The checkbox follows the URL, so it is checked a moment after the click
+  await firstGenre.click();
+  await expect(firstGenre).toBeChecked();
 
   await expect(page).toHaveURL((url) => url.searchParams.has("genres"));
-  await expect(page.getByLabel("1 filter active")).toBeVisible();
+  await expect(
+    filters.getByRole("button", { name: "Genres 1 selected" }),
+  ).toBeVisible();
 
-  await page.getByRole("button", { name: "Reset" }).click();
+  await filters.getByRole("button", { name: "Reset" }).click();
 
   await expect(page).toHaveURL("books");
-  await expect(page.getByLabel("1 filter active")).toBeHidden();
+  await expect(firstGenre).not.toBeChecked();
 });
 
 test("sorting by rating orders the books", async ({ page }) => {
@@ -60,7 +62,7 @@ test("sorting by rating orders the books", async ({ page }) => {
   await page.getByRole("combobox", { name: "Sort by" }).click();
   await page.getByRole("option", { name: "Rating: high to low" }).click();
 
-  await expect(page).toHaveURL("books?sort=rating_desc");
+  await expect(page).toHaveURL("books?sort=rating_desc&minRatings=10000");
 
   // Retries because the old, unsorted list can still be shown right after the URL changes.
   await expect(async () => {

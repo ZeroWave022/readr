@@ -1,4 +1,4 @@
-import { bookCards, expect, test } from "./fixtures";
+import { bookCards, expect, hasFilterSidebar, test } from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("./");
@@ -25,7 +25,12 @@ test("a genre link shows books in that genre", async ({ page }) => {
     .click();
 
   await expect(page).toHaveURL((url) => url.searchParams.has("genres"));
-  await expect(page.getByLabel("1 filter active")).toBeVisible();
+  // Large screens show the active filters in the sidebar, small screens on
+  // the filter button
+  const activeFilter = hasFilterSidebar(page)
+    ? page.getByRole("button", { name: "Genres 1 selected" })
+    : page.getByLabel("1 filter active");
+  await expect(activeFilter).toBeVisible();
   await expect(bookCards(page).first()).toBeVisible();
 });
 

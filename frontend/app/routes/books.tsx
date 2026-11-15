@@ -1,13 +1,19 @@
 import { BookPagination } from "~/components/BookPagination/BookPagination";
 import { useSearchBooks, type SearchBook } from "~/hooks/useSearchBooks";
 import { SearchBar } from "~/components/books/SearchBar/SearchBar";
-import { BookCard } from "~/components/BookCard/BookCard";
+import { BookCard, BookCardSkeleton } from "~/components/BookCard/BookCard";
 import { SortSelect } from "~/components/books/SortSelect/SortSelect";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
 import { Navigate, useSearchParams } from "react-router";
+import { useDataIsDelayed } from "~/hooks/useDataIsDelayed";
+import type { ReactNode } from "react";
+import { BookFilters } from "~/components/books/BookFilters/BookFilters";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
+
+// Loading that takes longer than this shows skeletons instead of the previous books
+const SLOW_LOADING_MS = 300;
 
 export function meta() {
   return [
@@ -15,6 +21,9 @@ export function meta() {
     { name: "description", content: "Search and filter books on Readr" },
   ];
 }
+
+const BOOK_GRID_CLASSES =
+  "grid grid-cols-1 justify-center gap-4 mx-auto px-10 pb-10 pt-4 max-w-300 sm:grid-cols-2 xl:grid-cols-3";
 
 function BookList({
   books,
@@ -24,7 +33,7 @@ function BookList({
   searchListParams?: string;
 }) {
   return (
-    <ul className="grid grid-cols-1 justify-center gap-4 mx-auto px-10 pb-10 pt-4 max-w-300 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <ul className={BOOK_GRID_CLASSES}>
       {books.map((book) => (
         <li key={book.id}>
           <BookCard book={book} searchListParams={searchListParams} />
@@ -40,9 +49,55 @@ function BooksBreadcrumb() {
   );
 }
 
+// Placeholder cards in the same grid as BookList, so the page keeps its shape
+// while books load
+function BookListSkeleton() {
+  return (
+    <>
+      <p role="status" className="sr-only">
+        Loading books...
+      </p>
+      <ul aria-hidden="true" className={BOOK_GRID_CLASSES}>
+        {Array.from({ length: BOOK_PAGE_LIMIT }, (_, index) => (
+          <li key={index}>
+            <BookCardSkeleton />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+// Every state of the page uses the same layout, so the filter sidebar stays
+// in place (and keeps its state) while new results are loading
+function BooksLayout({
+  resultCount,
+  children,
+}: {
+  resultCount?: number;
+  children: ReactNode;
+}) {
+  return (
+    <main className="flex gap-2 w-full mx-auto max-w-360 lg:px-10">
+      <aside
+        aria-label="Book filters"
+        className="hidden sticky top-6 self-start shrink-0 w-72 max-h-[calc(100svh-3rem)] mt-40 mb-13 p-4 overflow-y-auto rounded-xl border bg-card lg:block"
+      >
+        <BookFilters />
+      </aside>
+      <div className="flex-1 min-w-0">
+        <BooksBreadcrumb />
+        <SearchBar resultCount={resultCount} />
+        {children}
+      </div>
+    </main>
+  );
+}
+
 export default function BooksPage() {
   const [searchParams] = useSearchParams();
-  const { query, page, filters, sort } = useBookSearchParams();
+  const { query, page, filters, sort, activeFiltersCount } =
+    useBookSearchParams();
 
   const { books, totalCount, loading, error } = useSearchBooks({
     filters,
@@ -52,9 +107,9 @@ export default function BooksPage() {
     sort,
   });
 
-  const hasFilters = Object.values(filters).some(
-    (value) => value !== undefined,
-  );
+  // A fast response swaps the books right away, without flashing a loading
+  // state first
+  const slowLoading = useDataIsDelayed(loading, SLOW_LOADING_MS);
 
   const {
     books: suggestions,
@@ -80,33 +135,27 @@ export default function BooksPage() {
     return <Navigate to={{ search: firstPageParams.toString() }} replace />;
   }
 
-  if (loading) {
+  // Later loads keep showing the previous books until the new ones arrive,
+  // unless it takes a while
+  if ((loading && !books) || slowLoading) {
     return (
-      <main>
-        <BooksBreadcrumb />
-        <SearchBar />
-        <p
-          role="status"
-          className="grid place-items-center min-h-[50svh] px-10 text-center"
-        >
-          Loading books...
-        </p>
-      </main>
+      <BooksLayout>
+        <SortSelect />
+        <BookListSkeleton />
+      </BooksLayout>
     );
   }
 
   if (error) {
     return (
-      <main>
-        <BooksBreadcrumb />
-        <SearchBar />
+      <BooksLayout>
         <p
           role="alert"
           className="grid place-items-center min-h-[50svh] px-10 text-center"
         >
           Sorry, there was an error loading the books. Please try again later.
         </p>
-      </main>
+      </BooksLayout>
     );
   }
 
@@ -123,9 +172,7 @@ export default function BooksPage() {
 
     if (suggestions && suggestions.length > 0) {
       return (
-        <main>
-          <BooksBreadcrumb />
-          <SearchBar resultCount={0} />
+        <BooksLayout resultCount={0}>
           <section
             aria-labelledby="suggestions-heading"
             className="flex flex-col gap-2 pt-6"
@@ -139,7 +186,7 @@ export default function BooksPage() {
                 No books found for this search. However, we found some{" "}
                 {similarTitles
                   ? "books with similar titles or authors"
-                  : query && hasFilters
+                  : query && activeFiltersCount > 0
                     ? "top-rated books matching your filters"
                     : "top-rated books you might like"}
                 .
@@ -154,31 +201,27 @@ export default function BooksPage() {
               totalPages={Math.ceil(suggestionCount / BOOK_PAGE_LIMIT)}
             />
           </section>
-        </main>
+        </BooksLayout>
       );
     }
 
     return (
-      <main>
-        <BooksBreadcrumb />
-        <SearchBar resultCount={0} />
+      <BooksLayout resultCount={0}>
         <p
           role="status"
           className="grid place-items-center min-h-[50svh] px-10 text-center text-destructive"
         >
           No books found for this search
         </p>
-      </main>
+      </BooksLayout>
     );
   }
 
   return (
-    <main>
-      <BooksBreadcrumb />
-      <SearchBar resultCount={totalCount} />
+    <BooksLayout resultCount={totalCount}>
       <SortSelect />
       <BookList books={books} />
       <BookPagination totalPages={Math.ceil(totalCount / BOOK_PAGE_LIMIT)} />
-    </main>
+    </BooksLayout>
   );
 }
