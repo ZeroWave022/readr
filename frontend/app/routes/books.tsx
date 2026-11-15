@@ -6,7 +6,7 @@ import { SortSelect } from "~/components/books/SortSelect/SortSelect";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
-import { useSearchParams } from "react-router";
+import { Navigate, useSearchParams } from "react-router";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 export function meta() {
@@ -73,6 +73,13 @@ export default function BooksPage() {
   const suggestionParams = new URLSearchParams(searchParams);
   suggestionParams.set("origin", "suggestions");
 
+  // Redirect to page 1, keeping the search query, filters and sort
+  function redirectToFirstPage() {
+    const firstPageParams = new URLSearchParams(searchParams);
+    firstPageParams.delete("page");
+    return <Navigate to={{ search: firstPageParams.toString() }} replace />;
+  }
+
   if (loading) {
     return (
       <main>
@@ -103,7 +110,17 @@ export default function BooksPage() {
     );
   }
 
+  // The page is beyond the last page of the search results
+  if (page > 1 && totalCount > 0 && books?.length === 0) {
+    return redirectToFirstPage();
+  }
+
   if (!books || books.length === 0) {
+    // The page is beyond the last page of the suggestions
+    if (page > 1 && suggestions?.length === 0 && suggestionCount > 0) {
+      return redirectToFirstPage();
+    }
+
     if (suggestions && suggestions.length > 0) {
       return (
         <main>
