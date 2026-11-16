@@ -78,12 +78,14 @@ Test files live next to the code they test (`*.test.ts` / `*.test.tsx`).
 Shared helpers and fixtures live in `app/test/`:
 
 - `setup.ts` adds the [jest-dom](https://github.com/testing-library/jest-dom)
-  matchers (e.g. `toBeInTheDocument`) and clears the DOM and `sessionStorage`
-  after every test.
-- `renderRoutes.tsx` renders routes with an in-memory router and Apollo's
-  `MockedProvider`.
-- `mocks.ts` builds GraphQL responses for the mocked API, and `session.ts` holds
-  logged-in and logged-out sessions for the mocked auth client.
+  matchers (e.g. `toBeInTheDocument`), replaces browser APIs that jsdom does
+  not have (`IntersectionObserver` and `matchMedia`), and clears the DOM and
+  `sessionStorage` after every test.
+- `renderRoutes.tsx` renders routes inside an in-memory router and a mocked
+  Apollo Client.
+- `mocks.ts` builds the mocked GraphQL responses that several tests share.
+- `session.ts` holds what `authClient.useSession()` returns for a logged-in
+  and a logged-out user.
 - `fixtures/` holds sample books, both as components use them and as the API
   returns them.
 
@@ -94,23 +96,28 @@ markup (like `Header` and `Footer`) is not tested: such tests break on every
 intended change without catching real bugs.
 
 - **Component tests** for `BookCard`, `ItemPagination`, `FavoriteButton`,
-  `BookFilters` and `SearchBar`: rendering based on props, user interaction
-  (clicks, typing), keeping search and filters in sync with the URL, paging, and
-  adding and removing favorites.
-- **Page tests** for the home page and the book page: showing results from the
-  API, sending the search, filters, sort and page to the API, empty results,
-  errors, and navigating between the pages.
+  `BookFilters`, `GenreFilter`, `RadioFilter`, `SearchBar`, `SortSelect` and
+  `BookReviews`: rendering based on props, user interaction (clicks, typing),
+  keeping search, filters and sorting in sync with the URL, paging, and saving
+  favorites and reviews.
+- **Page tests** for the home page, the books page, the book page and the
+  profile page (`app/routes/`): the whole page is rendered with mocked API
+  responses, for example searching, the suggestions when a search has no
+  results, errors from the API, and browsing from one book to the next.
+- **Hook tests** for `useBookSearchParams`, `usePageParam`, `useCountUp` and
+  `useDataIsDelayed`.
 - **Snapshot test** for `BookCard`. The rendered HTML is stored in
   `__snapshots__/` next to the test and compared on every run. If a markup
   change is intended, update the snapshot with `pnpm test -u`.
 
 ### Mocking
 
-No requests are sent to the backend in the frontend tests. GraphQL requests go
-to Apollo's `MockedProvider`, which only answers a request with exactly the query
-and variables of a mock, so the tests also check that the pages ask the API for
-the right data. The auth client is replaced with `vi.mock`. The API itself is
-tested in the backend, see the [backend README](../backend/README.md#testing-the-api).
+The tests never send real requests. We mock two things:
+
+- **The GraphQL API.** Components that use the API are rendered inside Apollo's `MockedProvider` (through `renderRoutes`), with a list of mocked responses. A request only gets a response if both its query and its variables match a mock, so the tests also check that the components ask the API for the right data.
+- **The session.** The tests mock `~/api/auth` with `vi.mock`, so `authClient.useSession()` returns the logged-in or logged-out user from `app/test/session.ts`, and no requests are sent to the auth server.
+
+The API itself is tested in the backend, see the [backend README](../backend/README.md#testing-the-api).
 
 ### Playwright (end-to-end tests)
 
@@ -129,27 +136,56 @@ cd frontend
 pnpm e2e
 ```
 
-The tests will take a while to complete, because we test against multiple browsers.
+The tests will take a while to complete, because we test against multiple browsers and run one test at a time (see [project choices and reasoning](../docs/choices-and-reasoning.md#playwright-e2e-testing)).
+
+The E2E tests cover signing up, logging in and out, searching, filtering, sorting and paging, favorites, profile settings, the home page, dark mode and using the app with only the keyboard. They also run automatic accessibility checks with [axe](https://github.com/dequelabs/axe-core) on every page, in both light and dark mode.
 
 ### Browsers and devices
 
-The application is checked manually in the browsers and screen sizes below.
-The grid should show 4/3/2/1 columns as the viewport gets narrower, and the
-details view should stack vertically below 900px.
+The current version is checked in Chromium, Firefox and WebKit, and on the
+screen sizes of two phones (Pixel 5 and iPhone 12), by the Playwright tests
+above.
 
-> [!NOTE]
-> These checks were done in September, before the move to our GraphQL API and
-> before login, the profile page and the filters were added. They will be
-> repeated for the current version.
+We also check the layout by hand. The table shows the last round, done on
+2026-11-16: in three browsers on macOS at desktop, tablet and phone sizes, and
+in Safari on an iPhone 13 mini. Everything looked as intended on macOS. On the
+iPhone we found one problem, which is fixed and described under the table.
 
-| Browser / device                        | Viewport                      | Result                                                                                            | Date       |
-| --------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------- | ---------- |
-| Chromium (Claude Code built-in browser) | 1280 × 800 (desktop)          | OK: 4-column grid, details side by side                                                           | 2026-09-16 |
-| Chromium (Claude Code built-in browser) | 768 × 1024 (tablet, emulated) | OK: 2-column grid                                                                                 | 2026-09-16 |
-| Chromium (Claude Code built-in browser) | 375 × 812 (phone, emulated)   | OK: grid and details stack in one column. The header overlap found on 2026-09-16 was fixed in #35 | 2026-09-18 |
-| Safari (macOS)                          | Desktop window                | OK                                                                                                | 2026-09-18 |
-| Firefox (macOS)                         | Desktop window                | OK                                                                                                | 2026-09-18 |
-| Mobile phone (real device)              | Native, portrait              | OK: single-column grid, details stack vertically                                                  | 2026-09-18 |
+| Browser                  | Viewport              | Header           | Home page       | Books page                      | Book page                 |
+| ------------------------ | --------------------- | ---------------- | --------------- | ------------------------------- | ------------------------- |
+| Chrome                   | 1280 × 800            | Navigation links | 4 books per row | Filter sidebar, 3 books per row | Cover next to the details |
+| Chrome                   | 768 × 1024            | Navigation links | 2 books per row | Filter button, 2 books per row  | Cover above the details   |
+| Chrome                   | 375 × 812             | Menu button      | 1 book per row  | Filter button, 1 book per row   | Cover above the details   |
+| Safari                   | 1280 × 800            | Navigation links | 3 books per row | Filter sidebar, 2 books per row | Cover next to the details |
+| Safari                   | 800 × 1024            | Navigation links | 2 books per row | Filter button, 2 books per row  | Cover above the details   |
+| Safari                   | 768 × 1024            | Menu button      | 2 books per row | Filter button, 2 books per row  | Cover above the details   |
+| Safari                   | 375 × 812             | Menu button      | 1 book per row  | Filter button, 1 book per row   | Cover above the details   |
+| Firefox                  | 1280 × 800            | Navigation links | 4 books per row | Filter sidebar, 3 books per row | Cover next to the details |
+| Firefox                  | 768 × 1024            | Navigation links | 2 books per row | Filter button, 2 books per row  | Cover above the details   |
+| Firefox                  | 375 × 812             | Menu button      | 1 book per row  | Filter button, 1 book per row   | Cover above the details   |
+| Safari on iPhone 13 mini | Real device, portrait | Menu button      | 1 book per row  | Filter button, 1 book per row   | Cover above the details   |
+
+- **Chrome:** Claude loaded the pages from a local development server at these
+  sizes through the Claude in Chrome extension, measured the layout, and
+  checked that no page scrolls sideways.
+- **Safari and Firefox:** we used Responsive Design Mode ourselves, and also
+  opened the filters. They are shown in a drawer when the sidebar is hidden.
+- **iPhone:** we opened the deployed application in Safari, and also opened
+  the menu and the filters.
+- 768 px and 1280 px are widths where the layout changes. At exactly those
+  widths Safari showed the layout for narrower screens: the menu button at
+  768 px, and one book fewer per row at 1280 px. Safari showed a scrollbar that
+  takes up part of the width, which is probably the reason. At 800 px it showed
+  the navigation links.
+- At 375 px the "Sort by" label on the books page wraps onto two lines.
+- On the iPhone, the "Top rated" books on the home page first stayed hidden
+  when scrolling (#153). A section on the home page was revealed when 15 % of
+  it was on the screen. With one book per row, the section is so tall that
+  15 % of it does not fit in Safari on the phone. We reproduced this in Chrome
+  with a 375 × 635 viewport. The emulated phone size in the table is 812 px
+  tall, which is enough, so the problem did not show up there. It was fixed in
+  #154, and the books were shown when we checked the deployed application on
+  the phone again.
 
 ## Linting using ESLint
 
