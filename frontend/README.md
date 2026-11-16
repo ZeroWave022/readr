@@ -148,22 +148,22 @@ above.
 
 We also check the layout by hand. The table shows the last round, done on
 2026-11-16: in three browsers on macOS at desktop, tablet and phone sizes, and
-in Safari on an iPhone. Everything looked as intended on macOS. On the iPhone
-we found one problem, which is described under the table.
+in Safari on an iPhone 13 mini. Everything looked as intended on macOS. On the
+iPhone we found one problem, which is fixed and described under the table.
 
-| Browser          | Viewport              | Header           | Home page                 | Books page                      | Book page                 |
-| ---------------- | --------------------- | ---------------- | ------------------------- | ------------------------------- | ------------------------- |
-| Chrome           | 1280 × 800            | Navigation links | 4 books per row           | Filter sidebar, 3 books per row | Cover next to the details |
-| Chrome           | 768 × 1024            | Navigation links | 2 books per row           | Filter button, 2 books per row  | Cover above the details   |
-| Chrome           | 375 × 812             | Menu button      | 1 book per row            | Filter button, 1 book per row   | Cover above the details   |
-| Safari           | 1280 × 800            | Navigation links | 3 books per row           | Filter sidebar, 2 books per row | Cover next to the details |
-| Safari           | 800 × 1024            | Navigation links | 2 books per row           | Filter button, 2 books per row  | Cover above the details   |
-| Safari           | 768 × 1024            | Menu button      | 2 books per row           | Filter button, 2 books per row  | Cover above the details   |
-| Safari           | 375 × 812             | Menu button      | 1 book per row            | Filter button, 1 book per row   | Cover above the details   |
-| Firefox          | 1280 × 800            | Navigation links | 4 books per row           | Filter sidebar, 3 books per row | Cover next to the details |
-| Firefox          | 768 × 1024            | Navigation links | 2 books per row           | Filter button, 2 books per row  | Cover above the details   |
-| Firefox          | 375 × 812             | Menu button      | 1 book per row            | Filter button, 1 book per row   | Cover above the details   |
-| Safari on iPhone | Real device, portrait | Menu button      | "Top rated" stayed hidden | Filter button, 1 book per row   | Cover above the details   |
+| Browser                  | Viewport              | Header           | Home page       | Books page                      | Book page                 |
+| ------------------------ | --------------------- | ---------------- | --------------- | ------------------------------- | ------------------------- |
+| Chrome                   | 1280 × 800            | Navigation links | 4 books per row | Filter sidebar, 3 books per row | Cover next to the details |
+| Chrome                   | 768 × 1024            | Navigation links | 2 books per row | Filter button, 2 books per row  | Cover above the details   |
+| Chrome                   | 375 × 812             | Menu button      | 1 book per row  | Filter button, 1 book per row   | Cover above the details   |
+| Safari                   | 1280 × 800            | Navigation links | 3 books per row | Filter sidebar, 2 books per row | Cover next to the details |
+| Safari                   | 800 × 1024            | Navigation links | 2 books per row | Filter button, 2 books per row  | Cover above the details   |
+| Safari                   | 768 × 1024            | Menu button      | 2 books per row | Filter button, 2 books per row  | Cover above the details   |
+| Safari                   | 375 × 812             | Menu button      | 1 book per row  | Filter button, 1 book per row   | Cover above the details   |
+| Firefox                  | 1280 × 800            | Navigation links | 4 books per row | Filter sidebar, 3 books per row | Cover next to the details |
+| Firefox                  | 768 × 1024            | Navigation links | 2 books per row | Filter button, 2 books per row  | Cover above the details   |
+| Firefox                  | 375 × 812             | Menu button      | 1 book per row  | Filter button, 1 book per row   | Cover above the details   |
+| Safari on iPhone 13 mini | Real device, portrait | Menu button      | 1 book per row  | Filter button, 1 book per row   | Cover above the details   |
 
 - **Chrome:** Claude loaded the pages from a local development server at these
   sizes through the Claude in Chrome extension, measured the layout, and
@@ -178,12 +178,14 @@ we found one problem, which is described under the table.
   takes up part of the width, which is probably the reason. At 800 px it showed
   the navigation links.
 - At 375 px the "Sort by" label on the books page wraps onto two lines.
-- On the iPhone, the "Top rated" books on the home page stayed hidden when
-  scrolling. A section on the home page is revealed when 15 % of it is on the
-  screen. With one book per row, the section is so tall that 15 % of it does
-  not fit in Safari on the phone. We reproduced this in Chrome with a 375 × 635
-  viewport. The emulated phone size in the table is 812 px tall, which is
-  enough, so the problem did not show up there.
+- On the iPhone, the "Top rated" books on the home page first stayed hidden
+  when scrolling (#153). A section on the home page was revealed when 15 % of
+  it was on the screen. With one book per row, the section is so tall that
+  15 % of it does not fit in Safari on the phone. We reproduced this in Chrome
+  with a 375 × 635 viewport. The emulated phone size in the table is 812 px
+  tall, which is enough, so the problem did not show up there. It was fixed in
+  #154, and the books were shown when we checked the deployed application on
+  the phone again.
 
 ## Linting using ESLint
 
