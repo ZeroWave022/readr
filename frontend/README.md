@@ -146,24 +146,44 @@ The current version is checked in Chromium, Firefox and WebKit, and on the
 screen sizes of two phones (Pixel 5 and iPhone 12), by the Playwright tests
 above.
 
-Before we had these tests, the application was checked manually in the
-browsers and screen sizes below: the grid should show 4/3/2/1 columns as the
-viewport gets narrower, and the details view should stack vertically on
-narrow screens.
+We also check the layout by hand. The table shows the last round, done on
+2026-11-16: in three browsers on macOS at desktop, tablet and phone sizes, and
+in Safari on an iPhone. Everything looked as intended on macOS. On the iPhone
+we found one problem, which is described under the table.
 
-> [!NOTE]
-> These manual checks were done in September, before the move to our GraphQL
-> API and before login, the profile page and the filters were added. The table
-> has not been updated since.
+| Browser          | Viewport              | Header           | Home page                 | Books page                      | Book page                 |
+| ---------------- | --------------------- | ---------------- | ------------------------- | ------------------------------- | ------------------------- |
+| Chrome           | 1280 × 800            | Navigation links | 4 books per row           | Filter sidebar, 3 books per row | Cover next to the details |
+| Chrome           | 768 × 1024            | Navigation links | 2 books per row           | Filter button, 2 books per row  | Cover above the details   |
+| Chrome           | 375 × 812             | Menu button      | 1 book per row            | Filter button, 1 book per row   | Cover above the details   |
+| Safari           | 1280 × 800            | Navigation links | 3 books per row           | Filter sidebar, 2 books per row | Cover next to the details |
+| Safari           | 800 × 1024            | Navigation links | 2 books per row           | Filter button, 2 books per row  | Cover above the details   |
+| Safari           | 768 × 1024            | Menu button      | 2 books per row           | Filter button, 2 books per row  | Cover above the details   |
+| Safari           | 375 × 812             | Menu button      | 1 book per row            | Filter button, 1 book per row   | Cover above the details   |
+| Firefox          | 1280 × 800            | Navigation links | 4 books per row           | Filter sidebar, 3 books per row | Cover next to the details |
+| Firefox          | 768 × 1024            | Navigation links | 2 books per row           | Filter button, 2 books per row  | Cover above the details   |
+| Firefox          | 375 × 812             | Menu button      | 1 book per row            | Filter button, 1 book per row   | Cover above the details   |
+| Safari on iPhone | Real device, portrait | Menu button      | "Top rated" stayed hidden | Filter button, 1 book per row   | Cover above the details   |
 
-| Browser / device                        | Viewport                      | Result                                                                                            | Date       |
-| --------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------- | ---------- |
-| Chromium (Claude Code built-in browser) | 1280 × 800 (desktop)          | OK: 4-column grid, details side by side                                                           | 2026-09-16 |
-| Chromium (Claude Code built-in browser) | 768 × 1024 (tablet, emulated) | OK: 2-column grid                                                                                 | 2026-09-16 |
-| Chromium (Claude Code built-in browser) | 375 × 812 (phone, emulated)   | OK: grid and details stack in one column. The header overlap found on 2026-09-16 was fixed in #35 | 2026-09-18 |
-| Safari (macOS)                          | Desktop window                | OK                                                                                                | 2026-09-18 |
-| Firefox (macOS)                         | Desktop window                | OK                                                                                                | 2026-09-18 |
-| Mobile phone (real device)              | Native, portrait              | OK: single-column grid, details stack vertically                                                  | 2026-09-18 |
+- **Chrome:** Claude loaded the pages from a local development server at these
+  sizes through the Claude in Chrome extension, measured the layout, and
+  checked that no page scrolls sideways.
+- **Safari and Firefox:** we used Responsive Design Mode ourselves, and also
+  opened the filters. They are shown in a drawer when the sidebar is hidden.
+- **iPhone:** we opened the deployed application in Safari, and also opened
+  the menu and the filters.
+- 768 px and 1280 px are widths where the layout changes. At exactly those
+  widths Safari showed the layout for narrower screens: the menu button at
+  768 px, and one book fewer per row at 1280 px. Safari showed a scrollbar that
+  takes up part of the width, which is probably the reason. At 800 px it showed
+  the navigation links.
+- At 375 px the "Sort by" label on the books page wraps onto two lines.
+- On the iPhone, the "Top rated" books on the home page stayed hidden when
+  scrolling. A section on the home page is revealed when 15 % of it is on the
+  screen. With one book per row, the section is so tall that 15 % of it does
+  not fit in Safari on the phone. We reproduced this in Chrome with a 375 × 635
+  viewport. The emulated phone size in the table is 812 px tall, which is
+  enough, so the problem did not show up there.
 
 ## Linting using ESLint
 
