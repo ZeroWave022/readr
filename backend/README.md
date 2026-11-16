@@ -148,6 +148,43 @@ cd backend
 pnpm dev # or: pnpm run dev
 ```
 
+## Testing the API
+
+The API tests in [./tests](./tests/) send GraphQL queries through our schema and
+resolvers to a real Postgres database, and check the responses. They use
+Apollo Server's `executeOperation`, so they don't start the HTTP server. The
+tests set the logged-in user directly, since that is all the resolvers read
+from the session.
+
+Run the tests with:
+
+```sh
+cd backend
+pnpm test
+```
+
+The tests run their own Postgres server, separate from the development
+database, so you don't need `pnpm db:setup` or the book dataset, only
+PostgreSQL installed (see above). Before the tests run,
+[tests/globalSetup.ts](./tests/globalSetup.ts):
+
+- creates a temporary database folder named `test-db-data` (gitignored)
+- starts Postgres from it on port 5434, so it doesn't collide with the
+  development database on port 5433
+- deletes and creates the database `readr_test`, runs our migrations and inserts
+  a small set of test books from [tests/fixtures.ts](./tests/fixtures.ts)
+
+When the tests are done, Postgres is stopped and the folder is deleted. As a safety check, the setup
+refuses to reset a database whose name doesn't end with `_test`.
+
+The tests cover searching, filtering, sorting and paging through books, getting
+one book, the lists of filter options, and adding and removing favorites (also
+that users must be logged in, and only see their own favorites).
+
+> [!NOTE]
+> The test database is very small, so the tests do not check or verify the performance of our database.
+> This is rather done by careful planning of indexes and checking the results of `EXPLAIN` queries to see if indexes and efficient strategies are used.
+
 ## GraphQL automatically generated types
 
 Whenever you change the GraphQL schema in the folder [./src/schema](./src/schema/), please run the following command:

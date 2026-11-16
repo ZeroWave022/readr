@@ -53,6 +53,8 @@ These are used in both the frontend and backend:
   - This is a great utility that generates useful TypeScript types for our GraphQL queries and their response formats
 - [TypeScript](https://www.typescriptlang.org/) (v6)
   - The strongly-typed programming language, building upon JavaScript, allowing more predictable code and extensive tooling in IDEs and other tools
+- [Vitest](https://vitest.dev/) (v5)
+  - A testing framework for Vite. Runs the frontend's component and page tests, and the backend's API tests against a separate test database
 
 ## Frontend
 
@@ -76,8 +78,6 @@ The frontend is built using the following frameworks and libraries:
   - A form library that manages state, submitting, validation, all while being strictly type-checked
 - [testing-library](https://testing-library.com/)
   - A collection of testing utilities for UI tests
-- [Vitest](https://vitest.dev/) (v5)
-  - A testing framework for Vite
 - [Vite](https://vite.dev/) (v8)
   - The build tool for our application
 
