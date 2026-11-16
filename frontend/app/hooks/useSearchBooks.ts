@@ -20,7 +20,7 @@ const SEARCH_BOOKS: TypedDocumentNode<
     $minPages: Int
     $maxPages: Int
     $minRatings: Int
-    $sortBy: BookSortField! = ID
+    $sortBy: BookSortField! = RELEVANCE
     $sortDirection: SortDirection! = ASC
     $limit: Int!
     $offset: Int!
