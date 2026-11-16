@@ -3,7 +3,11 @@ import type { QueryResolvers } from "~/schema/types.generated";
 import { db } from "~/db";
 import { bookGenres, bookToGenres } from "~/db/schema";
 
-export const genres: NonNullable<QueryResolvers["genres"]> = async () => {
+// The list only changes with the dataset, so it is computed once per server
+// process and shared between all users. Restart the server after reseeding.
+let cached: Promise<string[]> | undefined;
+
+async function loadGenres() {
   // Order by each genre's book count, and then alphabetically
   const rows = await db
     .select({ genre: bookGenres.genre })
@@ -13,4 +17,13 @@ export const genres: NonNullable<QueryResolvers["genres"]> = async () => {
     .orderBy(desc(count(bookToGenres.bookId)), asc(bookGenres.genre));
 
   return rows.map((row) => row.genre);
+}
+
+export const genres: NonNullable<QueryResolvers["genres"]> = () => {
+  cached ??= loadGenres().catch((error: unknown) => {
+    // Let the next request try again instead of caching the failure
+    cached = undefined;
+    throw error;
+  });
+  return cached;
 };
