@@ -3,7 +3,7 @@ import { authClient } from "~/api/auth";
 import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
 import { usePageParam } from "~/hooks/usePageParam";
 import { BookCard, BookCardSkeleton } from "~/components/BookCard/BookCard";
-import { BookPagination } from "~/components/BookPagination/BookPagination";
+import { ItemPagination } from "~/components/ItemPagination/ItemPagination";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { ReviewList } from "~/components/ReviewList/ReviewList";
 import { Avatar, AvatarFallback } from "~/components/ui/Avatar";
@@ -201,7 +201,7 @@ export default function ProfilePage() {
               ))}
             </ul>
           )}
-          {totalPages > 1 && <BookPagination totalPages={totalPages} />}
+          {totalPages > 1 && <ItemPagination totalPages={totalPages} />}
         </section>
 
         <section

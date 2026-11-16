@@ -88,7 +88,7 @@ We test where there is logic, state or several parts working together. Static
 markup (like `Header` and `Footer`) is not tested: such tests break on every
 intended change without catching real bugs.
 
-- **Component tests** for `BookCard`, `BookPagination`, `FavoriteButton`,
+- **Component tests** for `BookCard`, `ItemPagination`, `FavoriteButton`,
   `FilterBooksSection` and `SearchBar`: rendering based on props, user
   interaction (clicks, typing), keeping search and filters in sync with the
   URL, and paging.

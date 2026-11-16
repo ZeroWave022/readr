@@ -1,4 +1,4 @@
-import { BookPagination } from "~/components/BookPagination/BookPagination";
+import { ItemPagination } from "~/components/ItemPagination/ItemPagination";
 import { useSearchBooks, type SearchBook } from "~/hooks/useSearchBooks";
 import { SearchBar } from "~/components/books/SearchBar/SearchBar";
 import { BookCard, BookCardSkeleton } from "~/components/BookCard/BookCard";
@@ -201,7 +201,7 @@ export default function BooksPage() {
               books={suggestions}
               searchListParams={suggestionParams.toString()}
             />
-            <BookPagination
+            <ItemPagination
               totalPages={Math.ceil(suggestionCount / BOOK_PAGE_LIMIT)}
             />
           </section>
@@ -225,7 +225,7 @@ export default function BooksPage() {
     <BooksLayout resultCount={totalCount}>
       <SortSelect />
       <BookList books={books} />
-      <BookPagination totalPages={Math.ceil(totalCount / BOOK_PAGE_LIMIT)} />
+      <ItemPagination totalPages={Math.ceil(totalCount / BOOK_PAGE_LIMIT)} />
     </BooksLayout>
   );
 }
