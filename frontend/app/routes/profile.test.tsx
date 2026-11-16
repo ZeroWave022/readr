@@ -13,7 +13,9 @@ vi.mock("~/api/auth", () => ({
 
 const routes = [{ path: "/profile", Component: ProfilePage }];
 
-// No favorite books, so the page sends no requests for the book cards
+// No favorite books, so the page sends no requests for the book cards.
+// While a redirect is in progress, the page can render with the old and the
+// new page more than once, and each render refetches, so the mock can be reused
 function favoriteBooksMock(offset: number): MockLink.MockedResponse {
   return {
     request: { query: FAVORITE_BOOKS, variables: { limit: 3, offset } },
@@ -27,6 +29,7 @@ function favoriteBooksMock(offset: number): MockLink.MockedResponse {
         favoriteGenres: [],
       },
     },
+    maxUsageCount: Number.POSITIVE_INFINITY,
   };
 }
 
