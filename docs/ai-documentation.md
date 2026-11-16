@@ -58,7 +58,7 @@ Some examples include:
 
 - Claude suggested using an undocumented Goodreads API to load image covers of different sizes for books.
 While this may be a good idea on paper, this API can change at any time, which would mean we have to rewrite our own code, or it could lead to unintended side effects.
-This idea was rejected, and the decision is documented in our [sustainability documentation](./sustainability.md.md).
+This idea was rejected, and the decision is documented in our [sustainability documentation](./sustainability.md).
 - LLMs sometimes weren't following our code style and guidelines. In order to document how we should write code and what checks need to run before one can commit new code to the project, we have added the [CONTRIBUTING.md](../CONTRIBUTING.md) file.
 This file is mainly intended for human readers, but LLMs can also use it as input.
 - An LLM attempted to use the `DROP TABLE books` SQL command when testing for SQL injection in our app.
