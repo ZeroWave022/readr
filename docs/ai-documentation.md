@@ -44,7 +44,7 @@ Furthermore, the LLMs only have access to the fewest tools they need to get the 
 This is important to avoid situations where LLMs do something very stupid, such as modifying git history, deleting important files or otherwise attempting to "escape the box".
 Using configuration files, Claude or other LLMs also do not have access to read `.env` or other files containing secrets which shall not be shared.
 
-Lastly, but definitively not least:
+Last, but definitively not least:
 
 > [!IMPORTANT]
 > **No LLM shall ever have any access to our infrastructure, including our VM, deployed application, database or other systems** where real damage could be done by being careless.
