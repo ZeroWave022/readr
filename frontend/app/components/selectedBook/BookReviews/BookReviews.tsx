@@ -4,7 +4,12 @@ import { ReviewForm } from "~/components/selectedBook/ReviewForm/ReviewForm";
 import { ReviewList } from "~/components/ReviewList/ReviewList";
 import { Separator } from "~/components/ui/Separator";
 import { Skeleton } from "~/components/ui/Skeleton";
-import { useBookReviews, useMyReview, useReviewPage } from "~/hooks/useReviews";
+import { usePageParam } from "~/hooks/usePageParam";
+import {
+  REVIEW_PAGE_PARAM,
+  useBookReviews,
+  useMyReview,
+} from "~/hooks/useReviews";
 
 function BookReviews({
   bookId,
@@ -18,11 +23,8 @@ function BookReviews({
     bookId,
     enabled: !!session,
   });
-  const { page, firstPageSearch } = useReviewPage();
-  const { reviews, totalCount, error } = useBookReviews({
-    bookId,
-    page: page ?? 1,
-  });
+  const { page, isInvalid, firstPageSearch } = usePageParam(REVIEW_PAGE_PARAM);
+  const { reviews, totalCount, error } = useBookReviews({ bookId, page });
 
   return (
     <section
@@ -58,7 +60,7 @@ function BookReviews({
 
       <Separator />
 
-      {page === null || (page > 1 && reviews?.length === 0) ? (
+      {isInvalid || (page > 1 && reviews?.length === 0) ? (
         // The page is invalid or has no reviews, e.g. after reviews were deleted
         <Navigate to={{ search: firstPageSearch }} replace />
       ) : error ? (

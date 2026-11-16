@@ -1,4 +1,4 @@
-import { BookPagination } from "~/components/BookPagination/BookPagination";
+import { ItemPagination } from "~/components/ItemPagination/ItemPagination";
 import { useSearchBooks, type SearchBook } from "~/hooks/useSearchBooks";
 import { SearchBar } from "~/components/books/SearchBar/SearchBar";
 import { BookCard, BookCardSkeleton } from "~/components/BookCard/BookCard";
@@ -6,6 +6,7 @@ import { SortSelect } from "~/components/books/SortSelect/SortSelect";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
+import { usePageParam } from "~/hooks/usePageParam";
 import { Navigate, useSearchParams } from "react-router";
 import { useDataIsDelayed } from "~/hooks/useDataIsDelayed";
 import type { ReactNode } from "react";
@@ -99,6 +100,7 @@ export default function BooksPage() {
   const [searchParams] = useSearchParams();
   const { query, page, filters, sort, activeFiltersCount } =
     useBookSearchParams();
+  const { isInvalid: isInvalidPage, firstPageSearch } = usePageParam();
 
   const { books, totalCount, loading, error } = useSearchBooks({
     filters,
@@ -116,6 +118,7 @@ export default function BooksPage() {
     books: suggestions,
     totalCount: suggestionCount,
     similarTitles,
+    loading: suggestionsLoading,
   } = useSuggestedBooks({
     query,
     filters,
@@ -131,14 +134,17 @@ export default function BooksPage() {
 
   // Redirect to page 1, keeping the search query, filters and sort
   function redirectToFirstPage() {
-    const firstPageParams = new URLSearchParams(searchParams);
-    firstPageParams.delete("page");
-    return <Navigate to={{ search: firstPageParams.toString() }} replace />;
+    return <Navigate to={{ search: firstPageSearch }} replace />;
+  }
+
+  if (isInvalidPage) {
+    return redirectToFirstPage();
   }
 
   // Later loads keep showing the previous books until the new ones arrive,
-  // unless it takes a while
-  if ((loading && !books?.length) || slowLoading) {
+  // unless it takes a while. Suggestions only load after a search without
+  // results, so there are no previous books to keep showing while they load
+  if ((loading && !books?.length) || slowLoading || suggestionsLoading) {
     return (
       <BooksLayout>
         <SortSelect />
@@ -198,7 +204,7 @@ export default function BooksPage() {
               books={suggestions}
               searchListParams={suggestionParams.toString()}
             />
-            <BookPagination
+            <ItemPagination
               totalPages={Math.ceil(suggestionCount / BOOK_PAGE_LIMIT)}
             />
           </section>
@@ -222,7 +228,7 @@ export default function BooksPage() {
     <BooksLayout resultCount={totalCount}>
       <SortSelect />
       <BookList books={books} />
-      <BookPagination totalPages={Math.ceil(totalCount / BOOK_PAGE_LIMIT)} />
+      <ItemPagination totalPages={Math.ceil(totalCount / BOOK_PAGE_LIMIT)} />
     </BooksLayout>
   );
 }

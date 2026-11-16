@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import BooksPage from "~/routes/books";
 import SelectedBookPage from "~/routes/book/selectedBook";
@@ -136,6 +136,29 @@ describe("BooksPage", () => {
     ).toHaveTextContent("2");
   });
 
+  it.each(["0", "abc", "999999999999"])(
+    "goes to the first page with the same search when the page in the URL is %s",
+    async (page) => {
+      renderRoutes(routes, {
+        initialEntries: [`/books?q=blade&page=${page}`],
+        mocks: [
+          searchBooksMock(
+            { query: "blade", limit: 12, offset: 0 },
+            undefined,
+            15,
+          ),
+        ],
+      });
+
+      expect(await screen.findByText("15 results")).toBeInTheDocument();
+      expect(
+        within(
+          screen.getByRole("navigation", { name: "pagination" }),
+        ).getByRole("link", { current: "page" }),
+      ).toHaveTextContent("1");
+    },
+  );
+
   it("tells the user when no books match the search", async () => {
     renderRoutes(routes, {
       initialEntries: ["/books?q=zzzz"],
@@ -187,6 +210,33 @@ describe("BooksPage", () => {
         "No books found for this search. However, we found some books with similar titles or authors.",
       ),
     ).toBeInTheDocument();
+    expect(await findBookCards()).toHaveLength(3);
+  });
+
+  it("shows a loading state instead of no results while the suggestions load", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=blade+itslef"],
+      mocks: [
+        searchBooksMock({ query: "blade itslef", limit: 12, offset: 0 }, []),
+        {
+          ...searchBooksMock({
+            query: "blade itslef",
+            fuzzy: true,
+            limit: 12,
+            offset: 0,
+          }),
+          delay: 500,
+        },
+      ],
+    });
+
+    // Let the search without results arrive, while the suggestions still load
+    await act(() => new Promise((resolve) => setTimeout(resolve, 100)));
+
+    expect(screen.getByText("Loading books...")).toBeInTheDocument();
+    expect(
+      screen.queryByText("No books found for this search"),
+    ).not.toBeInTheDocument();
     expect(await findBookCards()).toHaveLength(3);
   });
 

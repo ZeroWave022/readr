@@ -2,16 +2,12 @@ import { useMemo } from "react";
 import { useSearchParams } from "react-router";
 import type { BookFilters } from "~/api/types";
 import { parseBookSort } from "~/api/bookSort";
-import { MAX_GENRES, MAX_PAGE, MAX_QUERY_LENGTH } from "~/lib/constants";
+import { usePageParam } from "~/hooks/usePageParam";
+import { MAX_GENRES, MAX_QUERY_LENGTH } from "~/lib/constants";
 
 function parseCount(value: string | null) {
   const count = Number(value);
   return value && Number.isInteger(count) && count >= 0 ? count : undefined;
-}
-
-function parsePageNum(value: string | null) {
-  const page = Number(value);
-  return Number.isInteger(page) && page >= 1 ? Math.min(page, MAX_PAGE) : 1;
 }
 
 const FILTER_KEYS = [
@@ -28,7 +24,7 @@ function useBookSearchParams() {
 
   // Remove any characters above the limit if the user somehow manages to add them
   const query = (searchParams.get("q") ?? "").slice(0, MAX_QUERY_LENGTH);
-  const page = parsePageNum(searchParams.get("page"));
+  const { page } = usePageParam();
   const sort = parseBookSort(searchParams.get("sort"));
 
   // Only update filters when searchParams change to avoid unnecessary re-renders
@@ -56,4 +52,4 @@ function useBookSearchParams() {
   return { query, page, filters, sort, activeFiltersCount };
 }
 
-export { FILTER_KEYS, parsePageNum, useBookSearchParams };
+export { FILTER_KEYS, useBookSearchParams };

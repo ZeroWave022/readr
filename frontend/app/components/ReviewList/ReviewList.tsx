@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { BookPagination } from "~/components/BookPagination/BookPagination";
+import { ItemPagination } from "~/components/ItemPagination/ItemPagination";
 import { StarRating } from "~/components/StarRating/StarRating";
 import { REVIEW_PAGE_LIMIT, REVIEW_PAGE_PARAM } from "~/hooks/useReviews";
 
@@ -62,7 +62,7 @@ function ReviewList({ reviews, totalCount, headingId }: ReviewListProps) {
         ))}
       </ul>
       {totalPages > 1 && (
-        <BookPagination
+        <ItemPagination
           totalPages={totalPages}
           searchParam={REVIEW_PAGE_PARAM}
           scrollTargetId={headingId}
