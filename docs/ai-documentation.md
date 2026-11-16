@@ -16,7 +16,11 @@ We have used Claude (through Claude Code) as a tool during development. In short
 ## Learning and AI
 
 There is a strong correlation between using AI and how much you learn and remember. There are multiple studies regarding this, with many reporting somewhat negative results when students (and people in general) are overly reliant on AI.
-For example, [Walker, et al. (2026)](https://scale.stanford.edu/ai/evidence-base-review/evidence-base-ai-k12-november-review) reviewed the AI usage in K-12 education and reported that *"AI appears more likely to support learning when students use it to understand new material than when they use it to produce work for them, although neither type of use consistently improves learning."* Furthermore, [Liu, et al. (2026)](https://arxiv.org/pdf/2604.04721) find that *"Across a variety of tasks, including mathematical reasoning and reading comprehension, we find that although AI assistance improves performance in the short-term, people perform significantly worse without AI and are more likely to give up."*
+
+For example, [Walker, et al. (2026)](https://scale.stanford.edu/ai/evidence-base-review/evidence-base-ai-k12-november-review) reviewed the AI usage in K-12 education and reported that *"AI appears more likely to support learning when students use it to understand new material than when they use it to produce work for them, although neither type of use consistently improves learning."*
+
+[Liu, et al. (2026)](https://arxiv.org/pdf/2604.04721) find that *"Across a variety of tasks, including mathematical reasoning and reading comprehension, we find that although AI assistance improves performance in the short-term, people perform significantly worse without AI and are more likely to give up."*
+
 These studies make it clear that if AI shall be helpful for learning, it must be used correctly. Otherwise, it is likely to cause more harm than good.
 
 Our team members have wildly different levels of expertise in web development, and this is something we understand and accept. Those team members who haven't done much web development before this project avoided AI either completely or a lot of the time. There is a lot of learning in performing the research needed, reading documentation, searching for questions on Google and other search engines, and experimenting with solutions that may not work ideally.
