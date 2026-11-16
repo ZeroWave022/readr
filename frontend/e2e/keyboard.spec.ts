@@ -1,32 +1,40 @@
-import { bookCards, expect, test } from "./fixtures";
+import { bookCards, expect, hasFilterSidebar, test } from "./fixtures";
 
 test("filters and sorting work with the keyboard", async ({ page }) => {
   await page.goto("books");
 
+  // Small screens open the filters in a sheet, which traps focus until it closes
+  const sidebar = hasFilterSidebar(page);
   const filterButton = page.getByRole("button", { name: "Filter books" });
-  const heading = page.getByRole("heading", { name: "Filter Books" });
-  await filterButton.focus();
-  await page.keyboard.press("Enter");
-  await expect(heading).toBeVisible();
+  const filters = sidebar
+    ? page.getByRole("complementary", { name: "Book filters" })
+    : page.getByRole("dialog", { name: "Filter books" });
+  if (!sidebar) {
+    await filterButton.focus();
+    await page.keyboard.press("Enter");
+    await expect(filters).toBeVisible();
+  }
 
-  // Opening the filters moves focus to the genre field.
-  const genres = page.getByRole("combobox", { name: "Genres" });
-  await expect(genres).toBeFocused();
-  // The genres load from the API, so ArrowDown can open an empty list at first.
-  await expect(async () => {
-    await page.keyboard.press("ArrowDown");
-    await expect(genres).toHaveAttribute("aria-activedescendant", /.+/, {
-      timeout: 500,
-    });
-  }).toPass();
-  await page.keyboard.press("Enter");
+  // Space checks a genre, and Enter opens another filter section
+  const firstGenre = filters.getByRole("checkbox").first();
+  await firstGenre.focus();
+  await page.keyboard.press("Space");
   await expect(page).toHaveURL((url) => url.searchParams.has("genres"));
+  await expect(firstGenre).toBeChecked();
 
-  await expect(async () => {
+  const language = filters.getByRole("button", {
+    name: "Language",
+    exact: true,
+  });
+  await language.focus();
+  await page.keyboard.press("Enter");
+  await expect(language).toHaveAttribute("aria-expanded", "true");
+
+  if (!sidebar) {
     await page.keyboard.press("Escape");
-    await expect(heading).toBeHidden({ timeout: 500 });
-  }).toPass();
-  await expect(filterButton).toBeFocused();
+    await expect(filters).toBeHidden();
+    await expect(filterButton).toBeFocused();
+  }
 
   await page.getByRole("combobox", { name: "Sort by" }).focus();
   await page.keyboard.press("Enter");

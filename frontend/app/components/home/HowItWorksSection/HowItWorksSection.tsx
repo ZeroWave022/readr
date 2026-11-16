@@ -37,6 +37,7 @@ function HowItWorksSection() {
           <li key={title}>
             <Card className="h-full p-6 transition-all duration-200 hover:shadow-xl motion-safe:hover:-translate-y-0.5">
               <CardHeader className="flex flex-col gap-4 p-0">
+                {/* The span wraps the decorative step icon for styling and layout purposes. */}
                 <span className="grid size-12 place-items-center rounded-full bg-accent text-primary dark:text-blue-300">
                   <Icon aria-hidden="true" />
                 </span>

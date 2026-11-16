@@ -43,6 +43,23 @@ async function logIn(page: Page, email: string, password: string) {
   await form.getByRole("button", { name: "Log in", exact: true }).click();
 }
 
+// Tailwind's lg breakpoint. Wider screens show the filters in a sidebar,
+// narrower ones in a sheet that opens from the filter button.
+const SIDEBAR_MIN_WIDTH = 1024;
+
+function hasFilterSidebar(page: Page) {
+  return (page.viewportSize()?.width ?? 0) >= SIDEBAR_MIN_WIDTH;
+}
+
+// Returns the element that holds the filters, after opening the sheet on small screens.
+async function openFilters(page: Page) {
+  if (hasFilterSidebar(page)) {
+    return page.getByRole("complementary", { name: "Book filters" });
+  }
+  await page.getByRole("button", { name: "Filter books" }).click();
+  return page.getByRole("dialog", { name: "Filter books" });
+}
+
 // Below Tailwind's md breakpoint the header shows a menu button instead of its links and buttons.
 // Opens that menu on narrow screens and returns true, or returns false on wide screens.
 async function openMobileMenu(page: Page) {
@@ -111,7 +128,9 @@ async function pickTheme(page: Page, theme: "Light" | "Dark" | "System") {
 export {
   test,
   bookCards,
+  hasFilterSidebar,
   logIn,
+  openFilters,
   openMobileMenu,
   expectLoggedInAs,
   expectLoggedOut,

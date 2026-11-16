@@ -8,24 +8,24 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "~/components/ui/Pagination";
-import { parsePageNum } from "~/hooks/useBookSearchParams";
+import { usePageParam } from "~/hooks/usePageParam";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
 
-interface BookPaginationProps {
+interface ItemPaginationProps {
   totalPages: number;
   searchParam?: string;
   // id of the element to scroll to when changing page. Scrolls to the top of the page by default
   scrollTargetId?: string;
 }
 
-function BookPagination({
+function ItemPagination({
   totalPages,
   searchParam = "page",
   scrollTargetId,
-}: BookPaginationProps) {
+}: ItemPaginationProps) {
   const [searchParams] = useSearchParams();
-  const currentPage = parsePageNum(searchParams.get(searchParam));
+  const { page: currentPage } = usePageParam(searchParam);
 
   const isFirstPage = currentPage === 1;
   const isLastPage = currentPage === totalPages;
@@ -125,4 +125,4 @@ function BookPagination({
   );
 }
 
-export { BookPagination };
+export { ItemPagination };

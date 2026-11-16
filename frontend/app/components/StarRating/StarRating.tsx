@@ -17,6 +17,7 @@ function Star({ filled, className }: { filled: boolean; className?: string }) {
 }
 
 // Read-only whole star rating, e.g. the rating of a review.
+// Spans are used for inline grouping and screen-reader text. No additional semantic elements are needed.
 function StarRating({ rating }: { rating: number }) {
   return (
     <span className="flex items-center gap-0.5">
@@ -47,7 +48,7 @@ function StarRatingOption({
   return (
     <Star
       filled={Number(value) <= highlighted}
-      className="size-8 transition-colors"
+      className="size-8 cursor-pointer transition-colors"
     />
   );
 }

@@ -1,12 +1,13 @@
+import { useId } from "react";
 import { useSearchParams } from "react-router";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/Select";
+  Field,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "~/components/ui/Field";
+import { RadioGroup, RadioGroupItem } from "~/components/ui/RadioGroup";
 
 const items = [
   { value: "any", label: "Any" },
@@ -20,18 +21,23 @@ function MinRatingsFilter() {
   const [, setSearchParams] = useSearchParams();
   const { filters } = useBookSearchParams();
 
+  // The filters can be rendered twice (sidebar on desktop, sheet on mobile),
+  // so we need a unique id
+  const baseId = useId();
+
   return (
-    <>
-      <label htmlFor="min-ratings">Minimum ratings</label>
-      <Select
-        items={items}
+    <FieldSet>
+      <FieldLegend variant="label" className="sr-only">
+        Minimum ratings
+      </FieldLegend>
+      <RadioGroup
         value={
           filters.minRatings === undefined ? "any" : String(filters.minRatings)
         }
         onValueChange={(value) => {
           setSearchParams((searchParams) => {
-            if (value && value !== "any") {
-              searchParams.set("minRatings", value);
+            if (value !== "any") {
+              searchParams.set("minRatings", String(value));
             } else {
               searchParams.delete("minRatings");
             }
@@ -39,19 +45,21 @@ function MinRatingsFilter() {
             return searchParams;
           });
         }}
+        className="gap-3"
       >
-        <SelectTrigger id="min-ratings" className="w-full">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {items.map((item) => (
-            <SelectItem key={item.value} value={item.value}>
+        {items.map((item) => (
+          <Field key={item.value} orientation="horizontal">
+            <RadioGroupItem value={item.value} id={`${baseId}-${item.value}`} />
+            <FieldLabel
+              htmlFor={`${baseId}-${item.value}`}
+              className="font-normal"
+            >
               {item.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </>
+            </FieldLabel>
+          </Field>
+        ))}
+      </RadioGroup>
+    </FieldSet>
   );
 }
 

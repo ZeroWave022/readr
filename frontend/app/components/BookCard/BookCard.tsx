@@ -2,6 +2,7 @@ import { StarIcon } from "lucide-react";
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
+import { Skeleton } from "~/components/ui/Skeleton";
 import { Link, useLocation, useSearchParams } from "react-router";
 import type { SearchBook } from "~/hooks/useSearchBooks";
 
@@ -61,6 +62,7 @@ function BookCard({ book, searchListParams }: BookCardProps) {
                   aria-hidden="true"
                   className="size-4 fill-amber-400 text-amber-400"
                 />
+                {/* <span> used strictly for inline text styling */}
                 <span className="font-medium text-foreground">
                   {book.rating.toFixed(2)}
                 </span>
@@ -77,4 +79,19 @@ function BookCard({ book, searchListParams }: BookCardProps) {
   );
 }
 
-export { BookCard };
+// A placeholder with the same layout as BookCard, so the grid doesn't jump
+// when the books load. Hidden from screen readers, so the page should
+// announce the loading itself
+function BookCardSkeleton() {
+  return (
+    <Card aria-hidden="true" className="h-full bg-card p-6">
+      <Skeleton className="mx-6 my-3 aspect-2/3" />
+      <Skeleton className="mt-4 h-6 w-3/4" />
+      <Skeleton className="mt-2 h-5 w-1/2" />
+      <Skeleton className="h-5 w-1/4" />
+      <Skeleton className="mt-2 h-5 w-2/3" />
+    </Card>
+  );
+}
+
+export { BookCard, BookCardSkeleton };

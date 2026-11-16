@@ -13,7 +13,12 @@ const loggedOut = {
 
 const loggedIn = {
   data: {
-    user: { id: "user-1", name: "Test User", email: "test@example.com" },
+    user: {
+      id: "user-1",
+      name: "Test User",
+      email: "test@example.com",
+      createdAt: new Date("2026-01-01"),
+    },
     session: { id: "session-1", userId: "user-1" },
   },
   isPending: false,
