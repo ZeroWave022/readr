@@ -86,6 +86,7 @@ function BooksLayout({
       >
         <BookFilters />
       </aside>
+      {/* The div wrapper groups the breadcrumb, search bar, and page content into a single layout column. */}
       <div className="flex-1 min-w-0">
         <BooksBreadcrumb />
         <SearchBar resultCount={resultCount} />
@@ -143,7 +144,7 @@ export default function BooksPage() {
   // Later loads keep showing the previous books until the new ones arrive,
   // unless it takes a while. Suggestions only load after a search without
   // results, so there are no previous books to keep showing while they load
-  if ((loading && !books) || slowLoading || suggestionsLoading) {
+  if ((loading && !books?.length) || slowLoading || suggestionsLoading) {
     return (
       <BooksLayout>
         <SortSelect />

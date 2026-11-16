@@ -32,6 +32,7 @@ function FilterSection({
   return (
     <AccordionItem value={value}>
       <AccordionTrigger className="items-center">
+        {/* The <span> elements group the inline title and badge while providing separate visual and screen-reader text. */}
         <span className="flex items-center gap-2">
           {/* The space keeps screen readers from reading "Genres2 selected" */}
           {title}{" "}

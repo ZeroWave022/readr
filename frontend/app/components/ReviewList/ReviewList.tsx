@@ -22,6 +22,7 @@ interface ReviewListProps {
 function ReviewList({ reviews, totalCount, headingId }: ReviewListProps) {
   const totalPages = Math.ceil(totalCount / REVIEW_PAGE_LIMIT);
 
+  // The div wrapper groups the review list with its pagination controls.
   return (
     <div className="flex flex-col gap-4">
       <ul className="flex flex-col divide-y">
@@ -38,6 +39,7 @@ function ReviewList({ reviews, totalCount, headingId }: ReviewListProps) {
                   </Link>
                 )}
                 {review.user && (
+                  // <span> used strictly for inline text styling.
                   <span className="font-medium">{review.user.name}</span>
                 )}
                 <StarRating rating={review.rating} />
