@@ -21,7 +21,10 @@ function useInView<T extends Element>() {
           observer.disconnect();
         }
       },
-      { threshold: 0.15 },
+      // In view when the element is 10% into the screen. A threshold would not
+      // work for tall elements: it is a share of the element, and that share
+      // may never fit on the screen
+      { rootMargin: "0px 0px -10% 0px" },
     );
     observer.observe(element);
 
