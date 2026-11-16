@@ -6,6 +6,7 @@ import { SortSelect } from "~/components/books/SortSelect/SortSelect";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
+import { usePageParam } from "~/hooks/usePageParam";
 import { Navigate, useSearchParams } from "react-router";
 import { useDataIsDelayed } from "~/hooks/useDataIsDelayed";
 import type { ReactNode } from "react";
@@ -98,6 +99,7 @@ export default function BooksPage() {
   const [searchParams] = useSearchParams();
   const { query, page, filters, sort, activeFiltersCount } =
     useBookSearchParams();
+  const { isInvalid: isInvalidPage, firstPageSearch } = usePageParam();
 
   const { books, totalCount, loading, error } = useSearchBooks({
     filters,
@@ -130,9 +132,11 @@ export default function BooksPage() {
 
   // Redirect to page 1, keeping the search query, filters and sort
   function redirectToFirstPage() {
-    const firstPageParams = new URLSearchParams(searchParams);
-    firstPageParams.delete("page");
-    return <Navigate to={{ search: firstPageParams.toString() }} replace />;
+    return <Navigate to={{ search: firstPageSearch }} replace />;
+  }
+
+  if (isInvalidPage) {
+    return redirectToFirstPage();
   }
 
   // Later loads keep showing the previous books until the new ones arrive,

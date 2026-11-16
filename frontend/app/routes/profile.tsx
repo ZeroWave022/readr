@@ -1,7 +1,7 @@
-import { Link, Navigate, useSearchParams } from "react-router";
+import { Link, Navigate } from "react-router";
 import { authClient } from "~/api/auth";
 import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
-import { parsePageNum } from "~/hooks/useBookSearchParams";
+import { usePageParam } from "~/hooks/usePageParam";
 import { BookCard, BookCardSkeleton } from "~/components/BookCard/BookCard";
 import { BookPagination } from "~/components/BookPagination/BookPagination";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
@@ -18,7 +18,7 @@ import {
   CardTitle,
 } from "~/components/ui/Card";
 import { Skeleton } from "~/components/ui/Skeleton";
-import { useMyReviews, useReviewPage } from "~/hooks/useReviews";
+import { REVIEW_PAGE_PARAM, useMyReviews } from "~/hooks/useReviews";
 import { FAVORITE_BOOKS_PAGE_LIMIT } from "~/lib/constants";
 import { Separator } from "~/components/ui/Separator";
 
@@ -28,19 +28,21 @@ export function meta() {
 
 export default function ProfilePage() {
   const { data: session, isPending } = authClient.useSession();
-  const [searchParams] = useSearchParams();
-  const page = parsePageNum(searchParams.get("page"));
+  const { page, isInvalid: isInvalidPage } = usePageParam();
 
   const { books, totalCount, topGenres, loading, error } = useFavoriteBooks({
     enabled: !!session,
     page,
   });
 
-  const { page: reviewPage, firstPageSearch: firstReviewPageSearch } =
-    useReviewPage();
+  const {
+    page: reviewPage,
+    isInvalid: isInvalidReviewPage,
+    firstPageSearch: firstReviewPageSearch,
+  } = usePageParam(REVIEW_PAGE_PARAM);
   const myReviews = useMyReviews({
     enabled: !!session,
-    page: reviewPage ?? 1,
+    page: reviewPage,
   });
 
   const totalPages = Math.ceil(totalCount / FAVORITE_BOOKS_PAGE_LIMIT);
@@ -58,12 +60,15 @@ export default function ProfilePage() {
     return <Navigate to="/login" replace />;
   }
 
-  if ((!books || books.length === 0) && !loading && page > 1) {
+  if (
+    isInvalidPage ||
+    ((!books || books.length === 0) && !loading && page > 1)
+  ) {
     return <Navigate to="/profile" replace />;
   }
 
   if (
-    reviewPage === null ||
+    isInvalidReviewPage ||
     (reviewPage > 1 && myReviews.reviews?.length === 0)
   ) {
     // The page is invalid or has no reviews, e.g. after reviews were deleted

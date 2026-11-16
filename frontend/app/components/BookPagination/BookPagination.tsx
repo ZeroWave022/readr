@@ -8,7 +8,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "~/components/ui/Pagination";
-import { parsePageNum } from "~/hooks/useBookSearchParams";
+import { usePageParam } from "~/hooks/usePageParam";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
 
@@ -25,7 +25,7 @@ function BookPagination({
   scrollTargetId,
 }: BookPaginationProps) {
   const [searchParams] = useSearchParams();
-  const currentPage = parsePageNum(searchParams.get(searchParam));
+  const { page: currentPage } = usePageParam(searchParam);
 
   const isFirstPage = currentPage === 1;
   const isLastPage = currentPage === totalPages;

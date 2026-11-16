@@ -136,6 +136,29 @@ describe("BooksPage", () => {
     ).toHaveTextContent("2");
   });
 
+  it.each(["0", "abc", "999999999999"])(
+    "goes to the first page with the same search when the page in the URL is %s",
+    async (page) => {
+      renderRoutes(routes, {
+        initialEntries: [`/books?q=blade&page=${page}`],
+        mocks: [
+          searchBooksMock(
+            { query: "blade", limit: 12, offset: 0 },
+            undefined,
+            15,
+          ),
+        ],
+      });
+
+      expect(await screen.findByText("15 results")).toBeInTheDocument();
+      expect(
+        within(
+          screen.getByRole("navigation", { name: "pagination" }),
+        ).getByRole("link", { current: "page" }),
+      ).toHaveTextContent("1");
+    },
+  );
+
   it("tells the user when no books match the search", async () => {
     renderRoutes(routes, {
       initialEntries: ["/books?q=zzzz"],
