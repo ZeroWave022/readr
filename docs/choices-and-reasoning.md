@@ -117,6 +117,6 @@ Instead, we use CI for other tasks, such as linting and formatting.
 
 ## Changes/not implemented yet from our specification
 
-- **Filters:** We filter on genres, language, book format, number of pages and a minimum number of ratings. The specification also mentioned author, publisher, place and person. Authors are covered by the search field, which searches both titles and authors, and we have not implemented filters for publisher, place and person.
+- **Filters:** We filter on genres, language, book format, number of pages and a minimum number of ratings. The specification also mentioned author, publisher, place and person. Authors are covered by the search field, which searches both titles and authors, and we have not implemented filters for publisher, place and person. The dataset has columns for these: `publisher`, `setting` (places) and `characters` (persons). `publisher` is filled in for 93% of the books, but `setting` and `characters` only for 22% and 26%, so filters on those two would leave out most of the books.
 - **Login:** Instead of Google login, we support email/password and GitHub and Discord login. Google was rejected since it required https connection, which we do not provide.
 - **Reviews:** Implemented in delivery 4 as specified, with a star rating from 1 to 5 and an optional text. Reviews are written and shown on the book's page, and the user's own reviews are also listed on their profile. A book's rating combines the rating from the dataset with the reviews from our users.
