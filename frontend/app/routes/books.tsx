@@ -117,6 +117,7 @@ export default function BooksPage() {
     books: suggestions,
     totalCount: suggestionCount,
     similarTitles,
+    loading: suggestionsLoading,
   } = useSuggestedBooks({
     query,
     filters,
@@ -140,8 +141,9 @@ export default function BooksPage() {
   }
 
   // Later loads keep showing the previous books until the new ones arrive,
-  // unless it takes a while
-  if ((loading && !books) || slowLoading) {
+  // unless it takes a while. Suggestions only load after a search without
+  // results, so there are no previous books to keep showing while they load
+  if ((loading && !books) || slowLoading || suggestionsLoading) {
     return (
       <BooksLayout>
         <SortSelect />

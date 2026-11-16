@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import BooksPage from "~/routes/books";
 import SelectedBookPage from "~/routes/book/selectedBook";
@@ -210,6 +210,33 @@ describe("BooksPage", () => {
         "No books found for this search. However, we found some books with similar titles or authors.",
       ),
     ).toBeInTheDocument();
+    expect(await findBookCards()).toHaveLength(3);
+  });
+
+  it("shows a loading state instead of no results while the suggestions load", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=blade+itslef"],
+      mocks: [
+        searchBooksMock({ query: "blade itslef", limit: 12, offset: 0 }, []),
+        {
+          ...searchBooksMock({
+            query: "blade itslef",
+            fuzzy: true,
+            limit: 12,
+            offset: 0,
+          }),
+          delay: 500,
+        },
+      ],
+    });
+
+    // Let the search without results arrive, while the suggestions still load
+    await act(() => new Promise((resolve) => setTimeout(resolve, 100)));
+
+    expect(screen.getByText("Loading books...")).toBeInTheDocument();
+    expect(
+      screen.queryByText("No books found for this search"),
+    ).not.toBeInTheDocument();
     expect(await findBookCards()).toHaveLength(3);
   });
 
