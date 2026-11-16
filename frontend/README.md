@@ -86,7 +86,8 @@ Shared helpers and fixtures live in `app/test/`:
 - `mocks.ts` builds the mocked GraphQL responses that several tests share.
 - `session.ts` holds what `authClient.useSession()` returns for a logged-in
   and a logged-out user.
-- `fixtures/` holds sample books.
+- `fixtures/` holds sample books, both as components use them and as the API
+  returns them.
 
 ### What is tested
 
@@ -95,14 +96,16 @@ markup (like `Header` and `Footer`) is not tested: such tests break on every
 intended change without catching real bugs.
 
 - **Component tests** for `BookCard`, `ItemPagination`, `FavoriteButton`,
-  `BookFilters`, `SearchBar`, `SortSelect` and `BookReviews`: rendering based
-  on props, user interaction (clicks, typing), keeping search, filters and
-  sorting in sync with the URL, paging, and saving favorites and reviews.
-- **Page tests** for the home page, the books page and the book page
-  (`app/routes/`): the whole page is rendered with mocked API responses, for
-  example searching, the suggestions when a search has no results, and
-  browsing from one book to the next.
-- **Hook tests** for `useBookSearchParams` and `useCountUp`.
+  `BookFilters`, `GenreFilter`, `RadioFilter`, `SearchBar`, `SortSelect` and
+  `BookReviews`: rendering based on props, user interaction (clicks, typing),
+  keeping search, filters and sorting in sync with the URL, paging, and saving
+  favorites and reviews.
+- **Page tests** for the home page, the books page, the book page and the
+  profile page (`app/routes/`): the whole page is rendered with mocked API
+  responses, for example searching, the suggestions when a search has no
+  results, errors from the API, and browsing from one book to the next.
+- **Hook tests** for `useBookSearchParams`, `usePageParam`, `useCountUp` and
+  `useDataIsDelayed`.
 - **Snapshot test** for `BookCard`. The rendered HTML is stored in
   `__snapshots__/` next to the test and compared on every run. If a markup
   change is intended, update the snapshot with `pnpm test -u`.
@@ -113,6 +116,8 @@ The tests never send real requests. We mock two things:
 
 - **The GraphQL API.** Components that use the API are rendered inside Apollo's `MockedProvider` (through `renderRoutes`), with a list of mocked responses. A request only gets a response if both its query and its variables match a mock, so the tests also check that the components ask the API for the right data.
 - **The session.** The tests mock `~/api/auth` with `vi.mock`, so `authClient.useSession()` returns the logged-in or logged-out user from `app/test/session.ts`, and no requests are sent to the auth server.
+
+The API itself is tested in the backend, see the [backend README](../backend/README.md#testing-the-api).
 
 ### Playwright (end-to-end tests)
 
