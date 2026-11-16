@@ -2,6 +2,8 @@ import { StarIcon } from "lucide-react";
 
 const MAX_RATING = 5;
 
+// Uses span elements for grouping inline content, styling, and positioning the
+// rating stars. No more suitable semantic HTML elements exist for these purposes.
 function BookRating({
   rating,
   numRatings,

@@ -125,6 +125,7 @@ function ReviewForm({ bookId, bookTitle, review }: ReviewFormProps) {
           </form.AppField>
           <FieldError>{serverError}</FieldError>
         </FieldGroup>
+        {/* The div wrapper groups the form action buttons */}
         <div className="flex flex-wrap gap-2">
           <form.SubmitButton>
             {review ? "Update review" : "Post review"}

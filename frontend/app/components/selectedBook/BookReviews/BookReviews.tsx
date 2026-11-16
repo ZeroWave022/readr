@@ -32,7 +32,7 @@ function BookReviews({
       <h2 id="book-reviews-heading" className="text-xl font-bold">
         Reviews
       </h2>
-      <div className="max-w-2xl">
+      <section aria-label="Your review" className="max-w-2xl">
         {!session ? (
           <p className="text-muted-foreground">
             <Link
@@ -54,7 +54,7 @@ function BookReviews({
             review={myReview}
           />
         )}
-      </div>
+      </section>
 
       <Separator />
 

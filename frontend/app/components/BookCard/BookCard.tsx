@@ -62,6 +62,7 @@ function BookCard({ book, searchListParams }: BookCardProps) {
                   aria-hidden="true"
                   className="size-4 fill-amber-400 text-amber-400"
                 />
+                {/* <span> used strictly for inline text styling */}
                 <span className="font-medium text-foreground">
                   {book.rating.toFixed(2)}
                 </span>

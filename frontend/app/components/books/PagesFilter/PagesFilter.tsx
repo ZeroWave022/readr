@@ -80,6 +80,7 @@ function PagesFilter() {
           commit(newMin, newMax);
         }}
       />
+      {/* The div groups the two related numeric inputs for layout purposes. */}
       <div className="flex items-center justify-between gap-2">
         <PageInput
           aria-label="Minimum pages"
@@ -94,6 +95,7 @@ function PagesFilter() {
           }
           onCommit={commitInputs}
         />
+        {/* The span is used for the decorative separator between the inputs. */}
         <span aria-hidden="true">-</span>
         <PageInput
           aria-label="Maximum pages"
