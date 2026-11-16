@@ -43,6 +43,22 @@ describe("SelectedBookPage", () => {
     ).toBeInTheDocument();
   });
 
+  // E.g. a shared link to a book from someone's favorites
+  it("shows a book from the favorites when logged out, without browsing", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/book/1?origin=favorites"],
+      mocks: [bookMock(1, apiBook)],
+    });
+
+    expect(await screen.findByText(/Logen Ninefingers/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Go to previous book" }),
+    ).toHaveAttribute("aria-disabled", "true");
+    expect(
+      screen.getByRole("link", { name: "Go to next book" }),
+    ).toHaveAttribute("aria-disabled", "true");
+  });
+
   it("browses to the next book in the search results", async () => {
     const user = userEvent.setup();
     renderRoutes(routes, {
