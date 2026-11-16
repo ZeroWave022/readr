@@ -47,7 +47,7 @@ function StarRatingOption({
   return (
     <Star
       filled={Number(value) <= highlighted}
-      className="size-8 transition-colors"
+      className="size-8 cursor-pointer transition-colors"
     />
   );
 }
