@@ -137,7 +137,7 @@ export default function BooksPage() {
 
   // Later loads keep showing the previous books until the new ones arrive,
   // unless it takes a while
-  if ((loading && !books) || slowLoading) {
+  if ((loading && !books?.length) || slowLoading) {
     return (
       <BooksLayout>
         <SortSelect />
