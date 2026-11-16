@@ -1,11 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
-import { screen, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import BooksPage from "~/routes/books";
 import SelectedBookPage from "~/routes/book/selectedBook";
 import { SEARCH_BOOKS } from "~/hooks/useSearchBooks";
-import { apiBook } from "~/test/fixtures/books";
-import { bookMock, searchBooksMock } from "~/test/mocks";
+import { apiBook, apiSearchBooks } from "~/test/fixtures/books";
+import {
+  bookFiltersMock,
+  bookMock,
+  defaultSearchVariables,
+  searchBooksMock,
+} from "~/test/mocks";
 import { renderRoutes } from "~/test/renderRoutes";
 import { loggedOut } from "~/test/session";
 
@@ -37,6 +42,58 @@ describe("BooksPage", () => {
       screen.getByText("Terry Pratchett, Neil Gaiman"),
     ).toBeInTheDocument();
     expect(screen.getByText("3 results")).toBeInTheDocument();
+  });
+
+  it("keeps showing the previous books while new results load", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, {
+      initialEntries: ["/books"],
+      mocks: [
+        searchBooksMock(),
+        bookFiltersMock(),
+        {
+          ...searchBooksMock(
+            { ...defaultSearchVariables, genres: ["Romance"] },
+            [apiSearchBooks[2]],
+          ),
+          delay: 100,
+        },
+      ],
+    });
+    expect(await findBookCards()).toHaveLength(3);
+
+    await user.click(await screen.findByRole("checkbox", { name: "Romance" }));
+
+    // No loading state that would flash on a fast connection
+    expect(screen.queryByText("Loading books...")).not.toBeInTheDocument();
+    expect(await findBookCards()).toHaveLength(3);
+    await waitFor(async () => expect(await findBookCards()).toHaveLength(1));
+  });
+
+  it("shows a loading state when new results take a while", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, {
+      initialEntries: ["/books"],
+      mocks: [
+        searchBooksMock(),
+        bookFiltersMock(),
+        {
+          ...searchBooksMock(
+            { ...defaultSearchVariables, genres: ["Romance"] },
+            [apiSearchBooks[2]],
+          ),
+          delay: 1000,
+        },
+      ],
+    });
+    expect(await findBookCards()).toHaveLength(3);
+
+    await user.click(await screen.findByRole("checkbox", { name: "Romance" }));
+
+    expect(await screen.findByText("Loading books...")).toBeInTheDocument();
+    await waitFor(async () => expect(await findBookCards()).toHaveLength(1), {
+      timeout: 2000,
+    });
   });
 
   // Searching, filtering and sorting happen in the backend on the whole
@@ -78,6 +135,29 @@ describe("BooksPage", () => {
       ),
     ).toHaveTextContent("2");
   });
+
+  it.each(["0", "abc", "999999999999"])(
+    "goes to the first page with the same search when the page in the URL is %s",
+    async (page) => {
+      renderRoutes(routes, {
+        initialEntries: [`/books?q=blade&page=${page}`],
+        mocks: [
+          searchBooksMock(
+            { query: "blade", limit: 12, offset: 0 },
+            undefined,
+            15,
+          ),
+        ],
+      });
+
+      expect(await screen.findByText("15 results")).toBeInTheDocument();
+      expect(
+        within(
+          screen.getByRole("navigation", { name: "pagination" }),
+        ).getByRole("link", { current: "page" }),
+      ).toHaveTextContent("1");
+    },
+  );
 
   it("tells the user when no books match the search", async () => {
     renderRoutes(routes, {
@@ -130,6 +210,33 @@ describe("BooksPage", () => {
         "No books found for this search. However, we found some books with similar titles or authors.",
       ),
     ).toBeInTheDocument();
+    expect(await findBookCards()).toHaveLength(3);
+  });
+
+  it("shows a loading state instead of no results while the suggestions load", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=blade+itslef"],
+      mocks: [
+        searchBooksMock({ query: "blade itslef", limit: 12, offset: 0 }, []),
+        {
+          ...searchBooksMock({
+            query: "blade itslef",
+            fuzzy: true,
+            limit: 12,
+            offset: 0,
+          }),
+          delay: 500,
+        },
+      ],
+    });
+
+    // Let the search without results arrive, while the suggestions still load
+    await act(() => new Promise((resolve) => setTimeout(resolve, 100)));
+
+    expect(screen.getByText("Loading books...")).toBeInTheDocument();
+    expect(
+      screen.queryByText("No books found for this search"),
+    ).not.toBeInTheDocument();
     expect(await findBookCards()).toHaveLength(3);
   });
 

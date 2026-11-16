@@ -78,7 +78,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 Skip to main content
               </a>
               <Header />
-              {/* One target for the skip link, since each route uses its own <main> */}
+              {/* The <div> provides one shared focus target for the skip link, since each route renders its own <main> element. */}
               <div
                 id="main-content"
                 tabIndex={-1}

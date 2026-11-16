@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { BookPagination } from "~/components/BookPagination/BookPagination";
+import { ItemPagination } from "~/components/ItemPagination/ItemPagination";
 import { StarRating } from "~/components/StarRating/StarRating";
 import { REVIEW_PAGE_LIMIT, REVIEW_PAGE_PARAM } from "~/hooks/useReviews";
 
@@ -22,6 +22,7 @@ interface ReviewListProps {
 function ReviewList({ reviews, totalCount, headingId }: ReviewListProps) {
   const totalPages = Math.ceil(totalCount / REVIEW_PAGE_LIMIT);
 
+  // The div wrapper groups the review list with its pagination controls.
   return (
     <div className="flex flex-col gap-4">
       <ul className="flex flex-col divide-y">
@@ -38,6 +39,7 @@ function ReviewList({ reviews, totalCount, headingId }: ReviewListProps) {
                   </Link>
                 )}
                 {review.user && (
+                  // <span> used strictly for inline text styling.
                   <span className="font-medium">{review.user.name}</span>
                 )}
                 <StarRating rating={review.rating} />
@@ -60,7 +62,7 @@ function ReviewList({ reviews, totalCount, headingId }: ReviewListProps) {
         ))}
       </ul>
       {totalPages > 1 && (
-        <BookPagination
+        <ItemPagination
           totalPages={totalPages}
           searchParam={REVIEW_PAGE_PARAM}
           scrollTargetId={headingId}

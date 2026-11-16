@@ -1,9 +1,9 @@
-import { Link, Navigate, useSearchParams } from "react-router";
+import { Link, Navigate } from "react-router";
 import { authClient } from "~/api/auth";
 import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
-import { parsePageNum } from "~/hooks/useBookSearchParams";
-import { BookCard } from "~/components/BookCard/BookCard";
-import { BookPagination } from "~/components/BookPagination/BookPagination";
+import { usePageParam } from "~/hooks/usePageParam";
+import { BookCard, BookCardSkeleton } from "~/components/BookCard/BookCard";
+import { ItemPagination } from "~/components/ItemPagination/ItemPagination";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { ReviewList } from "~/components/ReviewList/ReviewList";
 import { Avatar, AvatarFallback } from "~/components/ui/Avatar";
@@ -18,7 +18,7 @@ import {
   CardTitle,
 } from "~/components/ui/Card";
 import { Skeleton } from "~/components/ui/Skeleton";
-import { useMyReviews, useReviewPage } from "~/hooks/useReviews";
+import { REVIEW_PAGE_PARAM, useMyReviews } from "~/hooks/useReviews";
 import { FAVORITE_BOOKS_PAGE_LIMIT } from "~/lib/constants";
 import { Separator } from "~/components/ui/Separator";
 
@@ -28,19 +28,21 @@ export function meta() {
 
 export default function ProfilePage() {
   const { data: session, isPending } = authClient.useSession();
-  const [searchParams] = useSearchParams();
-  const page = parsePageNum(searchParams.get("page"));
+  const { page, isInvalid: isInvalidPage, firstPageSearch } = usePageParam();
 
   const { books, totalCount, topGenres, loading, error } = useFavoriteBooks({
     enabled: !!session,
     page,
   });
 
-  const { page: reviewPage, firstPageSearch: firstReviewPageSearch } =
-    useReviewPage();
+  const {
+    page: reviewPage,
+    isInvalid: isInvalidReviewPage,
+    firstPageSearch: firstReviewPageSearch,
+  } = usePageParam(REVIEW_PAGE_PARAM);
   const myReviews = useMyReviews({
     enabled: !!session,
-    page: reviewPage ?? 1,
+    page: reviewPage,
   });
 
   const totalPages = Math.ceil(totalCount / FAVORITE_BOOKS_PAGE_LIMIT);
@@ -58,12 +60,14 @@ export default function ProfilePage() {
     return <Navigate to="/login" replace />;
   }
 
-  if ((!books || books.length === 0) && !loading && page > 1) {
-    return <Navigate to="/profile" replace />;
+  // The page is invalid or has no favorites, e.g. after favorites were removed.
+  // A failed request has no books, so it shows the error instead
+  if (isInvalidPage || (page > 1 && !loading && books?.length === 0)) {
+    return <Navigate to={{ search: firstPageSearch }} replace />;
   }
 
   if (
-    reviewPage === null ||
+    isInvalidReviewPage ||
     (reviewPage > 1 && myReviews.reviews?.length === 0)
   ) {
     // The page is invalid or has no reviews, e.g. after reviews were deleted
@@ -168,16 +172,9 @@ export default function ProfilePage() {
               aria-hidden="true"
               className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 pb-10"
             >
-              {/* Mirrors BookCard's layout so the grid doesn't jump when books load */}
               {Array.from({ length: 3 }, (_, i) => (
-                <li
-                  key={i}
-                  className="flex flex-col rounded-md border-2 border-transparent bg-card p-6"
-                >
-                  <Skeleton className="mx-6 my-3 aspect-2/3" />
-                  <Skeleton className="mt-4 mb-2 h-6 w-3/4" />
-                  <Skeleton className="mb-1 h-5 w-1/2" />
-                  <Skeleton className="h-5 w-1/4" />
+                <li key={i}>
+                  <BookCardSkeleton />
                 </li>
               ))}
             </ul>
@@ -204,7 +201,7 @@ export default function ProfilePage() {
               ))}
             </ul>
           )}
-          {totalPages > 1 && <BookPagination totalPages={totalPages} />}
+          {totalPages > 1 && <ItemPagination totalPages={totalPages} />}
         </section>
 
         <section

@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { BookPagination } from "~/components/BookPagination/BookPagination";
+import { ItemPagination } from "~/components/ItemPagination/ItemPagination";
 import { createRoutesStub } from "react-router";
 
 // Pagination reads and writes the current page in the "page" search param.
 const Stub = createRoutesStub([
   {
     path: "/",
-    Component: () => <BookPagination totalPages={5} />,
+    Component: () => <ItemPagination totalPages={5} />,
   },
 ]);
 
@@ -23,7 +23,7 @@ function prefersReducedMotion(reduce: boolean) {
 const currentPage = () =>
   screen.getByRole("link", { current: "page" }).textContent;
 
-describe("BookPagination", () => {
+describe("ItemPagination", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
@@ -101,7 +101,7 @@ describe("BookPagination", () => {
       {
         path: "/",
         Component: () => (
-          <BookPagination totalPages={5} searchParam="reviewPage" />
+          <ItemPagination totalPages={5} searchParam="reviewPage" />
         ),
       },
     ]);

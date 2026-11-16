@@ -12,11 +12,13 @@ interface StatProps {
 function Stat({ label, value, start }: StatProps) {
   const count = useCountUp(value, start);
 
+  // The div groups the term and its associated value.
   return (
     <div className="flex flex-col-reverse items-center gap-1">
       <dt className="text-muted-foreground">{label}</dt>
       <dd className="text-4xl font-bold tracking-tight tabular-nums">
-        {/* Screen readers get the final number instead of every step */}
+        {/* The span elements provide inline text wrappers for the animated count and screen-reader text, 
+            so screen readers get the final number instead of every step. */}
         <span aria-hidden="true">{count.toLocaleString("en")}</span>
         <span className="sr-only">{value.toLocaleString("en")}</span>
       </dd>

@@ -12,6 +12,7 @@ function Header() {
     <header className="flex items-center justify-between border-b-2 border-zinc-800 not-dark:bg-white px-10 py-3.75">
       <section className="flex items-center gap-10">
         <Link to="/">
+          {/* <span> used strictly for inline text styling */}
           <span className="text-2xl">Readr</span>
         </Link>
 
@@ -35,7 +36,7 @@ function Header() {
 
       <MobileHeaderMenu />
 
-      <div className="hidden md:flex items-center gap-2">
+      <nav aria-label="Account" className="hidden md:flex items-center gap-2">
         <DarkModeToggle variant="button" />
         {!isPending && session ? (
           <>
@@ -65,7 +66,7 @@ function Header() {
             Log in
           </Link>
         )}
-      </div>
+      </nav>
     </header>
   );
 }

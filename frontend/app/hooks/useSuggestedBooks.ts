@@ -52,17 +52,14 @@ function useSuggestedBooks({
     enabled: enabled && !similar.loading && !hasSimilar,
   });
 
-  return hasSimilar
-    ? {
-        books: similar.books,
-        totalCount: similar.totalCount,
-        similarTitles: true,
-      }
-    : {
-        books: topRated.books,
-        totalCount: topRated.totalCount,
-        similarTitles: false,
-      };
+  const result = hasSimilar ? similar : topRated;
+
+  return {
+    books: result.books,
+    totalCount: result.totalCount,
+    similarTitles: hasSimilar,
+    loading: enabled && !result.books && !result.error,
+  };
 }
 
 export { useSuggestedBooks };

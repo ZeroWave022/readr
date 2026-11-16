@@ -1,4 +1,5 @@
 import type { Route } from "./+types/selectedBook";
+import { authClient } from "~/api/auth";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
@@ -29,6 +30,7 @@ const DISABLED_STYLE = "pointer-events-none opacity-50";
 export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
   const { query, page, filters, sort } = useBookSearchParams();
+  const { data: session } = authClient.useSession();
 
   const origin = searchParams.get("origin");
   const { book, loading, error } = useBook({ id: params.bookId });
@@ -46,7 +48,8 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   const { books: favoriteBooks } = useFavoriteBooks({
     page,
-    enabled: origin === "favorites",
+    // Only logged in users have favorites
+    enabled: origin === "favorites" && !!session,
   });
 
   const { books: suggestedBooks } = useSuggestedBooks({
@@ -75,7 +78,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
     );
   }
 
-  if (error || !book || !books) {
+  if (error || !book) {
     return (
       <main className="flex flex-col items-center justify-center h-full">
         {/* Uses <title> instead of meta() to allow the document title to be defined dynamically in the route. */}
@@ -89,11 +92,12 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const paramsWithoutOrigin = new URLSearchParams(searchParams);
   paramsWithoutOrigin.delete("origin");
 
-  // index is -1 if the book is not on the current search page;
-  // then both browse buttons are disabled.
-  const index = books.findIndex((b) => b.id === book.id);
-  const previousBook = index > 0 ? books[index - 1] : undefined;
-  const nextBook = index >= 0 ? books[index + 1] : undefined;
+  // index is -1 if the list of books is missing, e.g. while it loads or when
+  // logged out, or if the book is not on the current page. Then both browse
+  // buttons are disabled
+  const index = books?.findIndex((b) => b.id === book.id) ?? -1;
+  const previousBook = index > 0 ? books?.[index - 1] : undefined;
+  const nextBook = index >= 0 ? books?.[index + 1] : undefined;
 
   return (
     <main>
