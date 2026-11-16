@@ -28,7 +28,7 @@ export function meta() {
 
 export default function ProfilePage() {
   const { data: session, isPending } = authClient.useSession();
-  const { page, isInvalid: isInvalidPage } = usePageParam();
+  const { page, isInvalid: isInvalidPage, firstPageSearch } = usePageParam();
 
   const { books, totalCount, topGenres, loading, error } = useFavoriteBooks({
     enabled: !!session,
@@ -60,11 +60,10 @@ export default function ProfilePage() {
     return <Navigate to="/login" replace />;
   }
 
-  if (
-    isInvalidPage ||
-    ((!books || books.length === 0) && !loading && page > 1)
-  ) {
-    return <Navigate to="/profile" replace />;
+  // The page is invalid or has no favorites, e.g. after favorites were removed.
+  // A failed request has no books, so it shows the error instead
+  if (isInvalidPage || (page > 1 && !loading && books?.length === 0)) {
+    return <Navigate to={{ search: firstPageSearch }} replace />;
   }
 
   if (
