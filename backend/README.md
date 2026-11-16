@@ -181,6 +181,10 @@ The tests cover searching, filtering, sorting and paging through books, getting
 one book, the lists of filter options, and adding and removing favorites (also
 that users must be logged in, and only see their own favorites).
 
+> [!NOTE]
+> The test database is very small, so the tests do not check or verify the performance of our database.
+> This is rather done by careful planning of indexes and checking the results of `EXPLAIN` queries to see if indexes and efficient strategies are used.
+
 ## GraphQL automatically generated types
 
 Whenever you change the GraphQL schema in the folder [./src/schema](./src/schema/), please run the following command:
