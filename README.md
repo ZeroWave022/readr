@@ -7,6 +7,31 @@ Check out our project:
 - [Readr](http://it2810-37.idi.ntnu.no/project2/)
 - [Apollo Server backend](http://it2810-37.idi.ntnu.no:3001), where you can run queries directly
 
+## What is Readr?
+
+Readr is a book discovery application that makes it easy to explore a large collection of books and keep track of the ones that interest you.
+Visitors can browse the whole catalogue, search for a title or author, and narrow the results down to match their preferences.
+Readr brings book information, ratings and reviews, and personal favorites together in one place.
+
+Anyone can discover books without signing in. Registered users can also save favorites, write reviews and keep a personal profile.
+
+### What the application offers
+
+- **Discover books:**
+  The home page shows top-rated books, popular genres and statistics about the catalogue, and the "Surprise me" button opens a random book. Logged-in users also get recommendations based on their favorite genres.
+- **Search and refine results:**
+  The books page has a search field for titles and authors. Users can filter by genre, language, format, minimum number of ratings and page count, and sort the results. When a search is active, the filters only show options that are relevant to it. The filters are shown in a sidebar next to the results on desktop, and in a menu that slides in from the side on smaller screens. Results are shown in pages. If a search has a small typo, Readr suggests books with similar titles.
+- **Explore a book:**
+  Open a book to see its description, details and reviews.
+- **Create an account:**
+  Register with email and password, or sign in with GitHub or Discord.
+- **Save favorites:**
+  Logged-in users can build a personal collection of books. Their profile shows these favorites and the genres they favorite the most.
+- **Share opinions:**
+  Logged-in users can rate and review a book, update their review, or remove it.
+- **Use the application comfortably:**
+  Readr supports keyboard use, responsive layouts, light and dark themes, and accessible feedback.
+
 ## Getting started
 
 In order to get started with the project, check the READMEs for the respective part of the project:
