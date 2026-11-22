@@ -23,6 +23,10 @@ dist-ssr
 
 .env
 
+# Personal Claude Code settings and instructions
+.claude/settings.local.json
+CLAUDE.local.md
+
 # React Router
 .react-router/
 build/

@@ -237,14 +237,29 @@ Before opening a pull request, these commands MUST NOT report any issues:
 cd frontend
 pnpm lint
 pnpm typecheck
+pnpm format:check
 pnpm test
 pnpm build
 
 # And the backend:
 cd ../backend
+pnpm lint
 pnpm typecheck
+pnpm format:check
+pnpm test
 pnpm build
 ```
+
+These are the same checks that CI (GitHub Actions) runs on every pull request, so running them locally first saves a round of waiting.
+
+The end-to-end tests are the only tests that do not run in CI, so they MUST be run locally before opening a pull request:
+
+```sh
+cd frontend
+pnpm e2e
+```
+
+They need the local database to be running with the book dataset, see the [frontend README](./frontend/README.md#playwright-end-to-end-tests).
 
 ### Creating a pull request
 

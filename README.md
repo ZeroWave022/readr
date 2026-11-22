@@ -32,3 +32,5 @@ Check out [CONTRIBUTING.md](./CONTRIBUTING.md) for further details regarding cod
   - What steps we've taken to make the app accessible to everyone
 - [AI documentation](/docs/ai-documentation.md)
   - How AI was used during development
+- [AGENTS.md](./AGENTS.md)
+  - Instructions for AI agents working in this repository, with [CLAUDE.md](./CLAUDE.md) and [.claude](./.claude/) for Claude Code
