@@ -1,4 +1,18 @@
-# Readr - backend
+# Readr - backend <!-- omit in toc -->
+
+- [Getting started](#getting-started)
+  - [Installing PostgreSQL](#installing-postgresql)
+    - [Linux](#linux)
+    - [Windows](#windows)
+    - [MacOS](#macos)
+  - [Set the environment variables](#set-the-environment-variables)
+  - [Download the dataset](#download-the-dataset)
+  - [Set up the database](#set-up-the-database)
+  - [Use the database](#use-the-database)
+  - [After changing the database schema](#after-changing-the-database-schema)
+- [Run the backend](#run-the-backend)
+- [Testing the API](#testing-the-api)
+- [GraphQL types](#graphql-types)
 
 ## Getting started
 
@@ -46,7 +60,7 @@ The simplest way to install Postgres on MacOS is to use [homebrew](https://brew.
 brew install postgresql@18
 ```
 
-### Setting the environment variables
+### Set the environment variables
 
 Start by copying the [.env.example](./.env.example) to `.env`:
 
@@ -64,7 +78,7 @@ Proceed to do the following:
 - Create and insert the Discord client ID and client secret:
   - This can be done by creating an application in [Discord's Developer Portal](https://discord.com/developers/applications)
 
-### Downloading the book dataset
+### Download the dataset
 
 The book dataset is quite large (~70 MB), so we prefer to not keep it inside the Git repository.
 
@@ -85,7 +99,7 @@ After downloading:
 
 Now you're ready to insert the data to the database!
 
-### Setting up the database
+### Set up the database
 
 Copy the `.env.example` file and create your own, private and gitignored version:
 
@@ -96,7 +110,7 @@ cp .env.example .env
 
 The default values work fine for local development.
 
-### Using the database
+### Use the database
 
 When running the database and backend, please go into the backend folder using `cd backend`.
 
@@ -137,7 +151,7 @@ pnpm db:generate --name [short_migration_name]
 > If you need to test changes locally, use `pnpm db:setup` to start a completely new database immediately,
 > or use `pnpm db:push` to add changes to a database that is running already.
 
-## Running the backend along with the frontend
+## Run the backend
 
 Make sure the frontend is running in another terminal window or background process.
 
@@ -185,7 +199,7 @@ that users must be logged in, and only see their own favorites).
 > The test database is very small, so the tests do not check or verify the performance of our database.
 > This is rather done by careful planning of indexes and checking the results of `EXPLAIN` queries to see if indexes and efficient strategies are used.
 
-## GraphQL automatically generated types
+## GraphQL types
 
 Whenever you change the GraphQL schema in the folder [./src/schema](./src/schema/), please run the following command:
 

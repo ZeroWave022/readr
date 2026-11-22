@@ -1,4 +1,19 @@
-# Deployment
+# Deployment <!-- omit in toc -->
+
+- [Overview](#overview)
+- [Install dependencies](#install-dependencies)
+- [Set up the project](#set-up-the-project)
+  - [Environment variables](#environment-variables)
+  - [Build the frontend](#build-the-frontend)
+  - [Build the backend](#build-the-backend)
+  - [Prepare the database](#prepare-the-database)
+  - [Apply migrations](#apply-migrations)
+- [Run the project](#run-the-project)
+- [VM setup](#vm-setup)
+  - [Installed packages](#installed-packages)
+  - [Apache config](#apache-config)
+
+## Overview
 
 We have been provided with a virtual machine running Ubuntu 26.04 LTS.
 Following the project requirements, we will not be using Docker.
@@ -35,7 +50,7 @@ source .profile
 
 This will ensure that the PostgreSQL binaries and binaries installed with pnpm (like pm2) are added to PATH.
 
-## Clone the project and set it up
+## Set up the project
 
 Clone the project:
 
@@ -82,7 +97,7 @@ sudo cp -r build/client/ /var/www/html/project2
 
 The move must be executed as sudo because the `/var` folders are owned by `root`.
 
-### Building the backend
+### Build the backend
 
 Build the backend like so:
 
@@ -123,7 +138,7 @@ pnpm db:setup
 > If you receive permission errors, add your user to the `postgres` group by running the following command:
 > `sudo usermod -aG postgres $USER`
 
-### Whenever the database schema changes
+### Apply migrations
 
 If someone modifies the database schema and creates a migration using `pnpm db:generate`, we need to apply these on the deployment as well.
 
@@ -134,7 +149,7 @@ cd backend
 pnpm db:migrate
 ```
 
-## Running the project
+## Run the project
 
 The frontend is already handling by the Apache web server by being placed in `/var/www/html/project2`.
 
@@ -154,7 +169,7 @@ Afterwards, after changing the backend and building it, it's enough to restart i
 pm2 restart backend
 ```
 
-## Our VM setup
+## VM setup
 
 This is what is set up on our VM (`it2810-37.idi.ntnu.no`, Ubuntu 26.04).
 Apache was already installed and running.

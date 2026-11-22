@@ -1,4 +1,8 @@
-# Sustainability
+# Sustainability <!-- omit in toc -->
+
+- [What we do well](#what-we-do-well)
+- [Limitations and future work](#limitations-and-future-work)
+- [Lighthouse](#lighthouse)
 
 ## What we do well
 
@@ -9,7 +13,7 @@
 - **Cache.** Apollo uses the cache before the network for the filter lists, so genres, languages and formats are only fetched once per page load. We chose this because the lists only change when the dataset changes.
 - **Covers are not stored on the server.** As mentioned in the [specification documentation](/docs/specifications.md), we only store the URL of each cover image. This was mainly done because of the limited storage on the VM, but it also means we don't keep a second copy of tens of thousands of images that are already hosted on Goodreads' image servers. The downside is that we can't control the size of the images, see [Limitations/Future work](#limitationsfuture-work).
 
-## Limitations/Future work
+## Limitations and future work
 
 This section is meant as an overview of potential improvements with regard to sustainability, and also shows that we are aware of the downsides of our implementation. The table has a column for the status at delivery 3, and the same table will be used to show what work has been done from delivery 3 to 4. More items can be added after delivery 3, and will be written inside the same table, with "Added after delivery 3" mark.
 

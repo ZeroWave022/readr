@@ -1,4 +1,8 @@
-# Specification
+# Specification <!-- omit in toc -->
+
+- [Data](#data)
+- [Design](#design)
+- [User interaction](#user-interaction)
 
 ## Data
 
