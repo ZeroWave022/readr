@@ -134,6 +134,8 @@ pnpm db:setup
 > `pnpm db:setup` deletes the whole database, including all users and their favorites.
 > Only use it for the initial setup. After that, apply schema changes with `pnpm db:migrate`.
 
+<!--  -->
+
 > [!NOTE]
 > If you receive permission errors, add your user to the `postgres` group by running the following command:
 > `sudo usermod -aG postgres $USER`
