@@ -1,18 +1,28 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { createRoutesStub, Link, useSearchParams } from "react-router";
 import { BookFilters } from "~/components/books/BookFilters/BookFilters";
 
-vi.mock("~/hooks/useBookFilters", () => ({
-  useBookFilters: () => ({
-    genres: ["Fantasy", "Romance", "Science Fiction"],
-    languages: ["English", "French", "Spanish"],
-    bookFormats: ["Paperback", "Hardcover"],
-    loading: false,
-    error: undefined,
-  }),
-}));
+// Turns names into options with 10, 9, 8... books, most books first
+const toOptions = (values: string[]) =>
+  values.map((value, index) => ({ value, count: 10 - index }));
+
+const defaultFacets = {
+  genres: toOptions(["Fantasy", "Romance", "Science Fiction"]),
+  languages: toOptions(["English", "French", "Spanish"]),
+  bookFormats: toOptions(["Paperback", "Hardcover"]),
+  loaded: true,
+  loading: false,
+  error: undefined,
+};
+
+const useBookFacets = vi.hoisted(() => vi.fn());
+vi.mock("~/hooks/useBookFacets", () => ({ useBookFacets }));
+
+beforeEach(() => {
+  useBookFacets.mockReturnValue(defaultFacets);
+});
 
 // Shows the current filter params so tests can assert what was written to the URL.
 function SearchParamProbe() {
@@ -81,6 +91,59 @@ describe("FilterBooksSection", () => {
       "aria-expanded",
       "false",
     );
+  });
+
+  it("asks for the options of the current search and filters", () => {
+    render(
+      <Stub initialEntries={["/?q=dune&language=French&minRatings=100"]} />,
+    );
+
+    expect(useBookFacets).toHaveBeenLastCalledWith({
+      query: "dune",
+      // The other filters are undefined, which the comparison ignores
+      filters: { language: "French", minRatings: 100 },
+    });
+  });
+
+  it("hides a filter that has no options for the search", () => {
+    useBookFacets.mockReturnValue({ ...defaultFacets, bookFormats: [] });
+    render(<Stub initialEntries={["/?q=dune"]} />);
+
+    expect(screen.getByRole("button", { name: "Genres" })).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Book format" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("keeps a filter without options when it is in use", () => {
+    useBookFacets.mockReturnValue({ ...defaultFacets, languages: [] });
+    render(<Stub initialEntries={["/?q=dune&language=French"]} />);
+
+    // The selected language is shown with 0 books, so it can be changed
+    expect(screen.getByRole("radio", { name: "French" })).toBeChecked();
+    expect(
+      screen.getByRole("radio", { name: "French" }),
+    ).toHaveAccessibleDescription("0 books");
+  });
+
+  it("hides no filters before the first options have loaded", () => {
+    useBookFacets.mockReturnValue({
+      ...defaultFacets,
+      genres: [],
+      languages: [],
+      bookFormats: [],
+      loaded: false,
+      loading: true,
+    });
+    render(<Stub initialEntries={["/"]} />);
+
+    expect(screen.getByRole("button", { name: "Genres" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Language" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Book format" }),
+    ).toBeInTheDocument();
   });
 
   it("sets the minimum number of ratings in the URL", async () => {

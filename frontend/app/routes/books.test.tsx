@@ -6,7 +6,7 @@ import SelectedBookPage from "~/routes/book/selectedBook";
 import { SEARCH_BOOKS } from "~/hooks/useSearchBooks";
 import { apiBook, apiSearchBooks } from "~/test/fixtures/books";
 import {
-  bookFiltersMock,
+  bookFacetsMock,
   bookMock,
   defaultSearchVariables,
   searchBooksMock,
@@ -50,7 +50,7 @@ describe("BooksPage", () => {
       initialEntries: ["/books"],
       mocks: [
         searchBooksMock(),
-        bookFiltersMock(),
+        bookFacetsMock(),
         {
           ...searchBooksMock(
             { ...defaultSearchVariables, genres: ["Romance"] },
@@ -76,7 +76,7 @@ describe("BooksPage", () => {
       initialEntries: ["/books"],
       mocks: [
         searchBooksMock(),
-        bookFiltersMock(),
+        bookFacetsMock(),
         {
           ...searchBooksMock(
             { ...defaultSearchVariables, genres: ["Romance"] },
@@ -134,6 +134,43 @@ describe("BooksPage", () => {
         { current: "page" },
       ),
     ).toHaveTextContent("2");
+  });
+
+  it("only shows the filter options that give results for the search", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=dune&language=English"],
+      mocks: [
+        searchBooksMock({
+          query: "dune",
+          language: "English",
+          limit: 12,
+          offset: 0,
+        }),
+        bookFacetsMock({
+          variables: { query: "dune", language: "English" },
+          genres: [{ value: "Science Fiction", count: 3 }],
+          languages: [
+            { value: "English", count: 3 },
+            { value: "French", count: 1 },
+          ],
+          bookFormats: [],
+        }),
+      ],
+    });
+
+    expect(
+      await screen.findByRole("checkbox", { name: "Science Fiction" }),
+    ).toHaveAccessibleDescription("3 books");
+    expect(
+      screen.queryByRole("checkbox", { name: "Fantasy" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("radio", { name: "French" }),
+    ).toHaveAccessibleDescription("1 book");
+    // No book format gives results, so the filter is hidden
+    expect(
+      screen.queryByRole("button", { name: "Book format" }),
+    ).not.toBeInTheDocument();
   });
 
   it.each(["0", "abc", "999999999999"])(

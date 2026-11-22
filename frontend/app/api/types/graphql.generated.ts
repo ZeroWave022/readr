@@ -22,10 +22,23 @@ export type BookQueryVariables = Exact<{
 
 export type BookQuery = { book: { __typename: 'Book', id: number, isbn: string, title: string, author: string, language: string | null, publishYear: number | null, coverImgUrl: string | null, description: string | null, rating: number | null, numRatings: number | null } | null };
 
+export type BookFacetsQueryVariables = Exact<{
+  query?: string | null | undefined;
+  genres?: Array<string> | string | null | undefined;
+  language?: string | null | undefined;
+  bookFormat?: string | null | undefined;
+  minPages?: number | null | undefined;
+  maxPages?: number | null | undefined;
+  minRatings?: number | null | undefined;
+}>;
+
+
+export type BookFacetsQuery = { bookFacets: { __typename: 'BookFacets', genres: Array<{ __typename: 'FacetValue', value: string, count: number }>, languages: Array<{ __typename: 'FacetValue', value: string, count: number }>, bookFormats: Array<{ __typename: 'FacetValue', value: string, count: number }> } };
+
 export type BookFiltersQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type BookFiltersQuery = { genres: Array<string>, languages: Array<string>, bookFormats: Array<string> };
+export type BookFiltersQuery = { genres: Array<string>, languages: Array<string> };
 
 export type FavoriteBooksQueryVariables = Exact<{
   limit: number;

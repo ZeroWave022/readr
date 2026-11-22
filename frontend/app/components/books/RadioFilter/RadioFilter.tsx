@@ -1,5 +1,7 @@
 import { useId, useState } from "react";
 import { useSearchParams } from "react-router";
+import type { FilterOption } from "~/api/types";
+import { FilterOptionCount } from "~/components/books/FilterOptionCount/FilterOptionCount";
 import { Button } from "~/components/ui/Button";
 import {
   Field,
@@ -17,7 +19,8 @@ interface RadioFilterProps {
   legend: string;
   // The search param, which is also the filter name
   param: "language" | "bookFormat";
-  options: string[];
+  // The options that give results for the current search, most books first
+  options: FilterOption[];
   // Used in "Show all ..." and "Search ...", for example "languages"
   pluralName: string;
 }
@@ -35,11 +38,18 @@ function RadioFilter({ legend, param, options, pluralName }: RadioFilterProps) {
 
   const selected = filters[param];
 
+  const counts = new Map(options.map(({ value, count }) => [value, count]));
+  const values = options.map((option) => option.value);
+  const topOptions = values.slice(0, TOP_OPTIONS_COUNT);
+
+  // Like in GenreFilter, a selected option that gives no books is still shown
+  // with 0 books
+  const missingOptions = selected && !counts.has(selected) ? [selected] : [];
+
   // Like in GenreFilter, the most common options keep their order, and a
   // selected option outside them is added first
-  const topOptions = options.slice(0, TOP_OPTIONS_COUNT);
   const shownOptions = showAll
-    ? options.filter((option) =>
+    ? [...missingOptions, ...values].filter((option) =>
         option.toLowerCase().includes(search.trim().toLowerCase()),
       )
     : [
@@ -80,12 +90,26 @@ function RadioFilter({ legend, param, options, pluralName }: RadioFilterProps) {
         onValueChange={(value) => selectOption(String(value))}
         className="-m-1 p-1 gap-3 max-h-72 overflow-y-auto"
       >
-        {["any", ...shownOptions].map((option, index) => (
+        <Field orientation="horizontal">
+          <RadioGroupItem value="any" id={`${baseId}-any`} />
+          <FieldLabel htmlFor={`${baseId}-any`} className="font-normal">
+            Any
+          </FieldLabel>
+        </Field>
+        {shownOptions.map((option, index) => (
           <Field key={option} orientation="horizontal">
-            <RadioGroupItem value={option} id={`${baseId}-${index}`} />
+            <RadioGroupItem
+              value={option}
+              id={`${baseId}-${index}`}
+              aria-describedby={`${baseId}-${index}-count`}
+            />
             <FieldLabel htmlFor={`${baseId}-${index}`} className="font-normal">
-              {option === "any" ? "Any" : option}
+              {option}
             </FieldLabel>
+            <FilterOptionCount
+              id={`${baseId}-${index}-count`}
+              count={counts.get(option) ?? 0}
+            />
           </Field>
         ))}
       </RadioGroup>
@@ -93,7 +117,7 @@ function RadioFilter({ legend, param, options, pluralName }: RadioFilterProps) {
         <p className="text-muted-foreground">No {pluralName} found.</p>
       )}
 
-      {options.length > TOP_OPTIONS_COUNT && (
+      {(showAll || values.length > TOP_OPTIONS_COUNT) && (
         <Button
           type="button"
           variant="link"
@@ -106,7 +130,7 @@ function RadioFilter({ legend, param, options, pluralName }: RadioFilterProps) {
         >
           {showAll
             ? `Show fewer ${pluralName}`
-            : `Show all ${options.length} ${pluralName}`}
+            : `Show all ${values.length} ${pluralName}`}
         </Button>
       )}
     </FieldSet>
