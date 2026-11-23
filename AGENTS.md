@@ -1,6 +1,6 @@
 # Readr - instructions for AI agents
 
-This file gives AI coding agents (Claude Code, Cursor, Codex and others) the context they need to work in this repository. It is deliberately short: it points to our documentation instead of repeating it. If this file and the documentation disagree, the documentation wins, and this file should be fixed.
+This file gives AI coding agents (Claude Code, Cursor, Codex and others) the context they need to work in this repository. It is deliberately short: it points to our documentation instead of repeating it, so each rule is written in one place. Only what is specific to AI agents is written here. If this file and the documentation disagree, the documentation wins, and this file should be fixed.
 
 Readr is a web app for searching, filtering, saving and reviewing books, made by group 37 in IT2810 Web Development at NTNU.
 
@@ -16,8 +16,10 @@ Readr is a web app for searching, filtering, saving and reviewing books, made by
 | need to know how the parts fit together      | [docs/infrastructure.md](./docs/infrastructure.md)                    |
 | work in the frontend (setup, tests, mocking) | [frontend/README.md](./frontend/README.md)                            |
 | work in the backend (database, API tests)    | [backend/README.md](./backend/README.md)                              |
+| change the GraphQL schema or a query         | "Generated files" in [CONTRIBUTING.md](./CONTRIBUTING.md)             |
+| change the database schema                   | "After changing the database schema" in the backend README            |
 
-CONTRIBUTING.md uses the RFC 2119 keywords (MUST, SHOULD, MAY). Treat every MUST as a hard requirement.
+Read the file before you start, not when something fails. CONTRIBUTING.md uses the RFC 2119 keywords (MUST, SHOULD, MAY). Treat every MUST as a hard requirement.
 
 ## Rules for AI agents
 
@@ -34,60 +36,19 @@ These come from [docs/ai-documentation.md](./docs/ai-documentation.md) and are n
 
 ## Project layout
 
-Two separate pnpm projects. There is no root `package.json`, so run every command inside `frontend/` or `backend/`.
+The frontend and the backend are separate, each with its own `package.json`. There is no `package.json` in the root, so run every command inside `frontend/` or `backend/`.
 
-- `frontend/`: React 19, React Router (SPA, no SSR, base path `/project2/`), Apollo Client, Tailwind CSS v4, shadcn/ui on Base UI.
-  - `app/routes/`: one file per page.
-  - `app/components/`: `ComponentName/ComponentName.tsx` for shared components, `pageName/ComponentName/ComponentName.tsx` for components used on one page.
-  - `app/components/ui/`: shadcn/ui components. Change them as little as possible.
-  - `app/hooks/`: data fetching (`useSearchBooks`, `useBookFacets`, ...) and URL state (`useBookSearchParams`).
-  - `app/test/`: shared test helpers (`renderRoutes`, `mocks`, fixtures). `e2e/`: Playwright tests.
-- `backend/`: Apollo Server on Express, Drizzle ORM, PostgreSQL 18, better-auth.
-  - `src/schema/<area>/schema.graphql`: the GraphQL schema, with resolvers in `resolvers/` next to it.
-  - `src/db/schema/`: the Drizzle tables and indexes. `drizzle/`: migrations.
-  - `tests/`: API tests against a real, temporary Postgres database.
+- `frontend/`: React, React Router (SPA, no SSR, base path `/project2/`), Apollo Client, Tailwind CSS, shadcn/ui on Base UI. Pages are in `app/routes/`, components in `app/components/`, data fetching and URL state in `app/hooks/`, shared test helpers in `app/test/` and Playwright tests in `e2e/`.
+- `backend/`: Apollo Server on Express, Drizzle ORM, PostgreSQL, better-auth. The GraphQL schema and resolvers are in `src/schema/`, the tables in `src/db/schema/`, migrations in `drizzle/` and API tests in `tests/`.
 - `docs/`: the documentation that is delivered with the project.
 
-Local addresses: frontend `http://localhost:5173/project2/`, backend `http://localhost:3001/`, development database on port 5433, test database on port 5434. Use `localhost`, not `127.0.0.1`: the backend only accepts requests from `http://localhost:5173` (CORS).
-
-## Commands
-
-```sh
-# In frontend/
-pnpm dev            # codegen + dev server
-pnpm lint
-pnpm typecheck
-pnpm test           # Vitest, no backend needed
-pnpm build
-pnpm format:check   # pnpm format to fix
-pnpm e2e            # Playwright, not run in CI. Needs the local database with the book dataset
-
-# In backend/
-pnpm db:start       # start the local database
-pnpm dev            # codegen + server
-pnpm lint
-pnpm typecheck
-pnpm test           # needs PostgreSQL on PATH, uses its own database
-pnpm build
-pnpm format:check
-```
-
-## Things that are easy to get wrong
-
-- **Generated files.** Never edit `*.generated.*` by hand. After changing a `schema.graphql`, run `pnpm codegen` in `backend/` first, then in `frontend/` (the frontend types are generated from the backend schema and from the `gql` documents in `frontend/app`). Backend codegen also creates empty resolver files for new types and fields.
-- **Exports go at the end of the file**, components and helper functions inside them use the `function` syntax, and raw SQL is written in UPPERCASE. See CONTRIBUTING.md for the exceptions.
-- **`<div>` and `<span>`** are only used where no semantic element fits, and each one in our own components has a comment that says why. Landmarks of the same kind (`<nav>`, `<aside>`) need different labels.
-- **Filtering, sorting and counting happen in the database**, never in the client. `searchBooks` and `bookFacets` build their filter with the same function, so keep it that way.
-- **The URL holds the search state** (`?q=...&genres=...&sort=...&page=...`). Do not move it into component state.
-- **Frontend tests never send real requests.** A GraphQL request only gets a response if a mock matches its query and variables, see the Mocking section in the frontend README.
-- **A change to the database schema needs a migration.** `pnpm db:generate --name short_name` creates the migration file from the changes in `src/db/schema/`, and `pnpm db:migrate` then runs the migrations that a database is missing. Both are needed: the file is committed, and every team member and the VM run `db:migrate` to get the change. Ask before doing either.
+How to install, run and test the frontend and the backend is described in their READMEs, and the commands to run before a pull request are in the checklist in CONTRIBUTING.md. Use `http://localhost:5173/project2/` and not `127.0.0.1` when you open the app: the backend only accepts requests from `localhost` (CORS).
 
 ## Definition of done
 
-1. The checklist under "Pull requests" in CONTRIBUTING.md passes: `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm test` and `pnpm build` in both projects.
+1. Every command in the checklist under "Pull requests" in CONTRIBUTING.md passes, for both the frontend and the backend.
 2. New behavior has tests: API tests for the backend, component or page tests for the frontend.
-3. The documentation still describes what the code does. A change in behavior usually means an update in `docs/` or a README. If we made a choice that someone could question, it belongs in `docs/choices-and-reasoning.md`.
-4. You have reminded the team member to run `pnpm e2e` before committing, since CI does not run it. If you could not run it yourself, say so.
-5. You have told the team member what to commit, what else you could not verify, and that the pull request must mention the AI contribution.
+3. The documentation still describes what the code does. A change in behavior usually means an update in `docs/` or a README. A larger choice that someone could question belongs in `docs/choices-and-reasoning.md`. A small or obvious change does not: a comment in the code is enough, so ask before adding a section there.
+4. You have told the team member what to commit, what you could not verify (often the E2E tests), and that the pull request must mention the AI contribution.
 
 Suggest commits that follow Conventional Commits and a branch name like `feat/short-name`, but let the team member create them.
