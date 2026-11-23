@@ -10,8 +10,8 @@
   - [Apply migrations](#apply-migrations)
 - [Run the project](#run-the-project)
 - [VM setup](#vm-setup)
-  - [Installed packages](#installed-packages)
-  - [Apache config](#apache-config)
+  - [Install packages](#install-packages)
+  - [Set up Apache config](#set-up-apache-config)
 
 ## Overview
 
@@ -176,7 +176,7 @@ pm2 restart backend
 This is what is set up on our VM (`it2810-37.idi.ntnu.no`, Ubuntu 26.04).
 Apache was already installed and running.
 
-### Installed packages
+### Install packages
 
 ```sh
 # Node 24 from NodeSource
@@ -190,7 +190,7 @@ sudo npm install -g pnpm@12
 sudo apt install -y postgresql
 ```
 
-### Apache config
+### Set up Apache config
 
 The config below does two things, and only applies to the `project2` folder:
 

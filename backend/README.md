@@ -1,7 +1,7 @@
 # Readr - backend <!-- omit in toc -->
 
 - [Getting started](#getting-started)
-  - [Installing PostgreSQL](#installing-postgresql)
+  - [Install PostgreSQL](#install-postgresql)
     - [Linux](#linux)
     - [Windows](#windows)
     - [MacOS](#macos)
@@ -19,7 +19,7 @@
 This guide assumes you have set up `pnpm` and have a running frontend app.
 If not, please follow the frontend guide in the [README.md for the frontend](../frontend/README.md) first.
 
-### Installing PostgreSQL
+### Install PostgreSQL
 
 As we do not use Docker, a local installation of PostgreSQL will be required.
 
