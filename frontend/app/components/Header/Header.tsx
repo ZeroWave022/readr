@@ -3,10 +3,12 @@ import { authClient } from "~/api/auth";
 import { MobileHeaderMenu } from "~/components/MobileHeaderMenu/MobileHeaderMenu";
 import { Button, buttonVariants } from "~/components/ui/Button";
 import { DarkModeToggle } from "~/components/ui/DarkModeToggle";
+import { useLogOut } from "~/hooks/useLogOut";
 import { cn } from "~/lib/utils";
 
 function Header() {
   const { data: session, isPending } = authClient.useSession();
+  const logOut = useLogOut();
 
   return (
     <header className="flex items-center justify-between border-b-2 border-zinc-800 not-dark:bg-white px-10 py-3.75">
@@ -52,10 +54,7 @@ function Header() {
             <Button
               variant="outline"
               onClick={() => {
-                void (async () => {
-                  await authClient.signOut();
-                  location.reload();
-                })();
+                void logOut();
               }}
             >
               Log out

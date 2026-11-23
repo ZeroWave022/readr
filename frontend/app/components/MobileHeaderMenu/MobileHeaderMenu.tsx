@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router";
 import { authClient } from "~/api/auth";
+import { useLogOut } from "~/hooks/useLogOut";
 import { Button } from "~/components/ui/Button";
 import { DarkModeToggle } from "~/components/ui/DarkModeToggle";
 import {
@@ -23,6 +24,7 @@ import {
 
 function MobileHeaderMenu() {
   const { data: session, isPending } = authClient.useSession();
+  const logOut = useLogOut();
 
   return (
     <DropdownMenu>
@@ -67,10 +69,7 @@ function MobileHeaderMenu() {
             <DropdownMenuItem
               variant="destructive"
               onClick={() => {
-                void (async () => {
-                  await authClient.signOut();
-                  location.reload();
-                })();
+                void logOut();
               }}
             >
               <LogOutIcon />
