@@ -1,5 +1,7 @@
 import { useId, useState } from "react";
 import { useSearchParams } from "react-router";
+import type { FilterOption } from "~/api/types";
+import { FilterOptionCount } from "~/components/books/FilterOptionCount/FilterOptionCount";
 import { Button } from "~/components/ui/Button";
 import { Checkbox } from "~/components/ui/Checkbox";
 import {
@@ -11,16 +13,19 @@ import {
 } from "~/components/ui/Field";
 import { Input } from "~/components/ui/Input";
 import { toast } from "~/components/ui/Toast";
-import { useBookFilters } from "~/hooks/useBookFilters";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { MAX_GENRES } from "~/lib/constants";
 
 const TOP_GENRES_COUNT = 8;
 
-function GenreFilter() {
+interface GenreFilterProps {
+  // The genres that give results for the current search, most books first
+  options: FilterOption[];
+}
+
+function GenreFilter({ options }: GenreFilterProps) {
   const [, setSearchParams] = useSearchParams();
   const { filters } = useBookSearchParams();
-  const { genres } = useBookFilters();
   const [showAll, setShowAll] = useState(false);
   const [search, setSearch] = useState("");
 
@@ -30,13 +35,19 @@ function GenreFilter() {
 
   const selected = filters.genres ?? [];
 
+  const counts = new Map(options.map(({ value, count }) => [value, count]));
+  const genres = options.map((option) => option.value);
   const topGenres = genres.slice(0, TOP_GENRES_COUNT);
+
+  // A selected genre is missing from the options when it gives no books for
+  // the search. It is still shown with 0 books, so it can be unchecked
+  const missingGenres = selected.filter((genre) => !counts.has(genre));
 
   // The most common genres keep their order, so checking one doesn't move the
   // list. Selected genres outside them are added first, so they can be
   // unchecked. "Show all" shows every genre that matches the search instead
   const shownGenres = showAll
-    ? genres.filter((genre) =>
+    ? [...missingGenres, ...genres].filter((genre) =>
         genre.toLowerCase().includes(search.trim().toLowerCase()),
       )
     : [...selected.filter((genre) => !topGenres.includes(genre)), ...topGenres];
@@ -85,10 +96,15 @@ function GenreFilter() {
               id={`${baseId}-${index}`}
               checked={selected.includes(genre)}
               onCheckedChange={(checked) => toggleGenre(genre, checked)}
+              aria-describedby={`${baseId}-${index}-count`}
             />
             <FieldLabel htmlFor={`${baseId}-${index}`} className="font-normal">
               {genre}
             </FieldLabel>
+            <FilterOptionCount
+              id={`${baseId}-${index}-count`}
+              count={counts.get(genre) ?? 0}
+            />
           </Field>
         ))}
       </FieldGroup>
@@ -97,18 +113,20 @@ function GenreFilter() {
         <p className="text-muted-foreground">No genres found.</p>
       )}
 
-      <Button
-        type="button"
-        variant="link"
-        className="self-start px-0 dark:text-blue-300 dark:hover:text-blue-400"
-        aria-expanded={showAll}
-        onClick={() => {
-          setShowAll(!showAll);
-          setSearch("");
-        }}
-      >
-        {showAll ? "Show fewer genres" : `Show all ${genres.length} genres`}
-      </Button>
+      {(showAll || genres.length > TOP_GENRES_COUNT) && (
+        <Button
+          type="button"
+          variant="link"
+          className="self-start px-0 dark:text-blue-300 dark:hover:text-blue-400"
+          aria-expanded={showAll}
+          onClick={() => {
+            setShowAll(!showAll);
+            setSearch("");
+          }}
+        >
+          {showAll ? "Show fewer genres" : `Show all ${genres.length} genres`}
+        </Button>
+      )}
     </FieldSet>
   );
 }

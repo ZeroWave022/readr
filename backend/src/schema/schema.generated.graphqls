@@ -18,6 +18,13 @@ type Book {
   title: String!
 }
 
+"""Only options with at least one book are included, most books first"""
+type BookFacets {
+  bookFormats: [FacetValue!]!
+  genres: [FacetValue!]!
+  languages: [FacetValue!]!
+}
+
 type BookSearchResult {
   books: [Book!]!
   totalCount: Int!
@@ -31,6 +38,12 @@ enum BookSortField {
   RATING
   RELEVANCE
   TITLE
+}
+
+"""A filter option and the number of books it gives"""
+type FacetValue {
+  count: Int!
+  value: String!
 }
 
 type Mutation {
@@ -50,6 +63,14 @@ type Mutation {
 
 type Query {
   book(id: Int!): Book
+
+  """
+  The filter options that give results for a search, with the number of books
+  for each option. Takes the same filters as searchBooks.
+  Each list ignores its own filter, so the user can still switch to another
+  option. For example, the languages are counted as if no language was selected.
+  """
+  bookFacets(author: String, bookFormat: String, fuzzy: Boolean! = false, genres: [String!], language: String, maxPages: Int, minPages: Int, minRatings: Int, publisher: String, query: String, series: String): BookFacets!
   bookFormats: [String!]!
 
   """Reviews of a book, newest first."""

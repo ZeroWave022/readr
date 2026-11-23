@@ -19,6 +19,7 @@ import {
 } from "~/components/ui/Card";
 import { Skeleton } from "~/components/ui/Skeleton";
 import { REVIEW_PAGE_PARAM, useMyReviews } from "~/hooks/useReviews";
+import { useLogOut } from "~/hooks/useLogOut";
 import { FAVORITE_BOOKS_PAGE_LIMIT } from "~/lib/constants";
 import { Separator } from "~/components/ui/Separator";
 
@@ -28,6 +29,7 @@ export function meta() {
 
 export default function ProfilePage() {
   const { data: session, isPending } = authClient.useSession();
+  const logOut = useLogOut();
   const { page, isInvalid: isInvalidPage, firstPageSearch } = usePageParam();
 
   const { books, totalCount, topGenres, loading, error } = useFavoriteBooks({
@@ -149,10 +151,7 @@ export default function ProfilePage() {
               variant="outline"
               className="w-full border-destructive/50 text-destructive"
               onClick={() => {
-                void (async () => {
-                  await authClient.signOut();
-                  location.reload();
-                })();
+                void logOut();
               }}
             >
               Log out

@@ -6,4 +6,11 @@ interface BookFilters {
   minRatings?: number;
 }
 
-export { type BookFilters };
+// An option in the genre, language or book format filter, and the number of
+// books it gives for the current search
+interface FilterOption {
+  value: string;
+  count: number;
+}
+
+export { type BookFilters, type FilterOption };
