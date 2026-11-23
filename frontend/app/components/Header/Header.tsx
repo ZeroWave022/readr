@@ -3,10 +3,12 @@ import { authClient } from "~/api/auth";
 import { MobileHeaderMenu } from "~/components/MobileHeaderMenu/MobileHeaderMenu";
 import { Button, buttonVariants } from "~/components/ui/Button";
 import { DarkModeToggle } from "~/components/ui/DarkModeToggle";
+import { useLogOut } from "~/hooks/useLogOut";
 import { cn } from "~/lib/utils";
 
 function Header() {
   const { data: session, isPending } = authClient.useSession();
+  const logOut = useLogOut();
 
   return (
     // The header stays at the top while scrolling, so the navigation is always
@@ -54,10 +56,7 @@ function Header() {
             <Button
               variant="outline"
               onClick={() => {
-                void (async () => {
-                  await authClient.signOut();
-                  location.reload();
-                })();
+                void logOut();
               }}
             >
               Log out
