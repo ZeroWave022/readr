@@ -58,9 +58,42 @@ extend type Query {
     sortBy: BookSortField! = RELEVANCE
     sortDirection: SortDirection! = ASC
   ): BookSearchResult!
+
+  """
+  The filter options that give results for a search, with the number of books
+  for each option. Takes the same filters as searchBooks.
+  Each list ignores its own filter, so the user can still switch to another
+  option. For example, the languages are counted as if no language was selected.
+  """
+  bookFacets(
+    query: String
+    fuzzy: Boolean! = false
+    series: String
+    author: String
+    language: String
+    bookFormat: String
+    publisher: String
+    genres: [String!]
+    minPages: Int
+    maxPages: Int
+    minRatings: Int
+  ): BookFacets!
 }
 
 type BookSearchResult {
   books: [Book!]!
   totalCount: Int!
+}
+
+"A filter option and the number of books it gives"
+type FacetValue {
+  value: String!
+  count: Int!
+}
+
+"Only options with at least one book are included, most books first"
+type BookFacets {
+  genres: [FacetValue!]!
+  languages: [FacetValue!]!
+  bookFormats: [FacetValue!]!
 }

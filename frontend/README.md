@@ -114,7 +114,7 @@ intended change without catching real bugs.
 
 The tests never send real requests. We mock two things:
 
-- **The GraphQL API.** Components that use the API are rendered inside Apollo's `MockedProvider` (through `renderRoutes`), with a list of mocked responses. A request only gets a response if both its query and its variables match a mock, so the tests also check that the components ask the API for the right data.
+- **The GraphQL API.** Components that use the API are rendered inside Apollo's `MockedProvider` (through `renderRoutes`), with a list of mocked responses. A request only gets a response if both its query and its variables match a mock, so the tests also check that the components ask the API for the right data. The one exception is `bookFacetsMock` (the filter options on the books page), which answers any variables unless the test passes them, since most tests on that page are not about which options are shown.
 - **The session.** The tests mock `~/api/auth` with `vi.mock`, so `authClient.useSession()` returns the logged-in or logged-out user from `app/test/session.ts`, and no requests are sent to the auth server.
 
 The API itself is tested in the backend, see the [backend README](../backend/README.md#testing-the-api).

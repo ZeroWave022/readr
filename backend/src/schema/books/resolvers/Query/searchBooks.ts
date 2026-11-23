@@ -1,20 +1,11 @@
-import {
-  and,
-  asc,
-  desc,
-  eq,
-  exists,
-  gte,
-  ilike,
-  lte,
-  or,
-  sql,
-  type SQL,
-} from "drizzle-orm";
-import { GraphQLError } from "graphql/error";
+import { asc, desc, sql, type SQL } from "drizzle-orm";
 import { db } from "~/db";
 import { assertLimit, assertOffset } from "~/schema/pagination";
-import { bookGenres, books, bookToGenres } from "~/db/schema";
+import {
+  assertBookFilterArgs,
+  buildBookFilter,
+} from "~/schema/books/bookFilter";
+import { books } from "~/db/schema";
 import type {
   BookSortField,
   QueryResolvers,
@@ -78,81 +69,18 @@ const ORDER_BY: Record<BookSortField, Record<SortDirection, SQL[]>> = {
   },
 };
 
-const MAX_GENRES = 15;
-const MAX_TEXT_LENGTH = 200;
-
 export const searchBooks: NonNullable<QueryResolvers["searchBooks"]> = async (
   _parent,
   args,
 ) => {
   assertLimit(args.limit);
   assertOffset(args.offset);
-
-  if (args.genres && args.genres.length > MAX_GENRES) {
-    throw new GraphQLError(`You may only select up to ${MAX_GENRES} genres.`, {
-      extensions: { code: "BAD_USER_INPUT" },
-    });
-  }
-
-  const texts = [args.query, args.series, args.author, args.publisher];
-  if (texts.some((text) => text && text.length > MAX_TEXT_LENGTH)) {
-    throw new GraphQLError(
-      `Search text may only be up to ${MAX_TEXT_LENGTH} characters.`,
-      { extensions: { code: "BAD_USER_INPUT" } },
-    );
-  }
-
-  const conditions: SQL[] = [];
-
-  // <% is the word similarity operator using the pg_trgm extension
-  if (args.query) {
-    const queryFilter = args.fuzzy
-      ? or(
-          sql`${args.query} <% ${books.title}`,
-          sql`${args.query} <% ${books.author}`,
-        )
-      : or(
-          ilike(books.title, `%${args.query}%`),
-          ilike(books.author, `%${args.query}%`),
-        );
-    if (queryFilter) conditions.push(queryFilter);
-  }
-
-  if (args.series) conditions.push(ilike(books.series, `%${args.series}%`));
-  if (args.author) conditions.push(ilike(books.author, `%${args.author}%`));
-  if (args.language) conditions.push(eq(books.language, args.language));
-  if (args.bookFormat) conditions.push(eq(books.bookFormat, args.bookFormat));
-  if (args.publisher)
-    conditions.push(ilike(books.publisher, `%${args.publisher}%`));
-  if (args.minPages != null) conditions.push(gte(books.pages, args.minPages));
-  if (args.maxPages != null) conditions.push(lte(books.pages, args.maxPages));
-  if (args.minRatings != null)
-    conditions.push(gte(books.numRatings, args.minRatings));
-
-  const genreConditions: SQL[] = [];
-
-  for (const genre of args.genres ?? []) {
-    genreConditions.push(
-      exists(
-        db
-          .select()
-          .from(bookToGenres)
-          .innerJoin(bookGenres, eq(bookGenres.id, bookToGenres.genreId))
-          .where(
-            and(eq(bookToGenres.bookId, books.id), eq(bookGenres.genre, genre)),
-          ),
-      ),
-    );
-  }
-
-  if (genreConditions.length > 0) {
-    const genreFilter = or(...genreConditions);
-    if (genreFilter) conditions.push(genreFilter);
-  }
+  assertBookFilterArgs(args);
 
   // Here we build the filter once with Drizzle's SQL builder, so the same filter
   // can be used both for fetching one page and for counting all matches.
-  const filter = and(...conditions);
+  // bookFacets builds its filters the same way, see bookFilter.ts
+  const filter = buildBookFilter(args);
 
   const sortBy = args.sortBy;
   let orderBy = ORDER_BY[sortBy][args.sortDirection];

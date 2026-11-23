@@ -224,3 +224,143 @@ describe("filter options", () => {
     });
   });
 });
+
+describe("bookFacets", () => {
+  const BOOK_FACETS = `
+    query BookFacets(
+      $query: String
+      $genres: [String!]
+      $language: String
+      $bookFormat: String
+      $maxPages: Int
+    ) {
+      bookFacets(
+        query: $query
+        genres: $genres
+        language: $language
+        bookFormat: $bookFormat
+        maxPages: $maxPages
+      ) {
+        genres { value count }
+        languages { value count }
+        bookFormats { value count }
+      }
+    }
+  `;
+
+  interface FacetValue {
+    value: string;
+    count: number;
+  }
+
+  interface BookFacetsData {
+    bookFacets: {
+      genres: FacetValue[];
+      languages: FacetValue[];
+      bookFormats: FacetValue[];
+    };
+  }
+
+  async function bookFacets(variables: Record<string, unknown> = {}) {
+    const result = await execute<BookFacetsData>(BOOK_FACETS, variables);
+    expect(result.errors).toBeUndefined();
+    assert(result.data);
+    return result.data.bookFacets;
+  }
+
+  it("counts every book when nothing is filtered", async () => {
+    expect(await bookFacets()).toEqual({
+      genres: [
+        { value: "Fantasy", count: 4 },
+        { value: "Classics", count: 3 },
+        { value: "Romance", count: 1 },
+        { value: "Science Fiction", count: 1 },
+      ],
+      languages: [
+        { value: "English", count: 6 },
+        { value: "French", count: 1 },
+      ],
+      bookFormats: [
+        { value: "Paperback", count: 4 },
+        { value: "Hardcover", count: 3 },
+      ],
+    });
+  });
+
+  it("only lists the options of the books matching the query", async () => {
+    expect(await bookFacets({ query: "abercrombie" })).toEqual({
+      genres: [{ value: "Fantasy", count: 2 }],
+      languages: [{ value: "English", count: 2 }],
+      bookFormats: [
+        { value: "Hardcover", count: 1 },
+        { value: "Paperback", count: 1 },
+      ],
+    });
+  });
+
+  it("counts each list without its own filter", async () => {
+    // Classics: The Hobbit, Pride and Prejudice and Le Petit Prince
+    const facets = await bookFacets({ genres: ["Classics"] });
+
+    // The genres are counted as if no genre was selected
+    expect(facets.genres).toEqual([
+      { value: "Fantasy", count: 4 },
+      { value: "Classics", count: 3 },
+      { value: "Romance", count: 1 },
+      { value: "Science Fiction", count: 1 },
+    ]);
+    expect(facets.languages).toEqual([
+      { value: "English", count: 2 },
+      { value: "French", count: 1 },
+    ]);
+    expect(facets.bookFormats).toEqual([
+      { value: "Paperback", count: 2 },
+      { value: "Hardcover", count: 1 },
+    ]);
+
+    // The languages can still be switched after one is selected
+    expect((await bookFacets({ language: "French" })).languages).toEqual([
+      { value: "English", count: 6 },
+      { value: "French", count: 1 },
+    ]);
+  });
+
+  it("combines the query with the other filters", async () => {
+    // Le Petit Prince matches "le", but has more than 90 pages
+    expect(
+      await bookFacets({ query: "le", language: "French", maxPages: 90 }),
+    ).toEqual({
+      genres: [],
+      languages: [],
+      bookFormats: [],
+    });
+
+    // "the" matches The Blade Itself (Paperback), Before They Are Hanged
+    // (Hardcover) and The Hobbit (Paperback)
+    expect(await bookFacets({ query: "the", bookFormat: "Hardcover" })).toEqual(
+      {
+        genres: [{ value: "Fantasy", count: 1 }],
+        languages: [{ value: "English", count: 1 }],
+        bookFormats: [
+          { value: "Paperback", count: 2 },
+          { value: "Hardcover", count: 1 },
+        ],
+      },
+    );
+  });
+
+  it("returns empty lists when nothing matches", async () => {
+    expect(await bookFacets({ query: "no such book" })).toEqual({
+      genres: [],
+      languages: [],
+      bookFormats: [],
+    });
+  });
+
+  it("rejects too many genres, like searchBooks", async () => {
+    const genres = Array.from({ length: 16 }, (_, i) => `Genre ${i}`);
+    const result = await execute(BOOK_FACETS, { genres });
+
+    expect(result.errors?.[0]?.extensions?.code).toBe("BAD_USER_INPUT");
+  });
+});

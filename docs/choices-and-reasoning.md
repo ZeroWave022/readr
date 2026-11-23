@@ -92,6 +92,20 @@ The filters were first placed in a popover, with several of the filters being dr
 
 The filters are now always visible in a panel on the left side of the books on desktop, so there is no menu to open and no dropdown on top of another menu. On smaller screens, the same filters are shown in a sheet that slides in from the side. We chose a sheet over a drawer because it is a more natural fit for a menu coming in from the side, and because swipe-to-close is not needed and could close the menu by accident while the user is still choosing filters.
 
+## Only relevant filter options
+
+The genre, language and book format filters only show the options that give books for the current search and the other filters, with the number of books for each option (#158). This was suggested by our lecturer, and is what most web shops do: after searching for "tolkien", there is no point in choosing between 982 genres and 81 languages.
+
+The options are counted in the database by the `bookFacets` query. It takes the same filters as `searchBooks`, and both build their SQL condition with the same function (`backend/src/schema/books/bookFilter.ts`), so the counts always agree with the search results. Some choices we made:
+
+- **Each list ignores its own filter.** The languages are counted as if no language was chosen, so the user can still switch from French to English. Otherwise, the language list would contain French only, since all results would be in French. The same goes for genres, which are combined with OR (see above), so choosing a genre doesn't hide the others.
+- **A separate query instead of a field on `searchBooks`.** The options don't depend on the page or the sort order, so Apollo Client's cache reuses them while the user browses pages or changes the sorting. Each list is counted by its own field resolver, so a query only pays for the lists it asks for.
+- **Chosen options are always shown**, with 0 books if the search has none, so they can still be removed. A filter without any options is hidden, unless it is in use.
+- **The page range and minimum number of ratings are unchanged**, since they are ranges and not lists of values.
+- **The counts are read by screen readers** after the option's name ("Fantasy, 128 books"), using `aria-describedby`. The name of the option stays "Fantasy", so it is easy to find with a screen reader and in tests.
+
+Without a search or filters, the counts for all books are computed once and cached, like the lists on the home page. We measured `bookFacets` on the whole dataset (52,478 books): narrow searches take a few milliseconds, and the broadest search we tried (the letter "a", which matches almost every book) about 55 ms, in the same range as `searchBooks` itself. We therefore didn't add any more caching.
+
 ## Playwright E2E testing
 
 We use [Playwright](https://playwright.dev/) to run end-to-end (E2E) tests.

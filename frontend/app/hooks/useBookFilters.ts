@@ -12,16 +12,16 @@ const BOOK_FILTERS: TypedDocumentNode<
   query BookFilters {
     genres
     languages
-    bookFormats
   }
 `;
 
+// All genres and languages, most books first. Used by the home page. The
+// filters on the books page use useBookFacets, which follows the search
 function useBookFilters() {
   const { data, loading, error } = useQuery(BOOK_FILTERS);
   return {
     genres: data?.genres ?? [],
     languages: data?.languages ?? [],
-    bookFormats: data?.bookFormats ?? [],
     loading,
     error,
   };
