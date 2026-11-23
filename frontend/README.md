@@ -104,8 +104,8 @@ intended change without catching real bugs.
   profile page (`app/routes/`): the whole page is rendered with mocked API
   responses, for example searching, the suggestions when a search has no
   results, errors from the API, and browsing from one book to the next.
-- **Hook tests** for `useBookSearchParams`, `usePageParam`, `useCountUp` and
-  `useDataIsDelayed`.
+- **Hook tests** for `useBookSearchParams`, `usePageParam`, `useCountUp`,
+  `useDataIsDelayed` and `useLogOut`.
 - **Snapshot test** for `BookCard`. The rendered HTML is stored in
   `__snapshots__/` next to the test and compared on every run. If a markup
   change is intended, update the snapshot with `pnpm test -u`.

@@ -19,6 +19,9 @@
   }
   html {
     @apply font-sans;
+    /* The header is sticky, so anchors and elements that get keyboard focus
+       must be scrolled to below it instead of behind it */
+    scroll-padding-top: var(--header-height);
   }
 
   body {
@@ -88,6 +91,8 @@
 }
 
 :root {
+  /* The height of the sticky header. Other sticky elements are placed below it */
+  --header-height: 4rem;
   color-scheme: light;
   --background: oklch(0.9659 0.0042 56.37);
   --foreground: oklch(0.145 0 0);

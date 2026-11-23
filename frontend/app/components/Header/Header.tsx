@@ -3,13 +3,17 @@ import { authClient } from "~/api/auth";
 import { MobileHeaderMenu } from "~/components/MobileHeaderMenu/MobileHeaderMenu";
 import { Button, buttonVariants } from "~/components/ui/Button";
 import { DarkModeToggle } from "~/components/ui/DarkModeToggle";
+import { useLogOut } from "~/hooks/useLogOut";
 import { cn } from "~/lib/utils";
 
 function Header() {
   const { data: session, isPending } = authClient.useSession();
+  const logOut = useLogOut();
 
   return (
-    <header className="flex items-center justify-between border-b-2 border-zinc-800 not-dark:bg-white px-10 py-3.75">
+    // The header stays at the top while scrolling, so the navigation is always
+    // within reach. Its height is a CSS variable, see index.css
+    <header className="sticky top-0 z-40 flex h-(--header-height) items-center justify-between border-b-2 border-zinc-800 bg-white px-10 dark:bg-background">
       <section className="flex items-center gap-10">
         <Link to="/">
           {/* <span> used strictly for inline text styling */}
@@ -52,10 +56,7 @@ function Header() {
             <Button
               variant="outline"
               onClick={() => {
-                void (async () => {
-                  await authClient.signOut();
-                  location.reload();
-                })();
+                void logOut();
               }}
             >
               Log out

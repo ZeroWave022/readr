@@ -98,7 +98,7 @@ The genre, language and book format filters only show the options that give book
 
 The options are counted in the database by the `bookFacets` query. It takes the same filters as `searchBooks`, and both build their SQL condition with the same function (`backend/src/schema/books/bookFilter.ts`), so the counts always agree with the search results. Some choices we made:
 
-- **Each list ignores its own filter.** The languages are counted as if no language was chosen, so the user can still switch from French to English. The same goes for genres, which are combined with OR (see above), so choosing a genre doesn't hide the others.
+- **Each list ignores its own filter.** The languages are counted as if no language was chosen, so the user can still switch from French to English. Otherwise, the language list would contain French only, since all results would be in French. The same goes for genres, which are combined with OR (see above), so choosing a genre doesn't hide the others.
 - **A separate query instead of a field on `searchBooks`.** The options don't depend on the page or the sort order, so Apollo Client's cache reuses them while the user browses pages or changes the sorting. Each list is counted by its own field resolver, so a query only pays for the lists it asks for.
 - **Chosen options are always shown**, with 0 books if the search has none, so they can still be removed. A filter without any options is hidden, unless it is in use.
 - **The page range and minimum number of ratings are unchanged**, since they are ranges and not lists of values.
