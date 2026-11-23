@@ -1,4 +1,26 @@
-# Contributing to Readr
+# Contributing to Readr <!-- omit in toc -->
+
+- [Overview](#overview)
+- [Git usage](#git-usage)
+  - [Commits](#commits)
+  - [Branches](#branches)
+- [Creating issues](#creating-issues)
+- [Code style](#code-style)
+  - [Function definitions](#function-definitions)
+  - [Exports](#exports)
+  - [Generated files](#generated-files)
+  - [Lucide icons](#lucide-icons)
+  - [SQL Code](#sql-code)
+- [Components](#components)
+  - [Folder structure](#folder-structure)
+  - [Definitions](#definitions)
+- [VS Code Extensions](#vs-code-extensions)
+- [Pull requests](#pull-requests)
+  - [Checklist beforehand](#checklist-beforehand)
+  - [Creating a pull request](#creating-a-pull-request)
+- [Working in this repository](#working-in-this-repository)
+
+## Overview
 
 Thank you for contributing to the project!
 We appreciate all issues, pull requests and other comments regarding the project.
