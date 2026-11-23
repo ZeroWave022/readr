@@ -11,7 +11,7 @@
 - [Missing ratings](#missing-ratings)
 - [Sorting](#sorting)
   - [Rating sort filter](#rating-sort-filter)
-  - [Author sorting](#author-sorting)
+  - [No author sorting](#no-author-sorting)
 - [Genre selection](#genre-selection)
 - [UI components: shadcn/ui on top of Base UI](#ui-components-shadcnui-on-top-of-base-ui)
 - [Filter design](#filter-design)
@@ -94,7 +94,7 @@ Without a minimum, this sort order is not very useful. More than 800 books in ou
 
 We discussed whether a filter that is chosen for the user is more annoying than useful (#117). We kept it because it is easy to notice and easy to remove: the toast explains it, the filter button shows how many filters are active, and the minimum can be set back to "Any". We also never replace a minimum that the user has chosen. The filter stays when the user switches to another sort order, since filters and sorting are independent everywhere else.
 
-### Author sorting
+### No author sorting
 
 We do not offer sorting by author (#100). The author field in the dataset is free text and can hold several names, like "Author One, Author Two". We have no guarantee that the authors of a book are always listed in the same order, or whether a name is written as "First Last" or "Last, First", so sorting on this field would often give an order that looks random. Authors can be found with the search field instead, which searches both titles and authors.
 
