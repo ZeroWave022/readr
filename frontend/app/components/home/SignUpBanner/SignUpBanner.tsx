@@ -18,7 +18,7 @@ function SignUpBanner() {
           you like the most.
         </p>
         <nav
-          aria-label="Account"
+          aria-label="Sign up"
           className="flex flex-wrap justify-center gap-3"
         >
           <Link
