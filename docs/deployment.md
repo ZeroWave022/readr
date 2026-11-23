@@ -93,7 +93,7 @@ sudo cp -r build/client/ /var/www/html/project2
 > [!CAUTION]
 > We only move the `client/` folder from the build!
 > We do not use React Router's server-side functionality, because our frontend does not use server-side rendering (SSR).
-> See [react-router.config.ts](./frontend/react-router.config.ts)
+> See [react-router.config.ts](../frontend/react-router.config.ts)
 
 The move must be executed as sudo because the `/var` folders are owned by `root`.
 
