@@ -109,7 +109,7 @@ pnpm build
 ### Prepare the database
 
 We need the seed book data file.
-For more details, please check the [backend README.md](./backend/README.md).
+For more details, please check the [backend README.md](../backend/README.md).
 
 Let's download the dataset, unzip and place it in the correct folder:
 
