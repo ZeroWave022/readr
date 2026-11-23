@@ -146,7 +146,7 @@ cd frontend
 pnpm e2e
 ```
 
-The tests will take a while to complete, because we test against multiple browsers and run one test at a time (see [project choices and reasoning](../docs/choices-and-reasoning.md#playwright-e2e-testing)).
+The tests will take a while to complete, because we test against multiple browsers and run one test at a time (see [project choices and reasoning](../docs/choices-and-reasoning.md#e2e-testing)).
 
 The E2E tests cover signing up, logging in and out, searching, filtering, sorting and paging, favorites, profile settings, the home page, dark mode and using the app with only the keyboard. They also run automatic accessibility checks with [axe](https://github.com/dequelabs/axe-core) on every page, in both light and dark mode.
 
