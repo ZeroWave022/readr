@@ -4,13 +4,17 @@ import { SearchBar } from "~/components/books/SearchBar/SearchBar";
 import { BookCard, BookCardSkeleton } from "~/components/BookCard/BookCard";
 import { SortSelect } from "~/components/books/SortSelect/SortSelect";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
-import { useBookSearchParams } from "~/hooks/useBookSearchParams";
+import {
+  useBookSearchParams,
+  useResetFilters,
+} from "~/hooks/useBookSearchParams";
 import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
 import { usePageParam } from "~/hooks/usePageParam";
 import { Navigate, useSearchParams } from "react-router";
 import { useDataIsDelayed } from "~/hooks/useDataIsDelayed";
 import type { ReactNode } from "react";
 import { BookFilters } from "~/components/books/BookFilters/BookFilters";
+import { Button } from "~/components/ui/Button";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 // Loading that takes longer than this shows skeletons instead of the previous books
@@ -101,6 +105,7 @@ export default function BooksPage() {
   const { query, page, filters, sort, activeFiltersCount } =
     useBookSearchParams();
   const { isInvalid: isInvalidPage, firstPageSearch } = usePageParam();
+  const resetFilters = useResetFilters();
 
   const { books, totalCount, loading, error } = useSearchBooks({
     filters,
@@ -114,10 +119,11 @@ export default function BooksPage() {
   // state first
   const slowLoading = useDataIsDelayed(loading, SLOW_LOADING_MS);
 
+  // When a search has no results, we look for books with a similar title or
+  // author, for example when the search has a typo
   const {
     books: suggestions,
     totalCount: suggestionCount,
-    similarTitles,
     loading: suggestionsLoading,
   } = useSuggestedBooks({
     query,
@@ -190,15 +196,10 @@ export default function BooksPage() {
                 Suggested books
               </h2>
               <p role="status" className="text-foreground font-medium my-8">
-                No books found for this search. However, we found some{" "}
-                {similarTitles
-                  ? "books with similar titles or authors"
-                  : query && activeFiltersCount > 0
-                    ? "top-rated books matching your filters"
-                    : "top-rated books you might like"}
-                .
+                No books found for this search. However, we found some books
+                with similar titles or authors.
               </p>
-              {similarTitles && <SortSelect className="pt-6" />}
+              <SortSelect className="pt-6" />
             </header>
             <BookList
               books={suggestions}
@@ -212,14 +213,34 @@ export default function BooksPage() {
       );
     }
 
+    // Nothing matches and nothing is similar. We don't show other books
+    // instead, since they are not what the user searched for
+    const hasFilters = activeFiltersCount > 0;
+    let hint = "Try removing some filters.";
+    if (query) {
+      hint = hasFilters
+        ? "Check the spelling, or try removing some filters."
+        : "Check the spelling, or try fewer or different words.";
+    }
+
     return (
       <BooksLayout resultCount={0}>
-        <p
-          role="status"
-          className="grid place-items-center min-h-[50svh] px-10 text-center text-destructive"
+        <section
+          aria-label="No results"
+          className="flex flex-col items-center justify-center gap-4 min-h-[50svh] px-10 text-center"
         >
-          No books found for this search
-        </p>
+          <p role="status" className="flex flex-col gap-2">
+            <strong className="text-lg wrap-anywhere">
+              {query ? `No books found for "${query}"` : "No books found"}
+            </strong>
+            {hint}
+          </p>
+          {hasFilters && (
+            <Button type="button" variant="outline" onClick={resetFilters}>
+              Reset filters
+            </Button>
+          )}
+        </section>
       </BooksLayout>
     );
   }

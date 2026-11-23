@@ -102,8 +102,9 @@ intended change without catching real bugs.
   favorites and reviews.
 - **Page tests** for the home page, the books page, the book page and the
   profile page (`app/routes/`): the whole page is rendered with mocked API
-  responses, for example searching, the suggestions when a search has no
-  results, errors from the API, and browsing from one book to the next.
+  responses, for example searching, the similar titles and the empty state
+  when a search has no results, errors from the API, and browsing from one
+  book to the next.
 - **Hook tests** for `useBookSearchParams`, `usePageParam`, `useCountUp`,
   `useDataIsDelayed` and `useLogOut`.
 - **Snapshot test** for `BookCard`. The rendered HTML is stored in

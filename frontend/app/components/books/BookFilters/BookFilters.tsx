@@ -6,9 +6,11 @@ import {
   AccordionTrigger,
 } from "~/components/ui/Accordion";
 import { Badge } from "~/components/ui/Badge";
-import { useSearchParams } from "react-router";
 import type { FilterOption } from "~/api/types";
-import { FILTER_KEYS, useBookSearchParams } from "~/hooks/useBookSearchParams";
+import {
+  useBookSearchParams,
+  useResetFilters,
+} from "~/hooks/useBookSearchParams";
 import { useBookFacets } from "~/hooks/useBookFacets";
 import { MinRatingsFilter } from "~/components/books/MinRatingsFilter/MinRatingsFilter";
 import { PagesFilter } from "~/components/books/PagesFilter/PagesFilter";
@@ -53,8 +55,8 @@ function FilterSection({
 }
 
 function BookFilters() {
-  const [, setSearchParams] = useSearchParams();
   const { query, filters, activeFiltersCount } = useBookSearchParams();
+  const clearFilters = useResetFilters();
 
   // Only the options that give results for the current search are shown
   const facets = useBookFacets({ query, filters });
@@ -80,18 +82,6 @@ function BookFilters() {
     ...(filters.minRatings === undefined ? [] : ["minRatings"]),
     ...(filters.pages ? ["pages"] : []),
   ];
-
-  const clearFilters = () => {
-    setSearchParams((searchParams) => {
-      FILTER_KEYS.forEach((key) => searchParams.delete(key));
-
-      // Reset the page to 1 when clearing filters.
-      // A missing "page" search param means page 1
-      searchParams.delete("page");
-
-      return searchParams;
-    });
-  };
 
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-4">

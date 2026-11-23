@@ -78,6 +78,23 @@ We discussed whether a filter that is chosen for the user is more annoying than 
 
 We do not offer sorting by author (#100). The author field in the dataset is free text and can hold several names, like "Author One, Author Two". We have no guarantee that the authors of a book are always listed in the same order, or whether a name is written as "First Last" or "Last, First", so sorting on this field would often give an order that looks random. Authors can be found with the search field instead, which searches both titles and authors.
 
+## A search without results only suggests similar titles
+
+When a search has no results, we look for books with a title or author that is similar to the search text, and show those with a text that explains why. This helps with typos: "Lord fo the rings" finds The Lord of the Rings. If nothing is similar, or the user has only used filters, we show that no books were found, with a hint to check the spelling and a button that resets the filters when some are active.
+
+We used to fall back to top-rated books when nothing was similar. Our lecturer pointed out that these are not what the user searched for, so showing them is more confusing than helpful (#159). A search for a book we don't have should say so clearly.
+
+Similar titles are found with the `pg_trgm` extension in PostgreSQL, which compares the search text with the titles and authors and gives a similarity between 0 and 1. We use the default threshold of 0.6. We measured some searches against the whole dataset:
+
+| Search              | Similarity to "The Lord of the Rings" | Similar books found |
+| ------------------- | ------------------------------------- | ------------------- |
+| `lord of the rngs`  | 0.76                                  | 23                  |
+| `Lord fo the rings` | 0.71                                  | 6                   |
+| `Lord fo thy rngs`  | 0.40                                  | 0                   |
+| `tolkein`           | 0.50                                  | 0                   |
+
+So the suggestions help with one typo in a longer search, but not with several typos or a typo in a short word. A lower threshold would catch more typos, but it also risks showing "similar" books for searches that have nothing to do with them, which is what we wanted to get rid of. We have kept the default, and a typo that is not caught gets the hint to check the spelling instead.
+
 ## Selecting several genres shows books in any of them
 
 When several genres are selected, we show books that belong to at least one of them (OR), not all of them (AND). This is because it widens the search instead of quickly ending up with no results.
