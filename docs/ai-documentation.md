@@ -26,6 +26,8 @@ We have used Claude (through Claude Code) as a tool during development. In short
 
 The instructions are context, not a guarantee. An agent can still miss a rule, and the deny rules match the command the agent writes, so they are a guard against mistakes and not a security boundary. This is why the automatic checks, the human review and the restrictions below still apply to everything an agent produces.
 
+Some team members may have used external skills in addition to the ones we have in common here. Examples include [Ponytail](https://github.com/dietrichgebert/ponytail), which aims to guide the AI agent to only change as little code as possible to make efficient edits, and [Superpowers], which is a set of multiple skills that can be used in order to plan, execute and review a coding task.
+
 ## Learning and AI
 
 There is a strong correlation between using AI and how much you learn and remember. There are multiple studies regarding this, with many reporting somewhat negative results when students (and people in general) are overly reliant on AI.
