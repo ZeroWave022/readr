@@ -52,4 +52,22 @@ function useBookSearchParams() {
   return { query, page, filters, sort, activeFiltersCount };
 }
 
-export { FILTER_KEYS, useBookSearchParams };
+// Returns a function that removes all filters, but keeps the search query and
+// sort. Used by the reset buttons in the filters and on the page without results
+function useResetFilters() {
+  const [, setSearchParams] = useSearchParams();
+
+  return () => {
+    setSearchParams((searchParams) => {
+      FILTER_KEYS.forEach((key) => searchParams.delete(key));
+
+      // Reset the page to 1 when clearing filters.
+      // A missing "page" search param means page 1
+      searchParams.delete("page");
+
+      return searchParams;
+    });
+  };
+}
+
+export { useBookSearchParams, useResetFilters };
