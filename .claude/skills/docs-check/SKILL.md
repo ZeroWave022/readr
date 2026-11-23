@@ -30,7 +30,7 @@ Look especially for:
 - the "Limitations/Future work" tables in `docs/accessibility.md` and `docs/sustainability.md`
 - `docs/specifications.md` together with "Changes/not implemented yet from our specification" in `docs/choices-and-reasoning.md`
 
-A new choice that someone could question (why this and not the obvious alternative) gets a short section in `docs/choices-and-reasoning.md`: what we chose, why, and what we considered instead.
+A larger choice that someone could question (why this and not the obvious alternative) can get a short section in `docs/choices-and-reasoning.md`: what we chose, why, and what we considered instead. Not every change belongs there. For a small or obvious change, a comment in the code is enough, so suggest the section and let the team member decide instead of writing it.
 
 ## 3. Report
 
