@@ -189,7 +189,7 @@ export default function BooksPage() {
               <h2 id="suggestions-heading" className="sr-only">
                 Suggested books
               </h2>
-              <p role="status" className="text-muted-foreground">
+              <p role="status" className="text-foreground font-medium my-8">
                 No books found for this search. However, we found some{" "}
                 {similarTitles
                   ? "books with similar titles or authors"
