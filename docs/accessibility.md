@@ -21,6 +21,8 @@
 
 - **Communicating state.** The favorite button uses `aria-pressed`, the "Read more" button on the book page uses `aria-expanded`, and disabled pagination links use `aria-disabled` and are skipped when tabbing. Loading and empty search results are announced with `role="status"`.
 
+- **A sticky header that does not hide the focus.** The header stays at the top of the screen while scrolling, so the navigation is always within reach, also on mobile (#165). A sticky header can cover the element that has keyboard focus, so we set `scroll-padding-top` to the height of the header. The browser then scrolls a focused element, and the target of the skip link, to below the header instead of behind it.
+
 - **Responsive layout.** The book grid goes from four columns to one as the screen gets narrower, and the book page stacks vertically on small screens, so the app can be used on phones.
 
 ## Pointer cursor

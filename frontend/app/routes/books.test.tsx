@@ -6,7 +6,7 @@ import SelectedBookPage from "~/routes/book/selectedBook";
 import { SEARCH_BOOKS } from "~/hooks/useSearchBooks";
 import { apiBook, apiSearchBooks } from "~/test/fixtures/books";
 import {
-  bookFiltersMock,
+  bookFacetsMock,
   bookMock,
   defaultSearchVariables,
   searchBooksMock,
@@ -50,7 +50,7 @@ describe("BooksPage", () => {
       initialEntries: ["/books"],
       mocks: [
         searchBooksMock(),
-        bookFiltersMock(),
+        bookFacetsMock(),
         {
           ...searchBooksMock(
             { ...defaultSearchVariables, genres: ["Romance"] },
@@ -76,7 +76,7 @@ describe("BooksPage", () => {
       initialEntries: ["/books"],
       mocks: [
         searchBooksMock(),
-        bookFiltersMock(),
+        bookFacetsMock(),
         {
           ...searchBooksMock(
             { ...defaultSearchVariables, genres: ["Romance"] },
@@ -136,6 +136,43 @@ describe("BooksPage", () => {
     ).toHaveTextContent("2");
   });
 
+  it("only shows the filter options that give results for the search", async () => {
+    renderRoutes(routes, {
+      initialEntries: ["/books?q=dune&language=English"],
+      mocks: [
+        searchBooksMock({
+          query: "dune",
+          language: "English",
+          limit: 12,
+          offset: 0,
+        }),
+        bookFacetsMock({
+          variables: { query: "dune", language: "English" },
+          genres: [{ value: "Science Fiction", count: 3 }],
+          languages: [
+            { value: "English", count: 3 },
+            { value: "French", count: 1 },
+          ],
+          bookFormats: [],
+        }),
+      ],
+    });
+
+    expect(
+      await screen.findByRole("checkbox", { name: "Science Fiction" }),
+    ).toHaveAccessibleDescription("3 books");
+    expect(
+      screen.queryByRole("checkbox", { name: "Fantasy" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("radio", { name: "French" }),
+    ).toHaveAccessibleDescription("1 book");
+    // No book format gives results, so the filter is hidden
+    expect(
+      screen.queryByRole("button", { name: "Book format" }),
+    ).not.toBeInTheDocument();
+  });
+
   it.each(["0", "abc", "999999999999"])(
     "goes to the first page with the same search when the page in the URL is %s",
     async (page) => {
@@ -168,24 +205,20 @@ describe("BooksPage", () => {
           { query: "zzzz", fuzzy: true, limit: 12, offset: 0 },
           [],
         ),
-        searchBooksMock(
-          {
-            query: "",
-            minRatings: 10000,
-            sortBy: "RATING",
-            sortDirection: "DESC",
-            limit: 12,
-            offset: 0,
-          },
-          [],
-        ),
       ],
     });
 
     expect(
-      await screen.findByText("No books found for this search"),
+      await screen.findByText('No books found for "zzzz"'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Check the spelling, or try fewer or different words."),
     ).toBeInTheDocument();
     expect(screen.getByText("0 results")).toBeInTheDocument();
+    // Without filters, there is nothing to reset
+    expect(
+      screen.queryByRole("button", { name: "Reset filters" }),
+    ).not.toBeInTheDocument();
   });
 
   it("suggests books with similar titles when the search has a typo", async () => {
@@ -278,7 +311,9 @@ describe("BooksPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("suggests top-rated books with the same filters when the search has no results", async () => {
+  // The only requests that are mocked are the search and the search for
+  // similar titles. A request for other books to show instead would fail
+  it("does not suggest unrelated books when nothing is similar to the search", async () => {
     renderRoutes(routes, {
       initialEntries: ["/books?q=zzzz&genres=Fantasy"],
       mocks: [
@@ -296,96 +331,55 @@ describe("BooksPage", () => {
           },
           [],
         ),
-        searchBooksMock({
-          query: "",
-          genres: ["Fantasy"],
-          minRatings: 10000,
-          sortBy: "RATING",
-          sortDirection: "DESC",
-          limit: 12,
-          offset: 0,
-        }),
       ],
     });
 
     expect(
-      await screen.findByRole("heading", { name: "Suggested books" }),
+      await screen.findByText('No books found for "zzzz"'),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(
-        "No books found for this search. However, we found some top-rated books matching your filters.",
-      ),
+      screen.getByText("Check the spelling, or try removing some filters."),
     ).toBeInTheDocument();
-    expect(await findBookCards()).toHaveLength(3);
     expect(
-      screen.queryByRole("combobox", { name: "Sort by" }),
+      screen.queryByRole("heading", { name: "Suggested books" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /^Favorite / }),
     ).not.toBeInTheDocument();
   });
 
-  it("suggests top-rated books without filters when the filters have no results", async () => {
+  it("does not look for similar titles when only the filters give no results", async () => {
+    const user = userEvent.setup();
     renderRoutes(routes, {
-      initialEntries: ["/books?genres=Fantasy&maxPages=1"],
+      initialEntries: ["/books?genres=Fantasy&maxPages=1&sort=title_asc"],
       mocks: [
         searchBooksMock(
           {
             query: "",
             genres: ["Fantasy"],
             maxPages: 1,
+            sortBy: "TITLE",
+            sortDirection: "ASC",
             limit: 12,
             offset: 0,
           },
           [],
         ),
+        // The search after the filters are reset. The sort is kept
         searchBooksMock({
           query: "",
-          minRatings: 10000,
-          sortBy: "RATING",
-          sortDirection: "DESC",
+          sortBy: "TITLE",
+          sortDirection: "ASC",
           limit: 12,
           offset: 0,
         }),
       ],
     });
 
-    expect(
-      await screen.findByRole("heading", { name: "Suggested books" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "No books found for this search. However, we found some top-rated books you might like.",
-      ),
-    ).toBeInTheDocument();
-    expect(await findBookCards()).toHaveLength(3);
-  });
+    expect(await screen.findByText("No books found")).toBeInTheDocument();
+    expect(screen.getByText("Try removing some filters.")).toBeInTheDocument();
 
-  it("keeps the user's minimum number of ratings in the suggestions when it is higher", async () => {
-    renderRoutes(routes, {
-      initialEntries: ["/books?q=zzzz&minRatings=50000"],
-      mocks: [
-        searchBooksMock(
-          { query: "zzzz", minRatings: 50000, limit: 12, offset: 0 },
-          [],
-        ),
-        searchBooksMock(
-          {
-            query: "zzzz",
-            fuzzy: true,
-            minRatings: 50000,
-            limit: 12,
-            offset: 0,
-          },
-          [],
-        ),
-        searchBooksMock({
-          query: "",
-          minRatings: 50000,
-          sortBy: "RATING",
-          sortDirection: "DESC",
-          limit: 12,
-          offset: 0,
-        }),
-      ],
-    });
+    await user.click(screen.getByRole("button", { name: "Reset filters" }));
 
     expect(await findBookCards()).toHaveLength(3);
   });
@@ -393,19 +387,13 @@ describe("BooksPage", () => {
   it("browses through the suggestions on a suggested book's details page", async () => {
     const user = userEvent.setup();
     renderRoutes(routes, {
-      initialEntries: ["/books?q=zzzz"],
+      initialEntries: ["/books?q=blade+itslef"],
       // The suggestions are reused from Apollo's cache on the details page.
       mocks: [
-        searchBooksMock({ query: "zzzz", limit: 12, offset: 0 }, []),
-        searchBooksMock(
-          { query: "zzzz", fuzzy: true, limit: 12, offset: 0 },
-          [],
-        ),
+        searchBooksMock({ query: "blade itslef", limit: 12, offset: 0 }, []),
         searchBooksMock({
-          query: "",
-          minRatings: 10000,
-          sortBy: "RATING",
-          sortDirection: "DESC",
+          query: "blade itslef",
+          fuzzy: true,
           limit: 12,
           offset: 0,
         }),

@@ -112,10 +112,11 @@ intended change without catching real bugs.
   favorites and reviews.
 - **Page tests** for the home page, the books page, the book page and the
   profile page (`app/routes/`): the whole page is rendered with mocked API
-  responses, for example searching, the suggestions when a search has no
-  results, errors from the API, and browsing from one book to the next.
-- **Hook tests** for `useBookSearchParams`, `usePageParam`, `useCountUp` and
-  `useDataIsDelayed`.
+  responses, for example searching, the similar titles and the empty state
+  when a search has no results, errors from the API, and browsing from one
+  book to the next.
+- **Hook tests** for `useBookSearchParams`, `usePageParam`, `useCountUp`,
+  `useDataIsDelayed` and `useLogOut`.
 - **Snapshot test** for `BookCard`. The rendered HTML is stored in
   `__snapshots__/` next to the test and compared on every run. If a markup
   change is intended, update the snapshot with `pnpm test -u`.
@@ -124,7 +125,7 @@ intended change without catching real bugs.
 
 The tests never send real requests. We mock two things:
 
-- **The GraphQL API.** Components that use the API are rendered inside Apollo's `MockedProvider` (through `renderRoutes`), with a list of mocked responses. A request only gets a response if both its query and its variables match a mock, so the tests also check that the components ask the API for the right data.
+- **The GraphQL API.** Components that use the API are rendered inside Apollo's `MockedProvider` (through `renderRoutes`), with a list of mocked responses. A request only gets a response if both its query and its variables match a mock, so the tests also check that the components ask the API for the right data. The one exception is `bookFacetsMock` (the filter options on the books page), which answers any variables unless the test passes them, since most tests on that page are not about which options are shown.
 - **The session.** The tests mock `~/api/auth` with `vi.mock`, so `authClient.useSession()` returns the logged-in or logged-out user from `app/test/session.ts`, and no requests are sent to the auth server.
 
 The API itself is tested in the backend, see the [backend README](../backend/README.md#testing-the-api).

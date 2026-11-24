@@ -192,7 +192,7 @@ When the tests are done, Postgres is stopped and the folder is deleted. As a saf
 refuses to reset a database whose name doesn't end with `_test`.
 
 The tests cover searching, filtering, sorting and paging through books, getting
-one book, the lists of filter options, and adding and removing favorites (also
+one book, the lists of filter options and how they are counted for a search, and adding and removing favorites (also
 that users must be logged in, and only see their own favorites).
 
 > [!NOTE]

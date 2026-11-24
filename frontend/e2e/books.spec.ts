@@ -113,13 +113,15 @@ test("a book can be opened, browsed and left again", async ({ page }) => {
   await expect(page).toHaveURL("books?q=potter");
 });
 
-test("a search without matches suggests other books", async ({ page }) => {
+test("a search without matches shows no other books", async ({ page }) => {
   await page.goto("books?q=xqzvwkjhqzx");
 
   await expect(
-    page.getByRole("status").filter({ hasText: "No books found" }),
+    page
+      .getByRole("status")
+      .filter({ hasText: 'No books found for "xqzvwkjhqzx"' }),
   ).toBeVisible();
-  await expect(bookCards(page).first()).toBeVisible();
+  await expect(bookCards(page)).toHaveCount(0);
 });
 
 test("an unknown book shows a not found message", async ({ page }) => {

@@ -18,9 +18,9 @@ Anyone can discover books without signing in. Registered users can also save fav
 ### What the application offers
 
 - **Discover books:**
-  The home page shows top-rated books, popular genres and statistics about the catalogue, and the "Surprise me" button opens a random book. Logged-in users also get recommendations based on their favorite genres.
+  The home page shows top-rated books, popular genres and statistics about the catalogue, and the "Surprise me" button opens a random book. Logged-in users with favorites also get recommendations based on their favorite genres.
 - **Search and refine results:**
-  The books page has a search field for titles and authors. Users can filter by genre, language, format, minimum number of ratings and page count, and sort the results. When a search is active, the filters only show options that are relevant to it. The filters are shown in a sidebar next to the results on desktop, and in a menu that slides in from the side on smaller screens. Results are shown in pages. If a search has a small typo, Readr suggests books with similar titles.
+  The books page has a search field for titles and authors. Users can filter by genre, language, format, minimum number of ratings and page count, and sort the results. When a search is active, the filters only show options that are relevant to it. The filters are shown in a sidebar next to the results on desktop, and in a menu that slides in from the side on smaller screens. The results are split into pages of 12 books, with page numbers at the bottom to move between them. If a search has a small typo, Readr suggests books with similar titles.
 - **Explore a book:**
   Open a book to see its description, details and reviews.
 - **Create an account:**
@@ -57,3 +57,5 @@ Check out [CONTRIBUTING.md](./CONTRIBUTING.md) for further details regarding cod
   - What steps we've taken to make the app accessible to everyone
 - [AI documentation](./docs/ai-documentation.md)
   - How AI was used during development
+- [AGENTS.md](./AGENTS.md)
+  - Instructions for AI agents working in this repository, with [CLAUDE.md](./CLAUDE.md) and [.claude](./.claude/) for Claude Code

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRoutesStub, useSearchParams } from "react-router";
+import type { FilterOption } from "~/api/types";
 import { RadioFilter } from "~/components/books/RadioFilter/RadioFilter";
 
 // Sorted by book count, like the API returns them
@@ -28,7 +29,13 @@ function shownOptions() {
     .map((label) => label.textContent);
 }
 
-function renderFilter(url: string, options = LANGUAGES) {
+// English gives 70 books, Arabic 60, and so on
+const OPTIONS = LANGUAGES.map((value, index) => ({
+  value,
+  count: 70 - index * 10,
+}));
+
+function renderFilter(url: string, options: FilterOption[] = OPTIONS) {
   const Stub = createRoutesStub([
     {
       path: "/",
@@ -88,6 +95,25 @@ describe("RadioFilter", () => {
     expect(screen.getByRole("radio", { name: "Portuguese" })).toBeChecked();
   });
 
+  it("shows the number of books for each option, but not for any", () => {
+    renderFilter("/");
+
+    expect(
+      screen.getByRole("radio", { name: "English" }),
+    ).toHaveAccessibleDescription("70 books");
+    expect(
+      screen.getByRole("radio", { name: "Any" }),
+    ).not.toHaveAccessibleDescription();
+  });
+
+  it("shows a chosen option without books for the search with 0 books", () => {
+    renderFilter("/?language=Norwegian");
+
+    const norwegian = screen.getByRole("radio", { name: "Norwegian" });
+    expect(norwegian).toBeChecked();
+    expect(norwegian).toHaveAccessibleDescription("0 books");
+  });
+
   it("searches all options after clicking show all", async () => {
     const user = userEvent.setup();
     renderFilter("/");
@@ -104,7 +130,7 @@ describe("RadioFilter", () => {
   });
 
   it("has no show all button when all options fit", () => {
-    renderFilter("/", ["English", "French"]);
+    renderFilter("/", OPTIONS.slice(0, 2));
 
     expect(
       screen.queryByRole("button", { name: /Show all/ }),

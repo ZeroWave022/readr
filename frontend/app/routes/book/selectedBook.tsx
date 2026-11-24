@@ -160,7 +160,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
         </Button>
 
         <section className="grid grid-cols-1 gap-2 lg:items-stretch lg:grid-cols-[2fr_3fr]">
-          <Card className="relative min-h-96 items-center justify-center p-7.5 lg:sticky lg:top-4 lg:h-160 lg:self-start [&>figure]:w-76 [&>figure]:max-w-full [&>p]:w-80 [&>p]:max-w-full">
+          <Card className="relative min-h-96 items-center justify-center p-7.5 lg:sticky lg:top-[calc(var(--header-height)+1rem)] lg:h-160 lg:self-start [&>figure]:w-76 [&>figure]:max-w-full [&>p]:w-80 [&>p]:max-w-full">
             <FavoriteButton book={book} />
             <BookCover book={book} loading="eager" />
             <BookRating rating={book.rating} numRatings={book.numRatings} />
