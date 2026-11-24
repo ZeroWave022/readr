@@ -1,8 +1,14 @@
-# Readr - infrastructure
+# Infrastructure <!-- omit in toc -->
 
-Readr is a full-stack application using modern technologies, allowing users to interact with books, save them as favorites, rate them (soon) and write reviews (soon).
+- [Overview](#overview)
+- [Common technologies](#common-technologies)
+- [Frontend](#frontend)
+- [Backend](#backend)
+- [An Example: The Journey from Start to Finish](#an-example-the-journey-from-start-to-finish)
 
 ## Overview
+
+This document describes the technologies Readr is built with and how its parts fit together.
 
 The diagram gives a general overview of how the parts of Readr talk to each other when it runs on our VM. It is meant to give an understanding of the setup, and doesn't follow a formal notation such as UML or C4, and was created with AI
 

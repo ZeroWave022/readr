@@ -1,4 +1,19 @@
-# Deployment
+# Deployment <!-- omit in toc -->
+
+- [Overview](#overview)
+- [Install dependencies](#install-dependencies)
+- [Set up the project](#set-up-the-project)
+  - [Environment variables](#environment-variables)
+  - [Build the frontend](#build-the-frontend)
+  - [Build the backend](#build-the-backend)
+  - [Prepare the database](#prepare-the-database)
+  - [Apply migrations](#apply-migrations)
+- [Run the project](#run-the-project)
+- [VM setup](#vm-setup)
+  - [Install packages](#install-packages)
+  - [Set up Apache config](#set-up-apache-config)
+
+## Overview
 
 We have been provided with a virtual machine running Ubuntu 26.04 LTS.
 Following the project requirements, we will not be using Docker.
@@ -35,7 +50,7 @@ source .profile
 
 This will ensure that the PostgreSQL binaries and binaries installed with pnpm (like pm2) are added to PATH.
 
-## Clone the project and set it up
+## Set up the project
 
 Clone the project:
 
@@ -78,11 +93,11 @@ sudo cp -r build/client/ /var/www/html/project2
 > [!CAUTION]
 > We only move the `client/` folder from the build!
 > We do not use React Router's server-side functionality, because our frontend does not use server-side rendering (SSR).
-> See [react-router.config.ts](./frontend/react-router.config.ts)
+> See [react-router.config.ts](../frontend/react-router.config.ts)
 
 The move must be executed as sudo because the `/var` folders are owned by `root`.
 
-### Building the backend
+### Build the backend
 
 Build the backend like so:
 
@@ -94,7 +109,7 @@ pnpm build
 ### Prepare the database
 
 We need the seed book data file.
-For more details, please check the [backend README.md](./backend/README.md).
+For more details, please check the [backend README.md](../backend/README.md).
 
 Let's download the dataset, unzip and place it in the correct folder:
 
@@ -119,11 +134,13 @@ pnpm db:setup
 > `pnpm db:setup` deletes the whole database, including all users and their favorites.
 > Only use it for the initial setup. After that, apply schema changes with `pnpm db:migrate`.
 
+<!--  -->
+
 > [!NOTE]
 > If you receive permission errors, add your user to the `postgres` group by running the following command:
 > `sudo usermod -aG postgres $USER`
 
-### Whenever the database schema changes
+### Apply migrations
 
 If someone modifies the database schema and creates a migration using `pnpm db:generate`, we need to apply these on the deployment as well.
 
@@ -134,7 +151,7 @@ cd backend
 pnpm db:migrate
 ```
 
-## Running the project
+## Run the project
 
 The frontend is already handling by the Apache web server by being placed in `/var/www/html/project2`.
 
@@ -154,12 +171,12 @@ Afterwards, after changing the backend and building it, it's enough to restart i
 pm2 restart backend
 ```
 
-## Our VM setup
+## VM setup
 
 This is what is set up on our VM (`it2810-37.idi.ntnu.no`, Ubuntu 26.04).
 Apache was already installed and running.
 
-### Installed packages
+### Install packages
 
 ```sh
 # Node 24 from NodeSource
@@ -173,7 +190,7 @@ sudo npm install -g pnpm@12
 sudo apt install -y postgresql
 ```
 
-### Apache config
+### Set up Apache config
 
 The config below does two things, and only applies to the `project2` folder:
 

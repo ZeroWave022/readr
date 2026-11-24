@@ -1,4 +1,14 @@
-# Readr - frontend
+# Readr - frontend <!-- omit in toc -->
+
+- [Getting started](#getting-started)
+- [Note on Shadcn CLI](#note-on-shadcn-cli)
+- [Testing](#testing)
+  - [Vitest](#vitest)
+  - [What is tested](#what-is-tested)
+  - [Mocking](#mocking)
+  - [Playwright (E2E tests)](#playwright-e2e-tests)
+  - [Browsers and devices](#browsers-and-devices)
+- [ESLint](#eslint)
 
 ## Getting started
 
@@ -120,7 +130,7 @@ The tests never send real requests. We mock two things:
 
 The API itself is tested in the backend, see the [backend README](../backend/README.md#testing-the-api).
 
-### Playwright (end-to-end tests)
+### Playwright (E2E tests)
 
 Before running tests for the first time, make sure to install the browsers we will use to test:
 
@@ -137,7 +147,7 @@ cd frontend
 pnpm e2e
 ```
 
-The tests will take a while to complete, because we test against multiple browsers and run one test at a time (see [project choices and reasoning](../docs/choices-and-reasoning.md#playwright-e2e-testing)).
+The tests will take a while to complete, because we test against multiple browsers and run one test at a time (see [project choices and reasoning](../docs/choices-and-reasoning.md#e2e-testing)).
 
 The E2E tests cover signing up, logging in and out, searching, filtering, sorting and paging, favorites, profile settings, the home page, dark mode and using the app with only the keyboard. They also run automatic accessibility checks with [axe](https://github.com/dequelabs/axe-core) on every page, in both light and dark mode.
 
@@ -188,7 +198,7 @@ iPhone we found one problem, which is fixed and described under the table.
   #154, and the books were shown when we checked the deployed application on
   the phone again.
 
-## Linting using ESLint
+## ESLint
 
 We have enabled the most strict rules for Typescript using [`typescript-eslint`](https://typescript-eslint.io/) and the most strict rules for React using [Eslint React](https://eslint-react.xyz/).
 

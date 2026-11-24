@@ -1,4 +1,9 @@
-# Accessibility
+# Accessibility <!-- omit in toc -->
+
+- [What we do well](#what-we-do-well)
+- [Pointer cursor](#pointer-cursor)
+- [Automatic testing](#automatic-testing)
+- [Limitations and future work](#limitations-and-future-work)
 
 ## What we do well
 
@@ -20,13 +25,13 @@
 
 - **Responsive layout.** The book grid goes from four columns to one as the screen gets narrower, and the book page stacks vertically on small screens, so the app can be used on phones.
 
-## Pointer cursor on interactive elements
+## Pointer cursor
 
 Tailwind CSS v4 changed buttons to use `cursor: default` instead of `cursor: pointer`. We have deliberately chosen to keep the pointer cursor, which differs from the shadcn defaults. We have added cursor-pointer to the relevant shadcn class names.
 
 A pointer cursor is a visual signal that an element can be clicked. Using it consistently on every button and dropdown item makes it easier to see what is interactive and avoids some elements looking like they cannot be clicked. Consistent cursors make the interface more predictable, which fits the WCAG principle that components should behave in a consistent way. Because the cursor only helps people who use a mouse, it is only one part of our accessibility work, and we also follow the other accessibility requirements described in this document.
 
-## Automatic testing using Playwright
+## Automatic testing
 
 We use [Playwright](https://playwright.dev/) to perform automatic accessibility checks.
 
@@ -46,7 +51,7 @@ We're glad to share that we pass the automatic Playwright checks for all of the 
 Testing all of the WCAG requirements is difficult, and Playwright only tests for a subset of these.
 We have rectified multiple issues highlighted by Playwright.
 
-## Limitations/Future work
+## Limitations and future work
 
 This section is meant as an overview of potential improvements with regard to accessibility, and also shows that we are aware of the downsides of our implementation. The table has a column for the status at delivery 3, and the same table will be used to show what work has been done from delivery 3 to 4.
 
@@ -57,5 +62,5 @@ This section is meant as an overview of potential improvements with regard to ac
 | An error when loading books is announced with `role="status"`, which screen readers may read later or not at all.                                                                                                                                                       | Use `role="alert"` for errors, and keep `role="status"` for loading and empty results.                                                                                                                                    | Not done   | Done. Errors when loading books, genres and favorites now use `role="alert"`.                                                                                                                                                                                                                                                                                |
 | There is no "Skip to main content" link, so keyboard users have to tab through the header on every page.                                                                                                                                                                | Add a skip link as the first focusable element.                                                                                                                                                                           | Not done   | Done. A "Skip to main content" link is the first focusable element on every page, and is shown when it gets focus.                                                                                                                                                                                                                                           |
 | Animations, such as the cover zooming in on hover, don't respect the user's setting for reduced motion.                                                                                                                                                                 | Turn off these animations with Tailwind's `motion-reduce:` variant.                                                                                                                                                       | Not done   | Done. The cover zoom uses `motion-safe:`, like the animations on the home page, and changing page scrolls to the top without animation when the user prefers reduced motion.                                                                                                                                                                                 |
-| We have not tested the app with automatic tools, and color contrast has not been measured.                                                                                                                                                                              | Run Lighthouse and axe on all pages.                                                                                                                                                                                      | Not done   | Done. Lighthouse, which uses axe for its accessibility checks, gives 100 on all pages after we made `--muted-foreground` darker (the breadcrumb links were 4.29:1). See the [Lighthouse results](/docs/sustainability.md#lighthouse).                                                                                                                        |
+| We have not tested the app with automatic tools, and color contrast has not been measured.                                                                                                                                                                              | Run Lighthouse and axe on all pages.                                                                                                                                                                                      | Not done   | Done. Lighthouse, which uses axe for its accessibility checks, gives 100 on all pages after we made `--muted-foreground` darker (the breadcrumb links were 4.29:1). See the [Lighthouse results](./sustainability.md#lighthouse).                                                                                                                        |
 | We have not tested the main flows with only a keyboard or with a screen reader.                                                                                                                                                                                         | Test the main flows with only a keyboard and with a screen reader (VoiceOver or NVDA).                                                                                                                                    | Not done   | Done. We tabbed through every page: the order follows the layout, and every element shows a focus ring. Playwright tests search, filter, sort, opening a book, saving it as a favorite and going back using only the keyboard. Testing with a screen reader is done manually, and showed links being read correct, tabs listed (e.g. "tab 1 out of 3"), etc. |

@@ -1,4 +1,26 @@
-# Readr - project choices and reasoning
+# Project choices and reasoning <!-- omit in toc -->
+
+- [Overview](#overview)
+- [PostgreSQL as the database](#postgresql-as-the-database)
+- [Drizzle ORM](#drizzle-orm)
+  - [Drizzle vs Prisma](#drizzle-vs-prisma)
+- [GraphQL Codegen](#graphql-codegen)
+- [Authentication (better-auth)](#authentication-better-auth)
+- [Search state in the URL](#search-state-in-the-url)
+- [Pagination](#pagination)
+- [Missing ratings](#missing-ratings)
+- [Sorting](#sorting)
+  - [Rating sort filter](#rating-sort-filter)
+  - [No author sorting](#no-author-sorting)
+- [Suggest similar titles](#suggest-similar-titles)
+- [Genre selection](#genre-selection)
+- [UI components: shadcn/ui on top of Base UI](#ui-components-shadcnui-on-top-of-base-ui)
+- [Filter design](#filter-design)
+- [Only relevant filter options](#only-relevant-filter-options)
+- [E2E testing](#e2e-testing)
+- [Specification changes](#specification-changes)
+
+## Overview
 
 Some parts of the stack were given by the course: React with TypeScript and Vite, a GraphQL backend, and our own database running directly on the VM without Docker. The choices below are the ones we made ourselves.
 
@@ -9,13 +31,13 @@ We ended up doing some things differently - this is described at the end of this
 
 Our data can be modeled using relations: books belong to many genres, and users have favorites that point to books. PostgreSQL handles this well with foreign keys and joins, and supports case-insensitive search with `ILIKE`. It is also one of the most used databases in real production applications, comfortably handling hundreds of thousands to millions of records (i.e. SQL rows in the tables).
 
-## Drizzle ORM and migrations
+## Drizzle ORM
 
 We define the database schema in TypeScript with [Drizzle](https://orm.drizzle.team/), which gives us type-checked queries in the resolvers in the Apollo Server backend.
 
-### The (seemingly) difficult choice: Drizzle ORM vs Prisma ORM
+### Drizzle vs Prisma
 
-Drizzle is not yet fully released - v1 is a release candidate. Therefore, some changes could still happen, but they are less likely compared to a beta version.
+Drizzle ORM is not yet fully released - v1 is a release candidate. Therefore, some changes could still happen, but they are less likely compared to a beta version.
 There is also another ORM that's popular in the Node.js community, namely Prisma ORM.
 
 We have decided to go with Drizzle ORM. Let's explain why.
@@ -40,15 +62,15 @@ In general, Drizzle ORM has worked great for Readr.
 
 We generate TypeScript types from our GraphQL schema for both the backend resolvers and the frontend queries. If the schema changes, type errors show us every place that needs to be updated.
 
-## better-auth for user accounts
+## Authentication (better-auth)
 
 better-auth stores users and sessions in our own PostgreSQL database through its Drizzle adapter, and gives us email/password login as well as GitHub and Discord login with little code. We added user accounts because favorites (and later reviews) are user-generated data that should be stored on our server. Our first version stored favorites in `localStorage`, which meant they only existed in one browser. With accounts, the data belongs to a user and follows them across devices.
 
-## The URL holds the search state
+## Search state in the URL
 
 The search text, filters, sorting and page number are stored in the URL (`?q=...&genres=...&sort=...&page=...`) instead of in component state. This means a search can be shared as a link, survives a page reload, and the browser's back button works as expected. Together with Apollo Client's cache for data from the server, this covers our need for state management without a separate global store.
 
-## Pagination with page numbers
+## Pagination
 
 Search results are fetched 12 at a time with `limit` and `offset`, together with the total number of matches (`totalCount`). Filtering, sorting and counting happen in the database, so the client never loads more than one page, no matter how large the dataset is. This lets us show page numbers and the number of results, and any page can be opened directly from the URL (`?page=40`), for example from a shared link.
 
@@ -56,7 +78,7 @@ We chose offset pagination based on how we expect the app to be used. Most users
 
 Keeping the first pages fast depends on database indexes. We have added indexes on the columns we sort by (number of ratings, rating, title, pages and publish year), on the language and book format filters, and trigram indexes for the search on title and author (see `backend/src/db/schema/books.ts`). If the dataset grows much larger, the total count could be capped or estimated instead of counting every match.
 
-## Books without ratings are stored as NULL
+## Missing ratings
 
 The dataset uses a rating of 0.0 for books nobody has rated. We store these as `NULL` instead, so they aren't treated as the worst-rated books, and they are placed last when sorting by rating.
 
@@ -66,7 +88,7 @@ The search results can be sorted by relevance (the default), rating, title, publ
 
 Relevance shows the books with the most ratings first, so well-known books come before books that few people have rated. When a search has no exact matches and we show books with similar titles or authors instead, the closest match comes first.
 
-### Sorting by highest rating adds a minimum number of ratings
+### Rating sort filter
 
 When the user chooses "Rating: high to low", we also add the filter "10,000+ ratings", unless the user has already chosen a minimum number of ratings. A toast tells the user that the filter was added, and that it can be changed in the filters.
 
@@ -74,11 +96,11 @@ Without a minimum, this sort order is not very useful. More than 800 books in ou
 
 We discussed whether a filter that is chosen for the user is more annoying than useful (#117). We kept it because it is easy to notice and easy to remove: the toast explains it, the filter button shows how many filters are active, and the minimum can be set back to "Any". We also never replace a minimum that the user has chosen. The filter stays when the user switches to another sort order, since filters and sorting are independent everywhere else.
 
-### No sorting by author
+### No author sorting
 
 We do not offer sorting by author (#100). The author field in the dataset is free text and can hold several names, like "Author One, Author Two". We have no guarantee that the authors of a book are always listed in the same order, or whether a name is written as "First Last" or "Last, First", so sorting on this field would often give an order that looks random. Authors can be found with the search field instead, which searches both titles and authors.
 
-## A search without results only suggests similar titles
+## Suggest similar titles
 
 When a search has no results, we look for books with a title or author that is similar to the search text, and show those with a text that explains why. This helps with typos: "Lord fo the rings" finds The Lord of the Rings. If nothing is similar, or the user has only used filters, we show that no books were found, with a hint to check the spelling and a button that resets the filters when some are active.
 
@@ -95,7 +117,7 @@ Similar titles are found with the `pg_trgm` extension in PostgreSQL, which compa
 
 So the suggestions help with one typo in a longer search, but not with several typos or a typo in a short word. A lower threshold would catch more typos, but it also risks showing "similar" books for searches that have nothing to do with them, which is what we wanted to get rid of. We have kept the default, and a typo that is not caught gets the hint to check the spelling instead.
 
-## Selecting several genres shows books in any of them
+## Genre selection
 
 When several genres are selected, we show books that belong to at least one of them (OR), not all of them (AND). This is because it widens the search instead of quickly ending up with no results.
 
@@ -103,7 +125,7 @@ When several genres are selected, we show books that belong to at least one of t
 
 Base UI provides accessible components (keyboard navigation, focus handling and ARIA attributes), and shadcn/ui gives us styled versions whose code lives in our repository, so we can adjust them to our needs. We use Tailwind CSS for styling, which replaced our CSS module files.
 
-## Design of book filters
+## Filter design
 
 The filters were first placed in a popover, with several of the filters being dropdowns inside it. This meant opening one menu right on top of another which was awkward to use and harder for keyboard and screen reader users to navigate. We tried a drawer which reduced the problem, but the dropdowns still opened inside it, so the double layer remained for both mobile and desktop users.
 
@@ -123,7 +145,7 @@ The options are counted in the database by the `bookFacets` query. It takes the 
 
 Without a search or filters, the counts for all books are computed once and cached, like the lists on the home page. We measured `bookFacets` on the whole dataset (52,478 books): narrow searches take a few milliseconds, and the broadest search we tried (the letter "a", which matches almost every book) about 55 ms, in the same range as `searchBooks` itself. We therefore didn't add any more caching.
 
-## Playwright E2E testing
+## E2E testing
 
 We use [Playwright](https://playwright.dev/) to run end-to-end (E2E) tests.
 
@@ -146,7 +168,7 @@ How many workers a machine can handle differs, so one worker gives the same resu
 We do not use CI for E2E tests. Our VM only has 1 CPU core available and the tests take a very long time. They also slow down our app, which is running on the same server.
 Instead, we use CI for other tasks, such as linting and formatting.
 
-## Changes/not implemented yet from our specification
+## Specification changes
 
 - **Filters:** We filter on genres, language, book format, number of pages and a minimum number of ratings. The specification also mentioned author, publisher, place and person. Authors are covered by the search field, which searches both titles and authors, and we have not implemented filters for publisher, place and person. The dataset has columns for these: `publisher`, `setting` (places) and `characters` (persons). `publisher` is filled in for 93% of the books, but `setting` and `characters` only for 22% and 26%, so filters on those two would leave out most of the books.
 - **Login:** Instead of Google login, we support email/password and GitHub and Discord login. Google was rejected since it required https connection, which we do not provide.

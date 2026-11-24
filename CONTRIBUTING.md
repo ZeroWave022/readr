@@ -1,4 +1,27 @@
-# Contributing to Readr
+# Contributing to Readr <!-- omit in toc -->
+
+- [Overview](#overview)
+- [Git usage](#git-usage)
+  - [Commits](#commits)
+  - [Branches](#branches)
+- [Creating issues](#creating-issues)
+- [Code style](#code-style)
+  - [Function definitions](#function-definitions)
+  - [Exports](#exports)
+  - [Generated files](#generated-files)
+  - [Lucide icons](#lucide-icons)
+  - [SQL Code](#sql-code)
+- [Components](#components)
+  - [Folder structure](#folder-structure)
+  - [Definitions](#definitions)
+- [VS Code Extensions](#vs-code-extensions)
+  - [Documentation tables of contents](#documentation-tables-of-contents)
+- [Pull requests](#pull-requests)
+  - [Checklist beforehand](#checklist-beforehand)
+  - [Creating a pull request](#creating-a-pull-request)
+- [Working in this repository](#working-in-this-repository)
+
+## Overview
 
 Thank you for contributing to the project!
 We appreciate all issues, pull requests and other comments regarding the project.
@@ -223,9 +246,16 @@ Recommended extensions (in alphabetical order):
 - [Auto Rename Tag](https://marketplace.visualstudio.com/items?itemName=formulahendry.auto-rename-tag)
 - [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
 - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
+- [Markdown All in One](https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one)
 - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
 - [Pretty TypeScript Errors](https://marketplace.visualstudio.com/items?itemName=yoavbls.pretty-ts-errors)
 - [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss)
+
+### Documentation tables of contents
+
+The table of contents of a documentation file MUST be updated when its headings change. Markdown All in One does this when you save the file, so installing it is RECOMMENDED.
+
+Headings that should not be in the table of contents, such as the page title, SHOULD be marked with `<!-- omit in toc -->`.
 
 ## Pull requests
 
