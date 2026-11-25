@@ -23,7 +23,13 @@ const profileFormSchema = z.object({
     .max(MAX_BIO_LENGTH, `Bio must be at most ${MAX_BIO_LENGTH} characters.`),
 });
 
-function ProfileForm({ name, bio }: { name: string; bio: string }) {
+interface ProfileFormProps {
+  name: string;
+  bio: string;
+  disabled?: boolean;
+}
+
+function ProfileForm({ name, bio, disabled = false }: ProfileFormProps) {
   const [serverError, setServerError] = useState<string | null>(null);
 
   const form = useAppForm({
@@ -70,36 +76,41 @@ function ProfileForm({ name, bio }: { name: string; bio: string }) {
       </CardHeader>
       <form.AppForm>
         <form
-          className="space-y-6"
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
             void form.handleSubmit();
           }}
         >
-          <CardContent>
-            <FieldGroup>
-              <form.AppField name="name">
-                {(field) => (
-                  <field.TextField label="Name" autoComplete="name" />
-                )}
-              </form.AppField>
-              <form.AppField name="bio">
-                {(field) => (
-                  <field.TextareaField
-                    label="Bio"
-                    description={`${field.state.value.length}/${MAX_BIO_LENGTH} characters.`}
-                  />
-                )}
-              </form.AppField>
-              <FieldError>{serverError}</FieldError>
-            </FieldGroup>
-          </CardContent>
-          <CardFooter>
-            <form.SubmitButton size="lg" className="w-full">
-              Save profile
-            </form.SubmitButton>
-          </CardFooter>
+          {/* Disabling the fieldset disables every input and button in it */}
+          <fieldset
+            disabled={disabled}
+            className="space-y-6 disabled:cursor-not-allowed"
+          >
+            <CardContent>
+              <FieldGroup>
+                <form.AppField name="name">
+                  {(field) => (
+                    <field.TextField label="Name" autoComplete="name" />
+                  )}
+                </form.AppField>
+                <form.AppField name="bio">
+                  {(field) => (
+                    <field.TextareaField
+                      label="Bio"
+                      description={`${field.state.value.length}/${MAX_BIO_LENGTH} characters.`}
+                    />
+                  )}
+                </form.AppField>
+                <FieldError>{serverError}</FieldError>
+              </FieldGroup>
+            </CardContent>
+            <CardFooter>
+              <form.SubmitButton size="lg" className="w-full">
+                {disabled ? "Unavailable for example user" : "Save profile"}
+              </form.SubmitButton>
+            </CardFooter>
+          </fieldset>
         </form>
       </form.AppForm>
     </Card>

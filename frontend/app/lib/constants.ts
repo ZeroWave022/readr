@@ -1,6 +1,10 @@
 // Make sure this matches the minimum password length set in backend/src/auth/index.ts
 const MIN_PASSWORD_LENGTH = 8;
 
+// Make sure this matches EXAMPLE_USER_EMAIL in backend/src/auth/index.ts
+const EXAMPLE_USER_EMAIL = "user@example.com";
+const EXAMPLE_USER_PASSWORD = "password";
+
 // Default number of books shown on a page
 const BOOK_PAGE_LIMIT = 12;
 
@@ -23,6 +27,8 @@ const MAX_REVIEW_COMMENT_LENGTH = 2000;
 
 export {
   MIN_PASSWORD_LENGTH,
+  EXAMPLE_USER_EMAIL,
+  EXAMPLE_USER_PASSWORD,
   BOOK_PAGE_LIMIT,
   FAVORITE_BOOKS_PAGE_LIMIT,
   MIN_RATINGS,

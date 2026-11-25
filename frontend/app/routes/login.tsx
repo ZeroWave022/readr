@@ -24,6 +24,7 @@ import { Spinner } from "~/components/ui/Spinner";
 import { toast } from "~/components/ui/Toast";
 import { SocialLogins } from "~/components/SocialLogins/SocialLogins";
 import { Separator } from "~/components/ui/Separator";
+import { EXAMPLE_USER_EMAIL, EXAMPLE_USER_PASSWORD } from "~/lib/constants";
 
 const formSchema = z.object({
   email: z.email("Enter a valid email address."),
@@ -175,8 +176,8 @@ export default function LoginPage() {
             type="submit"
             onClick={(e) => {
               e.preventDefault();
-              form.setFieldValue("email", "user@example.com");
-              form.setFieldValue("password", "password");
+              form.setFieldValue("email", EXAMPLE_USER_EMAIL);
+              form.setFieldValue("password", EXAMPLE_USER_PASSWORD);
               void form.handleSubmit();
             }}
           >

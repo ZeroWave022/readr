@@ -26,7 +26,7 @@ const passwordFormSchema = z.object({
   confirmPassword: z.string().min(1, "Confirm your new password."),
 });
 
-function PasswordForm() {
+function PasswordForm({ disabled = false }: { disabled?: boolean }) {
   const [serverError, setServerError] = useState<string | null>(null);
 
   const form = useAppForm({
@@ -76,62 +76,69 @@ function PasswordForm() {
       </CardHeader>
       <form.AppForm>
         <form
-          className="space-y-6"
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
             void form.handleSubmit();
           }}
         >
-          <CardContent>
-            <FieldGroup>
-              <form.AppField name="currentPassword">
-                {(field) => (
-                  <field.TextField
-                    label="Current password"
-                    type="password"
-                    autoComplete="current-password"
-                  />
-                )}
-              </form.AppField>
-              <form.AppField name="newPassword">
-                {(field) => (
-                  <field.TextField
-                    label="New password"
-                    description={`At least ${MIN_PASSWORD_LENGTH} characters.`}
-                    type="password"
-                    autoComplete="new-password"
-                  />
-                )}
-              </form.AppField>
-              <form.AppField
-                name="confirmPassword"
-                validators={{
-                  onChangeListenTo: ["newPassword"],
-                  onChange: ({ value, fieldApi }) => {
-                    if (value !== fieldApi.form.getFieldValue("newPassword")) {
-                      return { message: "Passwords do not match." };
-                    }
-                    return undefined;
-                  },
-                }}
-              >
-                {(field) => (
-                  <field.TextField
-                    label="Confirm new password"
-                    type="password"
-                    autoComplete="new-password"
-                  />
-                )}
-              </form.AppField>
-              <FieldError>{serverError}</FieldError>
-            </FieldGroup>
-          </CardContent>
-          <CardFooter>
-            <form.SubmitButton size="lg" className="w-full">
-              Change password
-            </form.SubmitButton>
-          </CardFooter>
+          {/* Disabling the fieldset disables every input and button in it */}
+          <fieldset
+            disabled={disabled}
+            className="space-y-6 disabled:cursor-not-allowed"
+          >
+            <CardContent>
+              <FieldGroup>
+                <form.AppField name="currentPassword">
+                  {(field) => (
+                    <field.TextField
+                      label="Current password"
+                      type="password"
+                      autoComplete="current-password"
+                    />
+                  )}
+                </form.AppField>
+                <form.AppField name="newPassword">
+                  {(field) => (
+                    <field.TextField
+                      label="New password"
+                      description={`At least ${MIN_PASSWORD_LENGTH} characters.`}
+                      type="password"
+                      autoComplete="new-password"
+                    />
+                  )}
+                </form.AppField>
+                <form.AppField
+                  name="confirmPassword"
+                  validators={{
+                    onChangeListenTo: ["newPassword"],
+                    onChange: ({ value, fieldApi }) => {
+                      if (
+                        value !== fieldApi.form.getFieldValue("newPassword")
+                      ) {
+                        return { message: "Passwords do not match." };
+                      }
+                      return undefined;
+                    },
+                  }}
+                >
+                  {(field) => (
+                    <field.TextField
+                      label="Confirm new password"
+                      type="password"
+                      autoComplete="new-password"
+                    />
+                  )}
+                </form.AppField>
+                <FieldError>{serverError}</FieldError>
+              </FieldGroup>
+            </CardContent>
+            <CardFooter>
+              <form.SubmitButton size="lg" className="w-full">
+                {disabled ? "Unavailable for example user" : "Change password"}
+              </form.SubmitButton>
+            </CardFooter>
+          </fieldset>
         </form>
       </form.AppForm>
     </Card>

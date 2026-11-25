@@ -12,7 +12,7 @@ import {
   type InsertBook,
 } from "~/db/schema/books";
 import { emptyToNull } from "~/utils/emptyToNull";
-import { auth } from "~/auth";
+import { auth, EXAMPLE_USER_EMAIL } from "~/auth";
 
 interface BookRow {
   bookId: string;
@@ -163,7 +163,7 @@ if (booksToInsert.length > 0) {
 // Add example user
 await auth.api.signUpEmail({
   body: {
-    email: "user@example.com",
+    email: EXAMPLE_USER_EMAIL,
     password: "password",
     name: "Example User",
   },

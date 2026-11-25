@@ -5,6 +5,8 @@ import { Skeleton } from "~/components/ui/Skeleton";
 import { ProfileForm } from "~/components/settings/ProfileForm/ProfileForm";
 import { PasswordForm } from "~/components/settings/PasswordForm/PasswordForm";
 import { ArrowLeftIcon } from "lucide-react";
+import { EXAMPLE_USER_EMAIL } from "~/lib/constants";
+import { cn } from "cn";
 
 export function meta() {
   return [{ title: "Settings | Readr" }];
@@ -24,6 +26,9 @@ export default function SettingsPage() {
   if (!session) {
     return <Navigate to="/login" replace />;
   }
+
+  // Everyone shares the example user, so the server blocks changes to it
+  const isExampleUser = session.user.email === EXAMPLE_USER_EMAIL;
 
   return (
     <main>
@@ -54,11 +59,22 @@ export default function SettingsPage() {
           <ArrowLeftIcon className="mr-1 inline h-4 w-4" />
           Back to profile
         </Link>
-        <p className="text-sm text-muted-foreground">
-          Update your profile information and change your password.
+        <p
+          className={cn(
+            "text-sm text-muted-foreground",
+            isExampleUser && "text-destructive text-md font-semibold",
+          )}
+        >
+          {isExampleUser
+            ? "You are logged in as the example user, which everyone shares, so its profile and password cannot be changed."
+            : "Update your profile information and change your password."}
         </p>
-        <ProfileForm name={session.user.name} bio={session.user.bio ?? ""} />
-        <PasswordForm />
+        <ProfileForm
+          name={session.user.name}
+          bio={session.user.bio ?? ""}
+          disabled={isExampleUser}
+        />
+        <PasswordForm disabled={isExampleUser} />
       </section>
     </main>
   );
