@@ -113,6 +113,28 @@ test("a book can be opened, browsed and left again", async ({ page }) => {
   await expect(page).toHaveURL("books?q=potter");
 });
 
+test("browsing past the last book on a page continues on the next page", async ({
+  page,
+}) => {
+  await page.goto("books");
+
+  await bookCards(page).last().getByRole("link").click();
+  await expect(page).toHaveURL(/\/book\/\d+$/);
+  const lastUrl = page.url();
+
+  // The link is disabled until the next page has loaded, and Playwright waits for it
+  await page.getByRole("link", { name: "Go to next book" }).click();
+  await expect(page).toHaveURL(/\/book\/\d+\?page=2$/);
+
+  await page.getByRole("link", { name: "Go to previous book" }).click();
+  await expect(page).toHaveURL(lastUrl);
+
+  await page.getByRole("link", { name: "Go to next book" }).click();
+  await expect(page).toHaveURL(/\/book\/\d+\?page=2$/);
+  await page.getByRole("button", { name: "Go back to search results" }).click();
+  await expect(page).toHaveURL("books?page=2");
+});
+
 test("a search without matches shows no other books", async ({ page }) => {
   await page.goto("books?q=xqzvwkjhqzx");
 
