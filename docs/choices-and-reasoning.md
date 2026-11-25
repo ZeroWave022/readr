@@ -18,14 +18,11 @@
 - [Filter design](#filter-design)
 - [Only relevant filter options](#only-relevant-filter-options)
 - [E2E testing](#e2e-testing)
-- [Specification changes](#specification-changes)
+- [Changes from the original plan](#changes-from-the-original-plan)
 
 ## Overview
 
 Some parts of the stack were given by the course: React with TypeScript and Vite, a GraphQL backend, and our own database running directly on the VM without Docker. The choices below are the ones we made ourselves.
-
-Our original plan is in the [specification](./specifications.md).
-We ended up doing some things differently - this is described at the end of this document.
 
 ## PostgreSQL as the database
 
@@ -168,8 +165,14 @@ How many workers a machine can handle differs, so one worker gives the same resu
 We do not use CI for E2E tests. Our VM only has 1 CPU core available and the tests take a very long time. They also slow down our app, which is running on the same server.
 Instead, we use CI for other tasks, such as linting and formatting.
 
-## Specification changes
+## Changes from the original plan
 
-- **Filters:** We filter on genres, language, book format, number of pages and a minimum number of ratings. The specification also mentioned author, publisher, place and person. Authors are covered by the search field, which searches both titles and authors, and we have not implemented filters for publisher, place and person. The dataset has columns for these: `publisher`, `setting` (places) and `characters` (persons). `publisher` is filled in for 93% of the books, but `setting` and `characters` only for 22% and 26%, so filters on those two would leave out most of the books.
-- **Login:** Instead of Google login, we support email/password and GitHub and Discord login. Google was rejected since it required https connection, which we do not provide.
-- **Reviews:** Implemented in delivery 4 as specified, with a star rating from 1 to 5 and an optional text. Reviews are written and shown on the book's page, and the user's own reviews are also listed on their profile. A book's rating combines the rating from the dataset with the reviews from our users.
+We ended up doing some things differently from our original plan.
+
+- **Dataset:** The plan left the dataset undecided. We chose the Comprehensive Literary Greats dataset from Kaggle.
+- **Cover images:** The plan was to store a cover link or ID. We store each cover URL and load the image externally.
+- **Filters:** The plan included author, subject, place, person, publisher and language. We deliver genre, language, book format, page count and a minimum number of ratings. Authors are covered by the search field, which searches both titles and authors. We did not implement filters for publisher, place and person. The dataset has columns for these, but `setting` (places) and `characters` (persons) are only filled in for 22% and 26% of the books, so filters on those two would leave out most of the books.
+- **Sorting:** The plan only included sorting by rating. We added relevance, title, publication date and page count.
+- **Login:** The plan was Google login if time allowed. Instead, we support email/password, GitHub and Discord login. Google was rejected because it required an HTTPS connection, which we do not provide.
+- **Favorites:** The plan was a separate favorites page. Favorites are shown on the user's profile instead.
+- **Reviews:** Implemented in delivery 4 as specified, with a star rating from 1 to 5 and optional text. Reviews are written and shown on the book's page, and the user's own reviews are also listed on their profile. A book's rating combines the dataset rating with the reviews from our users.
