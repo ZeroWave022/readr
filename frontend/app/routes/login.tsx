@@ -23,6 +23,7 @@ import { Input } from "~/components/ui/Input";
 import { Spinner } from "~/components/ui/Spinner";
 import { toast } from "~/components/ui/Toast";
 import { SocialLogins } from "~/components/SocialLogins/SocialLogins";
+import { Separator } from "~/components/ui/Separator";
 
 const formSchema = z.object({
   email: z.email("Enter a valid email address."),
@@ -168,9 +169,23 @@ export default function LoginPage() {
               Sign up
             </Link>
           </p>
-          <Link to="/" className="text-primary underline dark:text-blue-300">
-            Continue without an account
-          </Link>
+          <Separator />
+          <Button
+            variant="secondary"
+            type="submit"
+            onClick={(e) => {
+              e.preventDefault();
+              form.setFieldValue("email", "user@example.com");
+              form.setFieldValue("password", "password");
+              void form.handleSubmit();
+            }}
+          >
+            Login as example user
+          </Button>
+          <p className="text-center text-sm text-muted-foreground">
+            This will log you in as an example user with email
+            "user@example.com" and password "password".
+          </p>
         </CardFooter>
       </Card>
     </main>
