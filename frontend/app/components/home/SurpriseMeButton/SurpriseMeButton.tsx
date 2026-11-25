@@ -1,6 +1,7 @@
 import { useLazyQuery } from "@apollo/client/react";
-import { useNavigate } from "react-router";
 import { ShuffleIcon } from "lucide-react";
+import { useNavigate } from "react-router";
+
 import { Button } from "~/components/ui/Button";
 import { Spinner } from "~/components/ui/Spinner";
 import { toast } from "~/components/ui/Toast";

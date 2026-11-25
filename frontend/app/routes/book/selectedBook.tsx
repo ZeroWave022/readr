@@ -1,12 +1,14 @@
-import type { Route } from "./+types/selectedBook";
+import { Link, useSearchParams } from "react-router";
+
 import { authClient } from "~/api/auth";
-import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { BookCover } from "~/components/BookCover/BookCover";
+import { BookRating } from "~/components/BookRating/BookRating";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
+import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { BookDescription } from "~/components/selectedBook/BookDescription/BookDescription";
+import { BookReviews } from "~/components/selectedBook/BookReviews/BookReviews";
 import { Button } from "~/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
-import { Separator } from "~/components/ui/Separator";
 import {
   Pagination,
   PaginationContent,
@@ -14,16 +16,16 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "~/components/ui/Pagination";
-import { Link, useSearchParams } from "react-router";
+import { Separator } from "~/components/ui/Separator";
 import { useBook } from "~/hooks/useBook";
-import { useSearchBooks } from "~/hooks/useSearchBooks";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
-import { cn } from "~/lib/utils";
 import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
+import { useSearchBooks } from "~/hooks/useSearchBooks";
 import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
-import { BookRating } from "~/components/BookRating/BookRating";
-import { BookReviews } from "~/components/selectedBook/BookReviews/BookReviews";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
+import { cn } from "~/lib/utils";
+
+import type { Route } from "./+types/selectedBook";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
 

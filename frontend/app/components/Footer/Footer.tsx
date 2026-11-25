@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+
 import { buttonVariants } from "~/components/ui/Button";
 
 function Footer() {

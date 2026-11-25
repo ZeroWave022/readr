@@ -1,10 +1,11 @@
+import { ArrowLeftIcon } from "lucide-react";
 import { Link, Navigate } from "react-router";
+
 import { authClient } from "~/api/auth";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
-import { Skeleton } from "~/components/ui/Skeleton";
-import { ProfileForm } from "~/components/settings/ProfileForm/ProfileForm";
 import { PasswordForm } from "~/components/settings/PasswordForm/PasswordForm";
-import { ArrowLeftIcon } from "lucide-react";
+import { ProfileForm } from "~/components/settings/ProfileForm/ProfileForm";
+import { Skeleton } from "~/components/ui/Skeleton";
 
 export function meta() {
   return [{ title: "Settings | Readr" }];

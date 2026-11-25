@@ -1,16 +1,13 @@
-import { useSearchParams } from "react-router";
 import { InfoIcon } from "lucide-react";
+import { useSearchParams } from "react-router";
+
+import { BOOK_SORTS, parseBookSort } from "~/api/bookSort";
 import { Button } from "~/components/ui/Button";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "~/components/ui/Popover";
-import { BOOK_SORTS, parseBookSort } from "~/api/bookSort";
-import { useBookSearchParams } from "~/hooks/useBookSearchParams";
-import { MIN_RATINGS } from "~/lib/constants";
-import { toast } from "~/components/ui/Toast";
-import { cn } from "~/lib/utils";
 import {
   Select,
   SelectContent,
@@ -18,6 +15,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/Select";
+import { toast } from "~/components/ui/Toast";
+import { useBookSearchParams } from "~/hooks/useBookSearchParams";
+import { MIN_RATINGS } from "~/lib/constants";
+import { cn } from "~/lib/utils";
 
 const DEFAULT_SORT = "relevance";
 

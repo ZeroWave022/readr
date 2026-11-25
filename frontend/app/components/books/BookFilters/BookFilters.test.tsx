@@ -1,7 +1,8 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
-import { createRoutesStub, Link, useSearchParams } from "react-router";
+import { Link, createRoutesStub, useSearchParams } from "react-router";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
 import { BookFilters } from "~/components/books/BookFilters/BookFilters";
 
 // Turns names into options with 10, 9, 8... books, most books first

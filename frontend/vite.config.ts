@@ -1,6 +1,6 @@
 import { reactRouter } from "@react-router/dev/vite";
-import { configDefaults, defineConfig } from "vitest/config";
 import tailwindcss from "@tailwindcss/vite";
+import { configDefaults, defineConfig } from "vitest/config";
 
 // https://vite.dev/config/
 export default defineConfig({

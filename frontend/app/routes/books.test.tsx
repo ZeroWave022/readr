@@ -1,9 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
 import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import BooksPage from "~/routes/books";
-import SelectedBookPage from "~/routes/book/selectedBook";
+import { describe, expect, it, vi } from "vitest";
+
 import { SEARCH_BOOKS } from "~/hooks/useSearchBooks";
+import SelectedBookPage from "~/routes/book/selectedBook";
+import BooksPage from "~/routes/books";
 import { apiBook, apiSearchBooks } from "~/test/fixtures/books";
 import {
   bookFacetsMock,

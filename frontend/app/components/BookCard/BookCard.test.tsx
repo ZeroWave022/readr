@@ -1,5 +1,6 @@
-import { describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
 import { BookCard } from "~/components/BookCard/BookCard";
 import { bookWithCover as book } from "~/test/fixtures/books";
 import { renderRoutes } from "~/test/renderRoutes";

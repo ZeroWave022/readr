@@ -1,20 +1,21 @@
-import { ItemPagination } from "~/components/ItemPagination/ItemPagination";
-import { useSearchBooks, type SearchBook } from "~/hooks/useSearchBooks";
-import { SearchBar } from "~/components/books/SearchBar/SearchBar";
+import type { ReactNode } from "react";
+import { Navigate, useSearchParams } from "react-router";
+
 import { BookCard, BookCardSkeleton } from "~/components/BookCard/BookCard";
-import { SortSelect } from "~/components/books/SortSelect/SortSelect";
+import { ItemPagination } from "~/components/ItemPagination/ItemPagination";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
+import { BookFilters } from "~/components/books/BookFilters/BookFilters";
+import { SearchBar } from "~/components/books/SearchBar/SearchBar";
+import { SortSelect } from "~/components/books/SortSelect/SortSelect";
+import { Button } from "~/components/ui/Button";
 import {
   useBookSearchParams,
   useResetFilters,
 } from "~/hooks/useBookSearchParams";
-import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
-import { usePageParam } from "~/hooks/usePageParam";
-import { Navigate, useSearchParams } from "react-router";
 import { useDataIsDelayed } from "~/hooks/useDataIsDelayed";
-import type { ReactNode } from "react";
-import { BookFilters } from "~/components/books/BookFilters/BookFilters";
-import { Button } from "~/components/ui/Button";
+import { usePageParam } from "~/hooks/usePageParam";
+import { type SearchBook, useSearchBooks } from "~/hooks/useSearchBooks";
+import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 // Loading that takes longer than this shows skeletons instead of the previous books

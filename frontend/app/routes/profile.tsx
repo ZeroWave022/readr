@@ -1,7 +1,6 @@
 import { Link, Navigate } from "react-router";
+
 import { authClient } from "~/api/auth";
-import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
-import { usePageParam } from "~/hooks/usePageParam";
 import { BookCard, BookCardSkeleton } from "~/components/BookCard/BookCard";
 import { ItemPagination } from "~/components/ItemPagination/ItemPagination";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
@@ -17,11 +16,13 @@ import {
   CardHeader,
   CardTitle,
 } from "~/components/ui/Card";
-import { Skeleton } from "~/components/ui/Skeleton";
-import { REVIEW_PAGE_PARAM, useMyReviews } from "~/hooks/useReviews";
-import { useLogOut } from "~/hooks/useLogOut";
-import { FAVORITE_BOOKS_PAGE_LIMIT } from "~/lib/constants";
 import { Separator } from "~/components/ui/Separator";
+import { Skeleton } from "~/components/ui/Skeleton";
+import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
+import { useLogOut } from "~/hooks/useLogOut";
+import { usePageParam } from "~/hooks/usePageParam";
+import { REVIEW_PAGE_PARAM, useMyReviews } from "~/hooks/useReviews";
+import { FAVORITE_BOOKS_PAGE_LIMIT } from "~/lib/constants";
 
 export function meta() {
   return [{ title: "Profile | Readr" }];

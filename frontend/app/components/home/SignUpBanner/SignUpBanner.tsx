@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+
 import { RevealSection } from "~/components/home/RevealSection/RevealSection";
 import { buttonVariants } from "~/components/ui/Button";
 import { cn } from "~/lib/utils";

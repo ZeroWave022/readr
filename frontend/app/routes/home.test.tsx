@@ -1,20 +1,21 @@
-import { describe, expect, it, vi } from "vitest";
-import { useParams } from "react-router";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useParams } from "react-router";
+import { describe, expect, it, vi } from "vitest";
+
 import { authClient } from "~/api/auth";
 import {
   ADD_FAVORITE_BOOK,
-  FAVORITE_BOOK_IDS,
   FAVORITE_BOOKS,
+  FAVORITE_BOOK_IDS,
 } from "~/hooks/useFavoriteBooks";
-import HomePage from "~/routes/home";
+import { FAVORITE_BOOKS_PAGE_LIMIT, MIN_RATINGS } from "~/lib/constants";
 import BooksPage from "~/routes/books";
+import HomePage from "~/routes/home";
+import { apiSearchBooks } from "~/test/fixtures/books";
 import { bookFiltersMock, searchBooksMock } from "~/test/mocks";
 import { renderRoutes } from "~/test/renderRoutes";
-import { apiSearchBooks } from "~/test/fixtures/books";
 import { loggedIn, loggedOut } from "~/test/session";
-import { FAVORITE_BOOKS_PAGE_LIMIT, MIN_RATINGS } from "~/lib/constants";
 
 vi.mock("~/api/auth", () => ({
   authClient: { useSession: vi.fn(() => loggedOut) },

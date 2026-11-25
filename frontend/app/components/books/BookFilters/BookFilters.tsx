@@ -1,4 +1,10 @@
-import { useId, type ReactNode } from "react";
+import { type ReactNode, useId } from "react";
+
+import type { FilterOption } from "~/api/types";
+import { GenreFilter } from "~/components/books/GenreFilter/GenreFilter";
+import { MinRatingsFilter } from "~/components/books/MinRatingsFilter/MinRatingsFilter";
+import { PagesFilter } from "~/components/books/PagesFilter/PagesFilter";
+import { RadioFilter } from "~/components/books/RadioFilter/RadioFilter";
 import {
   Accordion,
   AccordionContent,
@@ -6,17 +12,12 @@ import {
   AccordionTrigger,
 } from "~/components/ui/Accordion";
 import { Badge } from "~/components/ui/Badge";
-import type { FilterOption } from "~/api/types";
+import { Button } from "~/components/ui/Button";
+import { useBookFacets } from "~/hooks/useBookFacets";
 import {
   useBookSearchParams,
   useResetFilters,
 } from "~/hooks/useBookSearchParams";
-import { useBookFacets } from "~/hooks/useBookFacets";
-import { MinRatingsFilter } from "~/components/books/MinRatingsFilter/MinRatingsFilter";
-import { PagesFilter } from "~/components/books/PagesFilter/PagesFilter";
-import { GenreFilter } from "~/components/books/GenreFilter/GenreFilter";
-import { RadioFilter } from "~/components/books/RadioFilter/RadioFilter";
-import { Button } from "~/components/ui/Button";
 
 interface FilterSectionProps {
   value: string;

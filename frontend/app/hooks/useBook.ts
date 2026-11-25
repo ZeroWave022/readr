@@ -1,5 +1,6 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
+import { type TypedDocumentNode, gql } from "@apollo/client";
 import { skipToken, useQuery } from "@apollo/client/react";
+
 import type {
   BookQuery,
   BookQueryVariables,

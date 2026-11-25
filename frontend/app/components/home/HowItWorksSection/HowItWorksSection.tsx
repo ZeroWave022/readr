@@ -1,4 +1,5 @@
 import { HeartIcon, SearchIcon, SparklesIcon } from "lucide-react";
+
 import { RevealSection } from "~/components/home/RevealSection/RevealSection";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
 

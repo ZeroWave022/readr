@@ -1,9 +1,8 @@
-// Runs before every test file (configured in vite.config.ts -> test.setupFiles).
-
-// Adds matchers like toBeInTheDocument() and toHaveAttribute() to expect().
+// This setup runs before every test file (configured in vite.config.ts -> test.setupFiles).
+// This first import adds matchers like toBeInTheDocument() and toHaveAttribute() to expect().
 import "@testing-library/jest-dom/vitest";
-import { afterEach, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
+import { afterEach, vi } from "vitest";
 
 // jsdom has no IntersectionObserver
 class IntersectionObserverStub {

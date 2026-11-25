@@ -1,15 +1,17 @@
-import { useEffect, useRef, useState } from "react";
 import { FilterIcon } from "lucide-react";
 import { SearchIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router";
+
 import { BookFilters } from "~/components/books/BookFilters/BookFilters";
+import { Badge } from "~/components/ui/Badge";
+import { Button } from "~/components/ui/Button";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
 } from "~/components/ui/InputGroup";
-import { Button } from "~/components/ui/Button";
-import { Badge } from "~/components/ui/Badge";
 import {
   Sheet,
   SheetClose,
@@ -18,11 +20,10 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "~/components/ui/Sheet";
-import { useSearchParams } from "react-router";
-import { useDebounce } from "~/hooks/useDebounce";
-import { useBookSearchParams } from "~/hooks/useBookSearchParams";
-import { MAX_QUERY_LENGTH } from "~/lib/constants";
 import { toast } from "~/components/ui/Toast";
+import { useBookSearchParams } from "~/hooks/useBookSearchParams";
+import { useDebounce } from "~/hooks/useDebounce";
+import { MAX_QUERY_LENGTH } from "~/lib/constants";
 
 const SEARCH_DEBOUNCE_MS = 500;
 

@@ -1,6 +1,7 @@
-import { Button } from "~/components/ui/Button";
 import { SiDiscord, SiGithub } from "@icons-pack/react-simple-icons";
+
 import { authClient } from "~/api/auth";
+import { Button } from "~/components/ui/Button";
 
 function SocialLogins({ loginType }: { loginType: "login" | "signup" }) {
   const callbackURL = `${import.meta.env.VITE_APP_URL ?? window.location.origin}${import.meta.env.BASE_URL}`;

@@ -1,9 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
 import type { MockLink } from "@apollo/client/testing";
-import ProfilePage from "~/routes/profile";
+import { screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
 import { FAVORITE_BOOKS } from "~/hooks/useFavoriteBooks";
 import { MY_REVIEWS } from "~/hooks/useReviews";
+import ProfilePage from "~/routes/profile";
 import { renderRoutes } from "~/test/renderRoutes";
 import { loggedIn } from "~/test/session";
 

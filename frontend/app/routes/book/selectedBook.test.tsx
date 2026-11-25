@@ -1,6 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+
 import SelectedBookPage from "~/routes/book/selectedBook";
 import { apiBook } from "~/test/fixtures/books";
 import { bookMock, searchBooksMock } from "~/test/mocks";
