@@ -66,7 +66,7 @@ export default function SettingsPage() {
           )}
         >
           {isExampleUser
-            ? "You are logged in as the example user, which everyone shares, so its profile and password cannot be changed."
+            ? "You are logged in as the example user, which everyone shares, so its profile and password cannot be changed. Please create your own account to change your profile and password."
             : "Update your profile information and change your password."}
         </p>
         <ProfileForm
