@@ -1,5 +1,4 @@
 import type { Route } from "./+types/selectedBook";
-import { authClient } from "~/api/auth";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
@@ -16,56 +15,44 @@ import {
 } from "~/components/ui/Pagination";
 import { Link, useSearchParams } from "react-router";
 import { useBook } from "~/hooks/useBook";
-import { useSearchBooks } from "~/hooks/useSearchBooks";
-import { useBookSearchParams } from "~/hooks/useBookSearchParams";
+import { useBrowseBooks } from "~/hooks/useBrowseBooks";
+import { usePageParam } from "~/hooks/usePageParam";
 import { cn } from "~/lib/utils";
-import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
-import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
 import { BookRating } from "~/components/BookRating/BookRating";
 import { BookReviews } from "~/components/selectedBook/BookReviews/BookReviews";
-import { BOOK_PAGE_LIMIT } from "~/lib/constants";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
 
 export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
-  const { query, page, filters, sort } = useBookSearchParams();
-  const { data: session } = authClient.useSession();
+  const { page } = usePageParam();
 
   const origin = searchParams.get("origin");
   const { book, loading, error } = useBook({ id: params.bookId });
 
   const pageTitle = book ? `${book.title} | Readr` : "Book details | Readr";
 
-  const { books: searchBooks } = useSearchBooks({
-    filters,
-    query,
-    limit: BOOK_PAGE_LIMIT,
-    offset: (page - 1) * BOOK_PAGE_LIMIT,
-    sort,
-    enabled: origin !== "favorites" && origin !== "suggestions",
-  });
+  // index is -1 if the list of books is missing, e.g. while it loads or when
+  // logged out, or if the book is not on the current page. Then both browse
+  // buttons are disabled
+  const { books, totalPages } = useBrowseBooks({ origin, page });
+  const index = books?.findIndex((b) => b.id === params.bookId) ?? -1;
+  const lastIndex = (books?.length ?? 0) - 1;
 
-  const { books: favoriteBooks } = useFavoriteBooks({
-    page,
-    // Only logged in users have favorites
-    enabled: origin === "favorites" && !!session,
-  });
+  // On the first or last book of the page, browsing continues on the
+  // previous or next page, so that page is loaded too
+  let adjacentPage: number | undefined;
+  if (index === 0 && page > 1) {
+    adjacentPage = page - 1;
+  } else if (index >= 0 && index === lastIndex && page < totalPages) {
+    adjacentPage = page + 1;
+  }
 
-  const { books: suggestedBooks } = useSuggestedBooks({
-    query,
-    filters,
-    page,
-    sort,
-    enabled: origin === "suggestions",
+  const { books: adjacentBooks } = useBrowseBooks({
+    origin,
+    page: adjacentPage ?? page,
+    enabled: adjacentPage !== undefined,
   });
-
-  const books =
-    origin === "favorites"
-      ? favoriteBooks
-      : origin === "suggestions"
-        ? suggestedBooks
-        : searchBooks;
 
   if (loading) {
     return (
@@ -92,12 +79,30 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const paramsWithoutOrigin = new URLSearchParams(searchParams);
   paramsWithoutOrigin.delete("origin");
 
-  // index is -1 if the list of books is missing, e.g. while it loads or when
-  // logged out, or if the book is not on the current page. Then both browse
-  // buttons are disabled
-  const index = books?.findIndex((b) => b.id === book.id) ?? -1;
-  const previousBook = index > 0 ? books?.[index - 1] : undefined;
-  const nextBook = index >= 0 ? books?.[index + 1] : undefined;
+  const previousBook =
+    index > 0
+      ? books?.[index - 1]
+      : adjacentPage === page - 1
+        ? adjacentBooks?.at(-1)
+        : undefined;
+  const nextBook =
+    index >= 0 && index < lastIndex
+      ? books?.[index + 1]
+      : adjacentPage === page + 1
+        ? adjacentBooks?.[0]
+        : undefined;
+
+  // Browsing to a book on another page updates the page, so going back to
+  // the list shows the page with that book
+  function browseSearch(bookPage: number) {
+    const browseParams = new URLSearchParams(searchParams);
+    if (bookPage > 1) {
+      browseParams.set("page", String(bookPage));
+    } else {
+      browseParams.delete("page");
+    }
+    return browseParams.toString();
+  }
 
   return (
     <main>
@@ -206,7 +211,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
               <PaginationPrevious
                 to={{
                   pathname: `/book/${(previousBook ?? book).id}`,
-                  search: searchParams.toString(),
+                  search: browseSearch(index > 0 ? page : page - 1),
                 }}
                 aria-label="Go to previous book"
                 aria-disabled={!previousBook}
@@ -221,7 +226,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
               <PaginationNext
                 to={{
                   pathname: `/book/${(nextBook ?? book).id}`,
-                  search: searchParams.toString(),
+                  search: browseSearch(index < lastIndex ? page : page + 1),
                 }}
                 aria-label="Go to next book"
                 aria-disabled={!nextBook}
