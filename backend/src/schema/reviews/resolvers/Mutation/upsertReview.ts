@@ -1,5 +1,5 @@
 import { GraphQLError } from "graphql/error";
-import type { MutationResolvers } from "./../../../types.generated";
+
 import { db } from "~/db";
 import { bookReviews } from "~/db/schema";
 import {
@@ -7,6 +7,8 @@ import {
   updateBookRating,
 } from "~/schema/reviews/bookRating";
 import { emptyToNull } from "~/utils/emptyToNull";
+
+import type { MutationResolvers } from "./../../../types.generated";
 
 const MAX_COMMENT_LENGTH = 2000;
 

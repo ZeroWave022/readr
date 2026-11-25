@@ -1,6 +1,8 @@
 import { GraphQLError } from "graphql/error";
-import type { QueryResolvers } from "./../../../types.generated";
+
 import { db } from "~/db";
+
+import type { QueryResolvers } from "./../../../types.generated";
 
 export const myReview: NonNullable<QueryResolvers["myReview"]> = async (
   _parent,

@@ -1,11 +1,11 @@
 import {
+  index,
   integer,
   pgTable,
-  varchar,
-  text,
   primaryKey,
   real,
-  index,
+  text,
+  varchar,
 } from "drizzle-orm/pg-core";
 
 const books = pgTable(

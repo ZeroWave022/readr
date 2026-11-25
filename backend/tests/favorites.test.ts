@@ -1,7 +1,10 @@
 import assert from "node:assert";
+
 import { beforeEach, describe, expect, it } from "vitest";
+
 import { db } from "~/db";
 import { favoriteBooks } from "~/db/schema";
+
 import { execute } from "./server";
 
 // Book ids and users come from tests/fixtures.ts.

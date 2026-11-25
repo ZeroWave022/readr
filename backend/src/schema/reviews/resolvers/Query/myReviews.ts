@@ -1,8 +1,10 @@
-import { GraphQLError } from "graphql/error";
 import { eq } from "drizzle-orm";
-import type { QueryResolvers } from "./../../../types.generated";
+import { GraphQLError } from "graphql/error";
+
 import { db } from "~/db";
 import { bookReviews } from "~/db/schema";
+
+import type { QueryResolvers } from "./../../../types.generated";
 
 export const myReviews: NonNullable<QueryResolvers["myReviews"]> = async (
   _parent,

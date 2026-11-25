@@ -1,8 +1,10 @@
+import { and, eq } from "drizzle-orm";
 import { GraphQLError } from "graphql/error";
-import type { MutationResolvers } from "./../../../types.generated";
+
 import { db } from "~/db";
 import { favoriteBooks } from "~/db/schema";
-import { and, eq } from "drizzle-orm";
+
+import type { MutationResolvers } from "./../../../types.generated";
 
 export const removeFavoriteBook: NonNullable<
   MutationResolvers["removeFavoriteBook"]

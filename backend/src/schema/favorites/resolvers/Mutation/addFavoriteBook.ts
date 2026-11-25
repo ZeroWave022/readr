@@ -1,7 +1,8 @@
-import type { MutationResolvers } from "~/schema/types.generated";
-import { db } from "~/db";
 import { GraphQLError } from "graphql/error";
+
+import { db } from "~/db";
 import { favoriteBooks } from "~/db/schema";
+import type { MutationResolvers } from "~/schema/types.generated";
 
 export const addFavoriteBook: NonNullable<
   MutationResolvers["addFavoriteBook"]

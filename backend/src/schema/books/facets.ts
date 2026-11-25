@@ -1,6 +1,7 @@
-import { and, asc, count, desc, eq, isNotNull, type SQL } from "drizzle-orm";
+import { type SQL, and, asc, count, desc, eq, isNotNull } from "drizzle-orm";
+
 import { db } from "~/db";
-import { bookGenres, books, bookToGenres } from "~/db/schema";
+import { bookGenres, bookToGenres, books } from "~/db/schema";
 import type { FacetValue } from "~/schema/types.generated";
 
 // Every list is ordered by the number of books, and then alphabetically

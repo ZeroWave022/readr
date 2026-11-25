@@ -1,9 +1,11 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, rmSync } from "node:fs";
-import pg from "pg";
+
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
+import pg from "pg";
 import type { TestProject } from "vitest/node";
+
 import { seedTestData } from "./fixtures";
 
 // The tests run their own Postgres server from this folder, separate from the

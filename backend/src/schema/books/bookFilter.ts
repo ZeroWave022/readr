@@ -1,4 +1,5 @@
 import {
+  type SQL,
   and,
   eq,
   exists,
@@ -7,11 +8,11 @@ import {
   lte,
   or,
   sql,
-  type SQL,
 } from "drizzle-orm";
 import { GraphQLError } from "graphql/error";
+
 import { db } from "~/db";
-import { bookGenres, books, bookToGenres } from "~/db/schema";
+import { bookGenres, bookToGenres, books } from "~/db/schema";
 import type { QuerysearchBooksArgs } from "~/schema/types.generated";
 
 // The arguments that decide which books match a search. searchBooks and

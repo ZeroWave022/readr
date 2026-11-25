@@ -1,4 +1,3 @@
-import type { BookFacetsResolvers } from "./../../types.generated";
 import { buildBookFilter } from "~/schema/books/bookFilter";
 import {
   allBookFormats,
@@ -7,6 +6,8 @@ import {
   countColumn,
   countGenres,
 } from "~/schema/books/facets";
+
+import type { BookFacetsResolvers } from "./../../types.generated";
 
 // Each list is counted without its own filter, so the user can still switch to
 // another option. When nothing else is filtered, the cached counts for all

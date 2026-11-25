@@ -1,6 +1,7 @@
 import { GraphQLError } from "graphql/error";
-import type { QueryResolvers } from "~/schema/types.generated";
+
 import { db } from "~/db";
+import type { QueryResolvers } from "~/schema/types.generated";
 
 export const favoriteBookIds: NonNullable<
   QueryResolvers["favoriteBookIds"]

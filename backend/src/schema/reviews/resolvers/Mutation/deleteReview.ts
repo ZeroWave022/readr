@@ -1,12 +1,14 @@
-import { GraphQLError } from "graphql/error";
 import { and, eq } from "drizzle-orm";
-import type { MutationResolvers } from "./../../../types.generated";
+import { GraphQLError } from "graphql/error";
+
 import { db } from "~/db";
 import { bookReviews } from "~/db/schema";
 import {
   fetchBookAndLock,
   updateBookRating,
 } from "~/schema/reviews/bookRating";
+
+import type { MutationResolvers } from "./../../../types.generated";
 
 export const deleteReview: NonNullable<
   MutationResolvers["deleteReview"]

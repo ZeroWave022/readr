@@ -1,5 +1,5 @@
-import type { QueryResolvers } from "~/schema/types.generated";
 import { allLanguages } from "~/schema/books/facets";
+import type { QueryResolvers } from "~/schema/types.generated";
 
 // The same cached counts as bookFacets uses when nothing is filtered
 export const languages: NonNullable<QueryResolvers["languages"]> = async () =>

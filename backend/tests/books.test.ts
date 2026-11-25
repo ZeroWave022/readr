@@ -1,5 +1,7 @@
 import assert from "node:assert";
+
 import { describe, expect, it } from "vitest";
+
 import { execute } from "./server";
 
 // The test books are listed in tests/fixtures.ts.

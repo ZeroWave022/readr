@@ -1,16 +1,18 @@
 import { createReadStream } from "node:fs";
-import { resolve, dirname } from "node:path";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
 import { parse } from "csv-parse";
+
 import { db } from "~/db";
-import { parseRating } from "~/db/seed/parseRatings";
-import { parsePublishYear } from "~/db/seed/parsePublishYear";
 import {
-  bookGenres,
-  books,
-  bookToGenres,
   type InsertBook,
+  bookGenres,
+  bookToGenres,
+  books,
 } from "~/db/schema/books";
+import { parsePublishYear } from "~/db/seed/parsePublishYear";
+import { parseRating } from "~/db/seed/parseRatings";
 import { emptyToNull } from "~/utils/emptyToNull";
 
 interface BookRow {

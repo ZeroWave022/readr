@@ -1,4 +1,4 @@
-import { GraphQLError, type ASTVisitor, type ValidationContext } from "graphql";
+import { type ASTVisitor, GraphQLError, type ValidationContext } from "graphql";
 
 const MAX_ALIASES = 10;
 
