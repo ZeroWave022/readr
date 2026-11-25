@@ -105,7 +105,10 @@ function useFavoriteBooks({
 }
 
 function useFavoriteStatus({ enabled }: { enabled: boolean }) {
-  const { data, loading } = useQuery(FAVORITE_BOOK_IDS, { skip: !enabled });
+  const { data, loading } = useQuery(
+    FAVORITE_BOOK_IDS,
+    enabled ? {} : skipToken,
+  );
   const favoriteBookIds = data?.favoriteBookIds ?? [];
 
   const options = {
