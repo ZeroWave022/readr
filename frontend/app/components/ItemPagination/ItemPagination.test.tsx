@@ -48,7 +48,6 @@ describe("ItemPagination", () => {
   });
 
   it("moves to the next or previous page and scrolls to the top", async () => {
-    prefersReducedMotion(false);
     // jsdom cannot scroll; replace window.scrollTo so it does not warn.
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(vi.fn());
     prefersReducedMotion(false);
