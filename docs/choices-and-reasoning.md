@@ -18,7 +18,9 @@
 - [Filter design](#filter-design)
 - [Only relevant filter options](#only-relevant-filter-options)
 - [E2E testing](#e2e-testing)
-- [Changes from the original plan](#changes-from-the-original-plan)
+- [Specification changes](#specification-changes)
+  - [Original plan](#original-plan)
+  - [Changes from the original plan](#changes-from-the-original-plan)
 
 ## Overview
 
@@ -165,7 +167,29 @@ How many workers a machine can handle differs, so one worker gives the same resu
 We do not use CI for E2E tests. Our VM only has 1 CPU core available and the tests take a very long time. They also slow down our app, which is running on the same server.
 Instead, we use CI for other tasks, such as linting and formatting.
 
-## Changes from the original plan
+## Specification changes
+
+### Original plan
+
+This is what we planned at the beginning of the project.
+
+#### Data <!-- omit in toc -->
+
+- **Source:** Books from an open-source books dataset, possibly one from [Kaggle](https://kaggle.com). We would import a selection of books into our own database, so that search, filtering and sorting happen on our server. Cover images would still be loaded from the internet, because storing them would quickly fill the 10 GB of storage on our VM. We would only store each book's cover link or ID.
+- **Fields per book:** title, authors, first publish year, subjects, language, cover ID, average rating, description and possibly more if the dataset includes it.
+
+#### User interaction <!-- omit in toc -->
+
+- **Search** on title and author. The search is case-insensitive and debounced, so we don't send a request on every keystroke.
+- **Filter** on author, subject, place, person, publisher and language.
+- **Sort** by rating.
+- **Pagination** through the results, a **details page** for each book, and previous/next buttons to browse between books.
+- **User-generated data**, stored in our database:
+  - **Favorites**, shown on their own page.
+  - **Reviews** with a star rating and an optional text.
+- **Login:** if time allows, we will add Google login.
+
+### Changes from the original plan
 
 We ended up doing some things differently from our original plan.
 
