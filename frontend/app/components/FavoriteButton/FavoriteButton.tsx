@@ -17,7 +17,7 @@ import { buttonVariants } from "~/components/ui/Button";
 import { toast } from "~/components/ui/Toast";
 import { useFavoriteStatus } from "~/hooks/useFavoriteBooks";
 import type { SearchBook } from "~/hooks/useSearchBooks";
-import { cn } from "~/lib/utils";
+import { cn } from "cn";
 
 interface FavoriteButtonProps {
   book: SearchBook;

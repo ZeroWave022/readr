@@ -11,7 +11,7 @@ import {
 } from "~/components/ui/Field";
 import { RadioGroup, RadioGroupItem } from "~/components/ui/RadioGroup";
 import { useFieldContext } from "~/hooks/formContext";
-import { cn } from "~/lib/utils";
+import { cn } from "cn";
 
 interface RadioOption {
   value: string;

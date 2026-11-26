@@ -5,7 +5,7 @@ import { MobileHeaderMenu } from "~/components/MobileHeaderMenu/MobileHeaderMenu
 import { Button, buttonVariants } from "~/components/ui/Button";
 import { DarkModeToggle } from "~/components/ui/DarkModeToggle";
 import { useLogOut } from "~/hooks/useLogOut";
-import { cn } from "~/lib/utils";
+import { cn } from "cn";
 
 function Header() {
   const { data: session, isPending } = authClient.useSession();

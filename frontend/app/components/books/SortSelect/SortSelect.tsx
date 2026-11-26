@@ -18,7 +18,7 @@ import {
 import { toast } from "~/components/ui/Toast";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { MIN_RATINGS } from "~/lib/constants";
-import { cn } from "~/lib/utils";
+import { cn } from "cn";
 
 const DEFAULT_SORT = "relevance";
 

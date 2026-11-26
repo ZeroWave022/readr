@@ -23,7 +23,7 @@ import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
 import { useSearchBooks } from "~/hooks/useSearchBooks";
 import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
 import { BOOK_PAGE_LIMIT } from "~/lib/constants";
-import { cn } from "~/lib/utils";
+import { cn } from "cn";
 
 import type { Route } from "./+types/selectedBook";
 

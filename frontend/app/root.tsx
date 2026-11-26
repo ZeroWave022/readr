@@ -16,7 +16,7 @@ import { buttonVariants } from "~/components/ui/Button";
 import { Toaster } from "~/components/ui/Toast";
 import { TooltipProvider } from "~/components/ui/Tooltip";
 import { ThemeProvider, ThemeScript } from "~/lib/themeProvider";
-import { cn } from "~/lib/utils";
+import { cn } from "cn";
 
 import type { Route } from "./+types/root";
 import "./index.css";
