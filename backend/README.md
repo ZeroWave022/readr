@@ -4,7 +4,7 @@
   - [Install PostgreSQL](#install-postgresql)
     - [Linux](#linux)
     - [Windows](#windows)
-    - [MacOS](#macos)
+    - [macOS](#macos)
   - [Set the environment variables](#set-the-environment-variables)
   - [Download the dataset](#download-the-dataset)
   - [Set up the database](#set-up-the-database)
@@ -51,9 +51,9 @@ Otherwise, Postgres and its utilities need to be added to your `PATH`.
 If you need help, you can use [this guide](https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/).
 The most likely path that you need to add is `C:\Program Files\PostgreSQL\18\bin`, however, if you chose a different installation folder, you need to adjust this path.
 
-#### MacOS
+#### macOS
 
-The simplest way to install Postgres on MacOS is to use [homebrew](https://brew.sh/):
+The simplest way to install Postgres on macOS is to use [homebrew](https://brew.sh/):
 
 ```sh
 brew install postgresql@18
@@ -68,7 +68,7 @@ cd backend
 cp .env.example .env
 ```
 
-The `.env` file will be your own, gitignored version. Make sure to the `BETTER_AUTH_SECRET` value, and provide secrets for the GitHub and Discord login if you'd like to use them.
+The `.env` file will be your own, gitignored version. Make sure to set the `BETTER_AUTH_SECRET` value, and provide secrets for the GitHub and Discord login if you'd like to use them.
 
 Proceed to do the following:
 

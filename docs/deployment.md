@@ -48,7 +48,7 @@ nano .profile
 source .profile
 ```
 
-This will ensure that the PostgreSQL binaries and binaries installed with pnpm (like pm2) are added to PATH.
+This will ensure that the PostgreSQL binaries are added to PATH.
 
 ## Set up the project
 
@@ -153,11 +153,11 @@ pnpm db:migrate
 
 ## Run the project
 
-The frontend is already handling by the Apache web server by being placed in `/var/www/html/project2`.
+The frontend is already handled by the Apache web server by being placed in `/var/www/html/project2`.
 
 In order to run the backend, we use `pm2`.
 
-The first time project is run:
+The first time the project is run:
 
 ```sh
 cd backend

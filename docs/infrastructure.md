@@ -26,7 +26,6 @@ flowchart TB
     subgraph external["External services"]
         oauth["GitHub and Discord"]
         covers["Goodreads image servers"]
-        fonts["Google Fonts"]
     end
 
     browser -- "HTML, JS and CSS" --> apache
@@ -37,13 +36,13 @@ flowchart TB
     auth -- "exchange OAuth code" --> oauth
     browser -- "OAuth login" --> oauth
     browser -- "cover images" --> covers
-    browser -- "font files" --> fonts
 ```
 
 - **Apache** only serves the built frontend files. React Router runs in the browser, since we don't use server-side rendering, and `FallbackResource` makes Apache return `index.html` for routes like `/project2/book/5`.
 - **The backend** runs in pm2 on port 3001. The same Express server handles GraphQL requests at `/` and authentication at `/api/auth`, and only accepts requests from the frontend's address (CORS).
 - **PostgreSQL** runs from the project folder (`backend/db-data`) and only listens on `127.0.0.1`, so it can't be reached from outside the VM.
-- **Cover images and fonts** are loaded by the browser directly from Goodreads and Google Fonts, not through our VM.
+- **Cover images** are loaded by the browser directly from Goodreads, not through our VM.
+- **Fonts** are self-hosted and loaded directly using the `@fontsource-variable/inter` package.
 
 ## Common technologies
 
