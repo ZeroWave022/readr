@@ -292,7 +292,7 @@ cd frontend
 pnpm e2e
 ```
 
-They need the local database to be running with the book dataset, see the [frontend README](./frontend/README.md#playwright-end-to-end-tests).
+They need the local database to be running with the book dataset, see the [frontend README](./frontend/README.md#playwright-e2e-tests).
 
 ### Creating a pull request
 
