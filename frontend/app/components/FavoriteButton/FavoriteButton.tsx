@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { HeartIcon } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -17,7 +18,6 @@ import { buttonVariants } from "~/components/ui/Button";
 import { toast } from "~/components/ui/Toast";
 import { useFavoriteStatus } from "~/hooks/useFavoriteBooks";
 import type { SearchBook } from "~/hooks/useSearchBooks";
-import { cn } from "cn";
 
 interface FavoriteButtonProps {
   book: SearchBook;

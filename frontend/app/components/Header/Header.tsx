@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { Link } from "react-router";
 
 import { authClient } from "~/api/auth";
@@ -5,7 +6,6 @@ import { MobileHeaderMenu } from "~/components/MobileHeaderMenu/MobileHeaderMenu
 import { Button, buttonVariants } from "~/components/ui/Button";
 import { DarkModeToggle } from "~/components/ui/DarkModeToggle";
 import { useLogOut } from "~/hooks/useLogOut";
-import { cn } from "cn";
 
 function Header() {
   const { data: session, isPending } = authClient.useSession();

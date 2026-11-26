@@ -1,8 +1,8 @@
+import { cn } from "cn";
 import { Link } from "react-router";
 
 import { RevealSection } from "~/components/home/RevealSection/RevealSection";
 import { buttonVariants } from "~/components/ui/Button";
-import { cn } from "cn";
 
 function SignUpBanner() {
   return (

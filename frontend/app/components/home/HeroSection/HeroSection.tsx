@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { SearchIcon } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 
@@ -11,7 +12,6 @@ import {
 } from "~/components/ui/InputGroup";
 import { useAppForm } from "~/hooks/useAppForm";
 import type { SearchBook } from "~/hooks/useSearchBooks";
-import { cn } from "cn";
 
 const COVER_STYLES = [
   "top-10 left-0 -rotate-8 motion-safe:delay-500",

@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { InfoIcon } from "lucide-react";
 import { useSearchParams } from "react-router";
 
@@ -18,7 +19,6 @@ import {
 import { toast } from "~/components/ui/Toast";
 import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 import { MIN_RATINGS } from "~/lib/constants";
-import { cn } from "cn";
 
 const DEFAULT_SORT = "relevance";
 

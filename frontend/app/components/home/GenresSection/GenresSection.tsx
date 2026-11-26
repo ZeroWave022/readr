@@ -1,10 +1,10 @@
+import { cn } from "cn";
 import { Link } from "react-router";
 
 import { RevealSection } from "~/components/home/RevealSection/RevealSection";
 import { buttonVariants } from "~/components/ui/Button";
 import { Skeleton } from "~/components/ui/Skeleton";
 import { useBookFilters } from "~/hooks/useBookFilters";
-import { cn } from "cn";
 
 const GENRE_LIMIT = 12;
 

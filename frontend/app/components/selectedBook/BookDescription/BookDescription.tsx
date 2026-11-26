@@ -1,7 +1,7 @@
+import { cn } from "cn";
 import { useState } from "react";
 
 import { Button } from "~/components/ui/Button";
-import { cn } from "cn";
 
 const DESCRIPTION_PREVIEW_LENGTH = 650;
 

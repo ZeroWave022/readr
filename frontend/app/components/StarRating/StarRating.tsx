@@ -1,6 +1,5 @@
-import { StarIcon } from "lucide-react";
-
 import { cn } from "cn";
+import { StarIcon } from "lucide-react";
 
 const MAX_STARS = 5;
 
