@@ -1,11 +1,10 @@
+import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { betterAuth } from "better-auth";
 import {
   APIError,
   createAuthMiddleware,
   getSessionFromCtx,
 } from "better-auth/api";
-import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
-import { betterAuth } from "better-auth";
 
 import { db } from "~/db";
 import * as schema from "~/db/schema";

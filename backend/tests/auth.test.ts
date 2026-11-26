@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { auth, EXAMPLE_USER_EMAIL, EXAMPLE_USER_PASSWORD } from "~/auth";
+
+import { EXAMPLE_USER_EMAIL, EXAMPLE_USER_PASSWORD, auth } from "~/auth";
 
 // Signs up a user and returns headers that carry its session cookie.
 async function signUp(email: string) {

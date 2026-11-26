@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import { parse } from "csv-parse";
 
+import { EXAMPLE_USER_EMAIL, EXAMPLE_USER_PASSWORD, auth } from "~/auth";
 import { db } from "~/db";
 import {
   type InsertBook,
@@ -14,7 +15,6 @@ import {
 import { parsePublishYear } from "~/db/seed/parsePublishYear";
 import { parseRating } from "~/db/seed/parseRatings";
 import { emptyToNull } from "~/utils/emptyToNull";
-import { auth, EXAMPLE_USER_EMAIL, EXAMPLE_USER_PASSWORD } from "~/auth";
 
 interface BookRow {
   bookId: string;
