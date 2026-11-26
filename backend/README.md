@@ -68,7 +68,7 @@ cd backend
 cp .env.example .env
 ```
 
-The `.env` file will be your own, gitignored version.
+The `.env` file will be your own, gitignored version. Make sure to the `BETTER_AUTH_SECRET` value, and provide secrets for the GitHub and Discord login if you'd like to use them.
 
 Proceed to do the following:
 
