@@ -32,6 +32,8 @@ Anyone can discover books without signing in. Registered users can also save fav
 - **Use the application comfortably:**
   Readr supports keyboard use, responsive layouts, light and dark themes, and accessible feedback.
 
+You can read more about what Readr does and see a checklist against the project description in the [specification](./docs/specifications.md).
+
 ## Getting started
 
 In order to get started with the project, check the READMEs for the respective part of the project:
@@ -45,6 +47,8 @@ Check out [CONTRIBUTING.md](./CONTRIBUTING.md) for further details regarding cod
 
 ## Other documentation
 
+- [Specification](./docs/specifications.md)
+  - What Readr does and a checklist against the project description
 - [Project choices and reasoning](./docs/choices-and-reasoning.md)
   - Tech stack and tool choices, discussions and reasoning behind the decisions
 - [Infrastructure](./docs/infrastructure.md)
