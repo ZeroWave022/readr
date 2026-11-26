@@ -40,6 +40,7 @@ Just use the "Login as example user" button on the login screen. You can also ta
 <summary>Example user credentials</summary>
 
 Email: `user@example.com`
+
 Password: `msQBPuJzExgnWGwT`
 
 </details>
