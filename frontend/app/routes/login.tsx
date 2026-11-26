@@ -170,6 +170,12 @@ export default function LoginPage() {
               Sign up
             </Link>
           </p>
+          <Link
+            to="/books"
+            className="text-primary underline dark:text-blue-300"
+          >
+            Continue without an account
+          </Link>
           <Separator />
           <Button
             variant="secondary"
@@ -183,10 +189,6 @@ export default function LoginPage() {
           >
             Login as example user
           </Button>
-          <p className="text-center text-sm text-muted-foreground">
-            This will log you in as an example user with email
-            "user@example.com" and password "password".
-          </p>
         </CardFooter>
       </Card>
     </main>
