@@ -19,13 +19,12 @@
 - [Only relevant filter options](#only-relevant-filter-options)
 - [E2E testing](#e2e-testing)
 - [Specification changes](#specification-changes)
+  - [Original plan](#original-plan)
+  - [Changes from the original plan](#changes-from-the-original-plan)
 
 ## Overview
 
 Some parts of the stack were given by the course: React with TypeScript and Vite, a GraphQL backend, and our own database running directly on the VM without Docker. The choices below are the ones we made ourselves.
-
-Our original plan is in the [specification](./specifications.md).
-We ended up doing some things differently - this is described at the end of this document.
 
 ## PostgreSQL as the database
 
@@ -170,6 +169,34 @@ Instead, we use CI for other tasks, such as linting and formatting.
 
 ## Specification changes
 
-- **Filters:** We filter on genres, language, book format, number of pages and a minimum number of ratings. The specification also mentioned author, publisher, place and person. Authors are covered by the search field, which searches both titles and authors, and we have not implemented filters for publisher, place and person. The dataset has columns for these: `publisher`, `setting` (places) and `characters` (persons). `publisher` is filled in for 93% of the books, but `setting` and `characters` only for 22% and 26%, so filters on those two would leave out most of the books.
-- **Login:** Instead of Google login, we support email/password and GitHub and Discord login. Google was rejected since it required https connection, which we do not provide.
-- **Reviews:** Implemented in delivery 4 as specified, with a star rating from 1 to 5 and an optional text. Reviews are written and shown on the book's page, and the user's own reviews are also listed on their profile. A book's rating combines the rating from the dataset with the reviews from our users.
+### Original plan
+
+This is what we planned at the beginning of the project.
+
+#### Data <!-- omit in toc -->
+
+- **Source:** Books from an open-source books dataset, possibly one from [Kaggle](https://kaggle.com). We would import a selection of books into our own database, so that search, filtering and sorting happen on our server. Cover images would still be loaded from the internet, because storing them would quickly fill the 10 GB of storage on our VM. We would only store each book's cover link or ID.
+- **Fields per book:** title, authors, first publish year, subjects, language, cover ID, average rating, description and possibly more if the dataset includes it.
+
+#### User interaction <!-- omit in toc -->
+
+- **Search** on title and author. The search is case-insensitive and debounced, so we don't send a request on every keystroke.
+- **Filter** on author, subject, place, person, publisher and language.
+- **Sort** by rating.
+- **Pagination** through the results, a **details page** for each book, and previous/next buttons to browse between books.
+- **User-generated data**, stored in our database:
+  - **Favorites**, shown on their own page.
+  - **Reviews** with a star rating and an optional text.
+- **Login:** if time allows, we will add Google login.
+
+### Changes from the original plan
+
+We ended up doing some things differently from our original plan.
+
+- **Dataset:** The plan left the dataset undecided. We chose the Comprehensive Literary Greats dataset from Kaggle.
+- **Cover images:** The plan was to store a cover link or ID. We store each cover URL and load the image externally.
+- **Filters:** The plan included author, subject, place, person, publisher and language. We deliver genre, language, book format, page count and a minimum number of ratings. Authors are covered by the search field, which searches both titles and authors. We did not implement filters for publisher, place and person. The dataset has columns for these, but `setting` (places) and `characters` (persons) are only filled in for 22% and 26% of the books, so filters on those two would leave out most of the books.
+- **Sorting:** The plan only included sorting by rating. We added it, along with relevance, title, publication date and page count.
+- **Login:** The plan was Google login if time allowed. Instead, we support email/password, GitHub and Discord login. Google was rejected because it required an HTTPS connection, which we do not provide.
+- **Favorites:** The plan was a separate favorites page. Favorites are shown on the user's profile instead.
+- **Reviews:** Implemented in delivery 4 as specified, with a star rating from 1 to 5 and optional text. Reviews are written and shown on the book's page, and the user's own reviews are also listed on their profile. A book's rating combines the dataset rating with the reviews from our users.
