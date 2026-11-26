@@ -172,7 +172,7 @@ We ended up doing some things differently from our original plan.
 - **Dataset:** The plan left the dataset undecided. We chose the Comprehensive Literary Greats dataset from Kaggle.
 - **Cover images:** The plan was to store a cover link or ID. We store each cover URL and load the image externally.
 - **Filters:** The plan included author, subject, place, person, publisher and language. We deliver genre, language, book format, page count and a minimum number of ratings. Authors are covered by the search field, which searches both titles and authors. We did not implement filters for publisher, place and person. The dataset has columns for these, but `setting` (places) and `characters` (persons) are only filled in for 22% and 26% of the books, so filters on those two would leave out most of the books.
-- **Sorting:** The plan only included sorting by rating. We added relevance, title, publication date and page count.
+- **Sorting:** The plan only included sorting by rating. We added it, along with relevance, title, publication date and page count.
 - **Login:** The plan was Google login if time allowed. Instead, we support email/password, GitHub and Discord login. Google was rejected because it required an HTTPS connection, which we do not provide.
 - **Favorites:** The plan was a separate favorites page. Favorites are shown on the user's profile instead.
 - **Reviews:** Implemented in delivery 4 as specified, with a star rating from 1 to 5 and optional text. Reviews are written and shown on the book's page, and the user's own reviews are also listed on their profile. A book's rating combines the dataset rating with the reviews from our users.
