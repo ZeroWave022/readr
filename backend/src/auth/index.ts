@@ -9,6 +9,7 @@ import { db } from "~/db";
 import * as schema from "~/db/schema";
 
 const EXAMPLE_USER_EMAIL = "user@example.com";
+const EXAMPLE_USER_PASSWORD = "msQBPuJzExgnWGwT";
 
 // Endpoints that would let one visitor change the example user for everyone else
 const BLOCKED_FOR_EXAMPLE_USER = [
@@ -60,4 +61,4 @@ const auth = betterAuth({
   trustedOrigins: [process.env.FRONTEND_URL ?? "http://localhost:5173"],
 });
 
-export { auth, EXAMPLE_USER_EMAIL };
+export { auth, EXAMPLE_USER_EMAIL, EXAMPLE_USER_PASSWORD };

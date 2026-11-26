@@ -1,9 +1,9 @@
 // Make sure this matches the minimum password length set in backend/src/auth/index.ts
 const MIN_PASSWORD_LENGTH = 8;
 
-// Make sure this matches EXAMPLE_USER_EMAIL in backend/src/auth/index.ts
+// Make sure this matches in backend/src/auth/index.ts
 const EXAMPLE_USER_EMAIL = "user@example.com";
-const EXAMPLE_USER_PASSWORD = "password";
+const EXAMPLE_USER_PASSWORD = "msQBPuJzExgnWGwT";
 
 // Default number of books shown on a page
 const BOOK_PAGE_LIMIT = 12;

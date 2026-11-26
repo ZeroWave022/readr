@@ -1,12 +1,10 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { auth, EXAMPLE_USER_EMAIL } from "~/auth";
-
-const PASSWORD = "password";
+import { auth, EXAMPLE_USER_EMAIL, EXAMPLE_USER_PASSWORD } from "~/auth";
 
 // Signs up a user and returns headers that carry its session cookie.
 async function signUp(email: string) {
   const { headers } = await auth.api.signUpEmail({
-    body: { email, password: PASSWORD, name: "Original name" },
+    body: { email, password: EXAMPLE_USER_PASSWORD, name: "Original name" },
     returnHeaders: true,
   });
   return new Headers({ cookie: headers.get("set-cookie") ?? "" });
@@ -32,7 +30,10 @@ describe("example user", () => {
     await expect(
       auth.api.changePassword({
         headers,
-        body: { currentPassword: PASSWORD, newPassword: "new-password" },
+        body: {
+          currentPassword: EXAMPLE_USER_PASSWORD,
+          newPassword: "new-password",
+        },
       }),
     ).rejects.toMatchObject({ statusCode: 403 });
   });
