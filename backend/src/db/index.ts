@@ -1,12 +1,13 @@
 import "dotenv/config";
 import { defineRelations } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
+
 import {
   account,
   bookGenres,
-  books,
   bookReviews,
   bookToGenres,
+  books,
   favoriteBooks,
   session,
   user,

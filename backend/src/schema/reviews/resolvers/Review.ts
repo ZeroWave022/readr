@@ -1,5 +1,6 @@
-import type { ReviewResolvers } from "./../../types.generated";
 import { db } from "~/db";
+
+import type { ReviewResolvers } from "./../../types.generated";
 
 export const Review: ReviewResolvers = {
   // Some queries load these already.

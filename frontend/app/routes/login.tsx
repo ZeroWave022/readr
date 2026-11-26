@@ -1,9 +1,11 @@
+import { useForm } from "@tanstack/react-form";
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
-import { useForm } from "@tanstack/react-form";
 import { z } from "zod";
+
 import { authClient } from "~/api/auth";
 import { getAuthErrorMessage } from "~/api/authErrors";
+import { SocialLogins } from "~/components/SocialLogins/SocialLogins";
 import { Button } from "~/components/ui/Button";
 import {
   Card,
@@ -20,10 +22,9 @@ import {
   FieldLabel,
 } from "~/components/ui/Field";
 import { Input } from "~/components/ui/Input";
+import { Separator } from "~/components/ui/Separator";
 import { Spinner } from "~/components/ui/Spinner";
 import { toast } from "~/components/ui/Toast";
-import { SocialLogins } from "~/components/SocialLogins/SocialLogins";
-import { Separator } from "~/components/ui/Separator";
 import { EXAMPLE_USER_EMAIL, EXAMPLE_USER_PASSWORD } from "~/lib/constants";
 
 const formSchema = z.object({

@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { test as base, expect, type Page } from "@playwright/test";
+
+import { type Page, test as base, expect } from "@playwright/test";
 
 type User = { name: string; email: string; password: string };
 

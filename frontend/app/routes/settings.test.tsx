@@ -1,8 +1,9 @@
-import { describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
 import { authClient } from "~/api/auth";
-import SettingsPage from "~/routes/settings";
 import { EXAMPLE_USER_EMAIL } from "~/lib/constants";
+import SettingsPage from "~/routes/settings";
 import { renderRoutes } from "~/test/renderRoutes";
 import { loggedIn } from "~/test/session";
 

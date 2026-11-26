@@ -1,5 +1,6 @@
+import { cn } from "cn";
+
 import { useInView } from "~/hooks/useInView";
-import { cn } from "~/lib/utils";
 
 function RevealSection({
   className,

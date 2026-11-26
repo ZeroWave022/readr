@@ -1,5 +1,7 @@
-import { Link, useNavigate } from "react-router";
+import { cn } from "cn";
 import { SearchIcon } from "lucide-react";
+import { Link, useNavigate } from "react-router";
+
 import { authClient } from "~/api/auth";
 import { SurpriseMeButton } from "~/components/home/SurpriseMeButton/SurpriseMeButton";
 import { buttonVariants } from "~/components/ui/Button";
@@ -8,9 +10,8 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "~/components/ui/InputGroup";
-import type { SearchBook } from "~/hooks/useSearchBooks";
-import { cn } from "~/lib/utils";
 import { useAppForm } from "~/hooks/useAppForm";
+import type { SearchBook } from "~/hooks/useSearchBooks";
 
 const COVER_STYLES = [
   "top-10 left-0 -rotate-8 motion-safe:delay-500",

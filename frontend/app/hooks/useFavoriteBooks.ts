@@ -1,5 +1,6 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
+import { type TypedDocumentNode, gql } from "@apollo/client";
 import { skipToken, useMutation, useQuery } from "@apollo/client/react";
+
 import type {
   AddFavoriteBookMutation,
   AddFavoriteBookMutationVariables,
@@ -104,7 +105,10 @@ function useFavoriteBooks({
 }
 
 function useFavoriteStatus({ enabled }: { enabled: boolean }) {
-  const { data, loading } = useQuery(FAVORITE_BOOK_IDS, { skip: !enabled });
+  const { data, loading } = useQuery(
+    FAVORITE_BOOK_IDS,
+    enabled ? {} : skipToken,
+  );
   const favoriteBookIds = data?.favoriteBookIds ?? [];
 
   const options = {

@@ -1,9 +1,10 @@
-import { GraphQLError } from "graphql/error";
 import { eq } from "drizzle-orm";
-import type { QueryResolvers } from "~/schema/types.generated";
+import { GraphQLError } from "graphql/error";
+
 import { db } from "~/db";
-import { assertLimit, assertOffset } from "~/schema/pagination";
 import { favoriteBooks as favoriteBooksTable } from "~/db/schema";
+import { assertLimit, assertOffset } from "~/schema/pagination";
+import type { QueryResolvers } from "~/schema/types.generated";
 
 export const favoriteBooks: NonNullable<
   QueryResolvers["favoriteBooks"]

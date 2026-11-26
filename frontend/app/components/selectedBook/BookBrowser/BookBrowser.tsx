@@ -1,4 +1,6 @@
+import { cn } from "cn";
 import { useSearchParams } from "react-router";
+
 import {
   Pagination,
   PaginationContent,
@@ -8,7 +10,6 @@ import {
 } from "~/components/ui/Pagination";
 import { useBrowseBooks } from "~/hooks/useBrowseBooks";
 import { usePageParam } from "~/hooks/usePageParam";
-import { cn } from "~/lib/utils";
 
 const DISABLED_STYLE = "pointer-events-none opacity-50";
 

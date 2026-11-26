@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
-import { bookCards, expect, openFilters, test } from "./fixtures";
 import type { Locator, Page } from "@playwright/test";
+
+import { bookCards, expect, openFilters, test } from "./fixtures";
 
 async function expectNoViolations(page: Page, loaded: Locator) {
   await expect(loaded).toBeVisible();

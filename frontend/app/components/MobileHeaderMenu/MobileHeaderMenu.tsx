@@ -8,8 +8,8 @@ import {
   UserIcon,
 } from "lucide-react";
 import { Link } from "react-router";
+
 import { authClient } from "~/api/auth";
-import { useLogOut } from "~/hooks/useLogOut";
 import { Button } from "~/components/ui/Button";
 import { DarkModeToggle } from "~/components/ui/DarkModeToggle";
 import {
@@ -21,6 +21,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "~/components/ui/DropdownMenu";
+import { useLogOut } from "~/hooks/useLogOut";
 
 function MobileHeaderMenu() {
   const { data: session, isPending } = authClient.useSession();

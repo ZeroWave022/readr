@@ -1,10 +1,11 @@
 import type { MockLink } from "@apollo/client/testing";
+
+import type { FilterOption } from "~/api/types";
 import type {
   BookFacetsQueryVariables,
   BookQuery,
   SearchBooksQueryVariables,
 } from "~/api/types/graphql.generated";
-import type { FilterOption } from "~/api/types";
 import { BOOK } from "~/hooks/useBook";
 import { BOOK_FACETS } from "~/hooks/useBookFacets";
 import { BOOK_FILTERS } from "~/hooks/useBookFilters";

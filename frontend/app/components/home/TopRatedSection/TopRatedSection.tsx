@@ -1,5 +1,6 @@
-import { Link } from "react-router";
 import { ArrowRightIcon } from "lucide-react";
+import { Link } from "react-router";
+
 import { BookCard } from "~/components/BookCard/BookCard";
 import { RevealSection } from "~/components/home/RevealSection/RevealSection";
 import { Skeleton } from "~/components/ui/Skeleton";

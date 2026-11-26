@@ -1,9 +1,10 @@
 import { StarIcon } from "lucide-react";
+import { Link, useLocation, useSearchParams } from "react-router";
+
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
 import { Skeleton } from "~/components/ui/Skeleton";
-import { Link, useLocation, useSearchParams } from "react-router";
 import type { SearchBook } from "~/hooks/useSearchBooks";
 
 interface BookCardProps {

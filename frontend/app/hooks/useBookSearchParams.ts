@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router";
-import type { BookFilters } from "~/api/types";
+
 import { parseBookSort } from "~/api/bookSort";
+import type { BookFilters } from "~/api/types";
 import { usePageParam } from "~/hooks/usePageParam";
 import { MAX_GENRES, MAX_QUERY_LENGTH } from "~/lib/constants";
 

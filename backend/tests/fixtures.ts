@@ -1,6 +1,8 @@
 import assert from "node:assert";
+
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
-import { bookGenres, books, bookToGenres, user } from "~/db/schema";
+
+import { bookGenres, bookToGenres, books, user } from "~/db/schema";
 
 type BookFixture = Omit<typeof books.$inferInsert, "id" | "isbn"> & {
   genres: string[];

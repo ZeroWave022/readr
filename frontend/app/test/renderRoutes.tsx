@@ -1,6 +1,6 @@
-import { render } from "@testing-library/react";
-import { MockedProvider } from "@apollo/client/testing/react";
 import type { MockLink } from "@apollo/client/testing";
+import { MockedProvider } from "@apollo/client/testing/react";
+import { render } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 
 type Routes = Parameters<typeof createRoutesStub>[0];

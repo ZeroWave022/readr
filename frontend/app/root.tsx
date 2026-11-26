@@ -1,23 +1,25 @@
-import "./index.css";
-import { Header } from "~/components/Header/Header";
-import { Footer } from "~/components/Footer/Footer";
-import {
-  Meta,
-  Links,
-  Outlet,
-  ScrollRestoration,
-  Scripts,
-  isRouteErrorResponse,
-} from "react-router";
-import { MainLoading } from "~/components/MainLoading/MainLoading";
-import type { Route } from "./+types/root";
 import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
 import { ApolloProvider } from "@apollo/client/react";
+import { cn } from "cn";
+import {
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  isRouteErrorResponse,
+} from "react-router";
+
+import { Footer } from "~/components/Footer/Footer";
+import { Header } from "~/components/Header/Header";
+import { MainLoading } from "~/components/MainLoading/MainLoading";
 import { buttonVariants } from "~/components/ui/Button";
 import { Toaster } from "~/components/ui/Toast";
-import { cn } from "~/lib/utils";
 import { TooltipProvider } from "~/components/ui/Tooltip";
 import { ThemeProvider, ThemeScript } from "~/lib/themeProvider";
+
+import type { Route } from "./+types/root";
+import "./index.css";
 
 // Created outside the component tree so the cache survives re-renders.
 const apolloClient = new ApolloClient({

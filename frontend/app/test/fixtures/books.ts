@@ -1,8 +1,8 @@
-import type { Book } from "~/hooks/useBook";
 import type {
   BookQuery,
   SearchBooksQuery,
 } from "~/api/types/graphql.generated";
+import type { Book } from "~/hooks/useBook";
 
 // A book as components receive it, after the hooks have mapped the API response.
 const bookWithCover: Book = {

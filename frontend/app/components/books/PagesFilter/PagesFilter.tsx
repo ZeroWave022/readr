@@ -1,8 +1,9 @@
-import { useId, useState, type ComponentProps } from "react";
+import { type ComponentProps, useId, useState } from "react";
 import { useSearchParams } from "react-router";
-import { useBookSearchParams } from "~/hooks/useBookSearchParams";
+
 import { Input } from "~/components/ui/Input";
 import { Slider } from "~/components/ui/Slider";
+import { useBookSearchParams } from "~/hooks/useBookSearchParams";
 
 const PAGES_LIMIT = 2000;
 

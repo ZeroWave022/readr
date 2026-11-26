@@ -1,9 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
+import type { MockLink } from "@apollo/client/testing";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { MockLink } from "@apollo/client/testing";
+import { describe, expect, it, vi } from "vitest";
+
 import { authClient } from "~/api/auth";
-import { FAVORITE_BOOK_IDS, FAVORITE_BOOKS } from "~/hooks/useFavoriteBooks";
+import { FAVORITE_BOOKS, FAVORITE_BOOK_IDS } from "~/hooks/useFavoriteBooks";
 import SelectedBookPage from "~/routes/book/selectedBook";
 import { apiBook, apiSearchBooks } from "~/test/fixtures/books";
 import {

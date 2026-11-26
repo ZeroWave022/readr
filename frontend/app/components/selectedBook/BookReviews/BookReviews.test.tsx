@@ -1,7 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import type { MockLink } from "@apollo/client/testing";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { MockLink } from "@apollo/client/testing";
+import { describe, expect, it, vi } from "vitest";
+
 import { authClient } from "~/api/auth";
 import { BookReviews } from "~/components/selectedBook/BookReviews/BookReviews";
 import { Toaster } from "~/components/ui/Toast";

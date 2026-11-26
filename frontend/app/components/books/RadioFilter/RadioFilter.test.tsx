@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRoutesStub, useSearchParams } from "react-router";
+import { describe, expect, it } from "vitest";
+
 import type { FilterOption } from "~/api/types";
 import { RadioFilter } from "~/components/books/RadioFilter/RadioFilter";
 

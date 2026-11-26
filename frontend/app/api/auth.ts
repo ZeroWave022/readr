@@ -1,5 +1,5 @@
-import { createAuthClient } from "better-auth/react";
 import { inferAdditionalFields } from "better-auth/client/plugins";
+import { createAuthClient } from "better-auth/react";
 
 const authClient = createAuthClient({
   baseURL: (import.meta.env.VITE_API_URL as string) || "http://localhost:3001/",

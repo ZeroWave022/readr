@@ -1,5 +1,7 @@
 import assert from "node:assert";
+
 import { ApolloServer } from "@apollo/server";
+
 import type { ApolloContext } from "~/index";
 import { createBookGenresLoader } from "~/schema/loaders";
 import { resolvers } from "~/schema/resolvers.generated";

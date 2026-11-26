@@ -1,5 +1,6 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
+import { type TypedDocumentNode, gql } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
+
 import type { BookFilters } from "~/api/types";
 import type {
   BookFacetsQuery,

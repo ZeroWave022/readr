@@ -1,8 +1,9 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { ItemPagination } from "~/components/ItemPagination/ItemPagination";
 import { createRoutesStub } from "react-router";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { ItemPagination } from "~/components/ItemPagination/ItemPagination";
 
 // Pagination reads and writes the current page in the "page" search param.
 const Stub = createRoutesStub([

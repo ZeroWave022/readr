@@ -1,16 +1,18 @@
-import type { Route } from "./+types/selectedBook";
-import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
+import { Link, useSearchParams } from "react-router";
+
 import { BookCover } from "~/components/BookCover/BookCover";
+import { BookRating } from "~/components/BookRating/BookRating";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
+import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
+import { BookBrowser } from "~/components/selectedBook/BookBrowser/BookBrowser";
 import { BookDescription } from "~/components/selectedBook/BookDescription/BookDescription";
+import { BookReviews } from "~/components/selectedBook/BookReviews/BookReviews";
 import { Button } from "~/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
 import { Separator } from "~/components/ui/Separator";
-import { Link, useSearchParams } from "react-router";
 import { useBook } from "~/hooks/useBook";
-import { BookRating } from "~/components/BookRating/BookRating";
-import { BookReviews } from "~/components/selectedBook/BookReviews/BookReviews";
-import { BookBrowser } from "~/components/selectedBook/BookBrowser/BookBrowser";
+
+import type { Route } from "./+types/selectedBook";
 
 export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
