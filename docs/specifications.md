@@ -150,7 +150,7 @@ Readr should follow sustainable web development principles, mainly by limiting t
 - [x] **Filter and sort the whole result set:** done by the backend.
 - [x] **Persistent, presented user-generated data:** favorites and reviews are stored in the database and shown in the app.
 - [x] **Search possible without login:** the catalogue and book details are public.
-- [ ] **Usable without manually creating an account:** the login page has a button that signs in as a test user.
+- [x] **Usable without manually creating an account:** the login page has a button that signs in as a test user.
 
 ### Quality
 
