@@ -53,7 +53,7 @@ We have rectified multiple issues highlighted by Playwright.
 
 ## Limitations and future work
 
-This section is meant as an overview of potential improvements with regard to accessibility, and also shows that we are aware of the downsides of our implementation.
+This section is meant as an overview of potential improvements with regard to accessibility that we discovered during the app development.
 The table has a column for the status at delivery 3 and 4, and it shows what work has been done.
 
 | Limitation                                                                                                                                                                                                                                                              | Possible improvement                                                                                                                                                                                                      | Delivery 3 | Delivery 4                                                                                                                                                                                                                                                                                                                                                     |
