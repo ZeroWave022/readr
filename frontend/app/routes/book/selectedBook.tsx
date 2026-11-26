@@ -1,5 +1,4 @@
 import type { Route } from "./+types/selectedBook";
-import { authClient } from "~/api/auth";
 import { PageBreadcrumb } from "~/components/PageBreadcrumb/PageBreadcrumb";
 import { BookCover } from "~/components/BookCover/BookCover";
 import { FavoriteButton } from "~/components/FavoriteButton/FavoriteButton";
@@ -7,65 +6,19 @@ import { BookDescription } from "~/components/selectedBook/BookDescription/BookD
 import { Button } from "~/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
 import { Separator } from "~/components/ui/Separator";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationNext,
-  PaginationPrevious,
-} from "~/components/ui/Pagination";
 import { Link, useSearchParams } from "react-router";
 import { useBook } from "~/hooks/useBook";
-import { useSearchBooks } from "~/hooks/useSearchBooks";
-import { useBookSearchParams } from "~/hooks/useBookSearchParams";
-import { cn } from "~/lib/utils";
-import { useFavoriteBooks } from "~/hooks/useFavoriteBooks";
-import { useSuggestedBooks } from "~/hooks/useSuggestedBooks";
 import { BookRating } from "~/components/BookRating/BookRating";
 import { BookReviews } from "~/components/selectedBook/BookReviews/BookReviews";
-import { BOOK_PAGE_LIMIT } from "~/lib/constants";
-
-const DISABLED_STYLE = "pointer-events-none opacity-50";
+import { BookBrowser } from "~/components/selectedBook/BookBrowser/BookBrowser";
 
 export default function SelectedBookPage({ params }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
-  const { query, page, filters, sort } = useBookSearchParams();
-  const { data: session } = authClient.useSession();
 
   const origin = searchParams.get("origin");
   const { book, loading, error } = useBook({ id: params.bookId });
 
   const pageTitle = book ? `${book.title} | Readr` : "Book details | Readr";
-
-  const { books: searchBooks } = useSearchBooks({
-    filters,
-    query,
-    limit: BOOK_PAGE_LIMIT,
-    offset: (page - 1) * BOOK_PAGE_LIMIT,
-    sort,
-    enabled: origin !== "favorites" && origin !== "suggestions",
-  });
-
-  const { books: favoriteBooks } = useFavoriteBooks({
-    page,
-    // Only logged in users have favorites
-    enabled: origin === "favorites" && !!session,
-  });
-
-  const { books: suggestedBooks } = useSuggestedBooks({
-    query,
-    filters,
-    page,
-    sort,
-    enabled: origin === "suggestions",
-  });
-
-  const books =
-    origin === "favorites"
-      ? favoriteBooks
-      : origin === "suggestions"
-        ? suggestedBooks
-        : searchBooks;
 
   if (loading) {
     return (
@@ -91,13 +44,6 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
   const paramsWithoutOrigin = new URLSearchParams(searchParams);
   paramsWithoutOrigin.delete("origin");
-
-  // index is -1 if the list of books is missing, e.g. while it loads or when
-  // logged out, or if the book is not on the current page. Then both browse
-  // buttons are disabled
-  const index = books?.findIndex((b) => b.id === book.id) ?? -1;
-  const previousBook = index > 0 ? books?.[index - 1] : undefined;
-  const nextBook = index >= 0 ? books?.[index + 1] : undefined;
 
   return (
     <main>
@@ -200,37 +146,7 @@ export default function SelectedBookPage({ params }: Route.ComponentProps) {
 
         <BookReviews key={book.id} bookId={book.id} bookTitle={book.title} />
 
-        <Pagination aria-label="Browse books" className="mt-8">
-          <PaginationContent className="gap-8">
-            <PaginationItem>
-              <PaginationPrevious
-                to={{
-                  pathname: `/book/${(previousBook ?? book).id}`,
-                  search: searchParams.toString(),
-                }}
-                aria-label="Go to previous book"
-                aria-disabled={!previousBook}
-                tabIndex={!previousBook ? -1 : undefined} // -1 means the link is skipped when tabbing
-                className={cn(
-                  "[&>span]:block",
-                  !previousBook && DISABLED_STYLE,
-                )}
-              />
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationNext
-                to={{
-                  pathname: `/book/${(nextBook ?? book).id}`,
-                  search: searchParams.toString(),
-                }}
-                aria-label="Go to next book"
-                aria-disabled={!nextBook}
-                tabIndex={!nextBook ? -1 : undefined} // -1 means the link is skipped when tabbing
-                className={cn("[&>span]:block", !nextBook && DISABLED_STYLE)}
-              />
-            </PaginationItem>
-          </PaginationContent>
-        </Pagination>
+        <BookBrowser bookId={book.id} />
       </article>
     </main>
   );

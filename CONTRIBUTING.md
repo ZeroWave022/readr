@@ -76,7 +76,7 @@ All GitHub issues:
   - We want to state explicitly that issues MUST NOT be empty, i.e., have no description
 - MUST have a fitting type ("Bug", "Feature" or "Task")
 - MUST be connected to a milestone, if a fitting one is available. Otherwise, this is OPTIONAL
-- MUST be assigned to the person(s) working on the issue as soon as you being work
+- MUST be assigned to the person(s) working on the issue as soon as you begin work
   - This helps us avoid duplicate work being done
 - MUST be connected to a pull request as soon as a PR that will resolve this issue is opened
 - SHOULD have a fitting label, but it MAY be skipped in some rare cases
@@ -292,7 +292,7 @@ cd frontend
 pnpm e2e
 ```
 
-They need the local database to be running with the book dataset, see the [frontend README](./frontend/README.md#playwright-end-to-end-tests).
+They need the local database to be running with the book dataset, see the [frontend README](./frontend/README.md#playwright-e2e-tests).
 
 ### Creating a pull request
 

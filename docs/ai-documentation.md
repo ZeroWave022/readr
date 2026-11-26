@@ -1,4 +1,4 @@
-# Use of AI in this project <!-- omit from toc -->
+# Use of AI in this project <!-- omit in toc -->
 
 - [Overview](#overview)
 - [How we keep humans in the loop](#how-we-keep-humans-in-the-loop)
@@ -28,7 +28,7 @@ We have used Claude (through Claude Code) as a tool during development. In short
 
 - **[AGENTS.md](../AGENTS.md)**: the instructions every AI agent gets. It is short on purpose. It contains the rules from this document, a short overview of the project, a definition of done, and a table that says which documentation to read before which kind of change. It points to [CONTRIBUTING.md](../CONTRIBUTING.md), the READMEs and the files in `docs/` instead of repeating them, so each rule is written in one place.
 - **[CLAUDE.md](../CLAUDE.md)**: Claude Code reads this file and not `AGENTS.md`, so it imports `AGENTS.md` and `CONTRIBUTING.md`, which loads both in every session, and adds the few things that only apply to Claude Code. Other tools, such as Cursor and Codex, read `AGENTS.md` directly.
-- **[.claude/settings.json](../.claude/settings.json)**: turns the restrictions described [below](#llms-are-unpredictable---and-their-access-is-restricted-based-on-that) into configuration that is the same for all of us. Claude Code is denied reading `.env` files, running git commands that write, and using `ssh`. It has to ask before commands that delete or change the local database, and may run lint, typecheck, tests and build without asking.
+- **[.claude/settings.json](../.claude/settings.json)**: turns the restrictions described [below](#llm-restrictions) into configuration that is the same for all of us. Claude Code is denied reading `.env` files, running git commands that write, and using `ssh`. It has to ask before commands that delete or change the local database, and may run lint, typecheck, tests and build without asking.
 - **Skills** in [.claude/skills](../.claude/skills/): written-down procedures for work we do again and again, which the agent loads when they are needed:
   - `pre-pr-check` runs the pull request checklist from CONTRIBUTING.md and reports what passed and what was not verified.
   - `docs-check` compares a change with our documentation in both directions: that the code follows the documentation, and that the documentation still describes the code.
@@ -69,7 +69,7 @@ Furthermore, the LLMs only have access to the fewest tools they need to get the 
 This is important to avoid situations where LLMs do something very stupid, such as modifying git history, deleting important files or otherwise attempting to "escape the box".
 Using configuration files, Claude or other LLMs also do not have access to read `.env` or other files containing secrets which shall not be shared. For Claude Code, these restrictions are in the shared [.claude/settings.json](../.claude/settings.json).
 
-Last, but definitively not least:
+Last, but definitely not least:
 
 > [!IMPORTANT]
 > **No LLM shall ever have any access to our infrastructure, including our VM, deployed application, database or other systems** where real damage could be done by being careless.

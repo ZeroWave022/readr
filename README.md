@@ -34,6 +34,19 @@ Anyone can discover books without signing in. Registered users can also save fav
 
 You can read more about what Readr does and see a checklist against the project description in the [specification](./docs/specifications.md).
 
+We provide an example user that anyone can use. This is also helpful for evaluators when reviewing the project.
+Just use the "Login as example user" button on the login screen. You can also take a look at the credentials below if you want to log in manually.
+
+<details>
+
+<summary>Example user credentials</summary>
+
+Email: `user@example.com`
+
+Password: `msQBPuJzExgnWGwT`
+
+</details>
+
 ## Getting started
 
 In order to get started with the project, check the READMEs for the respective part of the project:
