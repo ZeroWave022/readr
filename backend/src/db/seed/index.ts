@@ -12,6 +12,7 @@ import {
   type InsertBook,
 } from "~/db/schema/books";
 import { emptyToNull } from "~/utils/emptyToNull";
+import { auth, EXAMPLE_USER_EMAIL, EXAMPLE_USER_PASSWORD } from "~/auth";
 
 interface BookRow {
   bookId: string;
@@ -158,6 +159,15 @@ for await (const book of parser as AsyncIterable<BookRow>) {
 if (booksToInsert.length > 0) {
   await insertBatch(booksToInsert, genresToInsert);
 }
+
+// Add example user
+await auth.api.signUpEmail({
+  body: {
+    email: EXAMPLE_USER_EMAIL,
+    password: EXAMPLE_USER_PASSWORD,
+    name: "Example User",
+  },
+});
 
 console.clear();
 console.log("Seeding complete!");
