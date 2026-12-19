@@ -21,9 +21,12 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      # The API tests start their own Postgres server with initdb and pg_ctl,
-      # which apt installs outside of PATH (see docs/deployment.md)
-      - name: Add PostgreSQL to PATH
-        run: echo "/usr/lib/postgresql/18/bin" >> "$GITHUB_PATH"
+      # The API tests start their own Postgres server with initdb and pg_ctl.
+      # ubuntu-latest includes PostgreSQL 18, but the runner user doesn't have permission
+      # to create the socket in /var/run/postgresql, so we allow all users to write to that directory
+      - name: Set up PostgreSQL
+        run: |
+          echo "/usr/lib/postgresql/18/bin" >> "$GITHUB_PATH"
+          sudo chmod a+w /var/run/postgresql
       - name: Run tests
         run: pnpm test
