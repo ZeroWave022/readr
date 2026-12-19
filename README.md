@@ -1,3 +1,17 @@
+# Readr
+
+This project was created as part of the course [IT2810 Web Development](https://www.ntnu.edu/studies/courses/IT2810) at the [Norwegian University of Science and Technology (NTNU)](https://www.ntnu.edu/).
+
+The course consists of two projects:
+
+- Project 1: A basic React web app in order to learn the basics. Uses open APIs for data
+- Project 2: A bigger React web app. Uses its own database for CRUD operations, and multiple other technologies
+
+This repo is project 2. The README content below is the original that was delivered.
+The deployment link is invalid, and this project is not deployed anywhere as of the time of writing.
+
+---
+
 # IT2810 Gruppe 37: Readr (Prosjekt 2)
 
 Repository for team IT2810-H26-T37 in IT2810-H26.
